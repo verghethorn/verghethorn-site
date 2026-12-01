@@ -1,9 +1,18 @@
-# verghethorn.com (v11)
+# verghethorn.com
 
-Static site for VERGHÉTHORN — AI Cinema, commercials and AI agents. Clean product-page layout: light tiles, centred headlines, pill buttons.
+Сайт студии VERGHÉTHORN и проекты студии. Публикация — GitHub Pages с ветки `main`.
 
-- Copy: `tools/content.mjs` (English, served at /) and `tools/content.ru.mjs` (Russian, served at /ru/). Build: `node tools/build.mjs`.
-- Hero: full-screen showreel (`media/v/reel.mp4`) that settles into a frame on scroll.
-- Sections: statement (words light up), stacked service films, concept-film rail, process, contacts.
-- Page colour switches dark/light with the section in view. Sounds: `static/js/sfx.js`.
-- Demo footage: Mixkit — replace files in `media/v/` with real work (same names).
+| Папка | Что это |
+|---|---|
+| корень, `ru/` | сайт студии (EN и RU) |
+| `hermesexpo/b/` | сайт HermesExpo International |
+| `hermes/` | Hermes CRM (готовая сборка) |
+| `nakhlio/` | Nakhlio |
+| `magaam/` | Magaam |
+| `tools/` | исходники сайта студии и сборка |
+
+## Сборка сайта студии
+- Тексты: `tools/content.mjs` (EN) и `tools/content.ru.mjs` (RU), главная — `tools/imm.mjs`, услуги разработки — `tools/biz.mjs`, статьи — `tools/articles.mjs`.
+- Сборка: `node tools/build.mjs` — страницы, `sitemap.xml`, `404.html`.
+
+Правки — в отдельной ветке и через pull request в `main`.
