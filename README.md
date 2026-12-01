@@ -5,10 +5,9 @@
 | Папка | Что это |
 |---|---|
 | корень, `ru/` | сайт студии (EN и RU) |
-| `hermesexpo/b/` | сайт HermesExpo International |
+| `hermesexpo/b/` | сайт HermesExpo International (готовая копия, правится в своём репозитории) |
 | `hermes/` | Hermes CRM (готовая сборка) |
-| `nakhlio/` | Nakhlio |
-| `magaam/` | Magaam |
+| `nakhlio/`, `magaam/` | Nakhlio и Magaam (готовая копия, правится в своём репозитории) |
 | `tools/` | исходники сайта студии и сборка |
 
 ## Сборка сайта студии
