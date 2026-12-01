@@ -1,0 +1,1469 @@
+u:inapp_title|Buka Nakhlio di browser Anda
+u:inapp_text|Browser bawaan ini tidak bisa memasang aplikasi. Ketuk menu ⋯ lalu pilih “Buka di browser” (Safari atau Chrome).
+u:copy_link|Salin tautan
+u:copied|Tautan disalin
+u:install_menu|Jendela pemasangan tidak muncul? Buka menu browser ⋮ lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.
+u:prayer_note|Kalender Ummul Qura · Madinah
+u:s_housing_d|Harian, bulanan, tahunan
+u:s_transport_d|Mobil, skuter, skuter listrik
+u:s_ads_d|Barang, buku, makanan
+u:s_parcels_d|Siapa terbang, siapa titip
+u:s_help_d|Bandara, penerjemah, urusan
+u:s_majlis_d|Pertanyaan dan pengalaman nyata
+u:s_men_d|Olahraga, perjalanan, pertemuan
+u:s_women_d|Khusus wanita
+u:s_family_d|Sekolah, TK, dokter
+u:s_days_d|Hari raya dan musim
+u:rate|Kurs riyal
+u:rate_note|Perkiraan · riyal dipatok: 1 USD = 3,75 SAR
+u:emergency|Nomor darurat
+u:police|Polisi
+u:ambulance|Ambulans
+u:fire|Pertahanan sipil
+u:traffic|Kecelakaan lalu lintas
+u:unified|Nomor darurat terpadu
+u:per_night|/ malam
+u:per_month|/ bulan
+u:per_year|/ tahun
+u:per_day|/ hari
+u:all|Semua
+u:furnished|Berperabot
+u:unfurnished|Tanpa perabot
+u:families|Keluarga
+u:singles|Lajang
+u:near_haram|Dekat Haram
+u:under|Hemat
+u:min_walk|menit jalan kaki ke Masjid Nabawi
+u:km_haram|km ke Masjid Nabawi
+u:rooms|Kamar tidur
+u:baths|Kamar mandi
+u:guests|Tamu
+u:floor|Lantai
+u:type|Jenis
+u:verified|Foto oleh Nakhlio · Dicek langsung
+u:included|Termasuk dalam harga
+u:terms|Ketentuan
+u:payment|Pembayaran
+u:deposit|Deposit
+u:description|Deskripsi
+u:reviews|Ulasan
+u:review_example|contoh
+u:listing_no|Iklan No.
+u:results|iklan
+u:location|Lokasi
+u:location_note|Alamat lengkap setelah kunjungan dikonfirmasi
+u:cars|Mobil
+u:scooters|Skuter
+u:escooters|Skuter listrik
+u:year|Tahun
+u:gearbox|Transmisi
+u:auto|Otomatis
+u:seats|Kursi
+u:km_limit|Batas kilometer
+u:range|Jarak tempuh
+u:insurance_inc|Termasuk asuransi
+u:delivery|Antar di Madinah
+u:requirements|Syarat sewa
+u:req_car|SIM yang berlaku dan iqama atau paspor
+u:req_sco|SIM motor dan iqama atau paspor
+u:req_esc|Iqama atau paspor, usia 16+
+u:rental_by|Kontrak sewa ditandatangani dengan perusahaan mitra. Nakhlio mengatur semuanya untuk Anda.
+u:chats_empty|Belum ada pesan. Buka iklan lalu ketuk “Kirim pesan”.
+u:translated|Diterjemahkan dari bahasa Arab
+u:show_original|Lihat asli
+u:show_translation|Lihat terjemahan
+u:operator|Tim Nakhlio
+u:online|online
+u:chat_intro|Halo! Saya tertarik dengan iklan No.
+u:privacy_note|Kontak Anda tersembunyi. Bagikan nomor Anda hanya jika Anda mau.
+u:share_number|Bagikan nomor saya
+u:number_shared|Anda membagikan nomor Anda
+u:saved_empty|Ketuk ♡ pada iklan untuk menyimpannya di sini.
+u:about|Tentang Nakhlio
+u:rules|Aturan komunitas
+u:license|Izin No.
+u:operator_panel|Panel operator
+u:operator_panel_d|Permintaan masuk (demo)
+u:demo_badge|Prototipe · iklan contoh
+u:about_text|Nakhlio membantu ekspatriat menetap di Madinah: hunian, transportasi, jasa, dan komunitas yang menjawab pertanyaan Anda. Setiap apartemen dicek dan difoto langsung oleh tim kami.
+u:photo_credit|Foto prototipe: Unsplash.
+u:reset|Atur ulang demo
+u:majlis_tag|Bertanyalah — yang sudah mengalaminya akan menjawab
+u:ask_q|Ajukan pertanyaan
+u:share_exp|Ceritakan pengalaman saya
+u:helped|Bermanfaat
+u:answers|jawaban
+u:official|Sumber resmi
+u:rules_title|Mohon dibaca 🤝
+u:rules_text|Majelis adalah tempat kita saling membantu hidup di Madinah. Di sini dilarang membahas politik, mengkritik pemerintah, atau berdebat soal agama. Mengapa: menurut hukum Saudi, tanggung jawab atas tulisan seperti itu bukan hanya pada penulis, tetapi juga pada situs. Satu pesan saja bisa membuat Nakhlio ditutup dan semua orang kehilangan tempat bertanya dan mendapat bantuan. Karena itu kami mohon: hanya pengalaman yang bermanfaat, pertanyaan, dan saran. Pesan yang melanggar aturan kami sembunyikan. Jika melihatnya, ketuk “Laporkan”.
+u:understood|Saya mengerti
+u:report|Laporkan
+u:reported|Terima kasih, moderator kami akan memeriksanya
+u:t_iqama|Iqama & Absher
+u:t_bank|Rekening bank
+u:t_sim|Kartu SIM
+u:t_insurance|Asuransi kesehatan
+u:t_licence|SIM mengemudi
+u:t_ejar|Sewa & Ejar
+u:t_travel|Bandara & kereta
+u:t_study|Kuliah
+u:t_places|Tempat berguna
+u:t_doctors|Dokter & klinik
+u:composer_q_ph|Contoh: berapa lama membuka rekening bank dengan iqama baru?
+u:composer_e_ph|Contoh: saya membuka rekening dalam sehari. Saya membawa iqama dan…
+u:publish|Terbitkan
+u:published|Diterbitkan
+u:rooms_title|Ruang obrolan
+u:events|Pertemuan
+u:going|Saya ikut
+u:going_n|ikut
+u:create_event|Buat pertemuan
+u:ad_post|Pasang iklan
+u:ad_free|Pasang iklan gratis
+u:boost|Naikkan ke atas
+u:highlight|Sorot dengan warna
+u:ad_contact_note|Kontak tidak pernah ditampilkan. Orang menulis kepada Anda di obrolan, masing-masing dalam bahasanya.
+u:flying|Saya terbang
+u:need_send|Perlu kirim
+u:parcel_rules_t|Aturan keamanan titipan
+u:parcel_rules|Bawa hanya barang terbuka dan periksa isinya sendiri sebelum dikemas. Tanpa obat-obatan dan kotak tertutup. Hukum narkoba di Saudi sangat ketat, dan yang membawa titipan yang bertanggung jawab.
+u:days_title|Hari-hari penting di Madinah
+u:days_left|hari lagi
+u:approx|tanggal tergantung rukyat hilal
+u:weekend_note|Akhir pekan di Arab Saudi: Jumat dan Sabtu
+u:close|Tutup
+u:example|contoh
+u:sar|SAR
+u:sent_ok|Pesan terkirim. Tim Nakhlio akan membalas di sini.
+u:req_status_new|Baru
+u:req_status_work|Diproses
+u:req_status_view|Jadwal kunjungan
+u:req_status_done|Tersewa
+u:client|Klien
+u:source|Sumber (internal)
+u:listing|Iklan
+u:catalog|Katalog
+u:nothing|Tidak ditemukan
+u:nothing_d|Coba kata lain atau buka bagian di bawah.
+u:all_sections|Semua bagian
+u:price_from|Harga
+u:title_f|Judul
+u:category|Kategori
+u:photo|Foto
+u:add_photo|Tambah foto
+u:demo_pay|demo
+u:post_parcel|Pasang perjalanan atau permintaan
+u:agree_rules|Saya sudah membaca aturan. Saya hanya membawa barang terbuka dan memeriksa isinya sendiri.
+u:what|Apa
+u:weight|Berat
+u:kg|kg
+u:date|Tanggal
+u:from_to|Rute
+u:guest|Tamu
+u:you|Anda
+u:top|Teratas
+u:yours|milik Anda
+u:members|anggota
+u:room_hello|Assalamu’alaikum! Selamat datang di ruang ini.
+u:room_rule|Ingat aturan Majelis: tanpa politik dan debat agama.
+u:write_room|Tulis di ruang ini…
+u:km|km
+u:min|menit
+u:any|Semua orang
+u:audience|Cocok untuk
+u:term_l|Lama sewa
+u:cc|Mesin
+u:walk_to|jalan kaki
+u:open|Buka
+u:help_post|Tawarkan bantuan
+u:ask_family|Tanya para orang tua
+u:q_tag|Pertanyaan
+u:e_tag|Pengalaman
+u:comment|Komentar
+u:reply|Balas
+u:dm|Pesan pribadi
+u:reply_to|Membalas
+u:comments_t|Pertanyaan & komentar
+u:comment_ph|Tulis komentar…
+u:seller|Pemasang
+u:on_since|di Nakhlio sejak
+u:langs_spoken|Bahasa
+u:event_org|Penyelenggara
+u:auto_tr|Diterjemahkan otomatis
+u:reg_title|Buat profil Anda
+u:reg_sub|Satu menit, tanpa kata sandi. Nomor dan email Anda tidak pernah ditampilkan ke orang lain.
+u:step|Langkah
+u:of|dari
+u:phone_l|Nomor telepon
+u:get_code|Kirim kode
+u:code_title|Masukkan kode
+u:code_sub|Kami mengirim SMS ke
+u:demo_code|Demo: kodenya 1234
+u:code_l|Kode SMS
+u:change_num|Ganti nomor
+u:resend|Kirim ulang
+u:name_l|Nama Anda
+u:name_ph|Dipanggil siapa?
+u:email_l|Email
+u:gender_l|Saya
+u:male|laki-laki
+u:female|perempuan
+u:gender_note|Diperlukan untuk ruang pria dan wanita. Tidak ditampilkan di profil.
+u:photos_l|Foto profil
+u:photos_hint|Maksimal 3. Foto pertama adalah foto utama. Anda bisa memakai gambar, bukan wajah.
+u:add|Tambah
+u:about_l|Tentang saya
+u:about_ph|Contoh: dari Kazan, tinggal di Madinah bersama keluarga, menerima pesanan kue
+u:job_l|Pekerjaan saya
+u:job_ph|Contoh: mahasiswa, tukang listrik, pembuat kue rumahan
+u:optional|opsional
+u:next|Lanjut
+u:finish|Selesai — buka Nakhlio
+u:err_phone|Masukkan nomor tanpa kode negara: 9–10 digit.
+u:err_code|Kode terdiri dari 4 digit. Kode demo: 1234.
+u:err_name|Masukkan nama, minimal 2 huruf.
+u:err_email|Periksa email: harus seperti name@mail.com
+u:err_gender|Pilih salah satu.
+u:edit_profile|Ubah profil
+u:logout|Keluar
+u:save_l|Simpan
+u:saved_ok|Profil disimpan
+u:v_phone|Telepon terverifikasi
+u:v_email|Email terverifikasi
+u:v_nakhlio|Diverifikasi Nakhlio
+u:since_l|Di Nakhlio sejak
+u:reviews_l|Ulasan
+u:listings_l|Iklan
+u:no_listings|Belum ada iklan
+u:no_reviews|Belum ada ulasan
+u:report_user|Laporkan
+u:profile_l|Profil
+u:district_l|Distrik
+u:langs_l|Bahasa
+u:men_only|Ruang ini khusus pria
+u:women_only_m|Ruang ini khusus wanita
+u:main_photo|utama
+u:remove|Hapus
+u:auth_t|Buat profil untuk melanjutkan
+u:auth_d|Anda bisa melihat-lihat tanpa daftar. Untuk menulis, membalas, berkomentar, dan memasang iklan — buat profil dalam 1 menit. Tanpa kata sandi.
+u:create_profile|Buat profil
+u:later|Nanti
+u:guest_d|Lihat-lihat dengan bebas. Buat profil untuk menulis pesan, berkomentar, dan memasang iklan.
+u:chats_guest|Pesan Anda akan muncul di sini setelah membuat profil.
+u:spaces_guest|Ruang ini khusus anggota. Buat profil untuk bergabung.
+u:s_services|Layanan Nakhlio
+u:s_services_d|Bisnis, logistik, pemasaran, karyawan
+c0|Wi-Fi
+c1|AC
+c2|Air
+c3|Listrik
+c4|Parkir
+c5|Lift
+c6|Dapur
+c7|Mesin cuci
+c8|Kebersihan
+c9|Keamanan 24/7
+c10|Kolam renang
+c21|Studio 5 menit dari Masjid Nabawi
+c22|Studio terang di gedung baru dengan pemandangan menara. Kasur ganda, dapur kecil, dan AC yang tenang. Cocok untuk peziarah dan menginap singkat.
+c23|Bayar saat check-in
+c24|Apartemen keluarga, 3 kamar tidur, untuk 6 orang
+c25|Apartemen keluarga yang luas: ruang tamu besar dengan majelis, dapur lengkap, dan dua kamar mandi. Dekat supermarket dan apotek.
+c26|Apartemen servis: kamar tidur dan ruang tamu
+c27|Apartemen bersih di aparthotel dengan resepsionis 24/7. Dibersihkan setiap hari, parkir di depan, 10 menit naik taksi ke Haram.
+c28|Studio untuk satu orang, termasuk tagihan
+c29|Studio nyaman berperabot. Air, listrik, dan internet sudah termasuk. Halte bus ke Haram dekat.
+c30|Bulanan
+c31|2 kamar tidur, berperabot, 15 menit jalan ke Haram
+c32|Apartemen modern di lantai 8. Dua kamar tidur, ruang tamu, dan dapur dengan peralatan. Ada lift dan keamanan di gedung.
+c33|Apartemen keluarga 3 kamar berperabot
+c34|Apartemen besar di distrik tenang. Majelis tamu terpisah, tiga kamar mandi, dan taman bermain di halaman.
+c35|Kamar mahasiswa dekat Universitas Islam
+c36|Kamar pribadi di flat bersama 3 mahasiswa. Dapur dan ruang tamu bersama, 7 menit jalan kaki ke kampus.
+c37|Flat 3 ruang tanpa perabot untuk keluarga
+c38|Apartemen di gedung baru, dapur dengan lemari terpasang dan pintu masuk sendiri. Cocok untuk keluarga yang tinggal lama.
+c39|2 kali bayar setahun
+c40|4 ruang di gedung baru, parkir
+c41|Apartemen baru dengan ruang tamu besar dan balkon. Tempat parkir sendiri, lift, dekat sekolah dan masjid.
+c42|2 atau 4 kali bayar setahun
+c43|Premium: 3 kamar tidur di kompleks baru
+c44|Apartemen di kompleks berpagar dengan kolam renang dan gym. Desain interior, pemandangan kota, dan parkir bawah tanah.
+c45|1, 2 atau 4 kali bayar setahun
+c46|Kue pesanan dan kue madu
+c47|mulai 120 SAR
+c48|Saya membuat kue di rumah sejak 6 tahun. Kue madu, Napoleon, cokelat, dan kue anak dengan tulisan. Hanya bahan alami. Pesan 2 hari sebelumnya; bisa antar sekitar As Salam.
+c49|Assalamu’alaikum! Bisa pesan kue ulang tahun anak saya untuk hari Jumat, sekitar 12 orang?
+c50|Wa’alaikumussalam! Ya, bisa. Kirim pesan pribadi, kita pilih isi dan tulisannya 🙂
+c51|Minggu lalu saya beli kue madu Amina — enak dan tidak terlalu manis. Rekomendasi!
+c52|Manti, samsa, dan chuchvara buatan rumah
+c53|35 SAR / lusin
+c54|Saya memasak resep Uzbek ibu saya. Ada paket beku, praktis disimpan. Samsa daging atau labu. Ambil di Al Aziziyah atau antar 10 SAR.
+c55|Samsa labu ada setiap hari?
+c56|Samsa labu saya buat Kamis dan Sabtu; bisa pesan dulu.
+c57|Kami beli 3 lusin manti untuk keluarga — seperti di Tashkent. Terima kasih!
+c58|Biryani dan nihari Pakistan pesanan
+c59|mulai 60 SAR
+c60|Biryani ayam atau kambing, nihari di akhir pekan. Satu nampan untuk 4–5 orang. Saya juga memasak untuk acara keluarga.
+c61|Bisa untuk 20 orang hari Sabtu?
+c62|Bisa, insya Allah. Mohon konfirmasi sebelum Kamis.
+c63|Sofa sudut, seperti baru — pindah rumah
+c64|650 SAR
+c65|Dibeli 8 bulan lalu di IKEA Jeddah seharga 1.800 SAR. Abu-abu, bisa jadi kasur, sarung bisa dilepas dan dicuci. Ambil di Al Aziziyah, saya bantu angkat.
+c66|Masih ada? Bisa lihat malam ini?
+c67|Ya, datang setelah Magrib. Kirim pesan pribadi, saya kirim lokasinya.
+c68|Mesin cuci LG, 8 kg
+c69|400 SAR
+c70|Berfungsi sempurna, umur 2 tahun. Bukaan depan, senyap. Dijual karena flat baru sudah ada mesin cuci.
+c71|Bisa antar ke Al Fath?
+c72|Bisa, saya dan teman antar pakai mobil 30 SAR.
+c73|Kalau butuh bantuan angkut barang elektronik, kabari saya — saya punya mobil boks.
+c74|Buku bahasa Arab “Durusul Lughah Madinah”, 3 jilid
+c75|45 SAR
+c76|Hampir tanpa coretan, 3 jilid plus buku latihan. Diskon untuk mahasiswa. Ketemu di Universitas Islam.
+c77|Akhi, tolong simpan untuk saya — besok saya ambil setelah Zuhur.
+c78|Oke, saya simpan sampai besok.
+c79|Tukang listrik: stopkontak, lampu, AC
+c80|mulai 80 SAR
+c81|Pengalaman 12 tahun. Lampu gantung, stopkontak, pemanas air, servis AC split. Datang ke seluruh Madinah di hari yang sama.
+c82|Berapa biaya pasang lampu gantung dan ganti 3 stopkontak?
+c83|Semuanya 150 SAR, saya bisa datang hari ini setelah Asar.
+c84|Dia membersihkan 2 AC kami — rapi, cepat, dan bersih.
+c85|Pindahan: tenaga angkut dan mobil
+c86|mulai 250 SAR
+c87|Mobil boks tertutup, 2 tenaga angkut, bongkar pasang perabot. Dalam Madinah dan ke Jeddah. Kardus gratis.
+c88|Berapa untuk flat 2 kamar di lantai 3 tanpa lift?
+c89|Sekitar 400 SAR, saya pastikan dari foto. Kirim lewat pesan pribadi.
+c90|Bersih-bersih sebelum dan sesudah pindah
+c91|mulai 180 SAR
+c92|Bersih menyeluruh: dapur, kamar mandi, jendela, unit AC luar. Kami berdua, dengan bahan sendiri.
+c93|Apakah bekerja hari Jumat?
+c94|Hari Jumat setelah salat Jumat, mulai pukul 15.00.
+c95|Bahasa Arab dari nol, online dan tatap muka
+c96|60 SAR / pertemuan
+c97|Lulusan Universitas Islam Madinah. Bahasa Arab percakapan untuk hidup di Madinah dan bahasa Arab fusha dengan kitab Madinah. Pertemuan pertama gratis.
+c98|Saya belajar dengan ustaz 3 bulan — sekarang lancar bicara di toko dan taksi 👍
+c99|Ada kelas untuk akhwat?
+c100|Ada, istri saya mengajar kelas akhwat online setiap Selasa.
+c101|Tajwid dan Al-Qur’an untuk anak, online
+c102|200 SAR / bulan
+c103|Kelompok 4 anak usia 6–12, tiga kali seminggu 40 menit. Ijazah bacaan Hafs.
+c104|Anak saya 5 tahun — bisa ikut?
+c105|Kita coba satu kelas percobaan dulu, lihat bagaimana dia.
+c106|Boks bayi dan kereta dorong — gratis
+c107|Gratis
+c108|Anak-anak kami sudah besar — kami berikan kepada yang membutuhkan. Boks dengan kasur, kereta dorong lipat. Ambil di As Salam.
+c109|Assalamu’alaikum, boleh saya ambil? Kami menanti bayi bulan Januari.
+c110|Wa’alaikumussalam, tentu! Semoga dimudahkan. Kirim pesan pribadi.
+c111|20 buku berbahasa Rusia — gratis
+c112|Novel detektif, dongeng anak, dan buku tentang Islam dalam bahasa Rusia. Diberikan sekaligus; mudah diambil di Al Fath.
+c113|Dongeng anaknya masih ada? Untuk putri saya 7 tahun.
+c114|Ada, saya simpan untuk Anda.
+c115|Terbang lewat Jeddah. Hanya bawa barang terbuka: kurma, pakaian, buku. Bertemu di Moskow dekat metro Komsomolskaya.
+c116|Bisa bawa 2 kg kurma Ajwa untuk ibu saya?
+c117|Bisa, serahkan dalam kotak terbuka sebelum 1 Desember.
+c118|Pulang 2 minggu, masih ada tempat di koper. Saya kemas sendiri di depan Anda.
+c119|Boleh titip sajadah untuk keluarga?
+c120|Transit di Istanbul, bisa serahkan di sana. Hanya barang yang bisa saya periksa sendiri.
+c121|Dokumen universitas
+c122|Butuh orang yang membawakan amplop berisi ijazah legalisir saya dari Kazan. Saya bayar 100 SAR dan jemput di bandara.
+c123|Saya terbang dari Kazan tanggal 14, nanti saya kabari.
+c124|Kurma dan oleh-oleh untuk keluarga
+c125|Kurma dan 2 syal, semuanya terbuka. Saudara saya akan menjemput di Lahore.
+c126|Saya terbang ke Lahore tanggal 9, bisa saya bawa.
+c127|Baju musim dingin anak untuk perjalanan
+c128|Ibu saya akan menyerahkan tas berisi baju anak; semuanya bisa dibuka dan diperiksa.
+c129|Saya jemput di bandara dan antar ke tempat Anda
+c130|150 SAR
+c131|Saya menunggu di Bandara Pangeran Mohammad bin Abdulaziz dengan papan nama, membantu kartu SIM dan bagasi. Mobil 6 kursi.
+c132|Pesawat saya mendarat jam 3 pagi — bisa jemput?
+c133|Bisa, saya juga kerja malam, +30 SAR.
+c134|Transfer Madinah → Makkah untuk umrah
+c135|450 SAR / mobil
+c136|Singgah di miqat Dzul Hulaifah untuk ihram. GMC 7 orang, air minum, dan kursi anak.
+c137|Kami keluarga 5 orang, berangkat Kamis pagi.
+c138|Baik, saya kosong hari Kamis. Berangkat jam 6.00?
+c139|Penerjemah untuk rumah sakit, bank, Jawazat
+c140|100 SAR / jam
+c141|Saya tinggal di Madinah 9 tahun. Saya menemani ke dokter, bank, atau kantor pemerintah dan menerjemahkan langsung.
+c142|Zarina menemani saya ke dokter kandungan — menjelaskan semuanya dengan detail dan tenang.
+c143|Terjemahan dokumen dan bantuan Absher
+c144|mulai 50 SAR
+c145|Saya membantu daftar Absher, bayar denda, perpanjang iqama, dan menerjemahkan dokumen melalui kantor terakreditasi.
+c146|Perpanjangan saya beres dalam 15 menit, terima kasih!
+c147|Bantuan orang tua lansia saat ziarah
+c148|200 SAR / hari
+c149|Saya menemani ke Masjid Nabawi, Quba, dan Uhud; ada kursi roda. Saya atur sesuai waktu salat.
+c150|Ibu saya senang sekali dengan Muhammad — sangat sabar.
+c151|Perawat di rumah untuk wanita lansia
+c152|150 SAR / hari
+c153|Lulusan keperawatan. Saya membantu obat sesuai jadwal dokter, jalan-jalan, dan kegiatan sehari-hari.
+c154|Bisa menginap?
+c155|Bisa, sesuai kesepakatan.
+c156|Saya tunjukkan distrik-distrik sebelum Anda menyewa
+c157|120 SAR
+c158|Dalam 3 jam kita keliling 4–5 distrik, saya tunjukkan toko, sekolah, dan masjid sekitar. Membantu melihat di mana paling nyaman tinggal.
+c159|Setelah tur kami langsung pilih Al Rayah — tenang dan dekat sekolah.
+c160|Situs bersejarah Madinah bersama pemandu
+c161|100 SAR / orang
+c162|Uhud, Quba, Masjid Qiblatain, Khandaq. Saya bercerita sirah dalam bahasa Rusia, rombongan sampai 8 orang.
+c163|Kami ikut bersama anak-anak — mereka mendengarkan dengan kagum. Jazakallahu khairan!
+c164|Bagaimana cek iqama sudah jadi setelah perpanjangan?
+c165|Di Absher: “Layanan saya” → “Paspor” → “Perpanjangan iqama”. Status saya berubah setelah 2 hari.
+c166|Terima kasih akhi, sudah ketemu!
+c167|Pengalaman saya: saya daftar Absher di kantor Jawazat dekat stasiun. Paspor dan iqama, antre 40 menit, selesai hari itu juga.
+c168|Istri datang sendiri atau bersama suami?
+c169|Saya datang bersama suami — mereka juga meminta iqamanya.
+c170|Bank mana yang paling cepat membuka rekening dengan iqama baru?
+c171|Saya buka online lewat aplikasi bank dalam 20 menit, kartu datang 3 hari kemudian. Perlu Absher aktif.
+c172|Online gagal karena ejaan latin nama saya — saya ke cabang, selesai dalam satu jam.
+c173|Tips: langsung aktifkan Apple Pay / mada Pay — hampir semua tempat menerima pembayaran ponsel, uang tunai jarang perlu.
+c174|Saya beli SIM langsung di bandara Madinah pakai paspor. Lalu saya daftarkan ke iqama di toko dalam 5 menit.
+c175|Paket apa yang Anda ambil?
+c176|Prabayar bulanan dengan internet tanpa batas, sekitar 100 SAR.
+c177|Bisa dapat eSIM dengan iqama tanpa ke toko?
+c178|Bisa, lewat aplikasi operator dengan verifikasi Nafath — saya cuma 10 menit.
+c179|Apakah asuransi kerja suami saya menanggung persalinan?
+c180|Tergantung kelas polis. Cek bagian “Maternitas” di aplikasi asuransi — punya kami ditanggung 100%.
+c181|Klinik menerima kartu asuransi dari aplikasi — tidak perlu kartu kertas. Simpan di Wallet Anda.
+c182|Bagaimana menukar SIM saya dengan SIM Saudi? Ada ujian?
+c183|Saya daftar lewat Absher di sekolah mengemudi Dallah. Untuk negara saya hanya ujian praktik, lulus sekali coba.
+c184|Total biayanya berapa?
+c185|Sekitar 900 SAR termasuk tes kesehatan.
+c186|Selalu minta kontrak melalui Ejar — tanpa itu Anda tidak bisa menambahkan keluarga di Absher. Agen menyelesaikannya dalam sehari.
+c187|Siapa yang bayar biaya Ejar?
+c188|Kami bagi dua dengan pemilik.
+c189|Bisa bayar sewa tahunan per bulan?
+c190|Biasanya 2 atau 4 kali bayar. Per bulan jarang, tapi Nakhlio menemukan pilihan itu untuk saya.
+c191|Kereta Haramain Madinah → Makkah 2 jam 20 menit. Beli tiket di aplikasi seminggu sebelumnya — akhir pekan cepat habis.
+c192|Boleh pakai ihram di kereta?
+c193|Boleh, banyak yang begitu. Pakai ihram lebih dulu; niat di miqat.
+c194|Cara termurah dari bandara ke pusat kota?
+c195|Bus ke Haram setiap 30 menit, sekitar 15 SAR. Taksi online — 60–80 SAR.
+c196|Siapa yang mendaftar ke Universitas Islam? Berapa lama menunggu?
+c197|Saya daftar di musim semi, jawaban datang bulan Juli. Kuncinya: terjemahkan dan legalisir ijazah lebih awal.
+c198|Tahun persiapan bahasa Arab sangat bagus. Tips: segera cari teman Arab untuk berlatih bicara.
+c199|Bahan makanan Rusia dan Uzbek (soba, keju cottage, krim asam) — di toko kecil dekat pasar Al Aziziyah.
+c200|Ada pelmeni?
+c201|Ada yang beku, datang setiap Rabu.
+c202|Teh karak dan paratha terbaik — kafe dekat Masjid Quba, buka sampai tengah malam.
+c203|Dokter anak yang bagus dan bisa bahasa Inggris di klinik swasta Al Aziziyah. Pesan lewat aplikasi, menunggu 15 menit.
+c204|Ada rekomendasi dokter gigi yang bisa bahasa Rusia?
+c205|Ada klinik gigi di pusat kota dengan dokter dari Dagestan. Namanya saya kirim lewat pesan pribadi.
+c206|Ada TK berbahasa Inggris dekat As Salam?
+c207|Kami di TK swasta di distrik sebelah: kelompok 12 anak, guru berbahasa Inggris, ada bus.
+c208|Berapa per bulan?
+c209|1.400 SAR termasuk makan.
+c210|Anak kami ikut renang: dua kali seminggu, pelatih berbahasa Inggris, kolam wanita/anak di pagi hari.
+c211|Sekolah internasional apa saja di Madinah dan berapa biayanya?
+c212|Kami melihat 3 sekolah kurikulum Inggris — 18.000 sampai 30.000 SAR per tahun. Lebih baik daftar di musim semi.
+c213|Olahraga
+c214|Siapa ikut sepak bola Sabtu? Butuh 4 orang lagi.
+c215|Saya ikut, saya ajak saudara saya.
+c216|Jam berapa dan di mana? Kalau jam 20.00 dekat Al Aziziyah — saya datang.
+c217|Ya, 20.00, lapangan dekat sekolah. Saya sudah buat pertemuan di tab “Pertemuan”.
+c218|Perjalanan & jalan-jalan
+c219|Akhir pekan ke AlUla naik mobil, sisa 2 kursi.
+c220|Berapa patungan bensin?
+c221|80 SAR per orang; menginap di kemah terpisah.
+c222|Bulan lalu saya ke sana — bawa baju hangat, malam +10 derajat.
+c223|Mobil
+c224|Di mana ganti oli yang murah?
+c225|Bengkel dekat Sultanah, 90 SAR dengan filter.
+c226|Benar — cepat, pagi tidak antre.
+c227|Obrolan
+c228|Saudara-saudara, teh karak terbaik di kota di mana?
+c229|Dekat Quba, tidak ada tandingannya ☕
+c230|Setuju, paratha di sana juga selalu hangat.
+c231|Sepak bola 7 lawan 7
+c232|Sabtu, 20.00
+c233|Saya bawa bola dan rompi.
+c234|Kami berdua, sudah daftar.
+c235|Perjalanan ke AlUla
+c236|Jumat, 06.00
+c237|Boleh ajak anak saya yang 14 tahun?
+c238|Tentu, ada tempat.
+c239|Lari pagi 5 km
+c240|Selasa, 06.15
+c241|Pas setelah Subuh, saya ikut.
+c242|Anak & kesehatan
+c243|Ibu-ibu, vaksin apa saja di usia 1 tahun?
+c244|Kami vaksin di puskesmas sesuai jadwal di aplikasi Sehhaty — semuanya tertulis di sana.
+c245|Pesannya juga di situ, tanpa antre.
+c246|Masakan & resep
+c247|Di mana beli soba yang bagus?
+c248|Di toko dekat pasar Al Aziziyah, saya selalu beli di sana.
+c249|Ada yang tahu tempat beli beras basmati asli grosir?
+c250|Di toko grosir arah jalan Tabuk, karung 10 kg lebih murah.
+c251|Belanja
+c252|Diskon kain di pasar lama sampai akhir pekan!
+c253|Terima kasih! Ada abaya juga?
+c254|Ada, satu deretan penuh, mulai 80 SAR.
+c255|Pertemuan memasak: kue
+c256|Kamis, 17.00
+c257|Apa yang perlu saya bawa?
+c258|Cukup celemek, bahannya dari saya 🙂
+c259|Jalan-jalan di taman bersama anak
+c260|Sabtu, 16.30
+c261|Saya datang dengan dua anak, saya bawa tikar.
+c262|Halaqah tafsir untuk akhwat
+c263|Senin, 19.30
+c264|Ada rekaman untuk yang berhalangan?
+c265|Ada, di pertemuan yang sama.
+c266|Awal Ramadan 1448
+c267|Menurut Ummul Qura, Isya 2 jam setelah Magrib
+c268|Hari Pendirian
+c269|Libur nasional
+c270|Idulfitri
+c271|Harga sewa naik — pesan lebih awal
+c272|Musim haji
+c273|Penutupan jalan dan permintaan hunian tinggi
+c274|Iduladha
+c275|Hari Nasional
+c276|Flatnya persis seperti di foto; operator membalas dalam beberapa menit dan mengatur semuanya.
+c277|Praktis, saya menulis dalam bahasa Rusia sementara mereka mengurus dengan pemilik dalam bahasa Arab.
+c278|Halo! Terima kasih atas minat Anda. Ya, iklannya masih tersedia. Kapan Anda ingin melihat? Bisa hari ini setelah Asar atau besok pagi.
+c279|Baik, jadwal Anda sudah tercatat. Operator akan mengirim alamat lengkap satu jam sebelum pertemuan.
+c280|Makanan rumahan
+c281|Barang
+c282|Jasa
+c283|Les
+c284|Bandara & transfer
+c285|Penerjemah
+c286|Bantuan lansia
+c287|Tur kota
+c288|Wa’alaikumussalam! Ya, tentu. Mari kita atur — kapan Anda bisa?
+c289|Pembuat kue rumahan
+c290|Dari Kazan, 4 tahun di Madinah bersama suami dan tiga anak. Saya menerima pesanan kue dan mengadakan pertemuan memasak untuk akhwat.
+c291|Masakan rumahan
+c292|Dari Tashkent. Saya memasak makanan Uzbek dengan resep ibu saya.
+c293|Masakan Pakistan
+c294|Dari Lahore, saya memasak untuk acara keluarga dan perayaan.
+c295|Tukang listrik, pengalaman 12 tahun
+c296|Saya bekerja di seluruh Madinah: stopkontak, lampu, pemanas air, dan AC. Garansi kerja 3 bulan.
+c297|Pindahan dan angkutan
+c298|Saya punya mobil boks tertutup dan dua pembantu. Kami angkut dengan hati-hati dan merakit perabot.
+c299|Guru bahasa Arab
+c300|Lulusan Universitas Islam Madinah. 8 tahun mengajar bahasa Arab untuk orang asing; bisa bahasa Inggris dan Rusia.
+c301|Penerjemah RU · AR · EN
+c302|Saya tinggal di Madinah 9 tahun. Saya menemani ke dokter, bank, dan kantor pemerintah.
+c303|Sopir, transfer
+c304|Saya menjemput tamu di bandara dan mengantar ziarah. Mobil 6 kursi.
+c305|Mahasiswa Universitas Islam, pemandu
+c306|Saya memandu tur sejarah Madinah dan mengatur sepak bola setiap Sabtu.
+c307|Pendamping lansia
+c308|Saya membantu jamaah lansia; ada kursi roda.
+c309|Spesialis IT
+c310|Saya bekerja jarak jauh dan suka jalan-jalan di Saudi. Sering mengatur perjalanan ke AlUla.
+c311|Insinyur
+c312|Pindah ke Jeddah, menjual perabot saya.
+c313|Ibu dua anak
+c314|Dari Makhachkala, tahun kedua di Madinah. Mencari dokter yang bagus dan kegiatan anak.
+c315|Guru bahasa Inggris
+c316|Saya mengajar bahasa Inggris online dan senang berbagi tempat berguna di Madinah.
+c317|Ibu rumah tangga
+c318|Dari Almaty, 3 tahun tinggal di Madinah bersama suami.
+c319|Insinyur sipil
+c320|Dari Dagestan. Saya membantu pendatang baru dengan Absher dan SIM.
+c321|Pengembang perangkat lunak
+c322|Pindah ke sini bersama keluarga tahun 2026; mempelajari semuanya pertama kali dan berbagi.
+c323|Mahasiswa
+c324|Kuliah di Universitas Islam dan menerjemah paruh waktu.
+c325|Manajer logistik
+c326|Dari Tashkent. Saya lari pagi — ayo ikut!
+c327|Sopir, transfer umrah
+c328|Dari Lahore; saya mengantar keluarga ke Makkah dan keliling Madinah.
+c329|Perawat
+c330|Dari Indonesia, bekerja di rumah sakit di Madinah.
+c331|Akuntan
+c332|Masuk Islam 5 tahun lalu, tinggal di Madinah bersama suami.
+c333|Desainer
+c334|Dari Kazakhstan, menanti bayi kedua.
+c335|Manajer
+c336|Dari Mesir, 6 tahun bekerja di Madinah.
+c337|Kuenya luar biasa, anak-anak suka sekali!
+c338|Tepat waktu dan lezat.
+c339|Rapi, cepat, bersih setelah bekerja.
+c340|Datang di hari yang sama, harga sesuai kesepakatan.
+c341|Semua dipindahkan tanpa goresan.
+c342|Guru terbaik, menjelaskan dengan mudah.
+c343|Sangat tenang dan perhatian.
+c344|Manti seperti di rumah!
+c345|Dokumen & terjemahan
+c346|Terjemahan tersumpah ijazah atau sertifikat
+c347|mulai 150 SAR
+c348|2–3 hari
+c349|Terjemahan oleh kantor terakreditasi
+c350|Cap dan tanda tangan penerjemah
+c351|Antar di Madinah
+c352|Pindaian atau foto dokumen
+c353|Paspor
+c354|Terjemahan akta nikah atau akta lahir
+c355|1–2 hari
+c356|Terjemahan ke bahasa Arab
+c357|Pengesahan kantor
+c358|Asli atau pindaian dokumen
+c359|Legalisasi dokumen
+c360|mulai 300 SAR
+c361|7–14 hari
+c362|Menyiapkan berkas dokumen
+c363|Pengajuan melalui mitra berizin
+c364|Pemantauan status
+c365|Dokumen asli
+c366|Iqama atau paspor
+c367|Pendidikan
+c368|Dokumen pendaftaran Universitas Islam
+c369|mulai 500 SAR
+c370|2–4 minggu
+c371|Cek syarat dan tenggat
+c372|Terjemahan dan legalisasi
+c373|Bantuan pendaftaran online
+c374|Ijazah sekolah atau diploma
+c375|Kursus bahasa Arab
+c376|mulai 600 SAR / bulan
+c377|mulai setiap bulan
+c378|Kelas sesuai tingkat
+c379|Tatap muka atau online
+c380|Sertifikat
+c381|Mendaftarkan anak ke sekolah atau TK
+c382|mulai 200 SAR
+c383|3–7 hari
+c384|Memilih sekolah sesuai bahasa dan distrik
+c385|Menjadwalkan wawancara
+c386|Bantuan dokumen
+c387|Akta kelahiran
+c388|Iqama orang tua dan anak
+c389|Iqama, visa, Absher
+c390|Perpanjangan iqama
+c391|layanan mulai 150 SAR
+c392|1–5 hari
+c393|Pemeriksaan dokumen
+c394|Diproses melalui kantor berizin
+c395|Biaya pemerintah dibayar terpisah
+c396|Iqama saat ini
+c397|Visa kunjungan keluarga
+c398|layanan mulai 250 SAR
+c399|5–15 hari
+c400|Pengajuan melalui kantor berizin
+c401|Terjemahan dokumen hubungan keluarga
+c402|Iqama Anda
+c403|Paspor kerabat
+c404|Daftar Absher dan bayar denda
+c405|hari yang sama
+c406|Aktivasi Absher
+c407|Cek denda
+c408|Dijelaskan dalam bahasa Anda
+c409|Iqama
+c410|Nomor telepon atas nama Anda
+c411|Bisnis di Saudi
+c412|Pendirian perusahaan dan izin investor
+c413|konsultasi gratis
+c414|mulai 3 minggu
+c415|Memilih jenis perusahaan
+c416|Izin dan pendaftaran usaha melalui mitra
+c417|Rekening bank perusahaan
+c418|Deskripsi usaha
+c419|Visa bisnis dan perjalanan dinas
+c420|layanan mulai 300 SAR
+c421|3–10 hari
+c422|Undangan dan pengajuan
+c423|Penjemputan dan transfer
+c424|Penerjemah untuk rapat
+c425|Data perusahaan
+c426|Sewa kantor dan akuntansi
+c427|mulai 1.500 SAR / bulan
+c428|mulai 1 minggu
+c429|Kantor atau meja kerja
+c430|Akuntan dan laporan ZATCA
+c431|Alamat resmi
+c432|Pendaftaran usaha (CR)
+c433|SIM mengemudi
+c434|Tukar ke SIM Saudi
+c435|1–2 minggu
+c436|Pendaftaran sekolah mengemudi
+c437|Tes kesehatan
+c438|Bantuan terjemahan saat ujian
+c439|SIM yang berlaku
+c440|Les mengemudi
+c441|mulai 100 SAR / pertemuan
+c442|sesuai jadwal
+c443|Instruktur berbahasa Anda
+c444|Mobil sekolah
+c445|Transfer & umrah
+c446|Penjemputan di bandara Madinah
+c447|24/7
+c448|Sopir dengan papan nama
+c449|Bantuan bagasi
+c450|Mobil hingga 7 kursi
+c451|Nomor penerbangan
+c452|Perjalanan umrah: Madinah → Makkah
+c453|mulai 450 SAR / mobil
+c454|setiap hari
+c455|Singgah di miqat Dzul Hulaifah
+c456|Pengangkut berizin
+c457|Pulang sesuai permintaan
+c458|Tanggal dan jumlah orang
+c459|Pindahan & kebersihan
+c460|Pindahan lengkap
+c461|mulai 350 SAR
+c462|dalam 1 hari
+c463|Pengemasan dan kardus
+c464|Bongkar pasang perabot
+c465|Asuransi barang
+c466|Alamat dan lantai
+c467|Foto perabot
+c468|Bersih-bersih sebelum atau sesudah pindah
+c469|3–5 jam
+c470|Dapur dan kamar mandi
+c471|Jendela dan unit AC
+c472|Bahan dari kami
+c473|Alamat dan luas flat
+c474|Pemasangan internet dan peralatan
+c475|mulai 100 SAR
+c476|1–3 hari
+c477|Memilih paket dan memesan
+c478|Pasang mesin cuci, TV, AC
+c479|Alamat
+c480|Iqama untuk kontrak
+c481|Asuransi
+c482|Asuransi kesehatan keluarga
+c483|perbandingan gratis
+c484|Membandingkan penawaran
+c485|Diterbitkan melalui broker berizin
+c486|Cakupan dijelaskan dalam bahasa Anda
+c487|Iqama anggota keluarga
+c488|Asuransi mobil
+c489|Pihak ketiga atau komprehensif
+c490|Melalui broker berizin
+c491|Istimara (STNK)
+c492|Layanan Nakhlio
+c493|Dokumen, visa, bisnis, pindahan
+c494|Layanan dari mitra kami. Anda kirim permintaan — staf Nakhlio menghubungi Anda dan mengurus sampai selesai.
+c495|Mitra berizin
+c496|Cara kerjanya
+c497|Anda mengirim permintaan
+c498|Staf Nakhlio menghubungi Anda lewat obrolan atau telepon
+c499|Mitra mengerjakan layanan, kami memantau tenggat
+c500|Selesai — Anda menilai layanan
+c501|Yang termasuk
+c502|Yang Anda perlukan
+c503|Waktu
+c504|Kirim permintaan
+c505|Bagaimana kami menghubungi Anda
+c506|Lewat obrolan
+c507|Telepon
+c508|Waktu yang nyaman
+c509|Secepatnya
+c510|Pagi
+c511|Malam
+c512|Catatan
+c513|Contoh: perlu terjemahan 2 ijazah sebelum akhir bulan
+c514|Permintaan terkirim. Staf Nakhlio akan menghubungi Anda.
+c515|Permintaan
+c516|Populer
+c517|Halo! Permintaan Anda diterima. Staf yang menangani sedang meninjau detailnya dan akan segera menghubungi Anda. Mohon siapkan dokumen dalam daftar.
+c518|Ruang ini khusus wanita. Pria dilarang masuk.
+c519|Ruang ini khusus pria. Wanita dilarang masuk.
+c520|Pengingat sebelum masuk
+c521|“Janganlah engkau mengikuti sesuatu yang tidak engkau ketahui. Sesungguhnya pendengaran, penglihatan, dan hati, semuanya akan dimintai pertanggungjawaban.”
+c522|Al-Qur’an, Al-Isra 17:36 (terjemahan makna)
+c523|“Rasulullah ﷺ melaknat laki-laki yang menyerupai wanita dan wanita yang menyerupai laki-laki.”
+c524|Shahih al-Bukhari 5885
+c525|“Siapa yang menipu kami, maka ia bukan golongan kami.”
+c526|Shahih Muslim 101
+c527|Saya seorang wanita. Allah menjadi saksi atas ucapan saya.
+c528|Saya seorang laki-laki. Allah menjadi saksi atas ucapan saya.
+c529|Masuk
+c530|Kembali
+c531|Persiapan rumah
+c532|Dokumen, visa, bisnis, asuransi
+c533|Di sini hanya urusan resmi yang ditangani mitra berlisensi. Antar-jemput, penerjemah, pindahan, kebersihan, dan les ditawarkan anggota di bagian Bantuan dan Iklan.
+c534|Terjemahan tersumpah, iqama, visa, asuransi — ini ditangani mitra berlisensi di Layanan Nakhlio.
+c535|Penerjemah lewat telepon atau panggilan video
+c536|Saya ikut dalam panggilan Anda dengan dokter, pemilik rumah, atau tukang dan menerjemahkan. Urdu, Arab, Inggris.
+c537|Membantu saya berbicara dengan tukang ledeng lewat telepon, terima kasih!
+c538|Penerjemah & pendampingan
+c539|dengan janji temu
+c540|Penerjemah ikut bersama Anda
+c541|Rusia, Urdu, Inggris, Arab
+c542|Diverifikasi Nakhlio
+c543|Alamat dan waktu pertemuan
+c544|Panggilan bertiga atau video
+c545|Waktu panggilan
+c546|Kursi roda
+c547|Jadwal sesuai waktu salat
+c548|Tanggal dan tempat yang dikunjungi
+c549|Perawat terlatih
+c550|Obat sesuai jadwal dokter
+c551|Resep dokter
+c552|Tur lingkungan sebelum menyewa
+c553|3 jam
+c554|4–5 lingkungan
+c555|Toko, sekolah, dan masjid terdekat
+c556|Anggaran dan jumlah anggota keluarga
+c557|Uhud, Quba, Qiblatain, Khandaq
+c558|Sirah dalam bahasa Anda
+c559|Penerjemah, antar-jemput, dokumen, visa
+c560|Semua layanan melalui mitra Nakhlio yang terverifikasi dan berlisensi. Perorangan tidak menawarkan layanan ini di sini. Nakhlio menjaga kualitas dan menangani setiap keluhan.
+c561|Barang & buku
+c562|Penjemputan bandara
+c563|Bisnis, penjemputan bandara, persiapan rumah
+c564|Logistik, impor & bea cukai
+c565|Impor barang dan pengurusan bea cukai
+c566|penawaran gratis
+c567|Memilih kurir dan rute
+c568|Pengurusan bea cukai melalui broker berlisensi
+c569|Pengiriman ke gudang atau kantor Anda
+c570|Daftar barang dan faktur
+c571|Registrasi komersial (CR)
+c572|Pengiriman kargo di Arab Saudi
+c573|Muatan parsial dan penuh
+c574|Pelacakan kargo
+c575|Alamat penjemputan dan pengiriman
+c576|Berat dan volume kargo
+c577|Pemasaran, iklan & desain
+c578|Logo dan identitas merek
+c579|sesuai permintaan
+c580|1–3 minggu
+c581|Logo, warna, huruf
+c582|Papan nama dan kartu nama
+c583|Teks dalam bahasa Arab dan Inggris
+c584|Iklan media sosial dan Google
+c585|Strategi dan anggaran
+c586|Pengelolaan akun
+c587|Laporan bulanan
+c588|Anggaran iklan
+c589|Sewa mobil untuk perusahaan
+c590|Mobil untuk karyawan, bulanan dan tahunan
+c591|mulai 3 hari
+c592|Sedan, SUV, minibus
+c593|Asuransi dan perawatan termasuk
+c594|Kontrak dengan perusahaan Anda
+c595|Jumlah mobil dan durasi
+c596|Pencarian kantor & gudang
+c597|Pencarian kantor
+c598|Pilihan sesuai lingkungan dan anggaran
+c599|Kunjungan lokasi
+c600|Kontrak melalui broker berlisensi
+c601|Luas dan anggaran
+c602|Pencarian gudang
+c603|Rekrutmen
+c604|Mencari karyawan
+c605|Pencarian kandidat
+c606|Wawancara dalam bahasa yang tepat
+c607|Perekrutan melalui agen berlisensi
+c608|Deskripsi pekerjaan
+c609|Bisnis, logistik, pemasaran, karyawan
+c610|Memasang iklan dan berkirim pesan gratis. Nakhlio tidak mengambil potongan dari transaksi. Hanya promosi yang berbayar, jika Anda mau.
+c611|Pendirian perusahaan dan registrasi investor
+c612|Registrasi MISA dan registrasi komersial (CR) melalui mitra
+c613|Kontrak sewa (Ejar)
+c614|Istimara
+c615|Masa berlaku dokumen
+c616|Tambahkan tanggal kedaluwarsa — Nakhlio akan mengingatkan 30 dan 7 hari sebelumnya. Hanya Anda yang melihat tanggalnya.
+c617|Baru: pengingat masa berlaku dokumen
+c618|Iqama, Ejar, asuransi, SIM — tambahkan tanggalnya di profil dan jangan lewatkan perpanjangan.
+c619|Tambah tanggal
+c620|Tanggal kedaluwarsa
+c621|Sisa hari:
+c622|Kedaluwarsa
+c623|Segera perpanjang
+c624|Lencana Nakhlio
+c625|Identitas dikonfirmasi saat transaksi melalui Nakhlio.
+c626|Penolong Majelis
+c627|Jawaban ditandai «Membantu» 25+ kali.
+c628|Mentor
+c629|Jawaban ditandai «Membantu» 45+ kali.
+c630|Penjual tepercaya
+c631|2+ ulasan dan rating 4,8+.
+c632|Belum ada lencana — bantu orang lain di Majelis dan lakukan transaksi melalui Nakhlio.
+c633|Asuransi kesehatan
+u:s_mg|Magaam
+u:s_mg_d|Foto, story, reels
+c634|Foto, story, dan reels dari warga Madinah
+c635|Beranda
+c636|Reels
+c637|Buat
+c638|Teman
+c639|Story Anda
+c640|Postingan
+c641|Pengikut
+c642|Mengikuti
+c643|Ikuti
+c644|Tambah teman
+c645|Permintaan terkirim
+c646|Anda bisa mengirim pesan setelah dia menambahkan Anda sebagai teman
+c647|menerima permintaan pertemanan Anda
+c648|Permintaan pertemanan
+c649|Terima
+c650|Tolak
+c651|Belum ada teman. Temukan orang di beranda dan tambahkan mereka.
+c652|Orang di Magaam
+c653|suka
+c654|Postingan baru
+c655|Foto
+c656|Story
+c657|Reel
+c658|Pilih foto atau video
+c659|Keterangan
+c660|Ceritakan sesuatu…
+c661|Di prototipe, video disimpan sampai halaman ditutup.
+c662|Ganti sampul
+c663|Ganti foto
+c664|Belum ada postingan
+c665|Tanpa politik dan perdebatan agama. Pelanggaran disembunyikan.
+c666|Buka Magaam
+c667|Nakhlio
+c668|Sabtu, pukul 20.00 — kumpul lagi di lapangan dekat sekolah. Siapa ikut?
+c669|Saya ikut, ajak adik saya!
+c670|Saya datang jam 8 💪
+c671|Kue madu hari ini untuk ulang tahun ❤️
+c672|Cantik sekali! MasyaAllah
+c673|Kopi pagi dengan kapulaga — cara terbaik memulai hari
+c674|Kurma Ajwa dari pasar dekat Haram. Kalian suka yang mana?
+c675|Dalam perjalanan ke AlUla. Minggu depan pergi lagi — sisa 2 kursi
+c676|Ajak saya!
+c677|Biryani siap untuk hari Jumat
+c678|Sunyinya gurun
+c679|Semester baru, buku baru
+c680|Senja di Masjid Nabawi ﷺ
+c681|Unta di jalan menuju AlUla
+c682|Matahari terbenam di bukit pasir
+c683|Cara kami membuat kopi Arab
+c684|Akun & masuk
+c685|Hanya Anda yang melihat nomor telepon dan e-mail Anda. Anda bisa masuk dengan salah satunya.
+c686|Masuk dengan Face ID
+c687|Berfungsi di aplikasi yang terpasang di ponsel Anda
+c688|Aturan Magaam
+c689|Tim Magaam meminta semua orang mematuhi aturan dengan saling menghormati.
+c690|Foto dan video tidak senonoh dilarang.
+c691|Foto dan video anak perempuan dan wanita tanpa hijab dilarang.
+c692|Tanpa politik dan perdebatan agama.
+c693|Jika melihat pelanggaran, ketuk «Laporkan». Kami akan memeriksa dan menghapusnya.
+c694|Saya menerima aturan
+c695|Ini adalah iklan uji coba
+c696|Semua foto, harga, dan iklan di bagian ini masih contoh uji coba untuk pengenalan. Penawaran nyata akan muncul setelah peluncuran.
+c697|Administrator
+c698|Magaam hanya berfungsi di aplikasi seluler Nakhlio. Buka di ponsel Anda.
+c699|Masukkan e-mail Anda, kami akan mengirim kode. Tanpa kata sandi. Tidak ada yang melihat e-mail Anda.
+c700|Bahasa aplikasi
+c701|Anda akan melihat aplikasi, pesan, dan postingan dalam bahasa ini.
+c702|Kami mengirim kode ke
+c703|Ubah e-mail
+c704|Tidak ada e-mail? Periksa folder spam.
+c705|Terjadi kesalahan. Periksa koneksi dan coba lagi dalam satu menit.
+c706|Kode salah atau kedaluwarsa. Minta kode baru.
+c707|E-mail adalah login Anda dan tidak dapat diubah.
+c708|Masuk ke Nakhlio
+c709|Buka dengan Face ID
+c710|Masuk dengan kode e-mail
+c711|Face ID tidak tersedia. Masuk dengan kode e-mail.
+c712|Obrolan
+c713|Laporan
+c714|Tidak ada laporan
+c715|Hapus
+c716|Selesai
+c717|Sembunyikan
+c718|Tampilkan
+c719|Verifikasi
+c720|Hapus centang
+c721|Blokir
+c722|Buka blokir
+c723|Peringatkan
+c724|Teks peringatan…
+c725|Peringatan dikirim ke obrolan
+c726|Akun Anda diblokir oleh administrator. Anda tidak bisa memposting atau mengirim pesan.
+c727|Belum ada apa-apa. Posting foto pertama!
+c728|File lebih dari 50 MB
+
+c729|Pengguna
+c730|Percakapan
+c731|Administrator utama
+c732|Jadikan administrator
+c733|Cabut hak administrator
+c734|Administrator
+c735|Maksimal 5 administrator. Cabut hak salah satunya terlebih dahulu.
+c736|Nama, ID Magaam atau kode
+c737|Belum ada percakapan pribadi
+c738|Tampilan administrator utama. Di sini Anda hanya dapat melihat dan menghapus pelanggaran, tidak bisa menulis.
+c739|Hanya lihat
+c740|Untuk melindungi pengguna, administrasi Nakhlio dapat melihat percakapan dan pesan di ruang saat memeriksa laporan dan pelanggaran.
+c741|Diblokir
+c742|Administrasi Nakhlio
+c743|Atas nama administrasi
+c744|aktif
+c745|nonaktif
+c746|Baru dalam 7 hari
+c747|Permintaan dalam 7 hari
+c748|Terverifikasi
+c749|Cari
+c750|Ditemukan
+c751|ditampilkan
+c752|Tampilkan lagi
+c753|Buka percakapan
+c754|Pelapor
+c755|Yang dilaporkan
+c756|Percakapan pribadi
+c757|Tampilan administrator utama. Di sini Anda hanya menulis atas nama “Administrasi Nakhlio” dan dapat menghapus pelanggaran.
+c758|Anda melihat percakapan orang lain sebagai administrator utama. Anda tidak dapat menulis di sini.
+c712|Obrolan
+c759|Belum ada obrolan. Kirim pesan ke teman atau undang teman Anda.
+c760|Cari
+c761|Anda
+c762|sedang mengetik…
+c763|Pesan
+c764|Pesan dihapus
+c765|Hari ini
+c766|Kemarin
+c767|Salin
+c768|Disalin
+c715|Hapus
+c655|Foto
+c769|Undang teman
+c770|Kirim tautan Anda lewat WhatsApp atau Telegram. Siapa pun yang mendaftar lewat tautan itu langsung menjadi teman Anda.
+c771|Bagikan
+c772|Salin tautan
+c773|Gabung bersamaku di Magaam — foto, reels, dan obrolan dengan teman:
+c774|mengundang Anda ke Magaam
+c775|Foto, reels, dan obrolan dengan teman
+c776|Kode dari email
+c777|Masuk
+c778|Profil Magaam Anda
+c779|Nama dan foto Anda di sini boleh berbeda dari Nakhlio.
+c780|Nama
+c781|Mulai
+c782|Sekarang Anda berteman dengan
+c783|Email lain
+c784|Masuk sebagai administrator
+c785|Keluar dari mode administrator
+c786|Profil terpisah “Administrasi Nakhlio”: permintaan, laporan, pengguna. Nama Anda tidak terlihat.
+c787|Mode administrator
+c788|Admin
+c789|Anda menulis sebagai “Administrasi Nakhlio”
+c790|Notifikasi & suara
+c791|Notifikasi
+c792|Pesan, balasan, dan permintaan baru — bahkan saat aplikasi ditutup
+c793|Suara
+c794|Nada singkat yang lembut untuk pesan baru
+c795|Notifikasi berfungsi jika aplikasi ditambahkan ke Layar Utama. Buka dari Layar Utama lalu aktifkan di sini.
+c796|Notifikasi diblokir di pengaturan ponsel: Pengaturan → Notifikasi → cari aplikasinya dan izinkan.
+c797|Pasang Magaam di ponsel Anda
+c798|Magaam akan terbuka seperti aplikasi biasa dan Anda akan menerima notifikasi pesan.
+c799|Ketuk tombol Bagikan di bagian bawah layar
+c800|Pilih “Tambahkan ke Layar Utama”
+c801|Buka Magaam dari Layar Utama lalu daftar
+c802|Tidak ada tombol ini? Buka tautan di Safari: ketuk ⋯ atau ikon kompas lalu pilih “Buka di Safari”.
+c803|Pasang
+c804|Lanjutkan di peramban
+c805|Verifikasi
+c806|Pengguna Magaam
+c807|Dapatkan verifikasi
+c808|Tunjukkan bahwa ini benar-benar Anda. Orang lebih percaya.
+c809|Tanda ✓ di samping nama Anda menunjukkan administrator telah memeriksa identitas Anda. Dua langkah:
+c810|Foto profil Anda
+c811|Foto sudah ada
+c812|Tambahkan foto asli wajah Anda
+c813|Foto paspor atau iqama Anda
+c814|Halaman dengan foto dan nama Anda, tanpa silau
+c815|Hanya administrator Nakhlio yang melihat dokumen. Kami menghapusnya tepat setelah pemeriksaan.
+c816|Kirim untuk diperiksa
+c817|Tambahkan foto profil terlebih dahulu
+c818|Tambahkan foto dokumen
+c819|Permintaan terkirim. Administrator akan memeriksanya dan mengirim pesan di obrolan tim Nakhlio.
+c820|Permintaan Anda sedang diperiksa. Kami akan mengabari segera setelah selesai.
+c821|Anda sudah terverifikasi ✓
+c822|Permintaan Anda sebelumnya ditolak
+c823|Tidak ada permintaan baru
+c824|Setujui
+c650|Tolak
+c825|Alasan penolakan (akan dilihat orang tersebut):
+c826|Identitas Anda dikonfirmasi dan tanda ✓ sudah di profil Anda. Terima kasih!
+c827|Kami tidak dapat mengonfirmasi identitas Anda. Dokumen telah dihapus. Silakan coba lagi.
+c828|Jelajahi
+c829|Orang
+c830|Semua postingan
+c831|Tidak ada yang ditemukan
+c832|Foto atau video
+c833|Ambil foto
+c834|Pesan suara
+c835|Merekam… Ketuk Kirim atau ✕
+c836|Tidak ada akses mikrofon. Izinkan di pengaturan ponsel.
+c837|Mengirim…
+c838|Kirim
+c839|Undang dari kontak
+c840|baru dalam 7 hari
+c841|Magaam hanya berfungsi sebagai aplikasi di ponsel. Buka verghethorn.com/magaam di ponsel dan tambahkan ke Layar Utama.
+c842|Hanya Anda yang melihat telepon dan email Anda. Masuk dengan kode yang dikirim ke email.
+c843|Foto di iklan uji coba hunian dan transportasi: Unsplash.
+c844|Bagikan profil
+c845|Pengaturan
+c846|Lainnya
+c847|Menulis dalam
+c848|diterjemahkan untuk Anda
+c849|Terjemahan
+c850|asli
+c851|Tampilkan terjemahan
+c852|Belum ada reels
+c853|Belum dibaca
+c854|Semua sudah dibaca
+c855|Sematkan
+c856|Lepas sematan
+c857|Komentar
+c858|Tulis dalam bahasa Anda — {n} membaca dalam bahasanya
+c859|Tanpa hambatan bahasa: semua menulis dan membaca dalam bahasanya sendiri.
+c860|Edit profil
+c861|Kota
+c862|Momen
+c863|Momen
+c864|Undang
+c865|Cari orang
+c866|Orang-orang Anda akan ada di sini. Undang teman — lewat tautan Anda mereka langsung jadi teman.
+c867|Masih sepi. Bagikan momen pertama.
+c868|Tulis dalam bahasa Anda — {n} akan mengerti
+c869|Kontak
+c870|Saya
+c871|Teman baru
+c872|Momen saya
+c873|Teman Anda belum punya momen. Lihat “Kota”.
+c688|Aturan Magaam
+c874|Belum ada teman. Undang lewat tautan Anda — mereka langsung muncul di sini.
+c875|Etalase
+c925|Katalog
+c876|Jual
+c877|Harga nego
+c878|Terjual
+c879|Belum ada barang
+c880|Barang, jasa, atau toko
+c881|Toko
+c882|Buka toko
+c883|Gratis. Pasang barang dan jasa Anda — pembeli akan menghubungi Anda.
+c926|Terbaru
+c884|Barang & jasa
+c885|Kunjungi toko
+c886|Sepakati lewat chat. Jangan kirim uang muka ke orang asing.
+c887|Lainnya dari toko ini
+c888|Ubah
+c889|Jual lagi
+c890|Tandai terjual
+c891|Chat penjual
+c892|Tambah barang
+c893|Ubah toko
+c894|barang
+c895|Tambahkan barang pertama — semua orang akan melihatnya.
+c896|Favorit
+c897|Ketuk ♡ pada barang, nanti muncul di sini.
+c898|Toko saya
+c899|Foto atau logo
+c900|Nama toko
+c901|Misalnya: Kue Aminah
+c927|Kategori
+c902|Tentang toko
+c903|Apa yang dijual, area, pengiriman, jam buka
+c928|Simpan
+c904|Isi nama dan pilih kategori.
+c905|Toko Anda sudah buka!
+c929|Judul
+c906|Misalnya: Abaya hitam, ukuran M
+c930|Harga
+c907|Kosongkan untuk “Harga nego”.
+c931|Deskripsi
+c908|Ukuran, warna, kondisi, pengiriman…
+c932|Terbitkan
+c909|Tulis judul barang.
+c910|Tambahkan minimal satu foto.
+c933|Tersimpan
+c911|Barang diterbitkan
+c912|Lihat toko “{n}” di Magaam:
+c913|Pakaian wanita
+c914|Pakaian pria
+c915|Pakaian & mainan anak
+c916|Sepatu
+c917|Aksesori & perhiasan
+c918|Kecantikan & perawatan
+c919|Tekstil rumah
+c920|Furnitur & dapur
+c921|Elektronik
+c922|Makanan & kue
+c291|Masakan rumahan
+c923|Hadiah & bunga
+c282|Jasa
+c924|Lainnya
+
+c934|Barang
+c282|Jasa
+c935|Semua negara
+c936|Pilih negara
+c937|Pilih kota
+c938|Cari negara
+c939|Seluruh negara
+c940|Kota lain
+c861|Kota
+c941|Tulis nama kota
+c942|Lokasi Anda
+c943|Negara & kota
+c944|Pilih negara dan kota.
+c945|Bidang
+c946|Bidang lain
+c947|Misalnya: lilin buatan tangan
+c960|Semua
+c948|Belum ada barang di sini. Coba negara atau kategori lain.
+c949|Magaam ID Anda
+c950|Magaam ID hanya diatur sekali dan tidak bisa diubah. Pembeli dan teman akan menemukan Anda dengannya.
+c951|3–24 karakter: huruf Latin, angka, _ dan titik. Diawali huruf.
+c952|tersedia
+c953|ID ini sudah dipakai
+c954|Atur ID
+c955|Atur {h}? Nanti tidak bisa diubah.
+c956|Magaam ID ini milik Anda selamanya.
+c957|Salin ID dan tautan
+c958|belum diatur
+c959|Atur
+
+c961|Sewakan hunian
+c962|Sewakan kendaraan
+c963|Tawarkan jasa
+c964|Iklan baru: hunian
+c965|Iklan baru: kendaraan
+c966|Iklan baru: jasa
+c967|Iklan dipasang oleh warga sendiri. Setiap pemasang sudah lolos verifikasi identitas ✓
+c968|Ditawarkan warga terverifikasi: penerjemah, pendamping, kue rumahan, dan banyak lagi.
+c969|Dari warga: penerjemah, pendamping, kue
+c970|Pemasang terverifikasi
+c971|Pasang yang pertama — gratis.
+c972|Perlu verifikasi
+c973|Untuk memasang iklan atau menawarkan jasa, konfirmasi identitas Anda: foto profil yang menampilkan wajah dan foto paspor atau iqama. Kami periksa dalam 48 jam. Membaca, mencari, dan berkirim pesan bisa tanpa verifikasi.
+c974|Permintaan Anda sedang ditinjau — biasanya dalam 48 jam. Setelah dikonfirmasi, Anda bisa memasang iklan.
+c975|Jangka waktu
+c976|Kontrak tahunan
+c977|Jenis hunian
+c978|Apartemen
+c979|Studio
+c980|Kamar
+c981|Kasur di kamar bersama
+c982|Vila atau rumah
+c983|Untuk siapa
+c984|Jalan kaki ke Haram, menit
+c985|Jenis kendaraan
+c986|Mobil
+c987|Skuter
+c988|Skuter listrik
+c989|Sepeda
+c990|Merek dan model
+c991|Misalnya: Toyota Camry
+c992|Manual
+c993|Jenis jasa
+c994|Bahasa yang Anda kuasai
+c995|Misalnya: Apartemen 2 kamar dekat Haram
+c996|Misalnya: Toyota Camry 2022, otomatis
+c997|Misalnya: Penerjemah bahasa Arab untuk ke rumah sakit
+c998|Lokasi (wilayah, patokan), lantai, jarak ke Haram, fasilitas, cocok untuk siapa, cara masuk dan aturan.
+c999|Kondisi, jarak tempuh, yang termasuk (asuransi, antar), dokumen yang diperlukan, deposit, tempat ambil.
+c1000|Apa yang Anda kerjakan, pengalaman, jam, di mana (datang ke rumah, di tempat Anda, online), apa yang dibutuhkan dari klien.
+c1001|Per
+c1002|per malam
+c1003|per hari
+c1004|per bulan
+c1005|per tahun
+c1006|per jam
+c1007|per layanan
+c1008|per kg
+c1009|Nego
+c1010|Maksimal 8 foto. Yang pertama jadi sampul.
+c1011|Tulis judul.
+c1012|Tulis lebih rinci — minimal dua kalimat.
+c1013|Isi harga atau pilih “Nego”.
+c1014|Iklan diterbitkan
+c1015|Iklan saya
+c1016|Hapus iklan ini?
+c1017|Hanya iklan jujur milik sendiri. Tanpa makelar dengan foto orang lain. Pelanggaran dihapus dan pemasang diblokir.
+c1018|Iklan terbaru
+c1019|Memuat…
+c1020|Pendampingan & bantuan
+c1021|Penerjemah
+c1022|Pemandu & ziarah
+c1023|Sopir & antar jemput
+c1024|Kue & masakan rumahan
+c1025|Kecantikan
+c1026|Perbaikan & tukang
+c1027|Pengasuh & anak
+c1028|Les privat & Al-Qur’an
+c1029|Bantuan urusan dokumen
+c1030|Foto & video
+c1031|Antar & belanja
+c1032|Tanda ✓ di samping nama Anda berarti admin telah memeriksa identitas Anda. Ini diperlukan untuk memasang iklan dan menawarkan jasa. Dua langkah — pemeriksaan hingga 48 jam:
+c1033|Pasang foto asli Anda dengan wajah terlihat jelas
+c1034|Foto sudah ada. Wajah Anda harus terlihat jelas
+c1035|Permintaan terkirim. Kami tinjau dalam 48 jam dan mengabari Anda di chat tim Nakhlio.
+c1036|Permintaan Anda sedang ditinjau — biasanya dalam 48 jam. Kami akan mengabari begitu selesai.
+c1037|Belum ada iklan
+c1038|Harian
+c1039|Siapa saja
+c1040|Berperabot
+c1041|Foto
+c1042|iklan
+c1043|Kode undangan
+c1044|Magaam hanya dengan undangan. Kodenya ada di tautan yang dikirim ke Anda (setelah “?i=”). Anda bisa menempel seluruh tautan.
+c1045|Masukkan kode undangan.
+c1046|Kode ini tidak ada. Periksa tautan dari teman Anda.
+c1047|Kode undangan Anda:
+c1048|Tautan disalin — tempel di chat WeChat.
+c1049|Ubah Magaam ID
+c1050|Magaam ID hanya bisa diubah sekali. Pilih dengan cermat — setelah itu tidak bisa diubah lagi, dan orang akan menemukan Anda dengannya.
+c1051|Simpan ID
+c1052|Ubah ID Anda menjadi {h}? Anda tidak bisa mengubahnya lagi.
+c1053|Anda sudah mengubah Magaam ID, jadi tidak bisa diubah lagi. Orang menemukan Anda dengannya.
+c1054|Ubah (sekali)
+c1055|Magaam ID Anda saat ini:
+c1056|Kirim tautan lewat aplikasi apa saja: WhatsApp, Telegram, WeChat, dan lainnya. Siapa pun yang mendaftar lewat tautan ini langsung masuk ke kontak Anda.
+c1057|Bergabunglah denganku di Magaam — aplikasi pesan tempat semua orang menulis dalam bahasanya sendiri dan terjemahan datang otomatis:
+c1058|Mengobrol dengan bahasamu sendiri — terjemahan otomatis
+c1059|Bersikaplah sopan: tanpa hinaan, ancaman, atau spam.
+c1060|Jangan menipu dan jangan meminta uang kepada orang asing.
+c1061|Pengguna hanya melihat Anda sebagai “Administrasi Nakhlio” — tanpa nama atau foto.
+c1062|Ingin memasang
+c1063|Foto dengan kamera halaman yang berisi foto dan nama Anda, tanpa silau
+c1064|Iklan hanya bisa dipasang oleh orang yang berada di Madinah. Untuk memasang iklan atau menawarkan jasa, konfirmasi identitas Anda: foto profil yang menampilkan wajah dan foto paspor atau iqama. Kami periksa dalam 48 jam. Membaca, mencari, dan berkirim pesan bisa tanpa verifikasi.
+c1065|Bagikan situs
+c1066|Kirim Nakhlio ke teman lewat aplikasi apa saja
+c1067|Nakhlio — segala kebutuhan hidup di Madinah: hunian, transportasi, jasa, dan obrolan dalam bahasamu sendiri.
+c1068|Tautan disalin
+c1069|Khusus Madinah
+c1070|Memeriksa lokasi Anda…
+c1071|Maaf, memasang iklan dan verifikasi hanya untuk orang yang sedang berada di Madinah. Situs bisa dipakai untuk membaca dan mengobrol dari negara mana pun.
+c1072|Alamat internet Anda menunjukkan:
+c1073|Alamat internet Anda menunjukkan “{c}”. Operator seluler sering menampilkan kota lain. Jika Anda di Madinah, konfirmasikan dengan lokasi ponsel.
+c1074|Konfirmasi dengan lokasi
+c1075|Izinkan akses lokasi di pengaturan ponsel lalu coba lagi.
+c1076|Isi kolom ini.
+c1077|{n} tidak ada di kontak Anda
+c1078|Anda bisa membalas, menambahkan ke kontak, memblokir, atau melapor ke admin.
+c1079|Tambah ke kontak
+c1080|Hapus dari kontak
+c1081|Ditambahkan ke kontak Anda. Hanya Anda yang bisa melihatnya.
+c1082|Dihapus dari kontak
+c721|Blokir
+c722|Buka blokir
+c1083|Blokir {n}? Dia tidak akan bisa mengirimi Anda pesan.
+c1084|Pengguna diblokir
+c1085|Blokir dibuka
+c1086|Anda memblokir pengguna ini
+c1087|Apa yang terjadi? Jelaskan singkat untuk admin.
+c1088|Kirim pesan di Magaam
+c1089|Bantuan
+c1090|Pertanyaan, keluhan, atau ide — admin Nakhlio akan menjawab
+c1091|Pesan ditulis di Magaam. Aktifkan — cuma semenit.
+c1092|Halo! Saya menulis tentang iklan Anda “{t}”. 
+c1093|Pesan ditulis di Magaam. Masukkan nama Anda dan chat langsung terbuka.
+c1094|Tambah lewat nomor telepon
+c1095|Masukkan nomor telepon orang itu. Jika ia menambahkan nomor ini di Magaam, Anda akan menemukannya.
+c749|Cari
+c1096|Periksa nomornya: kode negara dan angka.
+c1097|Nomor ini tidak ada di Magaam
+c1098|Undang dia — setelah mendaftar ia langsung muncul di kontak Anda.
+c1099|Terlalu banyak pencarian. Coba lagi satu jam lagi.
+c1100|Nomor telepon saya
+c1101|Tidak ada yang bisa melihat nomor Anda. Nomor hanya dipakai agar orang yang mengetahuinya bisa menemukan dan menambahkan Anda.
+c1102|Nomor tersimpan
+c1103|Hapus nomor
+c1104|Nomor dihapus
+c1105|Nomor ini sudah dipakai akun lain. Jika ini nomor Anda, hubungi bantuan.
+c1106|Madinah
+c1107|Hidup Anda di Madinah
+c1108|Hunian, bantuan, dan teman yang tinggal di dekat Anda — dalam bahasa Anda sendiri
+c1109|Bantuan
+c227|Obrolan
+c1110|Musafir Madinah
+c1111|Jauh dari rumah, tapi di sini kita bersama
+c1112|Tolong-menolonglah kamu dalam kebajikan dan takwa
+c1113|Al-Qur’an · 5:2
+c1114|Hanya untuk yang sedang berada di Madinah
+c1115|Di kontak
+c1116|foto
+c1117|kontak
+c1118|Tambah foto
+c1119|Kode QR saya
+c1120|Tunjukkan kode ini ke orang di dekat Anda. Ia arahkan kamera, pasang Magaam, masuk dengan email — dan kalian langsung saling jadi kontak.
+c1121|Tampilan pesan
+c1122|Kartu
+c1123|Gelembung
+c1124|Tulis dalam bahasa Anda — lawan bicara menerimanya dalam bahasanya, seperti ditulis penutur asli.
+c1125|Belum ada foto
+c1126|Cari dengan nama atau Magaam ID
+c1127|Kembali ke Nakhlio
+c1128|Obrolan baru
+c1129|Tambah cerita
+c1130|Balas…
+c1131|Terkirim ke chat
+c1132|Cerita diunggah
+c1133|Keterangan (opsional)
+u:gate_phone_title|Nakhlio ada di ponsel Anda
+u:gate_phone_text|Arahkan kamera ponsel ke kode untuk membuka Nakhlio.
+u:gate_demo|Lihat demo di komputer ini
+u:experience_from|Pengalaman dari
+u:women_lock|Khusus perempuan terverifikasi
+u:women_lock_text|Agar ruang ini aman, moderator perempuan mengonfirmasi setiap anggota lewat panggilan suara singkat. Hanya 2 menit.
+u:verify_btn|Minta verifikasi
+u:verify_sent|Permintaan terkirim. Demo: akses dibuka.
+u:welcome_demo|Mode demo: aplikasi terbuka tanpa dipasang.
+c1134|Amina · berbahasa Rusia, Arab
+c1135|Sofa sudut, seperti baru, pindahan
+c1136|Ibrahim · Al Aziziyah
+c1137|Usman · berbahasa Urdu, Inggris
+c1138|Pindahan: kuli dan truk
+c1139|Timur · seluruh Madinah
+c1140|Ustaz Khalid · lulusan Universitas Islam
+c1141|Boks bayi dan kereta dorong
+c1142|Maryam · As Salam
+c1143|Moskwa
+c1144|Jakarta
+c1145|Kazan
+c1146|Lahore
+c1147|Saya jemput di bandara dan antar ke rumah
+c1148|Abdullah · RU, AR
+c1149|Penerjemah untuk rumah sakit, bank, kantor
+c1150|Zarina · RU, AR, EN
+c1151|Muhammad · UR, AR, EN
+c1152|Ahmad · ID, AR
+c1153|Di aplikasi Absher: “Layanan saya” → “Paspor” → “Perpanjang iqama”. Status saya diperbarui setelah 2 hari.
+c1154|Pengalaman saya: saya daftar Absher di kantor Jawazat dekat stasiun. Bawa paspor dan iqama, antre 40 menit, selesai hari itu juga.
+c1155|Saya membukanya online lewat aplikasi bank dalam 20 menit, kartu diantar 3 hari kemudian. Perlu Absher yang aktif.
+c1156|Saya beli kartu SIM langsung di bandara Madinah, cukup paspor. Lalu saya daftarkan ulang ke iqama di toko dalam 5 menit.
+c1157|Siapa yang pernah daftar ke Universitas Islam? Berapa lama menunggu jawaban?
+c1158|Saya daftar di musim semi dan dapat jawaban di bulan Juli. Kuncinya, terjemahkan dan legalisasi ijazah lebih awal.
+c1159|Dokter anak yang bagus dan berbahasa Inggris di klinik swasta di Al Aziziyah. Daftar lewat aplikasi klinik, menunggu 15 menit.
+c1160|Bisa rekomendasikan TK berbahasa Inggris dekat As Salam?
+c1161|Kami ke TK swasta di distrik sebelah: kelompok 12 anak, guru berbahasa Inggris, ada bus antar-jemput.
+c1162|Kami daftarkan anak kami ke kelas renang anak, dua kali seminggu, pelatihnya berbahasa Inggris.
+c1163|Siapa ikut main bola hari Sabtu?
+c1164|Akhir pekan ke AlUla, sisa 2 kursi
+c1165|Di mana ganti oli yang murah?
+c1166|Di mana teh karak terenak di kota?
+c1167|Lapangan dekat Al Aziziyah
+c1168|Kumpul di Masjid Quba
+c1169|Vaksin apa saja yang diberikan di usia 1 tahun?
+c1170|Diskon kain di pasar lama
+c1171|Taman Raja Fahd
+c1172|Rustam
+c1173|Siti
+c1174|Adel
+c1175|Bilal
+c1176|Madinah — Arab Saudi
+
+c1177|Belum ada hasil untuk “{q}”
+c1178|Belum ada iklan seperti itu di situs. Coba kata lain — lebih singkat, satu atau dua kata.
+c1179|Belum ada iklan yang cocok di “{s}”. Cek lagi nanti, lihat seluruh bagian, atau pasang iklan Anda.
+c1180|Tidak ada hasil persis untuk “{q}” — ini iklan serupa dari bagian ini.
+c1181|Misalnya, Anda bisa mencari:
+c1182|Bagian yang cocok
+c1183|apartemen
+c1184|mobil
+c1185|penerjemah
+c1186|paket
+c1187|Ruang terpakai
+c1188|Database: teks, iklan, profil
+c1189|Foto, pesan suara, dan file
+c1190|Ruang masih cukup. Paket gratis.
+c1191|Lebih dari 60% terpakai — saatnya pindah ke paket Pro.
+c1192|Hampir penuh — pindah ke paket Pro, atau posting baru akan berhenti.
+c1193|pesan
+c1194|file
+c1195|Online bersamaan — hingga 200 orang, trafik — 10 GB per bulan (paket gratis).

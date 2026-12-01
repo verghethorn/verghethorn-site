@@ -1,0 +1,1 @@
+importScripts('/nakhlio/sw.js');
