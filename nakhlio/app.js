@@ -916,16 +916,17 @@ V.majlis = () => {
   <div class="topics" style="margin-top:14px">${TOPICS.map((k, i) => `<button class="topic" data-act="go" data-v="topic" data-id="${k}"><i class="b-${TOPIC_C[i % 5]} c-${TOPIC_C[i % 5]}">${ic(TOPIC_IC[k])}</i><span>${t('t_' + k)}<small class="num">${nf(postsFor(k).length)} · ${nf(postsFor(k).reduce((a, p) => a + (p.a || []).length, 0))} ${tn('answers', postsFor(k).reduce((a, p) => a + (p.a || []).length, 0))}</small></span></button>`).join('')}</div>
   </div>` };
 };
+const admBan = () => `<div class="banner" style="font-size:12.5px;margin-bottom:12px">${ic('shield')}<div>${FXL('adm_invis')}</div></div>`;
 V.topic = (p) => {
   const k = p.id; const posts = postsFor(k);
   return { tabs: true, html: topbar(t('t_' + k)) + `<div class="wrap narrow">
-  <div class="two-btn"><button class="btn green" data-act="compose" data-v="q" data-id="${k}">${ic('majlis')}${t('ask_q')}</button><button class="btn primary" data-act="compose" data-v="e" data-id="${k}">${ic('book')}${t('share_exp')}</button></div>
+  ${isAdmin() ? admBan() : `<div class="two-btn"><button class="btn green" data-act="compose" data-v="q" data-id="${k}">${ic('majlis')}${t('ask_q')}</button><button class="btn primary" data-act="compose" data-v="e" data-id="${k}">${ic('book')}${t('share_exp')}</button></div>`}
   ${OFFICIAL[k] ? `<div class="banner green" style="margin-top:12px">${ic('shield')}<div><b>${t('official')}</b>${OFFICIAL[k]}</div></div>` : ''}
   <div style="margin-top:14px">${posts.length ? posts.map((x, i) => postHtml(x, i, k)).join('') : emptyBlock(t('majlis_tag'), 'chat')}</div></div>` };
 };
 V.family = () => ({ tabs: true, html: topbar(t('s_family')) + `<div class="wrap narrow">
   <div class="banner green">${ic('family')}<div>${t('s_family_d')}</div></div>
-  <div class="two-btn" style="margin-top:12px"><button class="btn green" data-act="compose" data-v="q" data-id="family">${ic('majlis')}${t('ask_family')}</button><button class="btn primary" data-act="compose" data-v="e" data-id="family">${ic('book')}${t('share_exp')}</button></div>
+  ${isAdmin() ? `<div style="margin-top:12px">${admBan()}</div>` : `<div class="two-btn" style="margin-top:12px"><button class="btn green" data-act="compose" data-v="q" data-id="family">${ic('majlis')}${t('ask_family')}</button><button class="btn primary" data-act="compose" data-v="e" data-id="family">${ic('book')}${t('share_exp')}</button></div>`}
   <div style="margin-top:14px">${(window.LIVE ? [] : S.posts.family || []).concat(FAMILY).map((x, i) => postHtml(x, i, 'family')).join('')}</div></div>` });
 
 const allEvents = () => MEN_EVENTS.concat(WOMEN_EVENTS);
@@ -942,10 +943,10 @@ function spaceView(which) {
   const last = (r) => { const m = r.msgs[r.msgs.length - 1]; return m ? `${m.who}: ${L(m.text)}` : ''; };
   const wt = watching(which);
   return { tabs: true, html: topbar(t('s_' + which)) + `<div class="wrap">
-    ${wt ? `<div class="banner" style="font-size:12.5px;margin-bottom:12px">${ic('shield')}<div>${FXL('watch_mode')}</div></div>` : ''}
+    ${wt ? `<div class="banner" style="font-size:12.5px;margin-bottom:12px">${ic('shield')}<div>${FXL('watch_mode')}</div></div>` : isAdmin() ? admBan() : ''}
     <div class="seg">${['rooms', 'events'].map(x => `<button class="${x === k ? 'on' : ''}" data-act="spk" data-v="${x}">${t(x === 'rooms' ? 'rooms_title' : 'events')}</button>`).join('')}</div>
     <div style="margin-top:14px" class="${k === 'rooms' ? 'rooms-grid' : 'list'}">${k === 'rooms' ? rooms.map(r => `<button class="room" data-act="go" data-v="room" data-id="${which}:${r.id}"><i class="b-${col} c-${col}">${ic(r.icon)}</i><span class="grow"><b>${esc(L(r.name))}</b><small>${esc(last(r))}</small></span><em class="num">${nf(r.n)}</em></button>`).join('') : events.map(e => eventCard(e)).join('')}</div>
-    ${k === 'events' && !wt ? `<button class="btn soft full" style="margin-top:14px" data-act="${LV ? 'levent' : 'toastdemo'}" data-v="${which}">${ic('plus')}${t('create_event')}</button>` : ''}
+    ${k === 'events' && !wt && !isAdmin() ? `<button class="btn soft full" style="margin-top:14px" data-act="${LV ? 'levent' : 'toastdemo'}" data-v="${which}">${ic('plus')}${t('create_event')}</button>` : ''}
   </div>` };
 }
 const PLEDGE = {
@@ -999,7 +1000,7 @@ V.room = (p) => {
     ? `<div class="bubble me">${m.to ? `<span class="rto">${small('chev')}${esc(who(m.to))}</span>` : ''}${esc(txt(m.text))}</div>`
     : `<div class="msg">${pBtn(m.who, avatar(m.who))}<div class="bubble op">${pBtn(m.who, `<b class="nm">${esc(m.who)}${vmark(m.who)}</b>`)}${m.to ? `<span class="rto">${small('chev')}${esc(who(m.to))}</span>` : ''}${esc(txt(m.text))}<div class="ma">${LV && m.mid ? (isAdmin() ? `<button data-act="ldel" data-v="room:${m.mid}">${FXL('act_delete')}</button>${m.uid && m.who !== '@nk' ? `<button data-act="admuser" data-v="${m.uid}">${FXL('act_ban')}</button>` : ''}` : m.who === '@nk' ? '' : `<button data-act="lrep" data-v="room:${m.mid}" data-a="${m.uid || ''}">${t('report')}</button>`) : ''}${m.who === '@nk' ? '' : `<button data-act="rreply" data-v="${esc(m.who)}">${t('reply')}</button><button data-act="dm" data-v="${esc(m.who)}">${t('dm')}</button>`}</div></div></div>`).join('');
   const wt = watching(sp); const asA = LV && isAdmin();
-  const asBar = LV && isAdmin() ? `<div class="banner ${asA ? 'green' : ''}" style="font-size:12.5px">${ic('shield')}<div style="flex:1">${FXL('writing_admin')}</div></div>` : '';
+  const asBar = LV && isAdmin() ? `<div class="banner ${asA ? 'green' : ''}" style="font-size:12.5px">${ic('shield')}<div style="flex:1">${FXL('adm_invis')}</div></div>` : '';
   return { composer: 'room', html: topbar(L(r.name), { right: `<span class="tag green num">${nf(r.n)} ${tn('members', r.n)}</span>` }) + `<div class="wrap chat-wrap">
     <div class="banner" style="font-size:12.5px">${ic(wt ? 'shield' : 'info')}<div>${wt ? FXL('watch_mode') : t('room_rule')}</div></div>${asBar}
     <div class="msg"><span class="av" style="padding:0;overflow:hidden;background:none">${logo()}</span><div class="bubble op"><b class="nm">${t('operator')}</b>${t('room_hello')}</div></div>
@@ -2017,6 +2018,7 @@ let lastNavKey = '';
 function render(scrollTop) {
   setDoc();
   const c = cur(); const fn = V[c.v] || V.home; const r = fn(c);
+  if (isAdmin() && r && r.html) r.html = r.html.replace(/<button[^>]*data-act="(?:compose|levent|lstnew|postad|postparcel)"[^>]*>[\s\S]*?<\/button>/g, '');
   const rootTabs = ['home', 'explore', 'chats', 'saved', 'profile'];
   const tabsHtml = r.tabs ? `<nav class="tabbar">${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const on = stack[0].v === v; const n = v === 'chats' ? (LV && window.__mgUnreadChats ? window.__mgUnreadChats() : Object.keys(S.chats).length) : 0; return `<button class="tab ${on ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : v === 'profile' && S.me && !isAdmin() ? meTab(on) : ic(v === 'profile' && isAdmin() ? 'shield' : i)}${v === 'profile' && isAdmin() ? FXL('adm_short') : v === 'chats' && LV ? 'Magaam' : v === 'profile' && S.me ? esc(meFirst() || t('tab_profile')) : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav>` : '';
   const cta = r.cta ? `<div class="cta-bar">${r.cta}</div>` : '';
@@ -2094,6 +2096,9 @@ if (LV) {
   wrapV('room', (pp) => liveSpace(pp.id.split(':')[0])); wrapV('event', () => { if (isOwner()) { liveSpace('men'); liveSpace('women'); } else liveSpace(S.me && S.me.gender === 'f' ? 'women' : 'men'); });
   LV.onRoom && setTimeout(() => LV.onRoom(m => { if (m.author === meU()) return; dropData('c:sp:'); if (cur().v === 'room' && cur().id === m.room) { liveSpace(m.room.split(':')[0]); } }), 0);
 }
+if (LV) { const r0 = LV.mgRead, t0 = LV.mgTyping;
+  if (r0) LV.mgRead = function (id) { if (isAdmin()) return Promise.resolve(); return r0.apply(this, arguments); };
+  if (t0) LV.mgTyping = function () { const h = t0.apply(this, arguments); if (h && h.send) { const s0 = h.send; h.send = function () { if (isAdmin()) return; return s0.apply(this, arguments); }; } return h; }; }
 window.NK = { lstCard, lstAll, usageCard, openSupport, fieldBad, errReq: () => XL('err_req'), verifySheet, canAdmin, chime, setBadge, isStandalone, isInApp, notifSheet, setLang: (l) => { if (!LANGS.some(x => x.code === l)) return; lang = l; S.lang = l; save(); if (LV && LV.user && LV.profile) LV.updateProfile({ ui_lang: l }).catch(() => {}); }, boot: () => boot(), isPhone, isAdmin, want, dropData, liveAv, pname, meFrom, applyLive, liveSyncChats, loadChat, V, t, L, ic, esc, small, img, avatar, vmark, commentsBlock, loc, nf, toast, sheet, go, back, render, save, openDM, authSheet, resizeImg, txt, cur,
   get S() { return S; }, get lang() { return lang; }, get stack() { return stack; } };
 boot();

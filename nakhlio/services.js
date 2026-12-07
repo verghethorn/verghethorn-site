@@ -196,6 +196,7 @@ window.FX = {
   pw_row_d: D('Задать или сменить пароль для входа', 'Set or change your sign-in password', 'تعيين كلمة مرور الدخول أو تغييرها'),
   pw_relogin: D('Для смены пароля войдите заново по коду из почты.', 'To change the password, sign in again with an e-mail code.', 'لتغيير كلمة المرور، ادخل مجدداً برمز البريد.'),
   adm_short: D('Админ', 'Admin', 'المشرف'),
+  adm_invis: D('Вы смотрите как администратор. Вас никто не видит, пока вы не напишете. Ваши сообщения подписаны «Администрация Nakhlio».', 'You are viewing as administrator. Nobody sees you until you write. Your messages are signed “Nakhlio administration”.', 'أنت تشاهد كمشرف. لا يراك أحد حتى تكتب. رسائلك موقّعة باسم «إدارة نخليو».'),
   writing_admin: D('Вы пишете как «Администрация Nakhlio»', 'You are writing as “Nakhlio administration”', 'أنت تكتب باسم «إدارة نخليو»'),
   notif_t: D('Уведомления и звук', 'Notifications & sound', 'الإشعارات والصوت'),
   acc_d_live: D('Телефон и e-mail видите только вы. Вход — по коду, который приходит на e-mail.', 'Only you can see your phone and e-mail. You sign in with a code sent to your e-mail.', 'لا يرى رقمك وبريدك غيرك. الدخول برمز يصل إلى بريدك.'),
