@@ -334,7 +334,8 @@ const LX = {
   v_owner: X3('Проверенный автор', 'Verified author', 'معلن موثّق'),
   none_yet: X3('Пока нет объявлений', 'No listings yet', 'لا إعلانات بعد'), none_yet_d: X3('Разместите первое — это бесплатно.', 'Post the first one — it’s free.', 'انشر أول إعلان — مجاناً.'),
   need_vf_t: X3('Нужна верификация', 'Verification needed', 'التحقق مطلوب'),
-  need_vf_d: X3('Первый раз пройти проверку нужно, находясь в Саудовской Аравии; потом объявления можно выставлять из любой страны. Чтобы размещать объявления и предлагать услуги, подтвердите личность: фото профиля, где видно ваше лицо, и фото паспорта или икамы. Мы проверим в течение 48 часов. Читать, искать и писать можно и без проверки.', 'The first verification must be done while you are in Saudi Arabia; after that you can post from any country. To post listings or offer services, confirm your identity: a profile photo showing your face and a photo of your passport or iqama. We check within 48 hours. Reading, searching and messaging work without it.', 'يجب إجراء التحقق أول مرة وأنت داخل السعودية، وبعدها يمكنك النشر من أي بلد. لنشر الإعلانات أو تقديم الخدمات، أكّد هويتك: صورة شخصية يظهر فيها وجهك وصورة الجواز أو الإقامة. نتحقق خلال 48 ساعة. التصفح والبحث والمراسلة متاحة دون تحقق.'),
+  need_vf_d: X3('Паспорт нужен только тем, кто зарабатывает на сайте: продаёт, сдаёт жильё или транспорт, предлагает услуги или берёт посылки в дорогу. Подтвердите личность: фото профиля, где видно ваше лицо, и фото паспорта или икамы. Первый раз проверку нужно пройти, находясь в Саудовской Аравии; потом объявления можно выставлять из любой страны. Мы проверим в течение 48 часов. Общаться в чатах и обсуждениях, читать, искать, отдавать даром и писать «Куплю / ищу» можно без проверки.', 'A passport is needed only if you earn through the site: selling, renting out housing or vehicles, offering services or carrying parcels. Confirm your identity: a profile photo showing your face and a photo of your passport or iqama. The first check must be done while you are in Saudi Arabia; after that you can post from any country. We check within 48 hours. Chats and discussions, reading, searching, giving things away and “Wanted” posts work without it.', 'الجواز مطلوب فقط لمن يكسب من الموقع: البيع أو تأجير السكن أو المركبات أو تقديم الخدمات أو نقل الطرود. أكّد هويتك: صورة شخصية يظهر فيها وجهك وصورة الجواز أو الإقامة. يجب إجراء التحقق أول مرة وأنت داخل السعودية، وبعدها يمكنك النشر من أي بلد. نتحقق خلال 48 ساعة. الدردشة والنقاشات والتصفح والبحث والتبرع بالأشياء وإعلانات «أشتري / أبحث» متاحة دون تحقق.'),
+  vf_ads_free: X3('Без проверки паспорта можно отдать вещь даром или написать «Куплю / ищу». Чтобы продавать, нужна проверка.', 'Without a passport check you can give things away for free or post “Wanted”. To sell, you need to be verified.', 'دون التحقق من الجواز يمكنك التبرع بالأشياء أو نشر «أشتري / أبحث». للبيع يلزم التحقق.'),
   need_vf_go: X3('Пройти верификацию', 'Get verified', 'ابدأ التحقق'),
   vf_wait: X3('Ваша заявка на проверке — обычно 24–48 часов. Как только подтвердим, вы сможете размещать объявления.', 'Your request is being reviewed — usually within 24–48 hours. Once confirmed, you can post listings.', 'طلبك قيد المراجعة — عادة خلال 24–48 ساعة. بعد التأكيد يمكنك نشر الإعلانات.'),
   term_l: X3('Срок', 'Term', 'المدة'), daily: X3('Посуточно', 'Daily', 'يومي'), monthly: X3('Помесячно', 'Monthly', 'شهري'), yearly: X3('Контракт на год', 'Yearly contract', 'عقد سنوي'),
@@ -587,7 +588,11 @@ V.lst = (p) => {
     <p class="note" style="margin-top:18px">${t('listing_no')} <b class="num">${x.id.slice(0, 8).toUpperCase()}</b></p>
   </div>` };
 };
-/* only verified people may sell, rent out or offer services */
+/* passport check only for people who earn here: selling, renting out, services, carrying parcels.
+   Chats, discussions, "give away for free" and "wanted" ads need no passport (owner, 07.12). */
+const VF_FREE_ADS = ['free', 'wanted'];
+const vfOk = () => { const pr = (LV && LV.profile) || {}; return !!(pr.verified || pr.is_admin || pr.is_owner); };
+function adsNew(pre) { if (!LV || !LV.user) return authSheet(); lstSheet('ads', pre); }
 async function needVerified(then, purpose) {
   if (!LV || !LV.user) return authSheet();
   const pr = LV.profile || {}; if (pr.verified || pr.is_admin || pr.is_owner) return then();
@@ -597,7 +602,7 @@ async function needVerified(then, purpose) {
   w.querySelector('#nvgo').onclick = () => { w.remove(); verifySheet(false, purpose); };
 }
 function lstSheet(sec, pre) {
-  const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : sec === 'ads' ? (pre && ADK.some(x => x[0] === pre) ? pre : 'other') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : sec === 'ads' ? 'fix' : 'hour', cond: 'used' }; const photos = [];
+  const pr = LV.profile || {}; const freeOnly = sec === 'ads' && !vfOk(); if (freeOnly && !VF_FREE_ADS.includes(pre)) pre = 'free'; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : sec === 'ads' ? (pre && ADK.some(x => x[0] === pre) ? pre : 'other') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : sec === 'ads' ? 'fix' : 'hour', cond: 'used' }; const photos = [];
   const segH = (id, opts, on) => `<div class="seg" id="${id}">${opts.map(([v, lb]) => `<button type="button" class="${v === on ? 'on' : ''}" data-v="${v}">${lb}</button>`).join('')}</div>`;
   const units = sec === 'housing' ? ['night', 'month', 'year', 'neg'] : sec === 'transport' ? ['day', 'month', 'year', 'neg'] : sec === 'ads' ? ['fix', 'neg'] : ['hour', 'job', 'day', 'kg', 'neg'];
   const distSel = `<select id="lsd">${distKeys().map(k => `<option value="${k}" ${k === ((S.me && S.me.dist) || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select>`;
@@ -611,9 +616,9 @@ function lstSheet(sec, pre) {
       <div class="field"><label>${XL('term_l')}</label>${segH('lsterm', [['daily', XL('daily')], ['monthly', XL('monthly')], ['yearly', XL('yearly')]], 'daily')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${num('lsy', t('year'), '2022')}${num('lss', t('seats'), '5')}</div>
       <div class="field" id="lsgearf"><label>${t('gearbox')}</label>${segH('lsgear', [['auto', t('auto')], ['manual', XL('manual')]], 'auto')}</div>`
-    : sec === 'ads' ? `<div class="field"><label for="lsac">${t('category')}</label><select id="lsac">${ADK.map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
+    : sec === 'ads' ? `<div class="field"><label for="lsac">${t('category')}</label><select id="lsac">${ADK.filter(x => !freeOnly || VF_FREE_ADS.includes(x[0])).map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
       <div class="field"><label>${XL('cond_l')}</label>${segH('lscond', Object.keys(COND).map(k => [k, L(COND[k])]), 'used')}</div>
-      <label class="check"><input type="checkbox" id="lsneg"><span>${XL('neg_l')}</span></label><label class="check"><input type="checkbox" id="lsurg" ${st.cat === 'moving' ? 'checked' : ''}><span>${XL('urgent_l')}</span></label>`
+      ${freeOnly ? `<div class="banner" style="font-size:12.5px;margin:0 0 12px">${ic('info')}<div>${XL('vf_ads_free')} <button type="button" class="btn soft" style="margin-top:8px" id="lsvf">${small('check')}${XL('need_vf_go')}</button></div></div>` : ''}<label class="check"><input type="checkbox" id="lsneg"><span>${XL('neg_l')}</span></label><label class="check"><input type="checkbox" id="lsurg" ${st.cat === 'moving' ? 'checked' : ''}><span>${XL('urgent_l')}</span></label>`
     : `<div class="field"><label for="lscs">${XL('scat')}</label><select id="lscs">${SVCK.map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
       <div class="field"><label for="lsl">${XL('langs_l')}</label><input id="lsl" maxlength="80" value="${esc((S.me && S.me.langs) || '')}"></div>`;
   const w = sheet(`<h3>${XL(sec === 'housing' ? 'new_h' : sec === 'transport' ? 'new_t' : sec === 'ads' ? 'new_a' : 'new_s')}</h3>
@@ -634,11 +639,13 @@ function lstSheet(sec, pre) {
   wireSeg('lsterm', 'term', () => { const u = w.querySelector('#lsu'); if (u && u.value !== 'neg') u.value = unitFor[st.term]; });
   wireSeg('lscat', 'cat', () => { const g = w.querySelector('#lsgearf'); if (g) g.hidden = st.cat !== 'cars'; });
   st.gear = 'auto'; wireSeg('lsgear', 'gear'); wireSeg('lscond', 'cond');
+  const vfb = w.querySelector('#lsvf'); if (vfb) vfb.onclick = () => { w.remove(); needVerified(() => lstSheet('ads'), 'ads'); };
   const acs = w.querySelector('#lsac'); if (acs) acs.onchange = () => { st.cat = acs.value; const pf = w.querySelector('#lsp').closest('.field'); pf.hidden = st.cat === 'free'; if (st.cat === 'moving') w.querySelector('#lsurg').checked = true; }; if (acs) acs.onchange();
   const val = (id) => ((w.querySelector('#' + id) || {}).value || '').trim(); const int = (id) => { const n = parseInt(val(id).replace(/\D/g, ''), 10); return isNaN(n) ? null : n; };
   w.querySelector('#lsgo').onclick = async (ev) => { const er = w.querySelector('#lserr'); const fail = (k) => { er.hidden = true; fieldBad(w, w.querySelector({ err_photo: '#lsth', err_title: '#lst', err_desc: '#lsx', err_price: '#lsp' }[k] || '#lst'), XL(k)); };
     const title = val('lst'), desc = val('lsx'), unit = val('lsu'), pv = val('lsp').replace(',', '.'); const price = pv === '' ? null : +pv;
     const freeAd = sec === 'ads' && st.cat === 'free';
+    if (!vfOk() && !(sec === 'ads' && VF_FREE_ADS.includes(val('lsac')))) { w.remove(); return needVerified(() => lstSheet(sec), sec); }
     if (sec !== 'services' && !(sec === 'ads' && st.cat === 'wanted') && !photos.length) return fail('err_photo'); if (title.length < 3) return fail('err_title'); if (desc.length < (sec === 'ads' ? 10 : 20)) return fail('err_desc');
     if (!freeAd && unit !== 'neg' && (price == null || isNaN(price) || price <= 0)) return fail('err_price');
     const details = sec === 'housing' ? { htype: val('lsht'), rooms: int('lsr'), baths: int('lsb'), guests: int('lsg'), aud: val('lsa'), walk: int('lsw'), furnished: !!(w.querySelector('#lsf') || {}).checked }
@@ -1830,7 +1837,7 @@ root.addEventListener('click', (e) => {
     case 'adf': { const [fk, fv] = v.split(':'); cur()[fk] = fv; render(); break; }
     case 'sharesite': { const url = 'https://verghethorn.com/nakhlio/', text = XL('share_site_text'); const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => toast(XL('copied'))).catch(() => {});
       if (navigator.share) navigator.share({ title: 'Nakhlio', text, url }).catch(e => { if (e && e.name === 'NotAllowedError') copy(); }); else copy(); break; }
-    case 'lstnew': needVerified(() => lstSheet(v, id), v); break;
+    case 'lstnew': if (v === 'ads') adsNew(id); else needVerified(() => lstSheet(v, id), v); break;
     case 'lstdel': { if (!confirm(XL('del_q'))) break; LV.delItem(v).then(() => { toast(FXL('act_delete') + ' ✓'); dropData('c:items'); back(); }).catch(() => toast(FXL('send_fail'))); break; }
     case 'kind': cur().kind = v; render(); break;
     case 'filter': cur().f = v; render(); break;
@@ -1885,7 +1892,7 @@ root.addEventListener('click', (e) => {
       fn(ty === 'room' || ty === 'cm' ? +id2 : id2).then(() => { toast(FXL('act_delete') + ' ✓'); dropData('c:'); if (ty === 'item' && cur().v === 'item') back(); else render(); }).catch(er => toast(FXL('send_fail'))); break; }
     case 'levent': eventSheet(v); break;
     case 'oath': S.pledge[v] = true; save(); render(true); break;
-    case 'postad': if (LV) needVerified(() => lstSheet('ads'), 'ads'); else adSheet(); break;
+    case 'postad': if (LV) adsNew(); else adSheet(); break;
     case 'postparcel': parcelSheet(); break;
     case 'status': { const st = ['new', 'work', 'view', 'done']; S.req[v] = st[(st.indexOf(S.req[v] || 'new') + 1) % 4]; save(); render(); break; }
     case 'reset': try { localStorage.removeItem(KEY); } catch (er) {} location.reload(); break;
