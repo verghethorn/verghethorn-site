@@ -923,13 +923,13 @@ const blocked = (which, key) => ({ tabs: true, html: topbar(t('s_' + which)) + `
 V.men = () => {
   if (!S.me) return guestLock(t('s_men'), t('spaces_guest'));
   if (S.me.gender !== 'm' && !isOwner()) return blocked('men', 'men_only');
-  if (!S.pledge.men) return pledgeView('men');
+  if (!S.pledge.men && !isOwner()) return pledgeView('men');
   return spaceView('men');
 };
 V.women = () => {
   if (!S.me) return guestLock(t('s_women'), t('spaces_guest'));
   if (S.me.gender !== 'f' && !isOwner()) return blocked('women', 'women_only_m');
-  if (!S.pledge.women) return pledgeView('women');
+  if (!S.pledge.women && !isOwner()) return pledgeView('women');
   return spaceView('women');
 };
 V.event = (p) => {
@@ -1915,7 +1915,9 @@ function render(scrollTop) {
   const dnav = dsk ? `<header class="dnav"><div class="dnav-in"><button class="brand" data-act="tab" data-v="home" style="color:var(--palm)">${logo()}Nakhlio</button><nav>${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const n = v === 'chats' ? Object.keys(S.chats).length : 0; return `<button class="${stack[0].v === v ? 'on' : ''}" data-act="tab" data-v="${v}">${ic(i)}${t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav><button class="lang-pill dark" data-act="go" data-v="lang">${ic('globe')}${esc((LANGS.find(l => l.code === lang) || {}).name)}</button></div></header>` : '';
   const ae = document.activeElement; const keepF = ae && ['usq', 'q2'].includes(ae.id) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
   const navKey = stack.length + ':' + c.v + ':' + (c.id || '') + ':' + (c.uid || ''); const still = navKey === lastNavKey; lastNavKey = navKey;
-  root.innerHTML = `<div class="app">${dnav}<div class="scroller"><div class="view ${r.tabs ? '' : 'no-tabs'}${still ? ' still' : ''}">${html}</div></div>${dsk ? '' : tabsHtml}${cta}${comp}</div>`;
+  const admOn = !!(LV && isAdmin()); document.documentElement.classList.toggle('admon', admOn);
+  const admFlag = admOn ? `<button class="admflag" data-act="admmode">${small('shield')}<b>${FXL('adm_badge')}</b><span>· ${FXL('adm_exit')}</span></button>` : '';
+  root.innerHTML = `${admFlag}<div class="app">${dnav}<div class="scroller"><div class="view ${r.tabs ? '' : 'no-tabs'}${still ? ' still' : ''}">${html}</div></div>${dsk ? '' : tabsHtml}${cta}${comp}</div>`;
   const sc = document.querySelector('.scroller');
   window.scrollTo(0, keep);
   document.documentElement.classList.toggle('gtop', c.v === 'home' && !dsk && !window.MG_APP);

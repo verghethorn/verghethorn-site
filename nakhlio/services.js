@@ -172,6 +172,7 @@ window.FX = {
   adm_mode_off: D('Выйти из режима администратора', 'Leave administrator mode', 'الخروج من وضع المشرف'),
   adm_mode_d: D('Отдельный профиль «Администрация Nakhlio»: обращения, жалобы, пользователи. Ваше имя не видно.', 'A separate “Nakhlio administration” profile: requests, reports, users. Your name is hidden.', 'ملف منفصل «إدارة نخليو»: الطلبات والبلاغات والمستخدمون. اسمك لا يظهر.'),
   adm_badge: D('Режим администратора', 'Administrator mode', 'وضع المشرف'),
+  adm_exit: D('Выйти', 'Exit', 'خروج'),
   adm_short: D('Админ', 'Admin', 'المشرف'),
   writing_admin: D('Вы пишете как «Администрация Nakhlio»', 'You are writing as “Nakhlio administration”', 'أنت تكتب باسم «إدارة نخليو»'),
   notif_t: D('Уведомления и звук', 'Notifications & sound', 'الإشعارات والصوت'),
