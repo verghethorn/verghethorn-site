@@ -1168,7 +1168,7 @@ if (LV) {
 
   /* stories: only you and your contacts, 24 hours */
   const S8 = () => NK.S.mgSeen8 || (NK.S.mgSeen8 = {});
-  const T9 = { your_story: D('Ваша история', 'Your story', 'قصتك'), add_story: D('Добавить историю', 'Add a story', 'إضافة قصة'), reply_story: D('Ответить…', 'Reply…', 'رد…'), story_sent: D('Отправлено в чат', 'Sent to the chat', 'أُرسل إلى الدردشة'), change_photo: D('Сменить фото', 'Change photo', 'تغيير الصورة'), story_pub: D('История опубликована', 'Story posted', 'تم نشر القصة'), story_cap: D('Подпись (необязательно)', 'Caption (optional)', 'تعليق (اختياري)') };
+  const T9 = { your_story: D('Ваша история', 'Your story', 'قصتك'), add_story: D('Добавить историю', 'Add a story', 'إضافة قصة'), reply_story: D('Ответить…', 'Reply…', 'رد…'), story_sent: D('Отправлено в чат', 'Sent to the chat', 'أُرسل إلى الدردشة'), change_photo: D('Сменить фото', 'Change photo', 'تغيير الصورة'), story_pub: D('История опубликована', 'Story posted', 'تم نشر القصة'), story_cap: D('Подпись (необязательно)', 'Caption (optional)', 'تعليق (اختياري)'), photos: D('Фото', 'Photos', 'الصور'), add_photo: D('Добавить фото', 'Add a photo', 'إضافة صورة'), photo_pub: D('Фото добавлено', 'Photo added', 'تمت إضافة الصورة'), photo_del: D('Удалить фото', 'Delete photo', 'حذف الصورة'), no_photos: D('Пока нет фото', 'No photos yet', 'لا توجد صور بعد'), story_btn: D('История', 'Story', 'قصة') };
   const M9 = (k) => L(T9[k]);
   const storyMap = () => { const rel = R(); const list = want('mg:stories8', () => LV.posts('story')) || []; const by = {};
     list.slice().reverse().forEach(s => { if (s.author === meId() || rel.friends.has(s.author)) (by[s.author] = by[s.author] || []).push(s); }); return by; };
@@ -1199,7 +1199,7 @@ if (LV) {
     show(); };
   const addStory = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (f.size > 50 * 1048576) { toast(FXM('too_big')); return; }
-      const isV = f.type.startsWith('video'); const data = isV ? null : await resizeImg(f, 2048, 0.9);
+      const isV = f.type.startsWith('video'); if (isV && f.size > 20 * 1048576) { toast(FXM('too_big')); return; } const data = isV ? null : await resizeImg(f, 1440, 0.82);
       const w = sheet(`<h3>${M9('add_story')}</h3><div class="m8stprev">${isV ? `<video src="${URL.createObjectURL(f)}" muted autoplay loop playsinline></video>` : `<img src="${data}" alt="">`}</div><div class="field"><input id="m8stc" maxlength="200" placeholder="${M9('story_cap')}"></div><button class="btn primary full mgbtn" id="m8stgo">${t('publish')}</button>`);
       w.querySelector('#m8stgo').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
         try { const url = await LV.upload(isV ? f : data, 'story'); await LV.createPost({ type: 'story', media_url: url, media_type: isV ? 'video' : 'image', caption: w.querySelector('#m8stc').value.trim(), lang: NK.lang, dist: '' });
@@ -1207,17 +1207,32 @@ if (LV) {
     inp.click(); };
   const changePhoto = () => pickImg(async d => { try { const url = await LV.upload(d, 'mg_avatar'); const pr = await LV.updateProfile({ mg_avatar: url }); NK.S.me = NK.meFrom(pr); save(); toast(t('saved_ok')); render(); } catch (e) { fail0(e); } });
 
+  /* profile photos: small square thumbnails that load only when scrolled to; full photo opens on tap */
+  const photosOf = (uid) => want('mg:ph:' + uid, () => LV.posts('post', uid)) || [];
+  const photoGrid = (uid, me) => { const list = photosOf(uid).filter(p => !p.hidden && p.media_url);
+    if (!list.length && !me) return '';
+    return `<div class="m8phs"><h4 class="m8h">${M9('photos')}${list.length ? ` · <span class="num">${nf(list.length)}</span>` : ''}</h4><div class="m8grid">${me ? `<button class="m8gadd" data-act="mgaddphoto">${ic('plus')}<small>${M9('add_photo')}</small></button>` : ''}${list.map(p => `<button class="m8gi" data-act="mgphoto" data-v="${p.id}" data-u="${uid}"><img src="${esc(p.media_url)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>`; };
+  const photoView = (id, uid) => { const p = photosOf(uid).find(x => x.id === id); if (!p) return; const me = uid === meId();
+    const w = document.createElement('div'); w.className = 'm8sv m8pv'; document.body.appendChild(w);
+    w.innerHTML = `<div class="m8sv-media"><img src="${esc(p.media_url)}" alt=""></div><div class="m8sv-top"><div class="m8sv-who"><span>${av(uid, 'sm')}<b>${esc(mname(uid))}</b><small class="num">${ago(p.created_at)}</small></span><button data-x="close" aria-label="${t('close')}">${ic('x')}</button></div></div>${p.caption ? `<p class="m8sv-cap">${esc(me ? p.caption : trText('ph' + p.id, p.caption, p.lang))}</p>` : ''}${me ? `<button class="m8pvdel" data-x="del">${small('x')}${M9('photo_del')}</button>` : ''}`;
+    w.onclick = (e) => { const b = e.target.closest('[data-x]'); if (!b && e.target.tagName === 'IMG') return; if (b && b.dataset.x === 'del') { LV.deletePost(p.id).then(() => { dropData('mg:ph:'); w.remove(); render(); }).catch(fail0); return; } w.remove(); }; };
+  const addPhoto = () => pickImg(async (data) => {
+    const w = sheet(`<h3>${M9('add_photo')}</h3><div class="m8stprev"><img src="${data}" alt=""></div><div class="field"><input id="m8phc" maxlength="300" placeholder="${M9('story_cap')}"></div><button class="btn primary full mgbtn" id="m8phgo">${t('publish')}</button>`);
+    w.querySelector('#m8phgo').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
+      try { const url = await LV.upload(data, 'photo'); await LV.createPost({ type: 'post', media_url: url, media_type: 'image', caption: w.querySelector('#m8phc').value.trim(), lang: NK.lang, dist: '' });
+        w.remove(); toast(M9('photo_pub')); dropData('mg:ph:'); render(); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); toast(FXM('send_fail')); } }; }, 1280);
+
   /* profile: just the photo, name, about and the way to talk */
   const prof8 = (uid) => {
     const me = uid === meId(); const pr = me ? LV.profile || {} : (LV.cached(uid) || want('mg:pf:' + uid, () => LV.fetchProfile(uid)) || {});
     const rel = R(); const fr = rel.friends.has(uid), rq = rel.out.has(uid); const by = storyMap(); const has = !!(by[uid] && by[uid].length);
     const lng = pr.ui_lang ? `<span class="m8lang">${small('globe')}${M8('speaks')}: ${esc(langName(pr.ui_lang))}${!me && pr.ui_lang !== NK.lang ? ` · <b>${M('tr_for_you')}</b>` : ''}</span>` : '';
     const admActs = isAdmin() && !me ? `<button class="m8btn ${pr.verified ? '' : 'dark'}" data-act="mgaflag" data-v="${uid}" data-f="verified" data-x="${pr.verified ? 0 : 1}">${small('check')}${FXM(pr.verified ? 'act_unverify' : 'act_verify')}</button><button class="m8btn" data-act="mgawarn" data-v="${uid}">${FXM('act_warn')}</button><button class="m8btn" style="color:#C2352B" data-act="mgaflag" data-v="${uid}" data-f="banned" data-x="${pr.banned ? 0 : 1}">${FXM(pr.banned ? 'act_unban' : 'act_ban')}</button><button class="m8btn sq" data-act="admuser" data-v="${uid}" aria-label="${FXM('adm')}">${ic('dots')}</button>` : '';
-    const acts = admActs ? admActs : me ? `<button class="m8btn dark" data-act="mgaddstory">${ic('plus')}${M9('add_story')}</button><button class="m8btn" data-act="mgedit">${M('edit_l')}</button><button class="m8btn sq" data-act="mginvite" aria-label="${M('share')}">${ic('share')}</button>`
+    const acts = admActs ? admActs : me ? `<button class="m8btn dark" data-act="mgaddstory">${ic('plus')}${M9('story_btn')}</button><button class="m8btn" data-act="mgedit">${M('edit_l')}</button><button class="m8btn sq" data-act="mginvite" aria-label="${M('share')}">${ic('share')}</button>`
       : `${fr ? `<button class="m8btn dark" data-act="mgdm" data-v="${uid}">${ic('chat')}${M('write')}</button><button class="m8btn" disabled>${small('check')}${M8('in_contacts')}</button>` : (R().blocked && R().blocked.has(uid) ? `<button class="m8btn" data-act="mgunblock" data-v="${uid}">${M('unblock')}</button>` : `<button class="m8btn dark" data-act="mgdm" data-v="${uid}">${ic('chat')}${M('write')}</button><button class="m8btn" data-act="mgfriend" data-v="${uid}">${ic('plus')}${M('to_contacts')}</button>`)}<button class="m8btn sq" data-act="mgumenu" data-v="${uid}" aria-label="${M('more_l')}">${ic('dots')}</button>`;
     return `<div class="m8prof2"><button class="m8bigav" data-act="${has ? 'mgstory' : me ? 'mgstav' : 'noop'}" data-v="${uid}">${ringAv(uid, 'xl', by)}</button>${me ? `<button class="mglink m8chph" data-act="mgstav">${M9('change_photo')}</button>` : ''}
       <h2>${esc(mname(uid))}${vm(uid)}</h2>${pr.mg_handle ? `<div class="m8handle">@${esc(pr.mg_handle)}</div>` : ''}
-      ${lng}<div class="m8acts ${admActs ? 'adm' : ''}">${acts}</div></div>`; };
+      ${lng}${pr.mg_bio ? `<p class="m8bio" style="margin:10px 0 0;white-space:pre-wrap">${esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang))}</p>` : me ? `<button class="mglink" style="margin-top:10px" data-act="mgedit">+ ${t('about_l')}</button>` : ''}<div class="m8acts ${admActs ? 'adm' : ''}">${acts}</div>${photoGrid(uid, me)}</div>`; };
   V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof8(p.id), ''); };
   V.mgmine = () => { const r = ready(); if (r) return r; return wrapView('mgmine', prof8(meId()), ''); };
 
@@ -1285,6 +1300,8 @@ if (LV) {
       case 'mgstyle': styleSheet(); return true;
       case 'mgstory': storyViewer(v); return true;
       case 'mgaddstory': addStory(); return true;
+      case 'mgaddphoto': addPhoto(); return true;
+      case 'mgphoto': photoView(v, el && el.dataset ? el.dataset.u : ''); return true;
       case 'mgstav': changePhoto(); return true;
       case 'mgnew': addStory(); return true;
       case 'mgback': if (NK.stack.length > 1) NK.back(); else { NK.stack.length = 1; NK.stack[0] = { v: 'mgchats' }; render(true); } return true;

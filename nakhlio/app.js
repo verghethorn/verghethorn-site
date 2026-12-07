@@ -400,6 +400,7 @@ const LX = {
   f_btn: X3('Фильтры', 'Filters', 'الفلاتر'), f_reset: X3('Сбросить', 'Reset', 'إعادة ضبط'), f_show: X3('Показать', 'Show', 'عرض'), f_dist: X3('Район', 'District', 'الحي'), f_any_d: X3('Любой район', 'Any district', 'أي حي'),
   f_pmax: X3('Цена до, SAR', 'Price up to, SAR', 'السعر حتى، ر.س'), f_furn: X3('Мебель', 'Furniture', 'الأثاث'), f_anyv: X3('Неважно', 'Any', 'لا يهم'), f_yfrom: X3('Год выпуска от', 'Year from', 'سنة الصنع من'),
   f_near: X3('До Харама пешком до 15 минут', 'Up to 15 min walk to the Haram', 'حتى 15 دقيقة مشياً إلى الحرم'), sample_tag: X3('Образец', 'Sample', 'نموذج'),
+  write_s: X3('Написать', 'Message', 'راسل'), smpl_dm: X3('Это образец. Здесь покупатель нажмёт «Написать», и сообщение придёт автору в Magaam.', 'This is a sample. A buyer taps “Message” here and the author gets it in Magaam.', 'هذا نموذج. هنا يضغط المشتري «راسل» فتصل الرسالة إلى صاحب الإعلان في Magaam.'),
   write_mg: X3('Написать в Magaam', 'Message in Magaam', 'راسل في Magaam'), svc_latest: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'), svc_be_first: X3('Здесь пока никого. Предложите эту услугу первым.', 'Nobody here yet. Be the first to offer this service.', 'لا أحد هنا بعد. كن أول من يقدّم هذه الخدمة.'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
 };
 const XL = (k) => L(LX[k]);
@@ -433,7 +434,7 @@ const ADK = [['moving', 'box', X3('Распродажа при отъезде', 
 const adK = (k) => ADK.find(x => x[0] === k) || ADK[ADK.length - 1];
 const COND = { new: X3('Новое', 'New', 'جديد'), likenew: X3('Как новое', 'Like new', 'شبه جديد'), used: X3('Б/у', 'Used', 'مستعمل') };
 const mgBtnIc = () => (LV && window.mgLogo ? mgLogo('btn') : ic('chat'));
-const writeTxt = () => (LV ? XL('write_mg') : t('write'));
+const writeTxt = () => XL('write_s');
 const svcK = (k) => SVCK.find(x => x[0] === k) || SVCK[SVCK.length - 1];
 const VK = [['cars', 'car', 'v_car'], ['scooters', 'scooter', 'v_sco'], ['escooters', 'kick', 'v_esc'], ['bikes', 'walk', 'v_bike']];
 const HT = ['apt', 'studio', 'room', 'bed', 'villa'];
@@ -564,7 +565,7 @@ V.lst = (p) => {
     : s === 'transport' && x.term ? `<div class="block"><h4>${t('terms')}</h4><div class="kv"><div><span>${XL('term_l')}</span><b>${XL(x.term)}</b></div></div></div>`
     : s === 'services' && d.langs ? `<div class="block"><h4>${XL('langs_l')}</h4><p>${esc(d.langs)}</p></div>`
     : s === 'ads' ? `<div class="block"><div class="banner">${ic('shield')}<div><b>${XL('safe_t')}</b>${XL('safe_d')}</div></div></div>` : '';
-  return { raw: true, cta: x.mine ? null : `<div class="p"><b class="num">${esc(lstPrice(x))}</b><small>${esc(unitTxt(x.unit))}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${mgBtnIc()}${writeTxt()}</button>`, html: head + `
+  return { raw: true, cta: x.mine && !d.sample ? null : `<div class="p"><b class="num">${esc(lstPrice(x))}</b><small>${esc(unitTxt(x.unit))}</small></div><button class="btn primary" data-act="${x.mine ? 'smpldm' : 'dm'}" data-v="${esc(who(x.seller.name))}">${mgBtnIc()}${writeTxt()}</button>`, html: head + `
   <div class="sheetbody wrap">
     <span class="tag green">${s === 'services' ? esc(L(svcK(x.cat)[2])) : s === 'ads' ? esc(L(adK(x.cat)[2])) : s === 'transport' ? t('s_transport') : t('s_housing')}</span>${x.mine ? ` <span class="tag gold">${XL('my_l')}</span>` : ''}${d.urgent ? ` <span class="tag rose">${XL('urgent_tag')}</span>` : ''}${d.sample ? ` <span class="tag gold">${XL('sample_tag')}</span>` : ''}
     <h2 class="d-title" style="margin-top:8px">${esc(otx(x, x.title))}</h2>${trNote(x)}
@@ -849,7 +850,7 @@ V.parcels = (p) => {
 };
 function findItem(id) { return ADS.find(x => x.id === id) || myAds().find(x => x.id === id) || HELP.find(x => x.id === id) || PARCELS.find(x => x.id === id); }
 function sellerCard(s) {
-  return `<div class="seller">${pBtn(s.name, avatar(s.name, 'lg'))}<div class="grow">${pBtn(s.name, `<b>${esc(who(s.name))}</b>${vmark(s.name)}`)}<small>${t('langs_spoken')}: ${esc(s.langs || '—')}</small><small>${s.rating ? '★ ' + nf(s.rating, 1) + ' · ' : ''}${t('on_since')} ${esc(s.since || '2026')} · ${esc(loc(s.dist))}</small></div>${s.name === '@me' ? '' : `<button class="btn sm soft" data-act="dm" data-v="${esc(s.name)}">${small('chat')}${t('dm')}</button>`}</div>`;
+  return `<div class="seller">${pBtn(s.name, avatar(s.name, 'lg'))}<div class="grow">${pBtn(s.name, `<b>${esc(who(s.name))}</b>${vmark(s.name)}`)}<small>${t('langs_spoken')}: ${esc(s.langs || '—')}</small><small>${s.rating ? '★ ' + nf(s.rating, 1) + ' · ' : ''}${t('on_since')} ${esc(s.since || '2026')} · ${esc(loc(s.dist))}</small></div></div>`;
 }
 V.item = (p) => {
   const x = findItem(p.id); if (!x) return LV && !(DATA['c:items'] && DATA['c:items'].v) ? { tabs: true, html: topbar('') + '<p class="note" style="text-align:center;padding:40px">…</p>' } : V.home();
@@ -1378,7 +1379,7 @@ function liveCommunity() {
     const [rows, cms] = await Promise.all([LV.items(), LV.comments('item:')]); const byT = cmMap(cms);
     ADS.length = 0; PARCELS.length = 0; LST.housing.length = 0; LST.transport.length = 0; LST.services.length = 0; LST.ads.length = 0;
     rows.forEach(r => { const pr = LV.cached(r.author) || {}; const mine = r.author === meU();
-      const seller = { name: mine ? '@me' : (pr.name || '…'), uid: r.author, langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), rating: null, dist: r.dist || pr.dist || 'central' };
+      const seller = { name: mine && !(r.details || {}).sample ? '@me' : (pr.name || '…'), uid: r.author, langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), rating: null, dist: r.dist || pr.dist || 'central' };
       const comments = byT['item:' + r.id] || [];
       if (r.section && LST[r.section]) { LST[r.section].push(lstFromRow(r, seller, comments, mine)); return; }
       if (r.kind === 'ad') ADS.push({ id: r.id, live: 1, cat: r.cat, photos: r.photos && r.photos.length ? r.photos : null, seller, title: lt(r.title, r.lang), price: r.price || '—', desc: r.descr ? lt(r.descr, r.lang) : '', comments, mine, hidden: r.hidden });
@@ -1794,6 +1795,7 @@ root.addEventListener('click', (e) => {
     case 'pk': cur().k = v; render(); break;
     case 'c': cur().c = v; render(); break;
     case 'dm': openDM(v); break;
+    case 'smpldm': toast(XL('smpl_dm')); break;
     case 'support': openSupport(); break;
     case 'sorder': orderSheet(v); break;
     case 'profile': if (v === '@me') tab('profile'); else go('person', { id: v }); break;
