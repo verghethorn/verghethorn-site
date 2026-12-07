@@ -291,7 +291,7 @@ V.home = () => {
     <div class="bigcats">
       <button class="bigcat" data-act="go" data-v="housing"><img loading="lazy" decoding="async" src="${img('liv1')}" alt=""><span><b>${t('s_housing')}</b><small>${t('s_housing_d')}</small></span></button>
       <button class="bigcat" data-act="go" data-v="transport"><img loading="lazy" decoding="async" src="${img('car2')}" alt=""><span><b>${t('s_transport')}</b><small>${t('s_transport_d')}</small></span></button>
-      <button class="bigcat svc" data-act="go" data-v="services"><span class="svc-icons">${['bank', 'box', 'palette', 'car', 'user'].map(i => `<i>${ic(i)}</i>`).join('')}</span><span><b>${LV ? XL('svc_title') : t('s_services')}</b><small>${LV ? XL('svc_home_d') : t('s_services_d')}</small></span></button>
+      <button class="bigcat svc" data-act="go" data-v="services"><span class="svc-icons">${['bank', 'box', 'palette', 'car', 'user'].map(i => `<i>${ic(i)}</i>`).join('')}</span><span><b>${XL('svc_title')}</b><small>${XL('svc_home_d')}</small></span></button>
     </div>
     <div class="cats" style="margin-top:18px">${SECTIONS.filter(s => !['housing', 'transport', 'services'].includes(s.k)).map(s => `<button class="cat" data-act="go" data-v="${s.k}"><i class="b-${s.c} c-${s.c}">${s.k === 'mg' && window.mgLogo ? mgLogo('sec') : ic(s.ic)}</i>${t('s_' + s.k)}</button>`).join('')}</div>
     <div class="sec"><h3>${LV ? XL('fresh') : t('featured')}</h3><button data-act="go" data-v="${HS && HS !== 'all' ? HS : 'housing'}">${t('see_all')}</button></div>
@@ -709,17 +709,17 @@ V.vehicle = (p) => {
   const same = TRANSPORT.filter(v => v.kind === x.kind && v.photo !== x.photo).map(v => v.photo);
   const photos = [x.photo].concat([...new Set(same)].slice(0, 2));
   const facts = x.kind === 'cars' ? [['calendar', nfy(x.year), t('year')], ['gear', t('auto'), t('gearbox')], ['seat', nf(x.seats), t('seats')], ['car', nf(x.km), t('km') + ' ' + termSuffix(x.term, 1)]]
-    : x.kind === 'scooters' ? [['calendar', nfy(x.year), t('year')], ['gear', nf(x.cc) + ' cc', t('cc')], ['seat', nf(x.seats), t('seats')], ['shield', '✓', t('insurance_inc')]]
-    : [['calendar', nfy(x.year), t('year')], ['battery', nf(x.range) + ' ' + t('km'), t('range')], ['users', nf(x.seats), t('seats')], ['shield', '✓', t('insurance_inc')]];
+    : x.kind === 'scooters' ? [['calendar', nfy(x.year), t('year')], ['gear', nf(x.cc) + ' cc', t('cc')], ['seat', nf(x.seats), t('seats')], ].concat(x.live ? [] : [['shield', '✓', t('insurance_inc')]])
+    : [['calendar', nfy(x.year), t('year')], ['battery', nf(x.range) + ' ' + t('km'), t('range')], ['users', nf(x.seats), t('seats')], ].concat(x.live ? [] : [['shield', '✓', t('insurance_inc')]]);
   const req = x.kind === 'cars' ? t('req_car') : x.kind === 'scooters' ? t('req_sco') : t('req_esc');
   return { cta: `<div class="p"><b class="num">${money(x.price)}</b><small>${termSuffix(x.term, 1)}</small></div><button class="btn primary" data-act="write" data-v="${x.id}">${ic('chat')}${t('write')}</button>`, raw: true, html: gallery(photos, x.id) + `
   <div class="sheetbody wrap">
     <h2 class="d-title">${esc(x.model)}</h2>
-    <div class="d-sub"><span>${ic(x.kind === 'cars' ? 'car' : x.kind === 'scooters' ? 'scooter' : 'kick')}${t(x.kind)}</span><span>${ic('calendar')}${t(x.term)}</span><span>${ic('pin')}${t('delivery')}</span></div>
+    <div class="d-sub"><span>${ic(x.kind === 'cars' ? 'car' : x.kind === 'scooters' ? 'scooter' : 'kick')}${t(x.kind)}</span><span>${ic('calendar')}${t(x.term)}</span>${x.live ? '' : `<span>${ic('pin')}${t('delivery')}</span>`}</div>
     <div class="facts">${facts.map(([i, v, l]) => `<div class="fact">${ic(i)}<b class="num" style="font-size:13.5px">${v}</b><small>${l}</small></div>`).join('')}</div>
-    <div class="block"><h4>${t('included')}</h4><div class="amen"><span>${ic('shield')}${t('insurance_inc')}</span><span>${ic('pin')}${t('delivery')}</span><span>${ic('headset')}${t('operator')} · 24/7</span></div></div>
+    ${x.live ? '' : `<div class="block"><h4>${t('included')}</h4><div class="amen"><span>${ic('shield')}${t('insurance_inc')}</span><span>${ic('pin')}${t('delivery')}</span><span>${ic('headset')}${t('operator')} · 24/7</span></div></div>`}
     <div class="block"><div class="banner">${ic('idcard')}<div><b>${t('requirements')}</b>${req}</div></div></div>
-    <div class="block"><div class="banner green">${ic('contract')}<div>${t('rental_by')}</div></div></div>
+    ${x.live ? '' : `<div class="block"><div class="banner green">${ic('contract')}<div>${t('rental_by')}</div></div></div>`}
     ${x.live && (x.mine || isAdmin()) ? `<button class="btn soft full" style="margin-top:14px;color:var(--rose)" data-act="ldel" data-v="item:${x.id}">${small('x')}${FXL('act_delete')}</button>` : ''}
     ${x.live && !x.mine ? `<button class="btn soft full" style="margin-top:10px" data-act="lrep" data-v="item:${x.id}">${small('flag')}${t('report')}</button>` : ''}
     <p class="note" style="margin-top:18px">${t('listing_no')} <b class="num">${x.live ? x.id.slice(0, 8).toUpperCase() : x.id}</b></p>
@@ -758,8 +758,6 @@ function siteSearch(raw) {
   } else {
     add('housing', HOUSING.filter(h => match([T(h.title), dn(h.dist), secName('housing')].join(' '), 'housing')), houseCard);
     add('transport', TRANSPORT.filter(x => match([x.model, t(x.kind), secName('transport')].join(' '), 'transport')), trCard);
-    const ss = []; for (const c of SVC_CATS) for (const it of c.items) if (match([T(it.title), T(c.name), secName('services')].join(' '), 'services')) ss.push(svcRow(c, it));
-    if (ss.length) out.groups.push({ sec: 'services', n: ss.length, html: ss.join(''), wide: mode === 1 });
   }
   add('ads', myAds().concat(ADS).filter(a => !a.hidden && match([T(a.title), T(a.desc), catLabel(a.cat, ADCATS), a.seller && a.seller.name, secName('ads')].join(' '), 'ads')), adRow);
   add('parcels', PARCELS.filter(x => match([x.from, x.to, T(x.desc), secName('parcels')].join(' '), 'parcels')), parcelRow);
@@ -1019,7 +1017,7 @@ const REGX = {
   ar: { reg_title: 'أنشئ ملفك الشخصي', reg_sub: 'دقيقة واحدة بدون كلمات مرور. بريدك لا يظهر للآخرين أبداً.', step: 'الخطوة', of: 'من', phone_l: 'رقم الجوال', phone_ph: '5X XXX XXXX', get_code: 'أرسل الرمز', code_title: 'أدخل الرمز', code_sub: 'أرسلنا رسالة إلى', demo_code: 'تجريبي: الرمز 1234', code_l: 'رمز التحقق', change_num: 'تغيير الرقم', resend: 'إعادة الإرسال', name_l: 'اسمك', name_ph: 'بماذا يناديك الناس؟', email_l: 'البريد الإلكتروني', gender_l: 'أنا', male: 'رجل', female: 'امرأة', gender_note: 'مطلوب لمساحة الرجال ومساحة النساء، ولا يظهر في ملفك.', photos_l: 'صورة الملف', photos_hint: 'صورة واحدة. للحصول على علامة ✓ يجب أن يظهر وجهك بوضوح.', add: 'إضافة', about_l: 'نبذة عني', about_ph: 'مثال: من قازان، أعيش في المدينة مع عائلتي وأخبز الكيك حسب الطلب', job_l: 'ماذا أعمل', job_ph: 'مثال: طالب، كهربائي، صانعة حلويات', optional: 'اختياري', next: 'متابعة', finish: 'تم — افتح نخليو', err_phone: 'أدخل الرقم بدون رمز الدولة: 9–10 أرقام.', err_code: 'الرمز 4 أرقام. الرمز التجريبي: 1234.', err_name: 'أدخل اسمك، حرفان على الأقل.', err_email: 'تحقق من البريد: يجب أن يكون مثل name@mail.com', err_gender: 'اختر أحد الخيارين.', edit_profile: 'تعديل الملف', logout: 'تسجيل الخروج', save_l: 'حفظ', saved_ok: 'تم حفظ الملف', v_phone: 'الجوال موثّق', v_email: 'البريد موثّق', v_nakhlio: 'موثّق من نخليو', since_l: 'في نخليو منذ', reviews_l: 'التقييمات', listings_l: 'الإعلانات', no_listings: 'لا توجد إعلانات بعد', no_reviews: 'لا توجد تقييمات بعد', report_user: 'إبلاغ', profile_l: 'الملف', district_l: 'الحي', langs_l: 'اللغات', men_only: 'هذه المساحة للرجال فقط', women_only_m: 'هذه المساحة للنساء فقط', main_photo: 'رئيسية', remove: 'حذف', men_lock: 'للرجال الموثّقين فقط', men_lock_text: 'حفاظاً على الأمان، يؤكد مشرف كل عضو بمكالمة صوتية قصيرة مدتها دقيقتان.', auth_t: 'أنشئ ملفك للمتابعة', auth_d: 'يمكنك التصفح بدون تسجيل. للمراسلة والرد والتعليق ونشر الإعلانات أنشئ ملفك خلال دقيقة، بدون كلمات مرور.', create_profile: 'الدخول أو التسجيل', later: 'لاحقاً', guest_d: 'تصفّح بحرية. أنشئ ملفك للمراسلة والتعليق ونشر الإعلانات.', chats_guest: 'ستظهر رسائلك هنا بعد إنشاء ملفك.', spaces_guest: 'هذه المساحة للأعضاء فقط. أنشئ ملفك للدخول.' },
 };
 for (const k in REGX) Object.assign(I18N[k], REGX[k]);
-for (const k of ['ru', 'en', 'ar']) { I18N[k].s_services = SVC_TEXT.title[k]; I18N[k].s_services_d = SVC_TEXT.sub[k]; }
+for (const k of ['ru', 'en', 'ar']) { I18N[k].s_services = LX.svc_title[k]; I18N[k].s_services_d = LX.svc_home_d[k]; }
 const CODES = [['+966', 'SA'], ['+7', 'RU / KZ'], ['+92', 'PK'], ['+62', 'ID'], ['+60', 'MY'], ['+90', 'TR'], ['+880', 'BD'], ['+91', 'IN'], ['+98', 'IR'], ['+20', 'EG'], ['+998', 'UZ'], ['+33', 'FR'], ['+44', 'UK'], ['+1', 'US']];
 let reg = { step: 1, code: '+966', phone: '', errs: {} };
 const AV_C = ['b-palm c-palm', 'b-date c-date', 'b-sky c-sky', 'b-rose c-rose', 'b-clay c-clay'];
@@ -1573,16 +1571,19 @@ const svcRow = (c, it) => `<button class="row-card" data-act="go" data-v="svc" d
   <span class="sub" style="display:flex;gap:6px;align-items:center;margin:0 0 3px;flex-wrap:wrap">${esc(L(c.name))}<span class="tag green">${small('shield')}${ST(c.vetted ? 'vetted' : 'licensed')}</span></span>
   <span class="ttl" style="display:block">${esc(L(it.title))}</span>
   <span style="display:flex;justify-content:space-between;gap:8px;margin-top:5px"><span class="price">${esc(L(it.price))}</span><span class="sub" style="display:inline-flex;gap:4px;align-items:center;margin:0">${small('clock')}${esc(L(it.time))}</span></span></span></button>`;
-V.services = (p) => LV ? liveServices(p || {}) : ({ tabs: true, html: topbar(ST('title')) + `<div class="wrap">
+V.services = (p) => liveServices(p || {});
+const _oldSvc = (p) => ({ tabs: true, html: topbar(ST('title')) + `<div class="wrap">
   <div class="card svc-hero"><span class="svc-badge">${logo('rgba(255,255,255,.14)')}</span><div><b>${ST('title')}</b><p>${ST('intro')}</p></div></div>
   <div class="banner green" style="margin-top:12px">${ic('shield')}<div>${ST('only')}</div></div>
   <div class="topics" style="margin-top:14px">${SVC_CATS.map(svcTile).join('')}</div>
   <div class="sec"><h3>${ST('popular')}</h3></div>
   <div class="list">${SVC_CATS.map(c => svcRow(c, c.items[0])).join('')}</div></div>` });
-V.scat = (p) => { const c = SVC_CATS.find(x => x.k === p.id); return { tabs: true, html: topbar(L(c.name)) + `<div class="wrap">
+V.scat = () => V.services({});
+const _oldScat = (p) => { const c = SVC_CATS.find(x => x.k === p.id); return { tabs: true, html: topbar(L(c.name)) + `<div class="wrap">
   <div class="banner green">${ic('shield')}<div>${ST('intro')}</div></div>
   <div class="list" style="margin-top:14px">${c.items.map(it => svcRow(c, it)).join('')}</div></div>` }; };
-V.svc = (p) => {
+V.svc = () => V.services({});
+const _oldSvcPage = (p) => {
   const f = svcFind(p.id); if (!f) return V.services(); const c = f.cat, it = f.item;
   return { raw: true, cta: `<div class="p"><b class="num">${esc(L(it.price))}</b><small>${esc(L(it.time))}</small></div><button class="btn primary" data-act="sorder" data-v="${it.id}">${ic('send', 'flip')}${ST('order')}</button>`, html: `<div class="item-head svc-head b-${c.c}"><div class="float"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button><span class="fr">${homeBtn()}</span></div><span class="big-ic c-${c.c}">${ic(c.icon)}</span></div>
   <div class="sheetbody wrap">
@@ -1858,7 +1859,7 @@ root.addEventListener('click', (e) => {
     case 'write': openChat(v); break;
     case 'writead': openChat(v); break;
     case 'writeitem': if (!S.chats[v]) S.chats[v] = { msgs: [], meta: { title: el.dataset.t } }; openChat(v); break;
-    case 'openlisting': if (v.startsWith('SV-')) go('svc', { id: v }); else if (HOUSING.some(h => h.id === v)) go('house', { id: v }); else if (TRANSPORT.some(x => x.id === v)) go('vehicle', { id: v }); break;
+    case 'openlisting': if (v.startsWith('SV-')) go('services'); else if (HOUSING.some(h => h.id === v)) go('house', { id: v }); else if (TRANSPORT.some(x => x.id === v)) go('vehicle', { id: v }); break;
     case 'orig': { const c = S.chats[cur().id]; c.msgs[+v].showOrig = !c.msgs[+v].showOrig; save(); render(); break; }
     case 'setlang': lang = v; S.lang = v; save(); if (LV && S.me && S.me.live) LV.updateProfile({ ui_lang: v }).catch(() => {}); setDoc(); if (cur().v === 'lang' && stack.length > 1) stack.pop(); boot(); break;
     case 'gatelang': stack.push({ v: 'lang' }); gateLang(true); break;
