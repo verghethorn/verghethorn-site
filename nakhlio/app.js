@@ -527,10 +527,10 @@ V.lst = (p) => {
   return { raw: true, cta: x.mine ? null : `<div class="p"><b class="num">${esc(lstPrice(x))}</b><small>${esc(unitTxt(x.unit))}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${mgBtnIc()}${writeTxt()}</button>`, html: head + `
   <div class="sheetbody wrap">
     <span class="tag green">${s === 'services' ? esc(L(svcK(x.cat)[2])) : s === 'ads' ? esc(L(adK(x.cat)[2])) : s === 'transport' ? t('s_transport') : t('s_housing')}</span>${x.mine ? ` <span class="tag gold">${XL('my_l')}</span>` : ''}${d.urgent ? ` <span class="tag rose">${XL('urgent_tag')}</span>` : ''}
-    <h2 class="d-title" style="margin-top:8px">${esc(txt(x.title))}</h2>
+    <h2 class="d-title" style="margin-top:8px">${esc(otx(x, x.title))}</h2>${trNote(x)}
     <div class="d-sub"><span>${ic('pin')}${esc(loc(x.dist))}</span>${sellerVer(x) ? `<span style="color:var(--palm)">${ic('shield')}${XL('v_owner')}</span>` : ''}</div>
     ${facts ? `<div class="facts">${facts.map(([i, v, l]) => `<div class="fact">${ic(i)}<b class="num" style="font-size:13.5px">${v}</b><small>${esc(l)}</small></div>`).join('')}</div>` : ''}
-    ${x.desc ? `<div class="block"><h4>${t('description')}</h4><p style="white-space:pre-wrap">${esc(txt(x.desc))}</p></div>` : ''}${kv}
+    ${x.desc ? `<div class="block"><h4>${t('description')}</h4><p style="white-space:pre-wrap">${esc(otx(x, x.desc))}</p></div>` : ''}${kv}
     <div class="block"><h4>${t('location')}</h4>${mapBlock(x.dist, `<b>${esc(loc(x.dist))}</b><br>${t('location_note')}`)}</div>
     <div class="block"><h4>${t('seller')}</h4>${sellerCard(x.seller)}</div>
     ${x.mine || isAdmin() ? `<button class="btn soft full" style="margin-top:14px;color:var(--rose)" data-act="lstdel" data-v="${x.id}">${small('x')}${FXL('act_delete')}</button>` : ''}
@@ -747,6 +747,11 @@ const loc = (k) => (DIST[k] ? DIST[k].en : (k || ''));
 const who = (n) => (n === '@me' ? t('you') : n === '@nk' ? FXL('nk_admin') : n);
 const initial = (n) => esc((String(who(n)).replace(/^Ustaz /, '')[0]) || '?');
 const txt = (x) => (typeof x === 'string' ? x : L(x));
+const ORIG = {};
+const langName = (c) => { try { return new Intl.DisplayNames([locale()], { type: 'language' }).of(c) || c; } catch (e) { return c; } };
+const trNote = (x) => { const o = x.title; if (!o || !o.__live || !o.lang || o.lang === lang || !window.LIVE) return ''; const on = !!ORIG[x.id];
+  return `<div class="trnote">${ic('translate')}<span>${on ? FXL('tr_orig_on') : FXL('tr_from') + ' ' + esc(langName(o.lang))}</span><button class="link" data-act="trorig" data-v="${x.id}">${on ? FXL('tr_show_tr') : FXL('tr_show_orig')}</button></div>`; };
+const otx = (x, o) => (ORIG[x.id] && o && o.__live ? o.t : txt(o));
 const catLabel = (k, map) => (map[k] ? L(map[k]) : (k || ''));
 const small = (n) => ic(n).replace('<svg', '<svg style="width:15px;height:15px"');
 let openC = {}, replyTo = {};
@@ -1199,17 +1204,32 @@ function gateLock() {
   root.querySelector('#usecode').onclick = async () => { if (LV) await LV.signOut(); delete S.me; delete S.faceidCred; save(); unlocked = true; boot(); };
 }
 let lreg = { step: 1, email: '', errs: {} };
+const pwFields = (err) => `<div class="field"><label for="pwn">${FXL('pw_new_l')} *</label><input id="pwn" type="password" autocomplete="new-password" dir="ltr" minlength="8">${err('pw')}</div>
+    <div class="field"><label for="pwr">${FXL('pw_rep_l')} *</label><input id="pwr" type="password" autocomplete="new-password" dir="ltr" minlength="8"><small class="hint">${FXL('pw_hint_new')}</small>${err('pw2')}</div>`;
+const pwCheck = (scope, errs) => { const a = (scope.querySelector('#pwn') || {}).value || '', b = (scope.querySelector('#pwr') || {}).value || ''; if (a.length < 8) errs.pw = FXL('pw_short'); else if (a !== b) errs.pw2 = FXL('pw_mismatch'); return a; };
+function pwSheet() {
+  const errs = {}; const err = (k) => errs[k] ? `<div class="ferr">${esc(errs[k])}</div>` : '';
+  const w = sheet(`<h3>${FXL('pw_set_t')}</h3><p class="note" style="margin:0 0 10px">${FXL('pw_set_d')}</p><div id="pwbox">${pwFields(err)}</div><button class="btn primary full" id="pwgo">${FXL('pw_save')}</button>`);
+  w.querySelector('#pwgo').onclick = async (e) => { for (const k in errs) delete errs[k]; const box = w.querySelector('#pwbox'); const pw = pwCheck(box, errs);
+    if (Object.keys(errs).length) { box.innerHTML = pwFields(err); return; }
+    e.target.disabled = true; try { await LV.setPassword(pw); w.remove(); toast(FXL('pw_saved')); } catch (x) { console.warn(x); e.target.disabled = false; toast(/reauth|nonce|recent/i.test(String(x && (x.code || x.message))) ? FXL('pw_relogin') : FXL('send_fail')); } };
+}
 function gateRegLive() {
   setDoc();
   if (LV.user && !LV.profile && lreg.step < 3) { lreg.step = 3; lreg.email = LV.email(); }
   const st = lreg.step;
-  const prog = `<div class="rprog"><span>${t('step')} ${nf(st)} ${t('of')} ${nf(3)}</span><div class="progress"><i style="width:${st / 3 * 100}%"></i></div></div>`;
+  const prog = st === 'pw' ? '' : `<div class="rprog"><span>${t('step')} ${nf(st)} ${t('of')} ${nf(3)}</span><div class="progress"><i style="width:${st / 3 * 100}%"></i></div></div>`;
   const err = (k) => lreg.errs[k] ? `<div class="ferr">${esc(lreg.errs[k])}</div>` : '';
   let body = '';
   if (st === 1) body = `<h1>${t('reg_title')}</h1><p class="lead">${FXL('reg_live')}</p>
     <div class="field"><label for="lemail">${t('email_l')} *</label><input id="lemail" type="email" inputmode="email" autocomplete="email" dir="ltr" value="${esc(lreg.email)}" placeholder="name@mail.com">${err('email')}</div>
+    <div class="field"><label for="lpw">${FXL('pw_l')}</label><input id="lpw" type="password" autocomplete="current-password" dir="ltr">${err('lpw')}</div>
     <div class="field"><label for="llang">${FXL('lang_l')} *</label><select id="llang">${LANGS.map(l => `<option value="${l.code}" ${l.code === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select><small class="hint">${FXL('lang_hint')}</small></div>
-    <button class="btn primary full" style="margin-top:18px" data-lr="send">${t('get_code')}</button>`;
+    <button class="btn primary full" style="margin-top:18px" data-lr="pwlogin">${FXL('pw_login')}</button>
+    <button class="btn soft full" style="margin-top:10px" data-lr="send">${FXL('get_code_mail')}</button>`;
+  else if (st === 'pw') body = `<h1>${FXL('pw_set_t')}</h1><p class="lead">${FXL('pw_set_d')}</p>${pwFields(err)}
+    <button class="btn primary full" style="margin-top:18px" data-lr="pwsave">${FXL('pw_save')}</button>
+    <button class="link" style="margin-top:14px;display:block;width:100%" data-lr="pwskip">${t('later')}</button>`;
   else if (st === 2) body = `<h1>${t('code_title')}</h1><p class="lead">${FXL('code_sent')} <b dir="ltr">${esc(lreg.email)}</b></p>
     <div class="field"><label for="lcode">${t('code_l').replace('SMS', 'E-mail')} *</label><input id="lcode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="• • • • • •">${err('code')}</div>
     <button class="btn primary full" style="margin-top:18px" data-lr="verify">${t('next')}</button>
@@ -1226,6 +1246,7 @@ function gateRegLive() {
     <div class="field"><label for="rlogin">${FXL('login_l')} *</label><input id="rlogin" maxlength="24" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ahmed.k" value="${esc(lreg.login || '')}"><small class="hint">${FXL('login_hint')}</small>${err('login')}</div>
     <div class="field"><label>${t('gender_l')} *</label><div class="seg gsel"><button type="button" class="${lreg.gender === 'm' ? 'on' : ''}" data-g="m">${t('male')}</button><button type="button" class="${lreg.gender === 'f' ? 'on' : ''}" data-g="f">${t('female')}</button></div><small class="hint">${FXL('gender_lock')}</small>${err('gender')}</div>
     <div class="field"><label for="rbyear">${FXL('byear_l')} *</label><select id="rbyear"><option value="">—</option>${years.map(y => `<option value="${y}" ${String(lreg.byear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select><small class="hint">${FXL('byear_hint')}</small>${err('byear')}</div>
+    ${pwFields(err)}
     </div>
     <button class="btn primary full" style="margin-top:20px" data-lr="finish">${t('finish')}</button>`;
   }
@@ -1238,12 +1259,26 @@ function gateRegLive() {
     const pi = scope.querySelector('input[data-pi]'); if (pi) pi.addEventListener('change', async () => { const f = pi.files[0]; if (!f) return; const u = await resizeImg(f); if (!u) return; regGrab(); lreg.photos = [u]; gateRegLive(); });
     const rm = scope.querySelector('[data-rm]'); if (rm) rm.addEventListener('click', () => { regGrab(); lreg.photos = []; gateRegLive(); });
   }
-  const f = scope.querySelector('#lemail, #lcode, #rname'); if (f) setTimeout(() => f.focus(), 50);
+  const f = scope.querySelector('#lemail, #lcode, #rname, #pwn'); if (f) setTimeout(() => f.focus(), 50);
   const busy = (b, on) => { b.disabled = on; b.style.opacity = on ? .6 : 1; };
   scope.querySelectorAll('[data-lr]').forEach(b => b.addEventListener('click', async () => {
     const a = b.dataset.lr; lreg.errs = {};
     if (a === 'cancel') { lreg = { step: 1, email: '', errs: {} }; return render(true); }
     if (a === 'back') { lreg.step = 1; return gateRegLive(); }
+    if (a === 'pwlogin') {
+      lreg.email = scope.querySelector('#lemail').value.trim().toLowerCase(); const nl = scope.querySelector('#llang').value; if (nl !== lang) { lang = nl; S.lang = nl; save(); }
+      const pw = scope.querySelector('#lpw').value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lreg.email)) { lreg.errs.email = t('err_email'); return gateRegLive(); }
+      if (!pw) { lreg.errs.lpw = FXL('pw_bad'); return gateRegLive(); }
+      busy(b, true);
+      try { const pr = await LV.signInPw(lreg.email, pw); if (pr) { applyLive(pr); lreg = { step: 1, email: '', errs: {} }; toast(t('saved_ok')); return boot(); } lreg.step = 3; }
+      catch (e) { lreg.errs.lpw = FXL('pw_bad'); console.warn(e); }
+      busy(b, false); return gateRegLive();
+    }
+    if (a === 'pwsave') { const pw = pwCheck(scope, lreg.errs); if (Object.keys(lreg.errs).length) return gateRegLive();
+      busy(b, true); try { await LV.setPassword(pw); toast(FXL('pw_saved')); } catch (e) { console.warn(e); toast(FXL('send_fail')); busy(b, false); return; }
+      lreg = { step: 1, email: '', errs: {} }; return boot(); }
+    if (a === 'pwskip') { lreg = { step: 1, email: '', errs: {} }; return boot(); }
     if (a === 'send' || a === 'send2') {
       if (a === 'send') { lreg.email = scope.querySelector('#lemail').value.trim().toLowerCase(); const nl = scope.querySelector('#llang').value; if (nl !== lang) { lang = nl; S.lang = nl; save(); } }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lreg.email)) { lreg.errs.email = t('err_email'); return gateRegLive(); }
@@ -1255,7 +1290,7 @@ function gateRegLive() {
       const c = scope.querySelector('#lcode').value.replace(/\D/g, '');
       if (c.length < 6) { lreg.errs.code = t('err_code').split('.')[0]; return gateRegLive(); }
       busy(b, true);
-      try { const pr = await LV.verifyCode(lreg.email, c); if (pr) { applyLive(pr); lreg = { step: 1, email: '', errs: {} }; toast(t('saved_ok')); return boot(); } lreg.step = 3; }
+      try { const pr = await LV.verifyCode(lreg.email, c); if (pr) { applyLive(pr); toast(t('saved_ok')); if (!LV.hasPw()) { lreg.step = 'pw'; lreg.errs = {}; return gateRegLive(); } lreg = { step: 1, email: '', errs: {} }; return boot(); } lreg.step = 3; }
       catch (e) { lreg.errs.code = FXL('code_bad'); console.warn(e); }
       busy(b, false); return gateRegLive();
     }
@@ -1265,6 +1300,7 @@ function gateRegLive() {
       if (!/^[a-z][a-z0-9_.]{2,23}$/.test(lreg.login || '')) lreg.errs.login = FXL('login_bad');
       if (!lreg.gender) lreg.errs.gender = FXL('gender_err');
       if (!lreg.byear) lreg.errs.byear = FXL('byear_err');
+      const newPw = pwCheck(scope, lreg.errs);
       if (Object.keys(lreg.errs).length) return gateRegLive();
       busy(b, true);
       try {
@@ -1274,6 +1310,7 @@ function gateRegLive() {
         try { pr = await LV.createProfile({ name: lreg.name, gender: lreg.gender, ui_lang: lang, photo_url, mg_on: true, mg_name: lreg.name, mg_avatar: photo_url, mg_handle: lreg.login }); }
         catch (e) { if (/handle|duplicate|23505/i.test((e && (e.message || e.code)) || '')) { lreg.errs.login = FXL('login_taken'); return gateRegLive(); } throw e; }
         await LV.setBirthYear(+lreg.byear).catch(e => console.warn(e));
+        await LV.setPassword(newPw).catch(e => console.warn(e));
         applyLive(pr); lreg = { step: 1, email: '', errs: {} }; toast(t('saved_ok')); return boot();
       } catch (e) { toast(FXL('send_fail')); console.warn(e); busy(b, false); }
     }
@@ -1546,6 +1583,7 @@ V.profile = () => isAdmin() && LV ? adminProfile() : ({ tabs: true, html: topbar
   ${S.me ? profileHtml('@me') : `<div class="phead"><div class="pcover">${skyline()}</div><div class="pmain-row"><span class="av xl b-date c-date">${t('guest')[0]}</span><div class="pid"><h2>${t('guest')}</h2></div></div><p class="pabout">${t('guest_d')}</p><div class="pact"><button class="btn primary full" data-act="startreg">${ic('user')}${t('create_profile')}</button></div></div>`}
   <div class="plist" style="margin-top:18px">
     <button data-act="go" data-v="lang"><i class="b-palm c-palm">${ic('globe')}</i><span class="grow">${t('language')}<small>${esc((LANGS.find(l => l.code === lang) || {}).name)}</small></span>${ic('chev', 'flip chev')}</button>
+    ${LV && S.me ? `<button data-act="setpw"><i class="b-clay c-clay">${ic('shield')}</i><span class="grow">${FXL('pw_l')}<small>${FXL('pw_row_d')}</small></span>${ic('chev', 'flip chev')}</button>` : ''}
     ${LV && S.me ? `<button data-act="notifset"><i class="b-sky c-sky">${ic('siren')}</i><span class="grow">${FXL('notif_t')}</span>${ic('chev', 'flip chev')}</button>` : ''}
     ${LV ? `<button data-act="support"><i class="b-date c-date">${ic('headset')}</i><span class="grow">${XL('support_t')}<small>${XL('support_d')}</small></span>${ic('chev', 'flip chev')}</button>` : ''}
     <button data-act="sharesite"><i class="b-palm c-palm">${ic('share')}</i><span class="grow">${XL('share_site')}<small>${XL('share_site_d')}</small></span>${ic('chev', 'flip chev')}</button>
@@ -1576,7 +1614,7 @@ function adminProfile() {
     <div class="admcard"><span class="admlogo">${logo()}</span><h2>${FXL('nk_admin')}</h2><p>${isOwner() ? FXL('owner_l') : FXL('adm')}</p><div class="admnums"><button data-act="admusers" data-v="all"><b class="num">${st.users == null ? '…' : nf(st.users)}</b><small>${FXL('st_users')} Nakhlio</small></button><button data-act="admusers" data-v="mg"><b class="num">${st.mg_users == null ? '…' : nf(st.mg_users)}</b><small>${FXL('st_mg_users')}</small></button><button data-act="admusers" data-v="new7"><b class="num">${st.new7 == null ? '…' : nf(st.new7)}</b><small>${FXL('st_new7')}</small></button></div></div>
     ${usageCard()}
     <div class="plist" style="margin-top:14px">${row('admop', 'chats', '', 'headset', FXL('tab_chats'), st.support)}${row('admop', 'reports', '', 'flag', FXL('tab_reports'), st.reports)}${row('admop', 'verify', '', 'check', FXL('tab_verify'), st.verify)}${row('admop', 'users', '', 'users', FXL('tab_users'), st.users)}</div>
-    <div class="plist" style="margin-top:14px"><button data-act="notifset"><i class="b-sky c-sky">${ic('siren')}</i><span class="grow">${FXL('notif_t')}</span>${ic('chev', 'flip chev')}</button><button data-act="go" data-v="lang"><i class="b-palm c-palm">${ic('globe')}</i><span class="grow">${t('language')}</span>${ic('chev', 'flip chev')}</button></div>
+    <div class="plist" style="margin-top:14px"><button data-act="setpw"><i class="b-clay c-clay">${ic('shield')}</i><span class="grow">${FXL('pw_l')}</span>${ic('chev', 'flip chev')}</button><button data-act="notifset"><i class="b-sky c-sky">${ic('siren')}</i><span class="grow">${FXL('notif_t')}</span>${ic('chev', 'flip chev')}</button><button data-act="go" data-v="lang"><i class="b-palm c-palm">${ic('globe')}</i><span class="grow">${t('language')}</span>${ic('chev', 'flip chev')}</button></div>
     <div style="margin-top:14px">${admSwitch()}</div></div>` };
 }
 V.about = () => ({ tabs: true, html: topbar(t('about')) + `<div class="wrap"><div class="card" style="text-align:center"><div style="width:72px;margin:0 auto 10px">${logo()}</div><b style="font-size:20px">Nakhlio</b><p style="margin:10px 0 0;line-height:1.6">${t('about_text')}</p></div>
@@ -1689,6 +1727,8 @@ root.addEventListener('click', (e) => {
     case 'opuse': cur().use = !cur().use; render(); break;
     case 'admusers': go('operator', { k: 'users', f: v || 'all' }); break;
     case 'notifset': notifSheet(); break;
+    case 'setpw': if (LV) pwSheet(); break;
+    case 'trorig': ORIG[v] = !ORIG[v]; render(); break;
     case 'vfopen': verifySheet(v === 'mg'); break;
     case 'vfyes': case 'vfno': { const reqs = (DATA['adm:vf'] || {}).v || []; const rq = reqs.find(x => String(x.id) === v); if (!rq) break; const yes = a === 'vfyes';
       const note = yes ? '' : prompt(FXL('vf_reason')); if (!yes && note === null) break;
@@ -1991,4 +2031,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !DEM
     if (!busy) location.reload(); else document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') location.reload(); }, { once: true }); });
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.open) openDeep(e.data.open); });
 }
+})();
+
+/* show/hide password: every password field gets an eye button */
+(function () {
+  const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.5 4.5-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  const lbl = (on) => { const o = window.FX && window.FX[on ? 'pw_hide' : 'pw_show']; return o && window.NK ? window.NK.L(o) : (on ? 'Hide password' : 'Show password'); };
+  const wrap = () => document.querySelectorAll('input[type="password"]:not([data-eye]), input[data-eye="open"]:not([data-eyed])').forEach(inp => {
+    if (inp.dataset.eyed) return; inp.dataset.eyed = '1'; if (!inp.dataset.eye) inp.dataset.eye = 'pw';
+    const box = document.createElement('div'); box.className = 'pwwrap'; inp.parentNode.insertBefore(box, inp); box.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.innerHTML = EYE; b.setAttribute('aria-label', lbl(false)); b.title = lbl(false);
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; inp.dataset.eye = show ? 'open' : 'pw'; b.innerHTML = show ? EYE_OFF : EYE; b.setAttribute('aria-label', lbl(show)); b.title = lbl(show); inp.focus(); });
+    box.appendChild(b);
+  });
+  new MutationObserver(wrap).observe(document.documentElement, { childList: true, subtree: true });
 })();

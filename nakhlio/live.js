@@ -43,6 +43,9 @@ L.fetchProfile = async (id) => ok(await sb.from('profiles').select('*').eq('id',
 L.createProfile = async (f) => { L.profile = ok(await sb.from('profiles').insert(Object.assign({ id: L.user.id }, f)).select().single()); return L.profile; };
 L.setBirthYear = async (y) => ok(await sb.from('profile_private').insert({ id: L.user.id, birth_year: y }));
 L.updateProfile = async (f) => { L.profile = ok(await sb.from('profiles').update(f).eq('id', L.user.id).select().single()); return L.profile; };
+L.signInPw = async (email, password) => { const r = await sb.auth.signInWithPassword({ email, password }); ok(r); L.user = r.data.user; L.profile = await L.fetchProfile(L.user.id); return L.profile; };
+L.setPassword = async (password) => { const d = ok(await sb.auth.updateUser({ password, data: { has_pw: true } })); if (d && d.user) L.user = d.user; return true; };
+L.hasPw = () => !!(L.user && L.user.user_metadata && L.user.user_metadata.has_pw);
 L.signOut = async () => { await sb.auth.signOut(); L.user = null; L.profile = null; };
 L.email = () => (L.user && L.user.email) || '';
 
@@ -91,7 +94,7 @@ L.dmChat = async (other) => {
 };
 L.chat = async (id) => ok(await sb.from('chats').select('*').eq('id', id).maybeSingle());
 L.messages = async (chatId) => ok(await sb.from('messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: true }).limit(500));
-L.send = async (chatId, body, lang) => ok(await sb.from('messages').insert({ chat_id: chatId, sender: L.user.id, body, lang }).select().single());
+L.send = async (chatId, body, lang) => ok(await sb.from('messages').insert({ chat_id: chatId, sender: L.user.id, body, lang: L.detectLang(body, lang) }).select().single());
 L.deleteMessage = async (id) => ok(await sb.from('messages').delete().eq('id', id));
 let chan = null;
 L.onMessage = (cb) => { L.listeners.push(cb); if (chan) return; chan = sb.channel('msgs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (p) => L.listeners.forEach(f => { try { f(p.new); } catch (e) {} })).subscribe(); };
@@ -107,7 +110,7 @@ L.mgChat = async (other) => { const me = L.user.id;
 L.mgUserChats = async (uid) => { const rows = ok(await sb.from('mg_chats').select('*').or(`user1.eq.${uid},user2.eq.${uid}`).order('last_at', { ascending: false }).limit(100)); await L.prof(rows.flatMap(c => [c.user1, c.user2])); return rows; };
 L.mgChatById = async (id) => ok(await sb.from('mg_chats').select('*').eq('id', id).maybeSingle());
 L.mgMessages = async (chatId) => { const rows = ok(await sb.from('mg_messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: false }).limit(300)); return rows.reverse(); };
-L.mgSend = async (chatId, body, lang, media_url, reply_to, media_kind, media_meta, product_id) => ok(await sb.from('mg_messages').insert({ chat_id: chatId, sender: L.user.id, body: body || '', lang: lang || '', media_url: media_url || null, reply_to: reply_to || null, media_kind: media_kind || (media_url ? 'image' : null), media_meta: media_meta || null, product_id: product_id || null }).select().single());
+L.mgSend = async (chatId, body, lang, media_url, reply_to, media_kind, media_meta, product_id) => ok(await sb.from('mg_messages').insert({ chat_id: chatId, sender: L.user.id, body: body || '', lang: L.detectLang(body, lang) || '', media_url: media_url || null, reply_to: reply_to || null, media_kind: media_kind || (media_url ? 'image' : null), media_meta: media_meta || null, product_id: product_id || null }).select().single());
 L.explore = async (n) => { const rows = ok(await sb.from('mg_posts').select(POSTSEL).in('type', ['post', 'reel']).eq('hidden', false).order('created_at', { ascending: false }).range(0, (n || 30) - 1)).map(norm); await L.prof(rows.map(r => r.author)); return rows; };
 /* verification ("blue check") requests */
 L.geoCheck = async (pos) => { const r = await sb.functions.invoke('geo-check', { body: pos || {} }); if (r.error) throw r.error; return r.data; };
@@ -195,7 +198,7 @@ L.post = async (id) => { const p = ok(await sb.from('mg_posts').select(POSTSEL).
   p.comments = ok(await sb.from('mg_comments').select('*').eq('post_id', id).order('created_at')); await L.prof([p.author].concat(p.comments.map(c => c.author))); return p; };
 L.createPost = async (f) => ok(await sb.from('mg_posts').insert(Object.assign({ author: L.user.id }, f)).select().single());
 L.like = async (id, on) => { if (on) await sb.from('mg_likes').insert({ post_id: id, user_id: L.user.id }); else await sb.from('mg_likes').delete().eq('post_id', id).eq('user_id', L.user.id); };
-L.comment = async (id, body, lang) => ok(await sb.from('mg_comments').insert({ post_id: id, author: L.user.id, body, lang }).select().single());
+L.comment = async (id, body, lang) => ok(await sb.from('mg_comments').insert({ post_id: id, author: L.user.id, body, lang: L.detectLang(body, lang) }).select().single());
 L.report = async (type, id, reason, extra) => ok(await sb.from('reports').insert(Object.assign({ reporter: L.user.id, target_type: type, target_id: String(id), reason: reason || '' }, extra || {})));
 
 /* admin */
@@ -233,18 +236,25 @@ L.translate = async (text, from, to) => {
 /* community: Majlis/family, classifieds, parcels, rooms, events */
 L.byName = (n) => Object.values(PC).find(p => p.name === n) || null;
 L.forum = async () => { const rows = ok(await sb.from('forum_posts').select('*').order('created_at', { ascending: false }).limit(500)); await L.prof(rows.map(r => r.author)); return rows; };
-L.forumPost = async (topic, kind, body, lang) => ok(await sb.from('forum_posts').insert({ author: L.user.id, topic, kind, body, lang }).select().single());
+L.forumPost = async (topic, kind, body, lang) => ok(await sb.from('forum_posts').insert({ author: L.user.id, topic, kind, body, lang: L.detectLang(body, lang) }).select().single());
 L.items = async () => { const rows = ok(await sb.from('items').select('*').order('created_at', { ascending: false }).limit(300)); await L.prof(rows.map(r => r.author)); return rows; };
-L.addItem = async (f) => ok(await sb.from('items').insert(Object.assign({ author: L.user.id }, f)).select().single());
+L.detectLang = (text, fb) => { const t = String(text || ''); const n = (re) => (t.match(re) || []).length;
+  const cyr = n(/[\u0400-\u04FF]/g), arab = n(/[\u0600-\u06FF]/g), beng = n(/[\u0980-\u09FF]/g), deva = n(/[\u0900-\u097F]/g), lat = n(/[A-Za-z\u00C0-\u024F]/g);
+  const top = Math.max(cyr, arab, beng, deva, lat); if (!top) return fb || '';
+  if (top === cyr) return 'ru'; if (top === beng) return 'bn'; if (top === deva) return 'hi';
+  if (top === arab) { if (n(/[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/g)) return 'ur'; if (n(/[\u067E\u0686\u0698\u06AF\u06CC\u06A9]/g) && !n(/[\u0629\u0649]/g)) return 'fa'; return 'ar'; }
+  if (n(/[\u011F\u0131\u015F\u0130]/g)) return 'tr'; if (n(/[\u00E0\u00E2\u00E7\u00E8\u00E9\u00EA\u00EB\u00EE\u00EF\u00F4\u00F9\u00FB\u0153]/g)) return 'fr';
+  return ['en', 'fr', 'tr', 'id', 'ms'].includes(fb) ? fb : 'en'; };
+L.addItem = async (f) => ok(await sb.from('items').insert(Object.assign({ author: L.user.id }, f, f.title || f.descr ? { lang: L.detectLang((f.title || '') + ' ' + (f.descr || ''), f.lang) } : {})).select().single());
 L.delItem = async (id) => ok(await sb.from('items').delete().eq('id', id));
 L.delForum = async (id) => ok(await sb.from('forum_posts').delete().eq('id', id));
 L.comments = async (prefix) => { const rows = ok(await sb.from('comments').select('*').like('target', prefix + '%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };
-L.addComment = async (target, body, lang, to_name, as_admin) => ok(await sb.from('comments').insert({ target, author: L.user.id, body, lang, to_name: to_name || '', as_admin: !!as_admin }).select().single());
+L.addComment = async (target, body, lang, to_name, as_admin) => ok(await sb.from('comments').insert({ target, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
 L.delComment2 = async (id) => ok(await sb.from('comments').delete().eq('id', id));
 L.helpful = async () => ok(await sb.from('helpful').select('*').limit(5000));
 L.setHelpful = async (target, on) => { if (on) await sb.from('helpful').insert({ target, user_id: L.user.id }); else await sb.from('helpful').delete().eq('target', target).eq('user_id', L.user.id); };
 L.roomMsgs = async (space) => { const rows = ok(await sb.from('room_messages').select('*').like('room', space + ':%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };
-L.roomSend = async (room, body, lang, to_name, as_admin) => ok(await sb.from('room_messages').insert({ room, author: L.user.id, body, lang, to_name: to_name || '', as_admin: !!as_admin }).select().single());
+L.roomSend = async (room, body, lang, to_name, as_admin) => ok(await sb.from('room_messages').insert({ room, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
 L.delRoomMsg = async (id) => ok(await sb.from('room_messages').delete().eq('id', id));
 L.events = async () => { const rows = ok(await sb.from('events').select('*, event_going(user_id)').order('created_at', { ascending: false }).limit(200)); await L.prof(rows.map(r => r.author)); return rows; };
 L.addEvent = async (f) => ok(await sb.from('events').insert(Object.assign({ author: L.user.id }, f)).select().single());

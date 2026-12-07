@@ -575,7 +575,8 @@ if (LV) {
   const langSel = () => `<select id="mglang" class="mgsel">${(window.LANGS || []).map(l => `<option value="${l.code}" ${l.code === NK.lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>`;
   const landing = () => { const err = MR.err ? `<p class="mgerr">${esc(MR.err)}</p>` : '';
     const body = MR.step === 1 ? `<div class="field"><label for="mgem">${t('email_l')}</label><input id="mgem" type="email" inputmode="email" autocomplete="email" dir="ltr" value="${esc(MR.email)}" placeholder="name@mail.com"></div>
-        <div class="field"><label for="mglang">${L(window.FX.lang_l)}</label>${langSel()}</div>${err}<button class="btn primary full mgbtn" data-act="mgrsend">${t('get_code')}</button>`
+        <div class="field"><label for="mgpw">${L(window.FX.pw_l)}</label><input id="mgpw" type="password" autocomplete="current-password" dir="ltr"><small class="hint">${L(window.FX.pw_hint_login)}</small></div>
+        <div class="field"><label for="mglang">${L(window.FX.lang_l)}</label>${langSel()}</div>${err}<button class="btn primary full mgbtn" data-act="mgrpw">${L(window.FX.pw_login)}</button><button class="btn soft full mgbtn" style="margin-top:10px" data-act="mgrsend">${L(window.FX.get_code_mail)}</button>`
       : `<p class="note" style="margin:0 0 10px">${L(window.FX.code_sent)} <b dir="ltr">${esc(MR.email)}</b></p><div class="field"><label for="mgcode">${M('code_l')}</label><input id="mgcode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" style="letter-spacing:6px;font-size:22px;text-align:center"></div>${err}
         <button class="btn primary full mgbtn" data-act="mgrverify">${M('enter')}</button><div style="display:flex;justify-content:space-between;margin-top:12px"><button class="mglink" data-act="mgrback">${M('other_email')}</button><button class="mglink" data-act="mgrsend" data-v="again">${t('get_code')}</button></div>
         <p class="note" style="font-size:12px;margin-top:10px">${L(window.FX.spam_hint)}</p>`;
@@ -700,6 +701,12 @@ if (LV) {
       el.disabled = true; MR.err = ''; try { await LV.sendCode(MR.email, NK.lang, 'magaam'); MR.step = 2; toast(L(window.FX.code_sent) + ' ' + MR.email); } catch (e) { MR.err = L(window.FX.send_fail); }
       return NK.boot ? NK.boot() : render(); }
     if (a === 'mgrback') { MR.step = 1; MR.err = ''; return render(); }
+    if (a === 'mgrpw') { const em = document.getElementById('mgem'); if (em) MR.email = em.value.trim().toLowerCase(); const ls = document.getElementById('mglang'); if (ls && ls.value !== NK.lang && NK.setLang) NK.setLang(ls.value);
+      const pw = (document.getElementById('mgpw') || {}).value || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(MR.email)) { MR.err = t('err_email'); return render(); }
+      if (!pw) { MR.err = L(window.FX.pw_bad); return render(); }
+      el.disabled = true; try { const pr = await LV.signInPw(MR.email, pw); MR.err = ''; if (pr) NK.applyLive(pr); else { NK.S.me = { live: true, name: '', mgPending: true }; } save(); return NK.boot ? NK.boot() : render(); }
+      catch (e) { MR.err = L(window.FX.pw_bad); el.disabled = false; return render(); } }
     if (a === 'mgrverify') { const c = (document.getElementById('mgcode') || {}).value || ''; if (c.replace(/\D/g, '').length < 6) { MR.err = L(window.FX.code_bad); return render(); }
       el.disabled = true; try { const pr = await LV.verifyCode(MR.email, c.replace(/\D/g, '')); MR.err = ''; MR.step = 1; if (pr) NK.applyLive(pr); else { NK.S.me = { live: true, name: '', mgPending: true }; } save(); render(); }
       catch (e) { MR.err = L(window.FX.code_bad); render(); } return; }
