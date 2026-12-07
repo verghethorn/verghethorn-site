@@ -456,8 +456,8 @@ if (LV) {
   const FXM = (k) => L(window.FX[k]);
   const meId = () => LV.user && LV.user.id;
   const prof = (uid) => (uid === meId() && LV.profile) || LV.cached(uid) || {};
-  const mname = (uid) => { const p = prof(uid); return p.mg_name || p.name || '…'; };
-  const mphoto = (uid) => { const p = prof(uid); return p.mg_avatar || p.photo_url || ''; };
+  const mname = (uid) => { const p = prof(uid); return p.name || p.mg_name || '…'; };
+  const mphoto = (uid) => { const p = prof(uid); return p.photo_url || p.mg_avatar || ''; };
   const av = (uid, sz) => { const ph = mphoto(uid); return `<span class="mgav ${sz || ''}">${ph ? `<span class="av" style="background:url(${esc(ph)}) center/cover"></span>` : liveAv(uid)}</span>`; };
   window.__mgMeAv = () => av(meId(), 'xs');
   const vm = (uid) => prof(uid).verified ? vmark(window.VERIFIED[0]) : '';
@@ -560,12 +560,12 @@ if (LV) {
       } catch (e) { console.warn(e); toast(FXM('send_fail')); b.disabled = false; b.textContent = t('publish'); } }; };
   const pickImg = (cb, max) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = async () => { const f = inp.files[0]; if (f) cb(await resizeImg(f, max || 1080, 0.88)); }; inp.click(); };
   const editLive = () => { const w = sheet(`<h3>${t('edit_profile')}</h3><div style="display:flex;gap:10px;margin:6px 0 14px"><button class="btn soft mgbtn2" id="mgph">${small('camera')}${M('photo')}</button></div>
-      <div class="field"><label for="mgnm">${M('name_l')}</label><input id="mgnm" maxlength="40" value="${esc(mname(meId()))}"></div>
+      <div class="field"><label>${M('name_l')}</label><div class="p14name">${esc(mname(meId()))}</div><small class="hint">${L(P14.name_hint)}</small></div>
       <div class="field"><label for="mgbio">${t('about_l')}</label><textarea id="mgbio" maxlength="300" rows="4">${esc((LV.profile || {}).mg_bio || '')}</textarea></div>
       <button class="btn primary full mgbtn" id="mgsave">${t('save_l')}</button>`);
     const up = async (data, field) => { try { const url = await LV.upload(data, field); const pr = await LV.updateProfile({ [field]: url }); NK.S.me = NK.meFrom(pr); save(); toast(t('saved_ok')); render(); } catch (e) { toast(FXM('send_fail')); } };
     w.querySelector('#mgph').onclick = () => pickImg(d => up(d, 'mg_avatar'));
-    w.querySelector('#mgsave').onclick = async () => { try { const nmv = w.querySelector('#mgnm').value.trim(); if (!nmv) { NK.fieldBad(w, w.querySelector('#mgnm'), NK.errReq()); return; } const pr = await LV.updateProfile({ mg_name: nmv, mg_bio: w.querySelector('#mgbio').value.trim() }); NK.S.me = NK.meFrom(pr); save(); w.remove(); render(); } catch (e) { toast(FXM('send_fail')); } }; };
+    w.querySelector('#mgsave').onclick = async () => { try { const pr = await LV.updateProfile({ mg_bio: w.querySelector('#mgbio').value.trim() }); NK.S.me = NK.meFrom(pr); save(); w.remove(); render(); } catch (e) { toast(FXM('send_fail')); } }; };
 
   /* ===== Magaam as its own app: sign-in, own profile, invites ===== */
   const MR = { step: 1, email: '', err: '', photo: null };
@@ -1343,7 +1343,7 @@ if (LV) {
     return '<nav class="mgnav mgnav5 m8nav m10nav">' + tabs.map(([v, i, k, n]) => v === '+' ? '<button class="m10plus" data-act="mgcreate" aria-label="' + M10(k) + '">' + ic(i) + '</button>' : '<button class="' + (isOn(v) ? 'on' : '') + (v === 'mgme' ? ' m13me' : '') + '" data-act="mggo" data-v="' + v + '">' + (v === 'mgme' ? meIco() : ic(i)) + (n ? '<em class="mgtabn num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '<span>' + (v === 'mgme' ? esc(meName13()) : M10(k)) + '</span></button>').join('') + '</nav>'; };
 
   /* ===== Magaam 10 profile: Instagram layout — photo + numbers, name, about, buttons, 3-column grid ===== */
-  const TP = { posts: D('публикации', 'posts', 'منشورات'), stories: D('истории', 'stories', 'قصص'), since: D('в Magaam', 'on Magaam', 'في Magaam'),
+  const TP = { posts: D('публикации', 'posts', 'منشورات'), stories: D('истории', 'stories', 'قصص'), since: D('с нами', 'with us', 'معنا'),
     edit: D('Редактировать', 'Edit profile', 'تعديل الملف'), share: D('Поделиться', 'Share profile', 'مشاركة الملف'), no_posts: D('Пока нет публикаций', 'No posts yet', 'لا منشورات بعد'), first: D('Добавьте первое фото', 'Add your first photo', 'أضف أول صورة') };
   const MP = (k) => L(TP[k]);
   const prof10 = (uid) => {
@@ -1351,7 +1351,7 @@ if (LV) {
     const rel = R(); const fr = rel.friends.has(uid); const blk = rel.blocked && rel.blocked.has(uid); const by = storyMap(); const st = (by[uid] || []).length;
     const list = photosOf(uid).filter(p => !p.hidden && p.media_url);
     const yr = (pr.created_at || '').slice(0, 4);
-    const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>';
+    const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>'; const nAds = ads14(uid).length;
     const lng = pr.ui_lang ? '<span class="p10lang">' + small('globe') + esc(langName(pr.ui_lang)) + (!me && pr.ui_lang !== NK.lang ? ' · ' + M('tr_for_you') : '') + '</span>' : '';
     const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : '';
     const admActs = isAdmin() && !me ? '<button class="p10b ' + (pr.verified ? '' : 'pri') + '" data-act="mgaflag" data-v="' + uid + '" data-f="verified" data-x="' + (pr.verified ? 0 : 1) + '">' + FXM(pr.verified ? 'act_unverify' : 'act_verify') + '</button><button class="p10b" data-act="mgawarn" data-v="' + uid + '">' + FXM('act_warn') + '</button><button class="p10b" style="color:#C2352B" data-act="mgaflag" data-v="' + uid + '" data-f="banned" data-x="' + (pr.banned ? 0 : 1) + '">' + FXM(pr.banned ? 'act_unban' : 'act_ban') + '</button><button class="p10b sq" data-act="admuser" data-v="' + uid + '" aria-label="' + FXM('adm') + '">' + ic('dots') + '</button>' : '';
@@ -1361,9 +1361,9 @@ if (LV) {
     const grid = list.length ? '<div class="p10grid">' + list.map(p => '<button class="m10tile" data-act="mgpost" data-v="' + p.id + '">' + (p.media_type === 'video' ? '<video src="' + esc(p.media_url) + '#t=0.5" muted playsinline preload="metadata"></video>' + ic('play') : '<img src="' + esc(p.media_url) + '" alt="" loading="lazy" decoding="async">') + '</button>').join('') + '</div>'
       : '<div class="p10empty"><span>' + ic('camera') + '</span><b>' + MP('no_posts') + '</b>' + (me ? '<button class="m8btn dark" data-act="mgaddphoto">' + ic('plus') + MP('first') + '</button>' : '') + '</div>';
     return '<div class="p10">' + (pr.mg_handle ? '<div class="p10h">@' + esc(pr.mg_handle) + '</div>' : '')
-      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + num(nf(st), MP('stories')) + (yr ? num(yr, MP('since')) : '') + '</div></div>'
+      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + (nAds ? num(nf(nAds), L(P14.ads_n)) : num(nf(st), MP('stories'))) + (yr ? num(yr, MP('since')) : '') + '</div></div>'
       + '<div class="p10info"><b class="p10name">' + esc(mname(uid)) + vm(uid) + '</b>' + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + (pr.dist && window.DIST && DIST[pr.dist] ? '<span class="p10lang">' + small('pin') + esc(loc(pr.dist)) + '</span>' : '') + '</div>'
-      + '<div class="p10acts">' + acts + '</div><div class="p10tabs"><span class="on">' + ic('grid') + '</span></div>' + grid + '</div>'; };
+      + '<div class="p10acts">' + acts + '</div>' + tabs14(uid, grid) + '</div>'; };
   V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof10(p.id), ''); };
   V.mgmine = () => { const r = ready(); if (r) return r; return wrapView('mgmine', prof10(meId()), ''); };
 
@@ -1480,6 +1480,30 @@ if (LV) {
       case 'm13dbl': { const now = Date.now(); if (el && el._t && now - el._t < 350) { el._t = 0; const p = ALL[v]; const lk = el.parentNode.querySelector('[data-act=m12like]'); if (p && !p.liked && lk) window.MGACT('m12like', v, lk); const h = document.createElement('i'); h.className = 'm13heart'; h.innerHTML = ic('heart'); el.parentNode.appendChild(h); setTimeout(() => h.remove(), 900); } else if (el) el._t = now; return true; }
     }
     return prev13(a, v, el);
+  };
+
+  /* ===== Magaam 14: one person page for Nakhlio and Magaam; one name and photo ===== */
+  const P14 = { ads: D('Объявления', 'Listings', 'الإعلانات'), media: D('Фото и видео', 'Photos & videos', 'صور وفيديو'), ads_n: D('объявления', 'listings', 'إعلانات'),
+    no_ads: D('Пока нет объявлений', 'No listings yet', 'لا إعلانات بعد'), name_hint: D('Имя то же, что в Nakhlio. Изменить его можно в профиле Nakhlio.', 'Same name as in Nakhlio. You can change it in your Nakhlio profile.', 'الاسم نفسه كما في نخليو. يمكنك تغييره من ملفك في نخليو.'),
+    title: D('Профиль', 'Profile', 'الملف') };
+  const TAB14 = {};
+  const ads14 = (uid) => { try { return (NK.lstAll ? NK.lstAll() : []).filter(x => x.seller && x.seller.uid === uid && !x.hidden); } catch (e) { return []; } };
+  const tabs14 = (uid, grid) => { const ads = ads14(uid); const tab = TAB14[uid] || (ads.length && !photosOf(uid).length ? 'ads' : 'media');
+    const head = '<div class="p10tabs p14tabs"><button class="' + (tab === 'media' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="media">' + ic('grid') + '<span>' + L(P14.media) + '</span></button><button class="' + (tab === 'ads' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="ads">' + ic('tag') + '<span>' + L(P14.ads) + (ads.length ? ' <small class="num">' + nf(ads.length) + '</small>' : '') + '</span></button></div>';
+    const body = tab === 'ads' ? (ads.length ? '<div class="p14ads">' + ads.map(x => NK.lstCard(x, 1)).join('') + '</div>' : '<div class="p10empty"><span>' + ic('tag') + '</span><b>' + L(P14.no_ads) + '</b></div>') : grid;
+    return head + body; };
+  /* Nakhlio "person" page: same page as in Magaam, inside the Nakhlio frame */
+  const person0 = V.person;
+  const uid14 = (n) => { if (!n || n === '@me' || n === '@nk') return ''; if (/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(n)) return n; const b = LV.byName && LV.byName(n); return b && b.id ? b.id : ''; };
+  V.person = (p) => { const uid = LV && LV.user && NK.S.me ? uid14(p && p.id) : (LV ? uid14(p && p.id) : ''); if (!uid || uid === meId()) return person0(p);
+    return { tabs: true, html: '<div class="topbar"><button class="ibtn" data-act="back" aria-label="back">' + ic('back') + '</button><h1>' + L(P14.title) + '</h1></div><div class="wrap narrow mg p14wrap">' + prof10(uid) + '</div>' }; };
+  /* photo changed in Magaam = the same photo in Nakhlio; the name is never set from Magaam */
+  const upd14 = LV.updateProfile; LV.updateProfile = (patch) => { const pt = Object.assign({}, patch || {}); if (pt.mg_avatar && !pt.photo_url) pt.photo_url = pt.mg_avatar; if (pt.photo_url && !pt.mg_avatar) pt.mg_avatar = pt.photo_url; if ('mg_name' in pt && LV.profile && LV.profile.name) delete pt.mg_name; return upd14(pt); };
+  const prev14 = window.MGACT;
+  window.MGACT = (a, v, el) => {
+    if (!NK.S.me && ['mgdm', 'mgfriend', 'mgumenu', 'mgwrite'].includes(a)) { NK.authSheet(); return true; }
+    if (a === 'p14tab') { TAB14[v] = el && el.dataset.x; render(); return true; }
+    return prev14(a, v, el);
   };
 
 }
