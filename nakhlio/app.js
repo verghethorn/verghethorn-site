@@ -1051,9 +1051,9 @@ function avatar(n, size) {
 function resizeImg(file, max, q) {
   return new Promise((res) => {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
-      const k = Math.min(1, (max || 480) / Math.max(im.width, im.height)); const c = document.createElement('canvas');
+      const k = Math.min(1, (max || 1600) / Math.max(im.width, im.height)); const c = document.createElement('canvas');
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      res(c.toDataURL('image/jpeg', q || 0.78)); }; im.onerror = () => res(null); im.src = fr.result; }; fr.onerror = () => res(null); fr.readAsDataURL(file);
+      res(c.toDataURL('image/jpeg', q || 0.85)); }; im.onerror = () => res(null); im.src = fr.result; }; fr.onerror = () => res(null); fr.readAsDataURL(file);
   });
 }
 const fieldErr = (k) => reg.errs[k] ? `<span class="ferr">${ic('info')}${t(reg.errs[k])}</span>` : '';

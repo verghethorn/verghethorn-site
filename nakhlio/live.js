@@ -50,11 +50,91 @@ L.signOut = async () => { await sb.auth.signOut(); L.user = null; L.profile = nu
 L.email = () => (L.user && L.user.email) || '';
 
 const b64ToBlob = (d) => { const [h, b] = d.split(','); const bin = atob(b); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: (h.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' }); };
+/* ===== Media standards (v83): one place for every upload on the site =====
+   photo: the long side is cut down to the size below, JPEG quality 85%; smaller than MIN_SIDE on the short side is refused.
+   video: MP4 / MOV / WebM, up to 50 MB on the server; a bigger or very sharp video is first made smaller here (720p, about 2.5 Mbit/s). */
+const STD = {
+  avatar: 800, mg_avatar: 800, cover: 1600, photo: 1440, post: 1440, story: 1920, item: 1600, ad: 1600, chat: 2048, m: 1600,
+  MIN_SIDE: 320, MAX_IN_MB: 25, MAX_MB: 50, SHRINK_MB: 45,
+  VIDEO_SEC: { reel: 60, story: 30, post: 60, chat: 180 }
+};
+L.STD = STD;
+const UT = { up: { ru: 'Загрузка', en: 'Uploading', ar: 'جارٍ الرفع' }, shrink: { ru: 'Сжимаем видео', en: 'Making the video smaller', ar: 'نصغّر الفيديو' }, done: { ru: 'Готово', en: 'Done', ar: 'تم' },
+  small: { ru: 'Фото слишком маленькое: нужно не меньше 320 пикселей по короткой стороне.', en: 'The photo is too small: at least 320 pixels on the short side.', ar: 'الصورة صغيرة جدًا: 320 بكسل على الأقل للضلع القصير.' },
+  bigph: { ru: 'Фото больше 25 МБ. Выберите другое фото.', en: 'The photo is over 25 MB. Pick another one.', ar: 'الصورة أكبر من 25 ميغابايت. اختر صورة أخرى.' },
+  bigv: { ru: 'Видео больше 50 МБ, а этот телефон не умеет его сжать. Снимите в 1080p или укоротите видео.', en: 'The video is over 50 MB and this phone cannot shrink it. Film in 1080p or make it shorter.', ar: 'الفيديو أكبر من 50 ميغابايت ولا يمكن تصغيره هنا. صوّر بدقة 1080p أو اجعله أقصر.' },
+  longv: { ru: 'Видео слишком длинное. Можно до {n} секунд.', en: 'The video is too long. Up to {n} seconds.', ar: 'الفيديو طويل جدًا. حتى {n} ثانية.' },
+  net: { ru: 'Не удалось загрузить. Проверьте интернет и попробуйте ещё раз.', en: 'Upload failed. Check the internet and try again.', ar: 'تعذّر الرفع. تحقّق من الإنترنت وحاول مجددًا.' } };
+const ut = (k, n) => { const lg = (window.NK && window.NK.lang) || document.documentElement.lang || 'ru'; const d = UT[k]; return (d[lg] || d.en || d.ru).replace('{n}', n); };
+const upBar = { el: null,
+  show(label, frac) { let e = this.el; if (!e) { e = this.el = document.createElement('div'); e.className = 'upbar'; e.innerHTML = '<div class="upbar-in"><span class="upbar-t"></span><b class="upbar-p num"></b><i class="upbar-f"><s></s></i></div>'; document.body.appendChild(e); }
+    e.classList.remove('bad', 'ok'); e.querySelector('.upbar-t').textContent = label; const p = Math.max(0, Math.min(1, frac || 0)); e.querySelector('.upbar-p').textContent = Math.round(p * 100) + '%'; e.querySelector('.upbar-f s').style.width = (p * 100).toFixed(1) + '%'; },
+  done() { const e = this.el; if (!e) return; e.classList.add('ok'); e.querySelector('.upbar-t').textContent = ut('done'); e.querySelector('.upbar-p').textContent = '100%'; e.querySelector('.upbar-f s').style.width = '100%'; setTimeout(() => { if (this.el === e) { e.remove(); this.el = null; } }, 900); },
+  fail(msg) { let e = this.el; if (!e) { this.show('', 0); e = this.el; } e.classList.add('bad'); e.querySelector('.upbar-t').textContent = msg; e.querySelector('.upbar-p').textContent = ''; setTimeout(() => { if (this.el === e) { e.remove(); this.el = null; } }, 6000); } };
+L.upBar = upBar;
+const uErr = (msg) => { upBar.fail(msg); const er = new Error(msg); er.shown = true; return er; };
+const loadImg = (blob) => new Promise((res, rej) => { const u = URL.createObjectURL(blob); const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('img')); im.src = u; });
+async function fitPhoto(blob, kind) {
+  if (blob.size > STD.MAX_IN_MB * 1048576) throw uErr(ut('bigph'));
+  if (/gif/.test(blob.type)) return blob;
+  let im; try { im = await loadImg(blob); } catch (e) { return blob; }
+  if (Math.min(im.width, im.height) < STD.MIN_SIDE) throw uErr(ut('small'));
+  const max = STD[kind] || 1600; const k = Math.min(1, max / Math.max(im.width, im.height));
+  if (k === 1 && /jpe?g/.test(blob.type) && blob.size < 900 * 1024) return blob;
+  const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return await new Promise(res => c.toBlob(b => res(b || blob), 'image/jpeg', 0.85));
+}
+const vMeta = (blob) => new Promise((res) => { const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.onloadedmetadata = () => res({ dur: v.duration || 0, w: v.videoWidth, h: v.videoHeight }); v.onerror = () => res({ dur: 0, w: 0, h: 0 }); v.src = URL.createObjectURL(blob); });
+/* re-record the video at 720p in the browser (takes as long as the video plays) */
+async function shrinkVideo(blob, meta) {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
+  const mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } });
+  if (!mime) return null;
+  const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(blob);
+  await new Promise(r => { v.onloadeddata = r; v.onerror = r; });
+  const k = Math.min(1, 1280 / Math.max(meta.w || 1280, meta.h || 720)); const W = Math.round((meta.w || 1280) * k / 2) * 2, H = Math.round((meta.h || 720) * k / 2) * 2;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d'); const st = c.captureStream(30);
+  let ac = null; try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); const src = ac.createMediaElementSource(v); const dst = ac.createMediaStreamDestination(); src.connect(dst); dst.stream.getAudioTracks().forEach(t => st.addTrack(t)); await ac.resume(); } catch (e) { ac = null; }
+  const rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 }); const parts = [];
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) parts.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  let on = true; const draw = () => { if (!on) return; ctx.drawImage(v, 0, 0, W, H); upBar.show(ut('shrink'), (v.currentTime / (meta.dur || v.duration || 1)) * 0.98); (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw)); };
+  try { await v.play(); } catch (e) { try { if (ac) ac.close(); } catch (e2) {} return null; }
+  rec.start(1000); draw();
+  await new Promise(r => { v.onended = r; });
+  on = false; rec.stop(); await stopped; try { if (ac) ac.close(); } catch (e) {}
+  const out = new Blob(parts, { type: mime.split(';')[0] });
+  return out.size > 0 ? out : null;
+}
+async function fitVideo(blob, kind) {
+  const meta = await vMeta(blob); const lim = STD.VIDEO_SEC[kind] || 180;
+  if (meta.dur && meta.dur > lim + 1) throw uErr(ut('longv', lim));
+  if (blob.size <= STD.SHRINK_MB * 1048576) return blob;
+  upBar.show(ut('shrink'), 0);
+  let out = null; try { out = await shrinkVideo(blob, meta); } catch (e) { console.warn(e); }
+  if (!out || out.size > STD.MAX_MB * 1048576) throw uErr(ut('bigv'));
+  return out;
+}
+/* upload with a progress bar the person can see */
+const putFile = (path, blob, type) => new Promise(async (res, rej) => {
+  const { data } = await sb.auth.getSession(); const tok = data && data.session ? data.session.access_token : KEY;
+  const x = new XMLHttpRequest(); x.open('POST', URL_ + '/storage/v1/object/media/' + path);
+  x.setRequestHeader('Authorization', 'Bearer ' + tok); x.setRequestHeader('apikey', KEY); x.setRequestHeader('x-upsert', 'false'); x.setRequestHeader('cache-control', 'max-age=31536000'); x.setRequestHeader('Content-Type', type);
+  x.upload.onprogress = (e) => { if (e.lengthComputable) upBar.show(ut('up'), e.loaded / e.total); };
+  x.onload = () => (x.status >= 200 && x.status < 300 ? res() : rej(new Error('upload ' + x.status + ' ' + x.responseText.slice(0, 200))));
+  x.onerror = () => rej(new Error('network')); x.send(blob); });
 L.upload = async (fileOrData, kind) => {
-  const blob = typeof fileOrData === 'string' ? b64ToBlob(fileOrData) : fileOrData;
-  const ext = ((blob.type.split(';')[0].split('/')[1]) || 'jpg').replace('quicktime', 'mov').replace('jpeg', 'jpg').replace('x-m4a', 'm4a');
-  const path = `${L.user.id}/${kind || 'm'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-  ok(await sb.storage.from('media').upload(path, blob, { contentType: blob.type.split(';')[0], upsert: false, cacheControl: '31536000' }));
+  let blob = typeof fileOrData === 'string' ? b64ToBlob(fileOrData) : fileOrData;
+  let type = (blob.type || '').split(';')[0];
+  if (!type && blob.name) type = /\.mov$/i.test(blob.name) ? 'video/quicktime' : /\.(mp4|m4v)$/i.test(blob.name) ? 'video/mp4' : /\.webm$/i.test(blob.name) ? 'video/webm' : /\.(png)$/i.test(blob.name) ? 'image/png' : 'image/jpeg';
+  if (type.startsWith('image/') && !/heic/.test(type)) { blob = await fitPhoto(blob, kind); type = (blob.type || type).split(';')[0]; }
+  else if (type.startsWith('video/')) { blob = await fitVideo(blob, kind); type = (blob.type || type).split(';')[0]; }
+  if (blob.size > STD.MAX_MB * 1048576) throw uErr(type.startsWith('video') ? ut('bigv') : ut('bigph'));
+  const ext = ((type.split('/')[1]) || 'jpg').replace('quicktime', 'mov').replace('jpeg', 'jpg').replace('x-m4a', 'm4a');
+  const path = L.user.id + '/' + (kind || 'm') + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+  upBar.show(ut('up'), 0);
+  try { await putFile(path, blob, type); } catch (e) { console.warn(e); throw uErr(ut('net')); }
+  upBar.done();
   return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
 };
 

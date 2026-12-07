@@ -552,12 +552,12 @@ if (LV) {
       <p class="note" style="font-size:12px">${M('rules')}</p><button class="btn primary full mgbtn" id="mgpub" style="margin-top:10px">${t('publish')}</button>`);
     w.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { type = b.dataset.ty; w.querySelectorAll('[data-ty]').forEach(x => x.classList.toggle('on', x === b)); });
     w.querySelector('#mgfile').onchange = async (e) => { file = e.target.files[0]; data = null; if (!file) return; const pv = w.querySelector('#mgprev');
-      if (file.type.startsWith('video')) { if (file.size > 50 * 1048576) { toast(FXM('too_big')); file = null; return; } pv.innerHTML = `<video src="${URL.createObjectURL(file)}" muted autoplay loop playsinline></video>`; } else { data = await resizeImg(file, 2048, 0.88); pv.innerHTML = `<img src="${data}" alt="">`; } };
+      if (file.type.startsWith('video')) { pv.innerHTML = `<video src="${URL.createObjectURL(file)}" muted autoplay loop playsinline></video>`; } else { data = await resizeImg(file, 2048, 0.88); pv.innerHTML = `<img src="${data}" alt="">`; } };
     w.querySelector('#mgpub').onclick = async (ev) => { if (!file) { w.querySelector('.mgpick').classList.add('err'); return; } const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
       try { const isV = file.type.startsWith('video'); type = isV ? 'reel' : 'post'; const url = await LV.upload(isV ? file : data, type);
         await LV.createPost({ type, media_url: url, media_type: isV ? 'video' : 'image', caption: w.querySelector('#mgcap').value.trim(), lang: NK.lang, dist: NK.S.me.dist || '' });
         w.remove(); toast(t('published')); dropData('mg:'); NK.stack.length = 1; NK.stack[0] = { v: 'mgexplore' }; render(true);
-      } catch (e) { console.warn(e); toast(FXM('send_fail')); b.disabled = false; b.textContent = t('publish'); } }; };
+      } catch (e) { console.warn(e); if (!e.shown) toast(FXM('send_fail')); b.disabled = false; b.textContent = t('publish'); } }; };
   const pickImg = (cb, max) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = async () => { const f = inp.files[0]; if (f) cb(await resizeImg(f, max || 1080, 0.88)); }; inp.click(); };
   const editLive = () => { const w = sheet(`<h3>${t('edit_profile')}</h3><div style="display:flex;gap:10px;margin:6px 0 14px"><button class="btn soft mgbtn2" id="mgph">${small('camera')}${M('photo')}</button></div>
       <div class="field"><label>${M('name_l')}</label><div class="p14name">${esc(mname(meId()))}</div><small class="hint">${L(P14.name_hint)}</small></div>
@@ -1199,12 +1199,12 @@ if (LV) {
         f.onsubmit = async (e) => { e.preventDefault(); const tx = inp.value.trim(); if (!tx) return; try { const c = await LV.mgChat(a); await LV.mgSend(c.id, '↩︎ ' + tx, NK.lang); inp.value = ''; inp.blur(); toast(M9('story_sent')); dropData('mg:inbox'); next(); } catch (er) { fail0(er); } }; } };
     show(); };
   const addStory = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*';
-    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (f.size > 50 * 1048576) { toast(FXM('too_big')); return; }
-      const isV = f.type.startsWith('video'); if (isV && f.size > 20 * 1048576) { toast(FXM('too_big')); return; } const data = isV ? null : await resizeImg(f, 1440, 0.82);
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
+      const isV = f.type.startsWith('video'); const data = isV ? null : await resizeImg(f, 1920, 0.86);
       const w = sheet(`<h3>${M9('add_story')}</h3><div class="m8stprev">${isV ? `<video src="${URL.createObjectURL(f)}" muted autoplay loop playsinline></video>` : `<img src="${data}" alt="">`}</div><div class="field"><input id="m8stc" maxlength="200" placeholder="${M9('story_cap')}"></div><button class="btn primary full mgbtn" id="m8stgo">${t('publish')}</button>`);
       w.querySelector('#m8stgo').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
         try { const url = await LV.upload(isV ? f : data, 'story'); await LV.createPost({ type: 'story', media_url: url, media_type: isV ? 'video' : 'image', caption: w.querySelector('#m8stc').value.trim(), lang: NK.lang, dist: '' });
-          w.remove(); toast(M9('story_pub')); dropData('mg:stories8'); dropData('mg:'); render(); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); toast(FXM('send_fail')); } }; };
+          w.remove(); toast(M9('story_pub')); dropData('mg:stories8'); dropData('mg:'); render(); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); if (!e.shown) toast(FXM('send_fail')); } }; };
     inp.click(); };
   const changePhoto = () => pickImg(async d => { try { const url = await LV.upload(d, 'mg_avatar'); const pr = await LV.updateProfile({ mg_avatar: url }); NK.S.me = NK.meFrom(pr); save(); toast(t('saved_ok')); render(); } catch (e) { fail0(e); } });
 
@@ -1221,7 +1221,7 @@ if (LV) {
     const w = sheet(`<h3>${M9('add_photo')}</h3><div class="m8stprev"><img src="${data}" alt=""></div><div class="field"><input id="m8phc" maxlength="300" placeholder="${M9('story_cap')}"></div><button class="btn primary full mgbtn" id="m8phgo">${t('publish')}</button>`);
     w.querySelector('#m8phgo').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
       try { const url = await LV.upload(data, 'photo'); await LV.createPost({ type: 'post', media_url: url, media_type: 'image', caption: w.querySelector('#m8phc').value.trim(), lang: NK.lang, dist: '' });
-        w.remove(); toast(M9('photo_pub')); dropData('mg:ph:'); dropData('mg:feed10'); render(); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); toast(FXM('send_fail')); } }; }, 1280);
+        w.remove(); toast(M9('photo_pub')); dropData('mg:ph:'); dropData('mg:feed10'); render(); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); if (!e.shown) toast(FXM('send_fail')); } }; }, 1440);
 
   /* profile: just the photo, name, about and the way to talk */
   const prof8 = (uid) => {
@@ -1452,13 +1452,13 @@ if (LV) {
     const chips = '<h4 class="m8h">' + L(T12.quick) + '</h4><div class="m12qs">' + q('m13open', '', 'play', 'q_video', 'c1') + q('go', 'services', 'headset', 'q_work', 'c2') + q('go', 'ads', 'tag', 'q_ads', 'c3') + q('go', 'housing', 'home', 'q_house', 'c4') + '</div>';
     return Object.assign({}, r, { html: r.html.replace('<div class="m10grid">', chips + '<div class="m10grid">') }); };
   const addReel = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/mp4,video/quicktime,video/webm,video/*';
-    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (f.size > 50 * 1048576) { toast(FXM('too_big')); return; }
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
       const url0 = URL.createObjectURL(f); const dur = await new Promise(res => { const vd = document.createElement('video'); vd.preload = 'metadata'; vd.onloadedmetadata = () => res(vd.duration || 0); vd.onerror = () => res(0); vd.src = url0; });
       if (dur > 61) { toast(L(T12.long)); return; }
       const w = sheet('<h3>' + L(T12.new_reel) + '</h3><div class="m8stprev"><video src="' + url0 + '" muted autoplay loop playsinline></video></div><div class="field"><input id="m12c" maxlength="300" placeholder="' + L(T12.cap) + '"></div><button class="btn primary full mgbtn" id="m12go">' + t('publish') + '</button>');
       w.querySelector('#m12go').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
         try { const url = await LV.upload(f, 'reel'); await LV.createPost({ type: 'reel', media_url: url, media_type: 'video', caption: w.querySelector('#m12c').value.trim(), lang: NK.lang, dist: '' });
-          w.remove(); toast(L(T12.pub)); dropData('mg:reels12'); dropData('mg:feed10'); dropData('mg:ph:'); window.MGACT('mggo', 'mgreels'); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); toast(FXM('send_fail')); } }; };
+          w.remove(); toast(L(T12.pub)); dropData('mg:reels12'); dropData('mg:feed10'); dropData('mg:ph:'); window.MGACT('mggo', 'mgreels'); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); if (!e.shown) toast(FXM('send_fail')); } }; };
     inp.click(); };
   const prev12 = window.MGACT;
   window.MGACT = (a, v, el) => {
