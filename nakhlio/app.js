@@ -286,8 +286,8 @@ V.home = () => {
   </div>
   <div class="wrap">
     <div class="bigcats">
-      <button class="bigcat" data-act="go" data-v="housing"><img src="${img('liv1')}" alt=""><span><b>${t('s_housing')}</b><small>${t('s_housing_d')}</small></span></button>
-      <button class="bigcat" data-act="go" data-v="transport"><img src="${img('car2')}" alt=""><span><b>${t('s_transport')}</b><small>${t('s_transport_d')}</small></span></button>
+      <button class="bigcat" data-act="go" data-v="housing"><img loading="lazy" decoding="async" src="${img('liv1')}" alt=""><span><b>${t('s_housing')}</b><small>${t('s_housing_d')}</small></span></button>
+      <button class="bigcat" data-act="go" data-v="transport"><img loading="lazy" decoding="async" src="${img('car2')}" alt=""><span><b>${t('s_transport')}</b><small>${t('s_transport_d')}</small></span></button>
       <button class="bigcat svc" data-act="go" data-v="services"><span class="svc-icons">${['bank', 'box', 'palette', 'car', 'user'].map(i => `<i>${ic(i)}</i>`).join('')}</span><span><b>${LV ? XL('svc_title') : t('s_services')}</b><small>${LV ? XL('svc_home_d') : t('s_services_d')}</small></span></button>
     </div>
     <div class="cats" style="margin-top:18px">${SECTIONS.filter(s => !['housing', 'transport', 'services'].includes(s.k)).map(s => `<button class="cat" data-act="go" data-v="${s.k}"><i class="b-${s.c} c-${s.c}">${s.k === 'mg' && window.mgLogo ? mgLogo('sec') : ic(s.ic)}</i>${t('s_' + s.k)}</button>`).join('')}</div>
@@ -447,7 +447,7 @@ const lstSort = (items, sort) => items.slice().sort((a, b) => sort === 'cheap' ?
 const sampleTag = (x) => (x.d && x.d.sample ? `<span class="chip-on-photo sample">${XL('sample_tag')}</span>` : '');
 /* filter sheet shared by housing and transport */
 function filtSheet(sec) {
-  const c = cur(); const dists = Object.keys(DIST);
+  const c = cur(); const dists = distKeys();
   const seg = (k, opts) => `<div class="seg fseg" data-k="${k}">${opts.map(([v, l]) => `<button type="button" class="${(c[k] || '') === v ? 'on' : ''}" data-fv="${v}">${l}</button>`).join('')}</div>`;
   const yrs = []; for (let y = new Date().getFullYear(); y >= 2005; y--) yrs.push(y);
   const w = sheet(`<h3>${XL('f_btn')}</h3>
@@ -526,7 +526,7 @@ function liveAds(p) {
     let items = all.filter(x => x.cat === k[0] && (cond === 'all' || (x.d && x.d.cond) === cond));
     items = items.slice().sort((a, b) => sort === 'cheap' ? (a.price ?? 1e12) - (b.price ?? 1e12) : sort === 'exp' ? (b.price ?? -1) - (a.price ?? -1) : new Date(b.at) - new Date(a.at));
     return { tabs: true, html: topbar(L(k[2])) + `<div class="wrap">
-    <div class="card svc-top"><span><img src="img/ads/${k[0]}.jpg" alt="" onerror="this.remove()"></span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
+    <div class="card svc-top"><span><img loading="lazy" decoding="async" src="img/ads/${k[0]}.jpg" alt="" onerror="this.remove()"></span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
     <div class="chips" style="margin-top:12px"><button class="chip ${cond === 'all' ? 'on' : ''}" data-act="adf" data-v="cond:all">${t('all')}</button>${Object.keys(COND).map(q => `<button class="chip ${q === cond ? 'on' : ''}" data-act="adf" data-v="cond:${q}">${esc(L(COND[q]))}</button>`).join('')}</div>
     <div class="seg" style="margin-top:10px">${['new', 'cheap', 'exp'].map(q => `<button class="${q === sort ? 'on' : ''}" data-act="adf" data-v="sort:${q}">${XL('sort_' + q)}</button>`).join('')}</div>
     <div style="margin-top:12px">${items.length ? lstList(items, 'ads') : `<div class="empty">${emptyIllus('chat')}<b>${XL('none_yet')}</b>${XL('ads_be_first')}</div>`}</div>
@@ -592,7 +592,7 @@ function lstSheet(sec, pre) {
   const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : sec === 'ads' ? (pre && ADK.some(x => x[0] === pre) ? pre : 'other') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : sec === 'ads' ? 'fix' : 'hour', cond: 'used' }; const photos = [];
   const segH = (id, opts, on) => `<div class="seg" id="${id}">${opts.map(([v, lb]) => `<button type="button" class="${v === on ? 'on' : ''}" data-v="${v}">${lb}</button>`).join('')}</div>`;
   const units = sec === 'housing' ? ['night', 'month', 'year', 'neg'] : sec === 'transport' ? ['day', 'month', 'year', 'neg'] : sec === 'ads' ? ['fix', 'neg'] : ['hour', 'job', 'day', 'kg', 'neg'];
-  const distSel = `<select id="lsd">${Object.keys(DIST).map(k => `<option value="${k}" ${k === ((S.me && S.me.dist) || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select>`;
+  const distSel = `<select id="lsd">${distKeys().map(k => `<option value="${k}" ${k === ((S.me && S.me.dist) || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select>`;
   const num = (id, label, ph) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" inputmode="numeric" maxlength="4" placeholder="${ph || ''}"></div>`;
   const extra = sec === 'housing' ? `<div class="field"><label>${XL('term_l')}</label>${segH('lsterm', [['daily', XL('daily')], ['monthly', XL('monthly')], ['yearly', XL('yearly')]], 'daily')}</div>
       <div class="field"><label for="lsht">${XL('htype')}</label><select id="lsht">${HT.map(k => `<option value="${k}">${esc(XL('h_' + k))}</option>`).join('')}</select></div>
@@ -672,8 +672,8 @@ V.transport = (p) => {
 const emptyBlock = (txt, kind) => `<div class="empty">${emptyIllus(kind)}<b>${txt || t('nothing')}</b>${txt ? '' : t('nothing_d')}</div>`;
 
 function gallery(photos, id) {
-  return `<div class="gallery"><div class="track" id="gtrack">${photos.map(ph => `<img src="${img(ph)}" alt="">`).join('')}</div>
-    <div class="dots" id="gdots">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+  return `<div class="gallery"><div class="track" id="gtrack">${photos.map(ph => `<img loading="lazy" decoding="async" src="${img(ph)}" alt="">`).join('')}</div>
+    <div class="dots" id="gdots">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>${photos.length > 1 ? `<button class="gnav prev" data-act="gnav" data-v="-1" aria-label="‹" hidden>${ic('back', 'flip')}</button><button class="gnav next" data-act="gnav" data-v="1" aria-label="›">${ic('chev', 'flip')}</button><span class="gcount num" id="gcount">1 / ${photos.length}</span>` : ''}
     <div class="float"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button><span class="fr">${homeBtn()}${id ? `<button class="ibtn ${isSaved(id) ? 'c-rose' : ''}" data-act="save" data-v="${id}" aria-label="♡">${ic('heart')}</button>` : ''}</span></div></div>`;
 }
 V.house = (p) => {
@@ -1060,7 +1060,7 @@ function profileForm(d, forEdit) {
       <small class="hint">${t('photos_hint')}</small></div>
     <div class="field"><label for="rjob">${t('job_l')} <span class="opt-l">${t('optional')}</span></label><input id="rjob" value="${esc(d.job || '')}" placeholder="${t('job_ph')}"></div>
     <div class="field"><label for="rabout">${t('about_l')} <span class="opt-l">${t('optional')}</span></label><textarea id="rabout" rows="3" placeholder="${t('about_ph')}">${esc(d.about || '')}</textarea></div>
-    <div class="field"><label for="rdist">${t('district_l')} <span class="opt-l">${t('optional')}</span></label><select id="rdist"><option value="">—</option>${Object.keys(DIST).map(k => `<option value="${k}" ${d.dist === k ? 'selected' : ''}>${esc(DIST[k].en)}</option>`).join('')}</select></div>`;
+    <div class="field"><label for="rdist">${t('district_l')} <span class="opt-l">${t('optional')}</span></label><select id="rdist"><option value="">—</option>${distKeys().map(k => `<option value="${k}" ${d.dist === k ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select></div>`;
 }
 function bindProfileForm(scope, d) {
   scope.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => { const fe = el.parentElement.querySelector('.ferr'); if (fe) fe.remove(); }));
@@ -1591,10 +1591,10 @@ function listingInfo(id) {
   return { title: id, photo: 'liv8', price: '', agency: '—' };
 }
 const svcThumb = (c, sz) => `<span class="thumb b-${c.c} c-${c.c}" style="display:flex;align-items:center;justify-content:center;${sz || ''}">${ic(c.icon).replace('<svg', '<svg style="width:26px;height:26px"')}</span>`;
-const chatThumb = (li) => li.svc ? svcThumb(li.svc, 'width:56px;height:56px;border-radius:16px') : li.person ? `<span class="thumb av ill" style="width:56px;height:56px;border-radius:18px">${avatarSvg(li.person)}</span>` : `<span class="thumb"><img src="${img(li.photo)}" alt=""></span>`;
+const chatThumb = (li) => li.svc ? svcThumb(li.svc, 'width:56px;height:56px;border-radius:16px') : li.person ? `<span class="thumb av ill" style="width:56px;height:56px;border-radius:18px">${avatarSvg(li.person)}</span>` : `<span class="thumb"><img loading="lazy" decoding="async" src="${img(li.photo)}" alt=""></span>`;
 V.chats = () => {
   if (!S.me) return guestLock(t('chats_title'), t('chats_guest'));
-  if (LV && V.mgchats) return V.mgchats();
+  if (LV && V.mgfeed) return V.mgfeed();
   if (LV) liveSyncChats();
   const ids = Object.keys(S.chats).filter(k => !k.startsWith('A:') && !k.startsWith('O:')).sort((a, b) => (S.chats[b].t || 0) - (S.chats[a].t || 0));
   return { tabs: true, html: topbar(t('chats_title'), { noBack: true }) + `<div class="wrap chat-list narrow">${ids.length ? `<div class="list one">${ids.map(id => { const c = S.chats[id]; const li = listingInfo(id); const last = c.msgs[c.msgs.length - 1]; return `<button class="row-card" data-act="go" data-v="chat" data-id="${id}">${chatThumb(li)}<span class="grow"><span class="ttl" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(li.title)}</span><span class="sub" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last ? esc(txt(last.text)) : ''}</span><span class="sub" style="display:block;color:var(--palm);font-weight:700">${li.person ? t('dm') : t('operator') + (id === 'support' ? '' : ' · ' + id)}</span></span></button>`; }).join('')}</div>` : emptyBlock(t('chats_empty'), 'chat').replace(t('nothing_d'), '')}</div>` };
@@ -1610,7 +1610,7 @@ V.chat = (p) => {
     : `<span style="width:40px;height:40px;flex:none">${logo()}</span><h1 style="font-size:16px">${t('operator')}<small style="display:block;font-size:12px;color:var(--palm);font-weight:700">● ${t('online')}</small></h1>`;
   return { composer: id.startsWith('O:') ? null : 'chat', html: `<div class="topbar"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button>${head}${homeBtn()}</div>
   <div class="wrap chat-wrap">
-    ${id === 'support' ? `<div class="banner" style="font-size:13px">${ic('headset')}<div><b>${XL('support_t')}</b><br>${XL('support_d')}</div></div>` : dmChat ? '' : `<button class="listing-pin" data-act="openlisting" data-v="${id}">${li.svc ? svcThumb(li.svc, 'width:48px;height:48px;border-radius:10px') : `<img src="${img(li.photo)}" alt="">`}<span style="text-align:start;min-width:0"><b>${esc(li.title)}</b><small class="num">${esc(li.price)}${li.price ? ' · ' : ''}${id}</small></span></button>`}
+    ${id === 'support' ? `<div class="banner" style="font-size:13px">${ic('headset')}<div><b>${XL('support_t')}</b><br>${XL('support_d')}</div></div>` : dmChat ? '' : `<button class="listing-pin" data-act="openlisting" data-v="${id}">${li.svc ? svcThumb(li.svc, 'width:48px;height:48px;border-radius:10px') : `<img loading="lazy" decoding="async" src="${img(li.photo)}" alt="">`}<span style="text-align:start;min-width:0"><b>${esc(li.title)}</b><small class="num">${esc(li.price)}${li.price ? ' · ' : ''}${id}</small></span></button>`}
     ${id.startsWith('O:') ? `<div class="banner" style="font-size:12.5px">${ic('shield')}<div>${FXL('watch_dm')}</div></div>` : `<div class="banner green" style="font-size:12.5px">${ic('lock')}<div>${t('privacy_note')}</div></div>`}
     ${bubbles}<div id="typing"></div>
   </div>` };
@@ -1725,7 +1725,7 @@ const operatorView = (p) => {
   }
   const ids = Object.keys(S.chats).filter(id => !id.startsWith('U:'));
   const st = ['new', 'work', 'view', 'done'];
-  return { tabs: true, html: topbar(t('operator_panel')) + `<div class="wrap"><p class="note" style="margin-top:0">${t('operator_panel_d')}</p>${ids.length ? `<div class="list">${ids.map(id => { const li = listingInfo(id); const s = S.req[id] || 'new'; const c = S.chats[id]; return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${li.svc ? svcThumb(li.svc, 'width:52px;height:52px;border-radius:12px') : `<img src="${img(li.photo)}" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover">`}<div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(li.title)}</b><span class="note num">${id}</span></div><button class="status st-${s}" data-act="status" data-v="${id}">${t('req_status_' + s)}</button></div>
+  return { tabs: true, html: topbar(t('operator_panel')) + `<div class="wrap"><p class="note" style="margin-top:0">${t('operator_panel_d')}</p>${ids.length ? `<div class="list">${ids.map(id => { const li = listingInfo(id); const s = S.req[id] || 'new'; const c = S.chats[id]; return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${li.svc ? svcThumb(li.svc, 'width:52px;height:52px;border-radius:12px') : `<img loading="lazy" decoding="async" src="${img(li.photo)}" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover">`}<div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(li.title)}</b><span class="note num">${id}</span></div><button class="status st-${s}" data-act="status" data-v="${id}">${t('req_status_' + s)}</button></div>
     <div class="kv" style="margin-top:12px;box-shadow:none;border:1px solid var(--line)"><div><span>${t('client')}</span><b>${t('guest')} · ${esc((LANGS.find(l => l.code === (c.lang || lang)) || {}).name)}</b></div><div><span>${t('source')}</span><b>${esc(li.agency)}</b></div><div><span>${t('chats_title')}</span><b class="num">${nf(c.msgs.length)}</b></div></div>
     <button class="btn sm soft" style="margin-top:10px" data-act="go" data-v="chat" data-id="${id}">${ic('chat')}${t('open')}</button></div>`; }).join('')}</div>` : emptyBlock(t('chats_empty'), 'chat').replace(t('nothing_d'), '')}</div>` };
 };
@@ -1796,6 +1796,7 @@ root.addEventListener('click', (e) => {
     case 'c': cur().c = v; render(); break;
     case 'dm': openDM(v); break;
     case 'smpldm': toast(XL('smpl_dm')); break;
+    case 'gnav': { const tr = el.closest('.gallery').querySelector('.track'); const rtl = getComputedStyle(tr).direction === 'rtl'; tr.scrollBy({ left: (rtl ? -1 : 1) * Number(v) * tr.clientWidth, behavior: 'smooth' }); break; }
     case 'mgprof': window.MGACT && window.MGACT('mgp', v, el); break;
     case 'support': openSupport(); break;
     case 'sorder': orderSheet(v); break;
@@ -1905,9 +1906,9 @@ function adSheetLive() {
     <div class="field"><label for="adp">${t('price_from')}, ${t('sar')}</label><input id="adp" inputmode="numeric" placeholder="300"></div>
     <div class="field"><label for="add">${t('description')}</label><textarea id="add" rows="3" maxlength="2000"></textarea></div>
     <div class="field"><label>${t('photo')}</label><label class="mgpick" style="height:140px"><input type="file" id="adf" accept="image/*" hidden><span id="adprev">${ic('camera')}<b>${t('add_photo')}</b></span></label></div>
-    <div class="field"><label for="adds">${t('district_l')}</label><select id="adds">${Object.keys(DIST).map(k => `<option value="${k}" ${k === (S.me.dist || 'central') ? 'selected' : ''}>${esc(DIST[k].en)}</option>`).join('')}</select></div>
+    <div class="field"><label for="adds">${t('district_l')}</label><select id="adds">${distKeys().map(k => `<option value="${k}" ${k === (S.me.dist || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select></div>
     <button class="btn green full" style="margin-top:16px" id="adgo">${t('publish')}</button>`);
-  w.querySelector('#adf').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; photo = await resizeImg(f); w.querySelector('#adprev').innerHTML = `<img src="${photo}" alt="" style="width:100%;height:140px;object-fit:cover">`; };
+  w.querySelector('#adf').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; photo = await resizeImg(f); w.querySelector('#adprev').innerHTML = `<img loading="lazy" decoding="async" src="${photo}" alt="" style="width:100%;height:140px;object-fit:cover">`; };
   w.querySelector('#adgo').addEventListener('click', async (ev) => {
     const ti = w.querySelector('#adt').value.trim(); if (!ti) { fieldBad(w, w.querySelector('#adt'), XL('err_title')); return; }
     const b = ev.currentTarget; b.disabled = true;
@@ -1996,7 +1997,7 @@ function render(scrollTop) {
   const keep = !scrollTop && scroller ? window.scrollY : 0;
   const dsk = document.body.classList.contains('dsk');
   const html = r.raw && r.html.trim().startsWith('<div class="gallery') || r.html.trim().startsWith('<div class="item-head') ? `<div class="detail">${r.html}</div>` : r.html;
-  const dnav = dsk ? `<header class="dnav"><div class="dnav-in"><button class="brand" data-act="tab" data-v="home" style="color:var(--palm)">${logo()}Nakhlio</button><nav>${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const n = v === 'chats' ? Object.keys(S.chats).length : 0; return `<button class="${stack[0].v === v ? 'on' : ''}" data-act="tab" data-v="${v}">${ic(i)}${t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav><button class="lang-pill dark" data-act="go" data-v="lang">${ic('globe')}${esc((LANGS.find(l => l.code === lang) || {}).name)}</button></div></header>` : '';
+  const dnav = dsk ? `<header class="dnav"><div class="dnav-in"><button class="brand" data-act="tab" data-v="home" style="color:var(--palm)">${logo()}Nakhlio</button><nav>${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const n = v === 'chats' ? Object.keys(S.chats).length : 0; return `<button class="${stack[0].v === v ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : ic(i)}${v === 'chats' && LV ? 'Magaam' : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav><button class="lang-pill dark" data-act="go" data-v="lang">${ic('globe')}${esc((LANGS.find(l => l.code === lang) || {}).name)}</button></div></header>` : '';
   const ae = document.activeElement; const keepF = ae && ['usq', 'q2'].includes(ae.id) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
   const navKey = stack.length + ':' + c.v + ':' + (c.id || '') + ':' + (c.uid || ''); const still = navKey === lastNavKey; lastNavKey = navKey;
   const admOn = !!(LV && isAdmin()); document.documentElement.classList.toggle('admon', admOn);
@@ -2011,7 +2012,7 @@ function render(scrollTop) {
   const oath = document.getElementById('oath'); if (oath) oath.addEventListener('change', () => { document.getElementById('oathgo').disabled = !oath.checked; });
   // gallery dots
   const tr = document.getElementById('gtrack');
-  if (tr) tr.addEventListener('scroll', () => { const i = Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth); document.querySelectorAll('#gdots i').forEach((d, j) => d.classList.toggle('on', i === j)); }, { passive: true });
+  if (tr) tr.addEventListener('scroll', () => { const i = Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth), n = tr.children.length; document.querySelectorAll('#gdots i').forEach((d, j) => d.classList.toggle('on', i === j)); const g = tr.parentNode, pv = g.querySelector('.gnav.prev'), nx = g.querySelector('.gnav.next'), gc = g.querySelector('#gcount'); if (pv) pv.hidden = i <= 0; if (nx) nx.hidden = i >= n - 1; if (gc) gc.textContent = (i + 1) + ' / ' + n; }, { passive: true });
   // composer
   const msg = document.getElementById('msg');
   if (msg) {
