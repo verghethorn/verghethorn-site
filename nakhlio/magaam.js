@@ -464,7 +464,7 @@ if (LV) {
   const link = (uid, inner) => `<button class="pbtn" data-act="mgp" data-v="${uid}">${inner}</button>`;
   const TRC = {};
   const ORIG = {};
-  const langName = (c) => ((window.LANGS || []).find(l => l.code === c) || {}).name || c;
+  const langName = (c) => { try { const n = new Intl.DisplayNames([NK.lang || 'en'], { type: 'language' }).of(c); if (n && n !== c) return n.charAt(0).toLocaleUpperCase(NK.lang) + n.slice(1); } catch (e) {} return ((window.LANGS || []).find(l => l.code === c) || {}).name || c; };
   const trText = (key, text, from) => { if (!text || !from || from === NK.lang) return text; if (TRC[key]) return TRC[key].tr && ORIG[key] ? text : TRC[key].t; TRC[key] = { t: text, from }; LV.translate(text, from, NK.lang).then(r => { if (r && r !== text) { TRC[key] = { t: r, tr: true, from }; if (cur().v === 'mgchat' && document.getElementById('mgthread')) paintThread(); else render(); } }); return text; };
   const trBadge = (key) => TRC[key] && TRC[key].tr ? `<button class="mgtrp" data-act="mgorig" data-v="${key}">${small('translate')}${ORIG[key] ? M('show_tr') : `${M('tr_from')} · ${esc(langName(TRC[key].from))}`}<em>${ORIG[key] ? '' : ' · ' + M('original')}</em></button>` : '';
   const ago = (d) => { const h = Math.max(0, Math.round((Date.now() - new Date(d)) / 36e5)); return agoTxt(h); };
@@ -559,12 +559,13 @@ if (LV) {
         w.remove(); toast(t('published')); dropData('mg:'); NK.stack.length = 1; NK.stack[0] = { v: 'mgexplore' }; render(true);
       } catch (e) { console.warn(e); toast(FXM('send_fail')); b.disabled = false; b.textContent = t('publish'); } }; };
   const pickImg = (cb, max) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = async () => { const f = inp.files[0]; if (f) cb(await resizeImg(f, max || 1080, 0.88)); }; inp.click(); };
-  const editLive = () => { const w = sheet(`<h3>${t('edit_profile')}</h3><div style="display:flex;gap:10px;margin:6px 0 14px"><button class="btn soft mgbtn2" id="mgph">${small('camera')}${M('photo')}</button><button class="btn soft mgbtn2" id="mgcv">${small('camera')}${M('cover')}</button></div>
+  const editLive = () => { const w = sheet(`<h3>${t('edit_profile')}</h3><div style="display:flex;gap:10px;margin:6px 0 14px"><button class="btn soft mgbtn2" id="mgph">${small('camera')}${M('photo')}</button></div>
       <div class="field"><label for="mgnm">${M('name_l')}</label><input id="mgnm" maxlength="40" value="${esc(mname(meId()))}"></div>
+      <div class="field"><label for="mgbio">${t('about_l')}</label><textarea id="mgbio" maxlength="300" rows="4">${esc((LV.profile || {}).mg_bio || '')}</textarea></div>
       <button class="btn primary full mgbtn" id="mgsave">${t('save_l')}</button>`);
     const up = async (data, field) => { try { const url = await LV.upload(data, field); const pr = await LV.updateProfile({ [field]: url }); NK.S.me = NK.meFrom(pr); save(); toast(t('saved_ok')); render(); } catch (e) { toast(FXM('send_fail')); } };
     w.querySelector('#mgph').onclick = () => pickImg(d => up(d, 'mg_avatar'));
-    w.querySelector('#mgsave').onclick = async () => { try { const nmv = w.querySelector('#mgnm').value.trim(); if (!nmv) { NK.fieldBad(w, w.querySelector('#mgnm'), NK.errReq()); return; } const pr = await LV.updateProfile({ mg_name: nmv }); NK.S.me = NK.meFrom(pr); save(); w.remove(); render(); } catch (e) { toast(FXM('send_fail')); } }; };
+    w.querySelector('#mgsave').onclick = async () => { try { const nmv = w.querySelector('#mgnm').value.trim(); if (!nmv) { NK.fieldBad(w, w.querySelector('#mgnm'), NK.errReq()); return; } const pr = await LV.updateProfile({ mg_name: nmv, mg_bio: w.querySelector('#mgbio').value.trim() }); NK.S.me = NK.meFrom(pr); save(); w.remove(); render(); } catch (e) { toast(FXM('send_fail')); } }; };
 
   /* ===== Magaam as its own app: sign-in, own profile, invites ===== */
   const MR = { step: 1, email: '', err: '', photo: null };

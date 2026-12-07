@@ -400,7 +400,7 @@ const LX = {
   f_btn: X3('Фильтры', 'Filters', 'الفلاتر'), f_reset: X3('Сбросить', 'Reset', 'إعادة ضبط'), f_show: X3('Показать', 'Show', 'عرض'), f_dist: X3('Район', 'District', 'الحي'), f_any_d: X3('Любой район', 'Any district', 'أي حي'),
   f_pmax: X3('Цена до, SAR', 'Price up to, SAR', 'السعر حتى، ر.س'), f_furn: X3('Мебель', 'Furniture', 'الأثاث'), f_anyv: X3('Неважно', 'Any', 'لا يهم'), f_yfrom: X3('Год выпуска от', 'Year from', 'سنة الصنع من'),
   f_near: X3('До Харама пешком до 15 минут', 'Up to 15 min walk to the Haram', 'حتى 15 دقيقة مشياً إلى الحرم'), sample_tag: X3('Образец', 'Sample', 'نموذج'),
-  write_s: X3('Написать', 'Message', 'راسل'), smpl_dm: X3('Это образец. Здесь покупатель нажмёт «Написать», и сообщение придёт автору в Magaam.', 'This is a sample. A buyer taps “Message” here and the author gets it in Magaam.', 'هذا نموذج. هنا يضغط المشتري «راسل» فتصل الرسالة إلى صاحب الإعلان في Magaam.'),
+  write_s: X3('Написать', 'Message', 'راسل'), mg_prof: X3('Фото и истории','Photos & stories','الصور والقصص'), smpl_dm: X3('Это образец. Здесь покупатель нажмёт «Написать», и сообщение придёт автору в Magaam.', 'This is a sample. A buyer taps “Message” here and the author gets it in Magaam.', 'هذا نموذج. هنا يضغط المشتري «راسل» فتصل الرسالة إلى صاحب الإعلان في Magaam.'),
   write_mg: X3('Написать в Magaam', 'Message in Magaam', 'راسل في Magaam'), svc_latest: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'), svc_be_first: X3('Здесь пока никого. Предложите эту услугу первым.', 'Nobody here yet. Be the first to offer this service.', 'لا أحد هنا بعد. كن أول من يقدّم هذه الخدمة.'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
 };
 const XL = (k) => L(LX[k]);
@@ -1081,7 +1081,7 @@ function validate(d, forEdit) {
   return e;
 }
 const LV = window.LIVE || null;
-const meFrom = (pr) => ({ id: pr.id, live: true, name: pr.name, gender: pr.gender, about: pr.about || '', job: pr.job || '', dist: pr.dist || '', photos: pr.photo_url ? [pr.photo_url] : [], langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), email: LV ? LV.email() : '', phone: (S.me && S.me.phone) || '', admin: !!pr.is_admin, owner: !!pr.is_owner, verified: !!pr.verified, banned: !!pr.banned, faceid: S.me && S.me.faceid });
+const meFrom = (pr) => ({ id: pr.id, live: true, name: pr.name, gender: pr.gender, about: pr.about || '', job: pr.job || '', dist: pr.dist || '', photos: pr.photo_url ? [pr.photo_url] : [], langs: pr.ui_lang ? langName(pr.ui_lang) : '', since: (pr.created_at || '').slice(0, 4), email: LV ? LV.email() : '', phone: (S.me && S.me.phone) || '', admin: !!pr.is_admin, owner: !!pr.is_owner, verified: !!pr.verified, banned: !!pr.banned, faceid: S.me && S.me.faceid });
 const DATA = {};
 function want(key, fn) { const d = DATA[key]; if (d && d.v !== undefined && Date.now() - d.t < 20000) return d.v; if (!d || !d.p) { DATA[key] = Object.assign(d || {}, { p: fn().then(v => { DATA[key] = { v, t: Date.now() }; render(); }).catch(e => { DATA[key] = { v: d ? d.v : null, t: Date.now() }; console.warn(e); }) }); } return d ? d.v : undefined; }
 const dropData = (prefix) => Object.keys(DATA).forEach(k => { if (!prefix || k.startsWith(prefix)) delete DATA[k]; });
@@ -1379,7 +1379,7 @@ function liveCommunity() {
     const [rows, cms] = await Promise.all([LV.items(), LV.comments('item:')]); const byT = cmMap(cms);
     ADS.length = 0; PARCELS.length = 0; LST.housing.length = 0; LST.transport.length = 0; LST.services.length = 0; LST.ads.length = 0;
     rows.forEach(r => { const pr = LV.cached(r.author) || {}; const mine = r.author === meU();
-      const seller = { name: mine && !(r.details || {}).sample ? '@me' : (pr.name || '…'), uid: r.author, langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), rating: null, dist: r.dist || pr.dist || 'central' };
+      const seller = { name: mine && !(r.details || {}).sample ? '@me' : (pr.name || '…'), uid: r.author, langs: pr.ui_lang ? langName(pr.ui_lang) : '', since: (pr.created_at || '').slice(0, 4), rating: null, dist: r.dist || pr.dist || 'central' };
       const comments = byT['item:' + r.id] || [];
       if (r.section && LST[r.section]) { LST[r.section].push(lstFromRow(r, seller, comments, mine)); return; }
       if (r.kind === 'ad') ADS.push({ id: r.id, live: 1, cat: r.cat, photos: r.photos && r.photos.length ? r.photos : null, seller, title: lt(r.title, r.lang), price: r.price || '—', desc: r.descr ? lt(r.descr, r.lang) : '', comments, mine, hidden: r.hidden });
@@ -1453,7 +1453,7 @@ function gateReg() {
 }
 /* person data for any name */
 function person(n) {
-  if (window.LIVE && n !== '@me' && LV.byName(n)) { const pr = LV.byName(n); return { name: n, display: n, uid: pr.id, job: pr.job, about: pr.about ? lt(pr.about, pr.ui_lang) : '', dist: pr.dist, langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), rating: null, items: ADS.concat(PARCELS).filter(x => x.seller && x.seller.uid === pr.id), reviews: [] }; }
+  if (window.LIVE && n !== '@me' && LV.byName(n)) { const pr = LV.byName(n); return { name: n, display: n, uid: pr.id, job: pr.job ? lt(pr.job, pr.ui_lang) : '', about: pr.about ? lt(pr.about, pr.ui_lang) : '', photos: pr.photo_url ? [pr.photo_url] : [], dist: pr.dist, langs: pr.ui_lang ? langName(pr.ui_lang) : '', since: (pr.created_at || '').slice(0, 4), rating: null, items: lstAll().concat(ADS, PARCELS).filter(x => x.seller && x.seller.uid === pr.id), reviews: [] }; }
   if (n === '@me') { const m = S.me || {}; return { name: '@me', display: m.name || t('you'), job: m.job, about: m.about, dist: m.dist, langs: m.langs, since: m.since, rating: null, photos: m.photos || [], me: true }; }
   const items = ADS.concat(HELP, PARCELS).filter(x => x.seller && x.seller.name === n);
   const s = (items[0] && items[0].seller) || {};
@@ -1494,7 +1494,7 @@ function badgesBlock(n, p, me) {
 const pBtn = (n, inner, cls) => n === '@nk' ? `<span class="pbtn ${cls || ''}">${inner}</span>` : `<button class="pbtn ${cls || ''}" data-act="profile" data-v="${esc(n)}">${inner}</button>`;
 function profileHtml(n) {
   const p = person(n); const me = !!p.me;
-  const items = me ? myAds() : p.items;
+  const items = me ? (LV ? lstAll().concat(ADS, PARCELS).filter(x => x.seller && x.seller.uid === meU()) : myAds()) : p.items;
   const reviews = me ? [] : p.reviews;
   const badges = `${LV ? '' : `<span class="vb">${small('check')}${t('v_phone')}</span>`}${LV || me || p.rating >= 4.8 ? `<span class="vb">${small('check')}${t('v_email')}</span>` : ''}${me ? '' : badgesOf(n, p).map(k => `<span class="vb gold">${small(BADGE_UI[k][0])}${esc(BADGE_UI[k][1]())}</span>`).join('')}`;
   const photos = p.photos || [];
@@ -1506,10 +1506,10 @@ function profileHtml(n) {
     <div class="pmeta">${p.dist ? `<span>${small('pin')}${esc(loc(p.dist))}</span>` : ''}${p.langs ? `<span>${small('globe')}${esc(p.langs)}</span>` : ''}</div>
     ${p.about ? `<p class="pabout">${esc(txt(p.about))}</p>` : ''}
     ${photos.length > 1 ? `<div class="pphotos">${photos.map(u => `<span style="background-image:url(${u})"></span>`).join('')}</div>` : ''}
-    <div class="pact">${me ? `<button class="btn soft full" data-act="go" data-v="editprofile">${small('user')}${t('edit_profile')}</button>` : `${LV ? (LV.byName(n) ? `<button class="btn primary mgw1" data-act="mgwrite" data-v="${LV.byName(n).id}">${window.mgLogo ? mgLogo('sec') : ''}${MG_T && MG_T.write_mg ? L(MG_T.write_mg) : 'Magaam'}</button>` : '') : `<button class="btn primary" data-act="dm" data-v="${esc(n)}">${ic('chat')}${t('dm')}</button>`}<button class="btn soft" data-act="reportuser" aria-label="${t('report_user')}">${ic('flag')}</button>`}</div>
+    <div class="pact">${me ? `<button class="btn soft full" data-act="go" data-v="editprofile">${small('user')}${t('edit_profile')}</button>` : `${LV ? (LV.byName(n) ? `<button class="btn primary mgw1" data-act="mgwrite" data-v="${LV.byName(n).id}">${window.mgLogo ? mgLogo('sec') : ''}${MG_T && MG_T.write_mg ? L(MG_T.write_mg) : 'Magaam'}</button><button class="btn soft" data-act="mgprof" data-v="${LV.byName(n).id}">${small('camera')}${XL('mg_prof')}</button>` : '') : `<button class="btn primary" data-act="dm" data-v="${esc(n)}">${ic('chat')}${t('dm')}</button>`}<button class="btn soft" data-act="reportuser" aria-label="${t('report_user')}">${ic('flag')}</button>`}</div>
   </div>
   ${me ? docsBlock() + accBlock() : ''}${badgesBlock(n, p, me)}
-  <div class="block"><h4>${t('listings_l')}</h4>${items.length ? `<div class="list">${items.map(x => PARCELS.includes(x) ? parcelRow(x) : HELP.includes(x) ? helpRow(x) : adRow(x)).join('')}</div>` : `<p class="note">${t('no_listings')}</p>`}</div>
+  <div class="block"><h4>${t('listings_l')}</h4>${items.length ? `<div class="list">${items.map(x => x.section && LST[x.section] ? lstCard(x) : PARCELS.includes(x) ? parcelRow(x) : HELP.includes(x) ? helpRow(x) : adRow(x)).join('')}</div>` : `<p class="note">${t('no_listings')}</p>`}</div>
   ${me ? '' : `<div class="block"><h4>${t('reviews_l')}</h4>${reviews.length ? reviews.map(r => `<div class="review"><div class="who">${avatar(r.who, 'sm')}${pBtn(r.who, esc(r.who) + vmark(r.who))}<span class="stars">${ic('star').repeat(r.stars)}</span></div><p>${esc(L(r.text))}</p></div>`).join('') : `<p class="note">${t('no_reviews')}</p>`}</div>`}`;
 }
 V.person = (p) => ({ tabs: true, html: topbar(t('profile_l')) + `<div class="wrap narrow">${profileHtml(p.id)}</div>` });
@@ -1796,6 +1796,7 @@ root.addEventListener('click', (e) => {
     case 'c': cur().c = v; render(); break;
     case 'dm': openDM(v); break;
     case 'smpldm': toast(XL('smpl_dm')); break;
+    case 'mgprof': window.MGACT && window.MGACT('mgp', v, el); break;
     case 'support': openSupport(); break;
     case 'sorder': orderSheet(v); break;
     case 'profile': if (v === '@me') tab('profile'); else go('person', { id: v }); break;
