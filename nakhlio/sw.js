@@ -1,5 +1,5 @@
-const CACHE = 'nakhlio-v83';
-const V = 'v=83';
+const CACHE = 'nakhlio-v84';
+const V = 'v=84';
 const B = '/nakhlio/';
 const HOME = new URL('./', self.registration.scope).href;
 const CORE = [HOME, B + 'index.html', B + 'app.js?' + V, B + 'data.js?' + V, B + 'community.js?' + V, B + 'services.js?' + V, B + 'mgdata.js?' + V, B + 'magaam.js?' + V, B + 'live.js?' + V, B + 'vendor/supabase-2.118.0.js', B + 'i18n.js?' + V, B + 'icon-192.png'];
@@ -11,12 +11,12 @@ self.addEventListener('fetch', e => {
   const put = (r) => { if (r && r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)).catch(() => {}); } return r; };
   const nav = e.request.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(e.request.url).pathname);
   if (nav) {
-    // page: try the network for up to 1.5 s (to get new versions), otherwise open instantly from cache
+    // page: try the network for up to 1 s (to get new versions), otherwise open instantly from cache
     e.respondWith(new Promise(res => {
       let done = false; const fin = (r) => { if (!done && r) { done = true; res(r); } };
       const net = fetch(e.request).then(put);
       net.then(fin).catch(() => caches.match(HOME).then(r => fin(r || Response.error())));
-      setTimeout(() => caches.match(e.request, { ignoreSearch: true }).then(r => r ? fin(r) : caches.match(HOME).then(fin)), 2500);
+      setTimeout(() => caches.match(e.request, { ignoreSearch: true }).then(r => r ? fin(r) : caches.match(HOME).then(fin)), 1000);
     }));
     return;
   }

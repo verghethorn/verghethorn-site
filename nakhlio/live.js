@@ -52,7 +52,7 @@ L.email = () => (L.user && L.user.email) || '';
 const b64ToBlob = (d) => { const [h, b] = d.split(','); const bin = atob(b); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: (h.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' }); };
 /* ===== Media standards (v83): one place for every upload on the site =====
    photo: the long side is cut down to the size below, JPEG quality 85%; smaller than MIN_SIDE on the short side is refused.
-   video: MP4 / MOV / WebM, up to 50 MB on the server; a bigger or very sharp video is first made smaller here (720p, about 2.5 Mbit/s). */
+   video: MP4 / MOV / WebM, up to 50 MB on the server; a bigger video is first made smaller here (1080p up to 6 Mbit/s when it fits, 720p for long videos). */
 const STD = {
   avatar: 800, mg_avatar: 800, cover: 1600, photo: 1440, post: 1440, story: 1920, item: 1600, ad: 1600, chat: 2048, m: 1600,
   MIN_SIDE: 320, MAX_IN_MB: 25, MAX_MB: 50, SHRINK_MB: 45,
@@ -85,17 +85,17 @@ async function fitPhoto(blob, kind) {
   return await new Promise(res => c.toBlob(b => res(b || blob), 'image/jpeg', 0.85));
 }
 const vMeta = (blob) => new Promise((res) => { const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.onloadedmetadata = () => res({ dur: v.duration || 0, w: v.videoWidth, h: v.videoHeight }); v.onerror = () => res({ dur: 0, w: 0, h: 0 }); v.src = URL.createObjectURL(blob); });
-/* re-record the video at 720p in the browser (takes as long as the video plays) */
+/* re-record the video in the browser (takes as long as the video plays): 1080p when the length allows a sharp picture under the server limit, else 720p */
 async function shrinkVideo(blob, meta) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
   const mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } });
   if (!mime) return null;
   const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(blob);
   await new Promise(r => { v.onloadeddata = r; v.onerror = r; });
-  const k = Math.min(1, 1280 / Math.max(meta.w || 1280, meta.h || 720)); const W = Math.round((meta.w || 1280) * k / 2) * 2, H = Math.round((meta.h || 720) * k / 2) * 2;
+  const dur = meta.dur || v.duration || 60; const vbr = Math.min(6000000, Math.floor((STD.SHRINK_MB - 1) * 8388608 * 0.92 / dur) - 128000); const side = vbr >= 3000000 ? 1920 : 1280; const k = Math.min(1, side / Math.max(meta.w || side, meta.h || side)); const W = Math.round((meta.w || 1280) * k / 2) * 2, H = Math.round((meta.h || 720) * k / 2) * 2;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d'); const st = c.captureStream(30);
   let ac = null; try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); const src = ac.createMediaElementSource(v); const dst = ac.createMediaStreamDestination(); src.connect(dst); dst.stream.getAudioTracks().forEach(t => st.addTrack(t)); await ac.resume(); } catch (e) { ac = null; }
-  const rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 }); const parts = [];
+  const rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: Math.max(1200000, vbr), audioBitsPerSecond: 128000 }); const parts = [];
   rec.ondataavailable = (e) => { if (e.data && e.data.size) parts.push(e.data); };
   const stopped = new Promise(r => { rec.onstop = r; });
   let on = true; const draw = () => { if (!on) return; ctx.drawImage(v, 0, 0, W, H); upBar.show(ut('shrink'), (v.currentTime / (meta.dur || v.duration || 1)) * 0.98); (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw)); };
