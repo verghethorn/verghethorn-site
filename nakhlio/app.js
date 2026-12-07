@@ -349,7 +349,7 @@ const LX = {
   desc_ph_t: X3('Состояние, пробег, что входит (страховка, доставка), документы для аренды, залог, где забрать.', 'Condition, mileage, what’s included (insurance, delivery), documents needed, deposit, pick-up place.', 'الحالة، الممشى، ما يشمله الإيجار (تأمين، توصيل)، المستندات المطلوبة، التأمين المالي، مكان الاستلام.'),
   desc_ph_s: X3('Что именно вы делаете, опыт, в какие часы, где (выезд, на дому, онлайн), что нужно от клиента.', 'What exactly you do, your experience, hours, where (home visits, at your place, online), what you need from the client.', 'ما الذي تقدّمه بالضبط، خبرتك، الأوقات، المكان (زيارة، عندك، عن بعد)، ما تحتاجه من العميل.'),
   price_l: X3('Цена', 'Price', 'السعر'), unit_l: X3('За что', 'Per', 'لكل'),
-  u_night: X3('за ночь', 'per night', 'لليلة'), u_day: X3('за день', 'per day', 'لليوم'), u_month: X3('в месяц', 'per month', 'شهرياً'), u_year: X3('в год', 'per year', 'سنوياً'), u_hour: X3('за час', 'per hour', 'للساعة'), u_job: X3('за услугу', 'per service', 'للخدمة'), u_kg: X3('за кг', 'per kg', 'للكيلو'), u_neg: X3('Договорная', 'Negotiable', 'بالاتفاق'),
+  u_night: X3('за ночь', 'per night', 'لليلة'), u_fix: X3('Цена', 'Fixed price', 'سعر محدد'), u_day: X3('за день', 'per day', 'لليوم'), u_month: X3('в месяц', 'per month', 'شهرياً'), u_year: X3('в год', 'per year', 'سنوياً'), u_hour: X3('за час', 'per hour', 'للساعة'), u_job: X3('за услугу', 'per service', 'للخدمة'), u_kg: X3('за кг', 'per kg', 'للكيلو'), u_neg: X3('Договорная', 'Negotiable', 'بالاتفاق'),
   photos_l: X3('Фото', 'Photos', 'الصور'), photos_h: X3('До 8 фото. Первое будет на обложке.', 'Up to 8 photos. The first one is the cover.', 'حتى 8 صور. الأولى تظهر كغلاف.'),
   err_title: X3('Напишите заголовок.', 'Add a title.', 'أضف عنواناً.'), err_desc: X3('Опишите подробнее — хотя бы пару предложений.', 'Describe it in more detail — at least a couple of sentences.', 'اكتب وصفاً أوفى — جملتان على الأقل.'),
   err_photo: X3('Добавьте хотя бы одно фото.', 'Add at least one photo.', 'أضف صورة واحدة على الأقل.'), err_price: X3('Укажите цену или выберите «Договорная».', 'Enter a price or choose “Negotiable”.', 'أدخل السعر أو اختر «بالاتفاق».'),
@@ -388,7 +388,15 @@ const LX = {
   h4_loc: X3('Медина — Саудовская Аравия', 'Medina — Saudi Arabia', 'المدينة المنورة — المملكة العربية السعودية'),
   err_req: X3('Заполните это поле.', 'Fill in this field.', 'املأ هذا الحقل.'),
   fresh: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'),
-  count_n: X3('объявл.', 'listings', 'إعلانات'), svc_latest: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'), svc_be_first: X3('Здесь пока никого. Предложите эту услугу первым.', 'Nobody here yet. Be the first to offer this service.', 'لا أحد هنا بعد. كن أول من يقدّم هذه الخدمة.'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
+  count_n: X3('объявл.', 'listings', 'إعلانات'), new_a: X3('Новое объявление', 'New listing', 'إعلان جديد'), post_a: X3('Подать объявление', 'Post a listing', 'أضف إعلاناً'),
+  title_ph_a: X3('Например: Диван 3-местный, серый', 'For example: 3-seat sofa, grey', 'مثال: كنبة 3 مقاعد، رمادية'), desc_ph_a: X3('Состояние, размеры, сколько лет пользовались, когда можно забрать', 'Condition, size, how long it was used, when it can be picked up', 'الحالة والمقاسات ومدة الاستخدام وموعد الاستلام'),
+  cond_l: X3('Состояние', 'Condition', 'الحالة'), neg_l: X3('Торг уместен', 'Price is negotiable', 'السعر قابل للتفاوض'), neg_s: X3('торг', 'negotiable', 'قابل للتفاوض'),
+  urgent_l: X3('Срочно: скоро уезжаю', 'Urgent: leaving soon', 'عاجل: مسافر قريباً'), urgent_tag: X3('Срочно', 'Urgent', 'عاجل'), free_p: X3('Даром', 'Free', 'مجاناً'), posted_l: X3('Опубликовано', 'Posted', 'تاريخ النشر'),
+  ads_sub: X3('Вещи от жителей Медины: продать, купить, отдать даром. Выберите раздел.', 'Things from Medina residents: sell, buy or give away. Pick a category.', 'أغراض من سكان المدينة: بيع وشراء وإهداء. اختر القسم.'),
+  ads_be_first: X3('Здесь пока пусто. Подайте объявление первым.', 'Nothing here yet. Be the first to post.', 'لا شيء هنا بعد. كن أول من ينشر.'),
+  safe_t: X3('Безопасная сделка', 'Safe deal', 'صفقة آمنة'), safe_d: X3(' Встречайтесь в людном месте, сначала посмотрите вещь, потом платите. Не переводите предоплату незнакомым.', ' Meet in a public place, check the item first, then pay. Never send prepayment to strangers.', ' التقِ في مكان عام، افحص الغرض أولاً ثم ادفع. لا تحوّل دفعة مقدمة لغرباء.'),
+  sort_new: X3('Новые', 'Newest', 'الأحدث'), sort_cheap: X3('Дешевле', 'Cheapest', 'الأرخص'), sort_exp: X3('Дороже', 'Most expensive', 'الأغلى'),
+  write_mg: X3('Написать в Magaam', 'Message in Magaam', 'راسل في Magaam'), svc_latest: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'), svc_be_first: X3('Здесь пока никого. Предложите эту услугу первым.', 'Nobody here yet. Be the first to offer this service.', 'لا أحد هنا بعد. كن أول من يقدّم هذه الخدمة.'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
 };
 const XL = (k) => L(LX[k]);
 function fieldBad(w, el, msg) {
@@ -411,25 +419,37 @@ const SVCK = [['food', 'kitchen', X3('Домашняя еда', 'Home food', 'أ
   ['photo', 'camera', X3('Фото и видео', 'Photo & video', 'تصوير')], ['design', 'layers', X3('Дизайн и реклама', 'Design & ads', 'تصميم وإعلان')],
   ['events', 'star', X3('Праздники и мероприятия', 'Parties & events', 'حفلات ومناسبات')], ['fitness', 'dumbbell', X3('Спорт и тренер', 'Sport & coaching', 'رياضة ومدرب')],
   ['other', 'dots', X3('Другое', 'Other', 'أخرى')]];
+const ADK = [['moving', 'box', X3('Распродажа при отъезде', 'Moving-out sale', 'بيع بسبب السفر')], ['furniture', 'bed', X3('Мебель', 'Furniture', 'أثاث')],
+  ['appliances', 'washer', X3('Бытовая техника', 'Home appliances', 'أجهزة منزلية')], ['electronics', 'laptop', X3('Телефоны и электроника', 'Phones & electronics', 'جوالات وإلكترونيات')],
+  ['home', 'kitchen', X3('Для дома и кухни', 'Home & kitchen', 'للمنزل والمطبخ')], ['kids', 'family', X3('Детские вещи', 'Kids & baby', 'مستلزمات الأطفال')],
+  ['clothes', 'tag', X3('Одежда и абайи', 'Clothes & abayas', 'ملابس وعبايات')], ['books', 'book', X3('Книги и учёба', 'Books & study', 'كتب ودراسة')],
+  ['sport', 'dumbbell', X3('Спорт и отдых', 'Sport & leisure', 'رياضة وترفيه')], ['auto', 'gear', X3('Автозапчасти и аксессуары', 'Car parts & accessories', 'قطع غيار وإكسسوارات')],
+  ['free', 'heart', X3('Отдам даром', 'Free to give away', 'للإهداء مجاناً')], ['wanted', 'search', X3('Куплю / ищу', 'Wanted', 'مطلوب للشراء')],
+  ['other', 'dots', X3('Другое', 'Other', 'أخرى')]];
+const adK = (k) => ADK.find(x => x[0] === k) || ADK[ADK.length - 1];
+const COND = { new: X3('Новое', 'New', 'جديد'), likenew: X3('Как новое', 'Like new', 'شبه جديد'), used: X3('Б/у', 'Used', 'مستعمل') };
+const mgBtnIc = () => (LV && window.mgLogo ? mgLogo('btn') : ic('chat'));
+const writeTxt = () => (LV ? XL('write_mg') : t('write'));
 const svcK = (k) => SVCK.find(x => x[0] === k) || SVCK[SVCK.length - 1];
 const VK = [['cars', 'car', 'v_car'], ['scooters', 'scooter', 'v_sco'], ['escooters', 'kick', 'v_esc'], ['bikes', 'walk', 'v_bike']];
 const HT = ['apt', 'studio', 'room', 'bed', 'villa'];
-const LST = { housing: [], transport: [], services: [] };
-const lstAll = () => LST.housing.concat(LST.transport, LST.services);
+const LST = { housing: [], transport: [], services: [], ads: [] };
+const lstAll = () => LST.housing.concat(LST.transport, LST.services, LST.ads);
 const lstFind = (id) => lstAll().find(x => x.id === id);
 const lstFromRow = (r, seller, comments, mine) => ({ id: r.id, live: 1, section: r.section, term: r.term || '', cat: r.cat || '', photos: (r.photos || []).filter(Boolean), title: lt(r.title, r.lang), desc: r.descr ? lt(r.descr, r.lang) : '', dist: r.dist || 'central', price: r.price_num, unit: r.unit || 'neg', d: r.details || {}, seller, comments, mine, hidden: r.hidden, at: r.created_at });
-const unitTxt = (u) => u === 'neg' ? '' : XL('u_' + u);
-const lstPrice = (x) => x.unit === 'neg' || x.price == null ? XL('u_neg') : money(x.price);
+const unitTxt = (u) => u === 'neg' || u === 'fix' ? '' : XL('u_' + u);
+const lstPrice = (x) => x.section === 'ads' && x.cat === 'free' ? XL('free_p') : x.unit === 'neg' || x.price == null ? XL('u_neg') : money(x.price) + (x.d && x.d.neg ? ' · ' + XL('neg_s') : '');
 const sellerVer = (x) => { const p = LV && LV.cached(x.seller.uid); return !!(p && p.verified); };
 const lstLoading = () => LV && !(DATA['c:items'] && DATA['c:items'].v);
 function lstCard(x) {
   const ph = x.photos[0]; const s = x.section;
   const meta = s === 'housing' ? `<span>${ic('pin')}${esc(loc(x.dist))}</span>${x.d.walk ? `<span>${ic('walk')}${nf(x.d.walk)} ${t('min')}</span>` : ''}${x.d.rooms ? `<span>${ic('bed')}${nf(x.d.rooms)}</span>` : `<span>${ic('home')}${esc(XL('h_' + (x.d.htype || 'apt')))}</span>`}`
     : s === 'transport' ? `${x.d.year ? `<span>${ic('calendar')}${nfy(x.d.year)}</span>` : ''}${x.d.seats ? `<span>${ic('seat')}${nf(x.d.seats)}</span>` : ''}<span>${ic('pin')}${esc(loc(x.dist))}</span>`
+    : s === 'ads' ? `${x.d.cond && COND[x.d.cond] ? `<span>${ic('star')}${esc(L(COND[x.d.cond]))}</span>` : ''}<span>${ic('pin')}${esc(loc(x.dist))}</span>`
     : `<span>${ic(svcK(x.cat)[1])}${esc(L(svcK(x.cat)[2]))}</span><span>${ic('pin')}${esc(loc(x.dist))}</span>`;
-  const face = ph ? `<img src="${img(ph)}" alt="" loading="lazy">` : `<span class="lph b-date c-date">${ic(s === 'services' ? svcK(x.cat)[1] : s === 'transport' ? 'car' : 'home').replace('<svg', '<svg style="width:44px;height:44px"')}</span>`;
+  const face = ph ? `<img src="${img(ph)}" alt="" loading="lazy">` : `<span class="lph b-date c-date">${ic(s === 'services' ? svcK(x.cat)[1] : s === 'ads' ? adK(x.cat)[1] : s === 'transport' ? 'car' : 'home').replace('<svg', '<svg style="width:44px;height:44px"')}</span>`;
   return `<div class="lcard"><button data-act="go" data-v="lst" data-id="${x.id}" style="display:block;width:100%;text-align:start">
-    <div class="ph">${face}${sellerVer(x) ? `<span class="chip-on-photo">${ic('shield')}${XL('v_owner')}</span>` : ''}</div>
+    <div class="ph">${face}${sellerVer(x) ? `<span class="chip-on-photo">${ic('shield')}${XL('v_owner')}</span>` : ''}${x.d && x.d.urgent ? `<span class="chip-on-photo urgent">${XL('urgent_tag')}</span>` : ''}</div>
     <div class="body"><div class="ttl">${esc(txt(x.title))}</div><div class="meta">${meta}</div>
     <div class="price num">${esc(lstPrice(x))} <small>${esc(unitTxt(x.unit))}</small></div></div></button>${heart(x.id)}</div>`;
 }
@@ -457,6 +477,25 @@ function liveTransport(p) {
     <div class="count">${nf(items.length)} ${XL('count_n')}</div>${lstList(items, 'transport')}
     <button class="btn soft full" style="margin-top:16px" data-act="lstnew" data-v="transport">${ic('plus')}${XL('post_t')}</button></div>` };
 }
+function liveAds(p) {
+  const all = LST.ads.filter(x => !x.hidden); const cnt = (k) => all.filter(x => x.cat === k).length;
+  const c = p.id || '';
+  if (c) {
+    const k = adK(c); const cond = p.cond || 'all', sort = p.sort || 'new';
+    let items = all.filter(x => x.cat === k[0] && (cond === 'all' || (x.d && x.d.cond) === cond));
+    items = items.slice().sort((a, b) => sort === 'cheap' ? (a.price ?? 1e12) - (b.price ?? 1e12) : sort === 'exp' ? (b.price ?? -1) - (a.price ?? -1) : new Date(b.at) - new Date(a.at));
+    return { tabs: true, html: topbar(L(k[2])) + `<div class="wrap">
+    <div class="card svc-top"><span><img src="img/ads/${k[0]}.jpg" alt="" onerror="this.remove()"></span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
+    <div class="chips" style="margin-top:12px"><button class="chip ${cond === 'all' ? 'on' : ''}" data-act="adf" data-v="cond:all">${t('all')}</button>${Object.keys(COND).map(q => `<button class="chip ${q === cond ? 'on' : ''}" data-act="adf" data-v="cond:${q}">${esc(L(COND[q]))}</button>`).join('')}</div>
+    <div class="seg" style="margin-top:10px">${['new', 'cheap', 'exp'].map(q => `<button class="${q === sort ? 'on' : ''}" data-act="adf" data-v="sort:${q}">${XL('sort_' + q)}</button>`).join('')}</div>
+    <div style="margin-top:12px">${items.length ? lstList(items, 'ads') : `<div class="empty">${emptyIllus('chat')}<b>${XL('none_yet')}</b>${XL('ads_be_first')}</div>`}</div>
+    <button class="btn primary full" style="margin-top:16px" data-act="lstnew" data-v="ads" data-id="${k[0]}">${ic('plus')}${XL('post_a')}</button></div>` };
+  }
+  return { tabs: true, html: topbar(t('s_ads')) + `<div class="wrap">
+    <div class="card svc-top"><span>${ic('tag')}</span><div><b>${t('s_ads')}</b><div>${XL('ads_sub')}</div></div></div>
+    <div class="topics" style="margin-top:14px">${ADK.map(([k, i, n], j) => `<button class="topic" data-act="go" data-v="ads" data-id="${k}"><i class="svc-ph b-${['palm', 'sky', 'date', 'clay', 'rose'][j % 5]} c-${['palm', 'sky', 'date', 'clay', 'rose'][j % 5]}">${ic(i)}<img src="img/ads/${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></i><span>${esc(L(n))}<small class="num">${nf(cnt(k))} ${XL('count_n')}</small></span></button>`).join('')}</div>
+    ${all.length ? `<h3 class="svc-h">${XL('svc_latest')}</h3>${lstList(all.slice().sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 6), 'ads')}` : ''}</div>` };
+}
 function liveServices(p) {
   const all = LST.services.filter(x => !x.hidden); const cnt = (k) => all.filter(x => x.cat === k).length;
   const c = p.id || p.c || '';
@@ -477,15 +516,17 @@ V.lst = (p) => {
   const x = lstFind(p.id); if (!x) return lstLoading() ? { tabs: true, html: topbar('') + `<p class="note" style="text-align:center;padding:40px">${XL('loading')}</p>` } : V.home();
   const s = x.section, d = x.d;
   const facts = s === 'housing' ? [['home', esc(XL('h_' + (d.htype || 'apt'))), XL('htype')], ['bed', d.rooms ? nf(d.rooms) : '—', t('rooms')], ['bath', d.baths ? nf(d.baths) : '—', t('baths')], ['users', d.guests ? nf(d.guests) : '—', t('guests')]]
+    : s === 'ads' ? [[adK(x.cat)[1], esc(L(adK(x.cat)[2])), t('category')], ['star', d.cond && COND[d.cond] ? esc(L(COND[d.cond])) : '—', XL('cond_l')], ['calendar', x.at ? new Date(x.at).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) : '—', XL('posted_l')]]
     : s === 'transport' ? [['car', esc(XL(((VK.find(v => v[0] === x.cat) || VK[0])[2]))), XL('vkind')], ['calendar', d.year ? nfy(d.year) : '—', t('year')], ['seat', d.seats ? nf(d.seats) : '—', t('seats')], ['gear', x.cat === 'cars' ? (d.gear === 'manual' ? XL('manual') : t('auto')) : '—', t('gearbox')]]
     : null;
-  const head = x.photos.length ? gallery(x.photos, x.id) : `<div class="item-head"><div class="float"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button><span class="fr">${homeBtn()}${heart(x.id).replace('class="heart', 'class="ibtn heart')}</span></div><span class="big-ic">${ic(s === 'services' ? svcK(x.cat)[1] : s === 'transport' ? 'car' : 'home')}</span></div>`;
+  const head = x.photos.length ? gallery(x.photos, x.id) : `<div class="item-head"><div class="float"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button><span class="fr">${homeBtn()}${heart(x.id).replace('class="heart', 'class="ibtn heart')}</span></div><span class="big-ic">${ic(s === 'services' ? svcK(x.cat)[1] : s === 'ads' ? adK(x.cat)[1] : s === 'transport' ? 'car' : 'home')}</span></div>`;
   const kv = s === 'housing' ? `<div class="block"><h4>${t('terms')}</h4><div class="kv"><div><span>${XL('term_l')}</span><b>${XL(x.term || 'daily')}</b></div><div><span>${XL('aud_l')}</span><b>${d.aud === 'families' ? t('families') : d.aud === 'singles' ? t('singles') : XL('any')} · ${d.furnished ? t('furnished') : t('unfurnished')}</b></div>${d.walk ? `<div><span>${t('near_haram')}</span><b>${nf(d.walk)} ${t('min_walk')}</b></div>` : ''}</div></div>`
     : s === 'transport' && x.term ? `<div class="block"><h4>${t('terms')}</h4><div class="kv"><div><span>${XL('term_l')}</span><b>${XL(x.term)}</b></div></div></div>`
-    : s === 'services' && d.langs ? `<div class="block"><h4>${XL('langs_l')}</h4><p>${esc(d.langs)}</p></div>` : '';
-  return { raw: true, cta: x.mine ? null : `<div class="p"><b class="num">${esc(lstPrice(x))}</b><small>${esc(unitTxt(x.unit))}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${ic('chat')}${t('write')}</button>`, html: head + `
+    : s === 'services' && d.langs ? `<div class="block"><h4>${XL('langs_l')}</h4><p>${esc(d.langs)}</p></div>`
+    : s === 'ads' ? `<div class="block"><div class="banner">${ic('shield')}<div><b>${XL('safe_t')}</b>${XL('safe_d')}</div></div></div>` : '';
+  return { raw: true, cta: x.mine ? null : `<div class="p"><b class="num">${esc(lstPrice(x))}</b><small>${esc(unitTxt(x.unit))}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${mgBtnIc()}${writeTxt()}</button>`, html: head + `
   <div class="sheetbody wrap">
-    <span class="tag green">${s === 'services' ? esc(L(svcK(x.cat)[2])) : s === 'transport' ? t('s_transport') : t('s_housing')}</span>${x.mine ? ` <span class="tag gold">${XL('my_l')}</span>` : ''}
+    <span class="tag green">${s === 'services' ? esc(L(svcK(x.cat)[2])) : s === 'ads' ? esc(L(adK(x.cat)[2])) : s === 'transport' ? t('s_transport') : t('s_housing')}</span>${x.mine ? ` <span class="tag gold">${XL('my_l')}</span>` : ''}${d.urgent ? ` <span class="tag rose">${XL('urgent_tag')}</span>` : ''}
     <h2 class="d-title" style="margin-top:8px">${esc(txt(x.title))}</h2>
     <div class="d-sub"><span>${ic('pin')}${esc(loc(x.dist))}</span>${sellerVer(x) ? `<span style="color:var(--palm)">${ic('shield')}${XL('v_owner')}</span>` : ''}</div>
     ${facts ? `<div class="facts">${facts.map(([i, v, l]) => `<div class="fact">${ic(i)}<b class="num" style="font-size:13.5px">${v}</b><small>${esc(l)}</small></div>`).join('')}</div>` : ''}
@@ -507,9 +548,9 @@ async function needVerified(then, purpose) {
   w.querySelector('#nvgo').onclick = () => { w.remove(); verifySheet(false, purpose); };
 }
 function lstSheet(sec, pre) {
-  const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : 'hour' }; const photos = [];
+  const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : sec === 'ads' ? (pre && ADK.some(x => x[0] === pre) ? pre : 'other') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : sec === 'ads' ? 'fix' : 'hour', cond: 'used' }; const photos = [];
   const segH = (id, opts, on) => `<div class="seg" id="${id}">${opts.map(([v, lb]) => `<button type="button" class="${v === on ? 'on' : ''}" data-v="${v}">${lb}</button>`).join('')}</div>`;
-  const units = sec === 'housing' ? ['night', 'month', 'year', 'neg'] : sec === 'transport' ? ['day', 'month', 'year', 'neg'] : ['hour', 'job', 'day', 'kg', 'neg'];
+  const units = sec === 'housing' ? ['night', 'month', 'year', 'neg'] : sec === 'transport' ? ['day', 'month', 'year', 'neg'] : sec === 'ads' ? ['fix', 'neg'] : ['hour', 'job', 'day', 'kg', 'neg'];
   const distSel = `<select id="lsd">${Object.keys(DIST).map(k => `<option value="${k}" ${k === ((S.me && S.me.dist) || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select>`;
   const num = (id, label, ph) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" inputmode="numeric" maxlength="4" placeholder="${ph || ''}"></div>`;
   const extra = sec === 'housing' ? `<div class="field"><label>${XL('term_l')}</label>${segH('lsterm', [['daily', XL('daily')], ['monthly', XL('monthly')], ['yearly', XL('yearly')]], 'daily')}</div>
@@ -521,13 +562,16 @@ function lstSheet(sec, pre) {
       <div class="field"><label>${XL('term_l')}</label>${segH('lsterm', [['daily', XL('daily')], ['monthly', XL('monthly')], ['yearly', XL('yearly')]], 'daily')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${num('lsy', t('year'), '2022')}${num('lss', t('seats'), '5')}</div>
       <div class="field" id="lsgearf"><label>${t('gearbox')}</label>${segH('lsgear', [['auto', t('auto')], ['manual', XL('manual')]], 'auto')}</div>`
+    : sec === 'ads' ? `<div class="field"><label for="lsac">${t('category')}</label><select id="lsac">${ADK.map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
+      <div class="field"><label>${XL('cond_l')}</label>${segH('lscond', Object.keys(COND).map(k => [k, L(COND[k])]), 'used')}</div>
+      <label class="check"><input type="checkbox" id="lsneg"><span>${XL('neg_l')}</span></label><label class="check"><input type="checkbox" id="lsurg" ${st.cat === 'moving' ? 'checked' : ''}><span>${XL('urgent_l')}</span></label>`
     : `<div class="field"><label for="lscs">${XL('scat')}</label><select id="lscs">${SVCK.map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
       <div class="field"><label for="lsl">${XL('langs_l')}</label><input id="lsl" maxlength="80" value="${esc((S.me && S.me.langs) || '')}"></div>`;
-  const w = sheet(`<h3>${XL(sec === 'housing' ? 'new_h' : sec === 'transport' ? 'new_t' : 'new_s')}</h3>
-    <div class="field"><label>${XL('photos_l')}${sec === 'services' ? ` <span class="opt-l">${t('optional')}</span>` : ' *'}</label><div class="lsths" id="lsth"></div><small class="hint">${XL('photos_h')}</small></div>
+  const w = sheet(`<h3>${XL(sec === 'housing' ? 'new_h' : sec === 'transport' ? 'new_t' : sec === 'ads' ? 'new_a' : 'new_s')}</h3>
+    <div class="field"><label>${XL('photos_l')}${sec === 'services' || (sec === 'ads' && st.cat === 'wanted') ? ` <span class="opt-l">${t('optional')}</span>` : ' *'}</label><div class="lsths" id="lsth"></div><small class="hint">${XL('photos_h')}</small></div>
     ${extra}
-    <div class="field"><label for="lst">${XL('title_l')} *</label><input id="lst" maxlength="120" placeholder="${XL('title_ph_' + sec[0])}"></div>
-    <div class="field"><label for="lsx">${XL('desc_l')} *</label><textarea id="lsx" rows="5" maxlength="3000" placeholder="${XL('desc_ph_' + sec[0])}"></textarea></div>
+    <div class="field"><label for="lst">${XL('title_l')} *</label><input id="lst" maxlength="120" placeholder="${XL('title_ph_' + (sec === 'ads' ? 'a' : sec[0]))}"></div>
+    <div class="field"><label for="lsx">${XL('desc_l')} *</label><textarea id="lsx" rows="5" maxlength="3000" placeholder="${XL('desc_ph_' + (sec === 'ads' ? 'a' : sec[0]))}"></textarea></div>
     <div class="field"><label for="lsd">${t('district_l')}</label>${distSel}</div>
     <div class="field"><label for="lsp">${XL('price_l')}, ${t('sar')}</label><div style="display:flex;gap:8px"><input id="lsp" inputmode="decimal" maxlength="9" placeholder="0" style="flex:1"><select id="lsu" style="flex:1">${units.map(u => `<option value="${u}" ${u === st.unit ? 'selected' : ''}>${esc(u === 'neg' ? XL('u_neg') : XL('u_' + u))}</option>`).join('')}</select></div></div>
     <div class="banner" style="font-size:12.5px;margin-top:6px">${ic('info')}<div>${XL('rules_note')}</div></div>
@@ -540,18 +584,21 @@ function lstSheet(sec, pre) {
   const unitFor = { daily: sec === 'housing' ? 'night' : 'day', monthly: 'month', yearly: 'year' };
   wireSeg('lsterm', 'term', () => { const u = w.querySelector('#lsu'); if (u && u.value !== 'neg') u.value = unitFor[st.term]; });
   wireSeg('lscat', 'cat', () => { const g = w.querySelector('#lsgearf'); if (g) g.hidden = st.cat !== 'cars'; });
-  st.gear = 'auto'; wireSeg('lsgear', 'gear');
+  st.gear = 'auto'; wireSeg('lsgear', 'gear'); wireSeg('lscond', 'cond');
+  const acs = w.querySelector('#lsac'); if (acs) acs.onchange = () => { st.cat = acs.value; const pf = w.querySelector('#lsp').closest('.field'); pf.hidden = st.cat === 'free'; if (st.cat === 'moving') w.querySelector('#lsurg').checked = true; }; if (acs) acs.onchange();
   const val = (id) => ((w.querySelector('#' + id) || {}).value || '').trim(); const int = (id) => { const n = parseInt(val(id).replace(/\D/g, ''), 10); return isNaN(n) ? null : n; };
   w.querySelector('#lsgo').onclick = async (ev) => { const er = w.querySelector('#lserr'); const fail = (k) => { er.hidden = true; fieldBad(w, w.querySelector({ err_photo: '#lsth', err_title: '#lst', err_desc: '#lsx', err_price: '#lsp' }[k] || '#lst'), XL(k)); };
     const title = val('lst'), desc = val('lsx'), unit = val('lsu'), pv = val('lsp').replace(',', '.'); const price = pv === '' ? null : +pv;
-    if (sec !== 'services' && !photos.length) return fail('err_photo'); if (title.length < 3) return fail('err_title'); if (desc.length < 20) return fail('err_desc');
-    if (unit !== 'neg' && (price == null || isNaN(price) || price <= 0)) return fail('err_price');
+    const freeAd = sec === 'ads' && st.cat === 'free';
+    if (sec !== 'services' && !(sec === 'ads' && st.cat === 'wanted') && !photos.length) return fail('err_photo'); if (title.length < 3) return fail('err_title'); if (desc.length < (sec === 'ads' ? 10 : 20)) return fail('err_desc');
+    if (!freeAd && unit !== 'neg' && (price == null || isNaN(price) || price <= 0)) return fail('err_price');
     const details = sec === 'housing' ? { htype: val('lsht'), rooms: int('lsr'), baths: int('lsb'), guests: int('lsg'), aud: val('lsa'), walk: int('lsw'), furnished: !!(w.querySelector('#lsf') || {}).checked }
-      : sec === 'transport' ? { year: int('lsy'), seats: int('lss'), gear: st.cat === 'cars' ? st.gear : null } : { langs: val('lsl') };
-    const cat = sec === 'services' ? val('lscs') : sec === 'transport' ? st.cat : (details.htype || 'apt');
+      : sec === 'transport' ? { year: int('lsy'), seats: int('lss'), gear: st.cat === 'cars' ? st.gear : null }
+      : sec === 'ads' ? { cond: st.cond, neg: !!(w.querySelector('#lsneg') || {}).checked, urgent: !!(w.querySelector('#lsurg') || {}).checked } : { langs: val('lsl') };
+    const cat = sec === 'services' ? val('lscs') : sec === 'ads' ? val('lsac') : sec === 'transport' ? st.cat : (details.htype || 'apt');
     const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
     try { const urls = []; for (const d of photos) urls.push(await LV.upload(d, 'item'));
-      const row = await LV.addItem({ kind: 'ad', section: sec, cat, term: sec === 'services' ? null : st.term, title, descr: desc, photos: urls, dist: val('lsd') || 'central', price_num: unit === 'neg' ? null : price, unit, price: unit === 'neg' ? '' : price + ' SAR', details, lang });
+      const row = await LV.addItem({ kind: 'ad', section: sec, cat, term: sec === 'services' || sec === 'ads' ? null : st.term, title, descr: desc, photos: urls, dist: val('lsd') || 'central', price_num: freeAd ? 0 : unit === 'neg' ? null : price, unit: freeAd ? 'fix' : unit, price: freeAd ? '0 SAR' : unit === 'neg' ? '' : price + ' SAR', details, lang });
       w.remove(); toast(XL('published')); dropData('c:items'); go('lst', { id: row.id });
     } catch (e) { console.warn(e); b.disabled = false; b.textContent = XL('publish'); er.hidden = false; er.textContent = /verify_required/.test(String(e && (e.message || e))) ? XL('need_vf_d') : FXL('send_fail'); } };
 }
@@ -658,7 +705,7 @@ function siteSearch(raw) {
   const add = (sec, items, render) => { if (items.length) out.groups.push({ sec, n: items.length, html: items.map(render).join(''), wide: mode === 1 }); };
   const collect = () => {
   if (LV) {
-    ['housing', 'transport', 'services'].forEach(sec => add(sec, LST[sec].filter(x => !x.hidden && match([T(x.title), T(x.desc), dn(x.dist), x.cat, sec === 'services' ? T(svcK(x.cat)[2]) : '', sec === 'transport' ? XL(((VK.find(v => v[0] === x.cat) || VK[0])[2])) : '', sec === 'housing' ? XL('h_' + (x.d.htype || 'apt')) : '', secName(sec)].join(' '), sec)), lstCard));
+    ['housing', 'transport', 'services', 'ads'].forEach(sec => add(sec, LST[sec].filter(x => !x.hidden && match([T(x.title), T(x.desc), dn(x.dist), x.cat, sec === 'services' ? T(svcK(x.cat)[2]) : sec === 'ads' ? T(adK(x.cat)[2]) : '', sec === 'transport' ? XL(((VK.find(v => v[0] === x.cat) || VK[0])[2])) : '', sec === 'housing' ? XL('h_' + (x.d.htype || 'apt')) : '', secName(sec)].join(' '), sec)), lstCard));
   } else {
     add('housing', HOUSING.filter(h => match([T(h.title), dn(h.dist), secName('housing')].join(' '), 'housing')), houseCard);
     add('transport', TRANSPORT.filter(x => match([x.model, t(x.kind), secName('transport')].join(' '), 'transport')), trCard);
@@ -727,6 +774,7 @@ const adRow = (a) => `<button class="row-card" data-act="go" data-v="item" data-
   <span class="ttl" style="display:block">${esc(txt(a.title))}</span><span class="sub" style="display:block">${esc(who(a.seller.name))} · ${esc(loc(a.seller.dist))}</span>
   <span style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:8px"><span class="price">${esc(txt(a.price))}</span><span class="sub" style="display:inline-flex;gap:4px;align-items:center;margin:0">${small('chat')}<span class="num">${nf(cCount(a))}</span></span></span></span></button>`;
 V.ads = (p) => {
+  if (LV) return liveAds(p || {});
   const c = p.c || 'all';
   const items = myAds().concat(ADS).filter(a => c === 'all' || a.cat === c);
   return { tabs: true, html: topbar(t('s_ads'), { right: `<button class="ibtn" data-act="postad" aria-label="${t('ad_post')}">${ic('plus')}</button>` }) + `<div class="wrap">
@@ -768,7 +816,7 @@ V.item = (p) => {
   const head = x.photos ? gallery(x.photos, null) : `<div class="item-head"><div class="float"><button class="ibtn" data-act="back" aria-label="${t('back')}">${ic('back', 'flip')}</button><span class="fr">${homeBtn()}</span></div><span class="big-ic">${ic(icn)}</span></div>`;
   const sub = kind === 'parcel' ? `<span>${small('calendar')}<span class="num">${new Date(x.date).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })}</span></span><span>${small('box')}${nf(x.kg, 1)} ${t('kg')}</span>` : `<span>${small('pin')}${esc(loc(x.seller.dist))}</span>`;
   const me = x.seller.name === '@me';
-  return { raw: true, cta: me ? null : `<div class="p"><b class="num">${esc(price)}</b><small>${esc(cat)}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${ic('chat')}${t('write')}</button>`, html: head + `
+  return { raw: true, cta: me ? null : `<div class="p"><b class="num">${esc(price)}</b><small>${esc(cat)}</small></div><button class="btn primary" data-act="dm" data-v="${esc(who(x.seller.name))}">${mgBtnIc()}${writeTxt()}</button>`, html: head + `
   <div class="sheetbody wrap">
     <span class="tag green">${esc(cat)}</span>
     <h2 class="d-title" style="margin-top:8px">${esc(title)}</h2>
@@ -1251,7 +1299,7 @@ function liveCommunity() {
     return true; });
   want('c:items', async () => {
     const [rows, cms] = await Promise.all([LV.items(), LV.comments('item:')]); const byT = cmMap(cms);
-    ADS.length = 0; PARCELS.length = 0; LST.housing.length = 0; LST.transport.length = 0; LST.services.length = 0;
+    ADS.length = 0; PARCELS.length = 0; LST.housing.length = 0; LST.transport.length = 0; LST.services.length = 0; LST.ads.length = 0;
     rows.forEach(r => { const pr = LV.cached(r.author) || {}; const mine = r.author === meU();
       const seller = { name: mine ? '@me' : (pr.name || '…'), uid: r.author, langs: (LANGS.find(l => l.code === pr.ui_lang) || {}).latin || '', since: (pr.created_at || '').slice(0, 4), rating: null, dist: r.dist || pr.dist || 'central' };
       const comments = byT['item:' + r.id] || [];
@@ -1655,6 +1703,7 @@ root.addEventListener('click', (e) => {
     case 'tab': tab(v); break;
     case 'term': cur().term = v; render(); break;
     case 'svcc': cur().c = v; render(); break;
+    case 'adf': { const [fk, fv] = v.split(':'); cur()[fk] = fv; render(); break; }
     case 'sharesite': { const url = 'https://verghethorn.com/nakhlio/', text = XL('share_site_text'); const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => toast(XL('copied'))).catch(() => {});
       if (navigator.share) navigator.share({ title: 'Nakhlio', text, url }).catch(e => { if (e && e.name === 'NotAllowedError') copy(); }); else copy(); break; }
     case 'lstnew': needVerified(() => lstSheet(v, id), v); break;
@@ -1709,7 +1758,7 @@ root.addEventListener('click', (e) => {
       fn(ty === 'room' || ty === 'cm' ? +id2 : id2).then(() => { toast(FXL('act_delete') + ' ✓'); dropData('c:'); if (ty === 'item' && cur().v === 'item') back(); else render(); }).catch(er => toast(FXL('send_fail'))); break; }
     case 'levent': eventSheet(v); break;
     case 'oath': S.pledge[v] = true; save(); render(true); break;
-    case 'postad': if (LV) needVerified(adSheet, 'ads'); else adSheet(); break;
+    case 'postad': if (LV) needVerified(() => lstSheet('ads'), 'ads'); else adSheet(); break;
     case 'postparcel': parcelSheet(); break;
     case 'status': { const st = ['new', 'work', 'view', 'done']; S.req[v] = st[(st.indexOf(S.req[v] || 'new') + 1) % 4]; save(); render(); break; }
     case 'reset': try { localStorage.removeItem(KEY); } catch (er) {} location.reload(); break;
@@ -1855,7 +1904,7 @@ function render(scrollTop) {
   setDoc();
   const c = cur(); const fn = V[c.v] || V.home; const r = fn(c);
   const rootTabs = ['home', 'explore', 'chats', 'saved', 'profile'];
-  const tabsHtml = r.tabs ? `<nav class="tabbar">${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const on = stack[0].v === v; const n = v === 'chats' ? Object.keys(S.chats).length : 0; return `<button class="tab ${on ? 'on' : ''}" data-act="tab" data-v="${v}">${ic(v === 'profile' && isAdmin() ? 'shield' : i)}${v === 'profile' && isAdmin() ? FXL('adm_short') : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav>` : '';
+  const tabsHtml = r.tabs ? `<nav class="tabbar">${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const on = stack[0].v === v; const n = v === 'chats' ? Object.keys(S.chats).length : 0; return `<button class="tab ${on ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : ic(v === 'profile' && isAdmin() ? 'shield' : i)}${v === 'profile' && isAdmin() ? FXL('adm_short') : v === 'chats' && LV ? 'Magaam' : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav>` : '';
   const cta = r.cta ? `<div class="cta-bar">${r.cta}</div>` : '';
   const rchip = r.composer === 'room' && c.replyTo ? `<div class="rchip">${t('reply_to')} <b>${esc(c.replyTo)}</b><button data-act="rclear" aria-label="${t('close')}">${small('x')}</button></div>` : '';
   const comp = r.composer ? `<div class="composer">${rchip}${r.composer === 'chat' && !(S.chats[c.id] && S.chats[c.id].live) ? `<button class="share" data-act="sharenum" aria-label="${t('share_number')}" title="${t('share_number')}">${ic('phone')}</button>` : ''}<textarea id="msg" rows="1" placeholder="${r.composer === 'room' ? t('write_room') : t('type_msg')}" aria-label="${t('type_msg')}">${esc(c.draft || '')}</textarea><button class="send" id="sendBtn" aria-label="send">${ic('send', 'flip')}</button></div>` : '';
