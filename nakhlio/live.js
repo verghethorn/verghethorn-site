@@ -251,6 +251,11 @@ L.delForum = async (id) => ok(await sb.from('forum_posts').delete().eq('id', id)
 L.comments = async (prefix) => { const rows = ok(await sb.from('comments').select('*').like('target', prefix + '%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };
 L.addComment = async (target, body, lang, to_name, as_admin) => ok(await sb.from('comments').insert({ target, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
 L.delComment2 = async (id) => ok(await sb.from('comments').delete().eq('id', id));
+L.badgeStats = async (uids) => ok(await sb.rpc('badge_stats', { uids }));
+L.reviews = async (seller) => { const rows = ok(await sb.from('reviews').select('*').eq('seller', seller).order('created_at', { ascending: false }).limit(200)); await L.prof(rows.map(r => r.author)); return rows; };
+L.saveReview = async (seller, stars, body, lang) => ok(await sb.from('reviews').upsert({ seller, author: L.user.id, stars, body: body || null, lang: lang || null }, { onConflict: 'seller,author' }));
+L.delReview = async (id) => ok(await sb.from('reviews').delete().eq('id', id));
+L.badgeOff = async (uid, badge, off) => ok(await sb.rpc('badge_off', { uid, badge, off }));
 L.helpful = async () => ok(await sb.from('helpful').select('*').limit(5000));
 L.setHelpful = async (target, on) => { if (on) await sb.from('helpful').insert({ target, user_id: L.user.id }); else await sb.from('helpful').delete().eq('target', target).eq('user_id', L.user.id); };
 L.roomMsgs = async (space) => { const rows = ok(await sb.from('room_messages').select('*').like('room', space + ':%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };

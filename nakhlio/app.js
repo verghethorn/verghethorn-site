@@ -812,7 +812,7 @@ function commentsBlock(key, list, opts) {
     return `<div class="cmt ${c.to ? 'sub' : ''}">${pBtn(c.who, avatar(c.who))}<div class="cb">
       <div class="cw">${pBtn(c.who, `<b>${esc(who(c.who))}</b>${vmark(c.who)}`)}${c.to ? `<span class="to">${small('chev')}${esc(who(c.to))}</span>` : ''}${c.date ? `<small class="num">${c.date}</small>` : ''}</div>
       <p>${esc(txt(c.text))}</p>
-      ${mine ? '' : `<div class="ca"><button data-act="reply" data-k="${key}" data-v="${esc(c.who)}">${small('chat')}${t('reply')}</button>${opts.nodm ? '' : `<button data-act="dm" data-v="${esc(c.who)}">${small('send')}${t('dm')}</button>`}${c.helped != null ? `<span class="num">${small('check')}${nf(c.helped)}</span>` : ''}</div>`}
+      ${mine ? '' : `<div class="ca"><button data-act="reply" data-k="${key}" data-v="${esc(c.who)}">${small('chat')}${t('reply')}</button>${opts.nodm ? '' : `<button data-act="dm" data-v="${esc(c.who)}">${small('send')}${t('dm')}</button>`}${c.cid && LV && c.helped != null ? `<button class="${c.mineH ? 'on' : ''}" data-act="lhelp" data-v="cm:${c.cid}" data-on="${c.mineH ? 1 : 0}">${small('check')}${t('helped')} · <span class="num">${nf(c.helped)}</span></button>` : c.helped != null ? `<span class="num">${small('check')}${nf(c.helped)}</span>` : ''}</div>`}
     </div></div>`;
   }).join('');
   const box = opts.collapsed && !openC[key] ? '' : `<div class="cbox"><div class="rchip" ${replyTo[key] ? '' : 'hidden'}>${t('reply_to')} <b>${esc(who(replyTo[key] || ''))}</b><button data-act="unreply" data-k="${key}" aria-label="${t('close')}">${small('x')}</button></div>
@@ -892,7 +892,7 @@ function postHtml(pst, i, k) {
   if (pst.id && LV) { const key = 'f:' + pst.id; const n = (pst.a || []).length; const mine = pst.who === '@me';
     return `<div class="post ${pst.hidden ? 'hid' : ''}"><div class="who">${pBtn(pst.who, avatar(pst.who, 'sm'))}${pBtn(pst.who, `<b style="color:var(--ink)">${esc(who(pst.who))}</b>${vmark(pst.who)}`)}<span class="num">· ${pst.date}</span><span class="tag ${pst.q ? 'gold' : 'green'}">${pst.q ? t('q_tag') : t('e_tag')}</span></div>
     <p>${esc(txt(pst.text))}</p>${pst.text.lang && pst.text.lang !== lang ? `<span class="mgtr" style="margin:0 0 6px">${small('translate')}${t('auto_tr')}</span>` : ''}
-    <div class="acts"><button class="${pst.mineH ? 'on' : ''}" data-act="lhelp" data-v="forum:${pst.id}" data-on="${pst.mineH ? 1 : 0}">${ic('check')}${t('helped')} · <span class="num">${nf(pst.helped)}</span></button>
+    <div class="acts">${mine ? `<span class="hlself">${ic('check')}${t('helped')} · <span class="num">${nf(pst.helped)}</span></span>` : `<button class="${pst.mineH ? 'on' : ''}" data-act="lhelp" data-v="forum:${pst.id}" data-on="${pst.mineH ? 1 : 0}">${ic('check')}${t('helped')} · <span class="num">${nf(pst.helped)}</span></button>`}
     <button data-act="comment" data-k="${key}">${ic('chat')}${t('comment')} · <span class="num">${nf(n)}</span></button>
     ${mine ? '' : `<button data-act="dm" data-v="${esc(pst.who)}" aria-label="${t('dm')}" title="${t('dm')}">${ic('send')}</button>`}
     ${mine || isAdmin() ? `<button class="rep" data-act="ldel" data-v="forum:${pst.id}" aria-label="${FXL('act_delete')}" title="${FXL('act_delete')}">${ic('x')}</button>` : `<button class="rep" data-act="lrep" data-v="forum:${pst.id}" aria-label="${t('report')}" title="${t('report')}">${ic('flag')}</button>`}</div>
@@ -1390,13 +1390,13 @@ const lt = (body, lg) => ({ __live: 1, t: body || '', lang: lg || '' });
 const ym = (d) => (d || '').slice(0, 7);
 const meU = () => LV && LV.user && LV.user.id;
 const nm = (uid) => (uid === meU() ? '@me' : pname(uid));
-function cmMap(rows, hc) { const byT = {}; rows.forEach(c => (byT[c.target] = byT[c.target] || []).push({ who: c.as_admin ? '@nk' : nm(c.author), uid: c.author, cid: c.id, date: ym(c.created_at), text: lt(c.body, c.lang), to: c.to_name || undefined })); return byT; }
+function cmMap(rows, hc, mine) { const byT = {}; rows.forEach(c => (byT[c.target] = byT[c.target] || []).push({ who: c.as_admin ? '@nk' : nm(c.author), uid: c.author, cid: c.id, helped: hc ? hc['cm:' + c.id] || 0 : undefined, mineH: !!(mine && mine['cm:' + c.id]), date: ym(c.created_at), text: lt(c.body, c.lang), to: c.to_name || undefined })); return byT; }
 function liveCommunity() {
   if (!LV) return;
   want('c:forum', async () => {
     const [posts, cms, hl] = await Promise.all([LV.forum(), LV.comments('forum:'), LV.helpful()]);
     const hc = {}, mine = {}; hl.forEach(h => { hc[h.target] = (hc[h.target] || 0) + 1; if (h.user_id === meU()) mine[h.target] = 1; });
-    const byT = cmMap(cms);
+    const byT = cmMap(cms, hc, mine);
     Object.keys(POSTS).forEach(k => { POSTS[k] = []; }); TOPICS.forEach(k => { POSTS[k] = []; }); FAMILY.length = 0;
     posts.forEach(x => { const o = { id: x.id, q: x.kind === 'q', who: nm(x.author), uid: x.author, date: ym(x.created_at), text: lt(x.body, x.lang), helped: hc['forum:' + x.id] || 0, mineH: !!mine['forum:' + x.id], a: byT['forum:' + x.id] || [], hidden: x.hidden };
       if (x.topic === 'family') FAMILY.push(o); else (POSTS[x.topic] = POSTS[x.topic] || []).push(o); });
@@ -1491,7 +1491,7 @@ const VER = new Set(window.VERIFIED || []);
 const vmark = (n) => n === '@nk' ? `<span class="vmk">${small('shield')}</span>` : (window.LIVE && LV.byName(n) ? LV.byName(n).verified : VER.has(n)) ? `<span class="vmk" title="${t('v_nakhlio')}">${small('check')}</span>` : '';
 let HELPS = null;
 function helpsOf(n) { if (!HELPS) { HELPS = {}; const all = [].concat(...Object.values(POSTS), FAMILY); for (const x of all) { HELPS[x.who] = (HELPS[x.who] || 0) + (x.helped || 0); for (const a of x.a || []) HELPS[a.who] = (HELPS[a.who] || 0) + (a.helped || 0); } } return HELPS[n] || 0; }
-function badgesOf(n, p) { const b = []; if (VER.has(n)) b.push('verified'); const h = helpsOf(n); if (h >= 45) b.push('mentor'); else if (h >= 25) b.push('helper'); if (p && p.rating >= 4.8 && (p.reviews || []).length >= 2) b.push('seller'); return b; }
+function badgesOf(n, p) { const b = []; if (VER.has(n)) b.push('verified'); const h = helpsOf(n); if (h >= 30) b.push('mentor'); else if (h >= 10) b.push('helper'); if (p && p.rating >= 4.5 && (p.reviews || []).length >= 3) b.push('seller'); return b; }
 const BADGE_UI = { verified: ['shield', () => t('v_nakhlio'), 'b_verified_d'], helper: ['star', () => FXL('b_helper'), 'b_helper_d'], mentor: ['star', () => FXL('b_mentor'), 'b_mentor_d'], seller: ['tag', () => FXL('b_seller'), 'b_seller_d'] };
 const daysTo = (d) => Math.ceil((new Date(d + 'T23:59:59+03:00') - Date.now()) / 864e5);
 function docsDue() { const out = []; for (const d of DOCS) { const v = (S.docs || {})[d.k]; if (v) { const n = daysTo(v); if (n <= 30) out.push({ d, n }); } } return out.sort((a, b) => a.n - b.n); }
@@ -1855,7 +1855,7 @@ root.addEventListener('click', (e) => {
     case 'report': S.reported[v] = true; save(); toast(t('reported')); render(); break;
     case 'compose': composeSheet(v, id); break;
     case 'going': if (LV) { const e = allEvents().find(x => x.id === v); if (!e) break; e.mineG = !e.mineG; render(); LV.going(v, e.mineG).then(() => dropData('c:sp:')).catch(er => toast(FXL('send_fail'))); break; } S.going[v] = !S.going[v]; save(); render(); break;
-    case 'lhelp': { const on = el.dataset.on !== '1'; LV.setHelpful(v, on).then(() => { dropData('c:forum'); render(); }).catch(er => toast(FXL('send_fail'))); break; }
+    case 'lhelp': { const on = el.dataset.on !== '1'; LV.setHelpful(v, on).then(() => { dropData('c:forum'); dropData('bdg:'); render(); }).catch(er => toast(FXL('send_fail'))); break; }
     case 'lrep': { const box = el.closest('.bubble,.card,.post,.cmt'); const snap = box ? box.innerText.replace(/\s+/g, ' ').trim().slice(0, 500) : ''; const place = (document.querySelector('.topbar h1') || {}).innerText || ''; LV.report('post', v, '', { snapshot: snap, target_author: el.dataset.a || null, place: place.slice(0, 120) }).then(() => toast(t('reported'))).catch(er => toast(FXL('send_fail'))); break; }
     case 'lrepm': { const c = S.chats[cur().id] || {}; const m = c.msgs && c.msgs.find(x => String(x.mid) === v); LV.report('message', v, '', { snapshot: m ? String(m.text).slice(0, 500) : '', target_author: m ? m.who : null, place: 'dm:' + (c.cid || '') }).then(() => toast(t('reported'))).catch(er => toast(FXL('send_fail'))); break; }
     case 'admmode': S.adminMode = !S.adminMode; save(); toast(S.adminMode ? FXL('adm_badge') : t('saved_ok')); if (window.MG_APP || String(cur().v).startsWith('mg')) render(); else tab('profile'); break;

@@ -271,13 +271,13 @@ window.FX = {
   faceid: D('Вход по Face ID', 'Sign in with Face ID', 'الدخول عبر Face ID'),
   faceid_d: D('Работает в установленном приложении на телефоне', 'Works in the installed app on your phone', 'يعمل في التطبيق المثبّت على هاتفك'),
   b_t: D('Значки Nakhlio', 'Nakhlio badges', 'شارات نخليو'),
-  b_verified_d: D('Личность подтверждена при сделке через Nakhlio.', 'Identity confirmed during a deal through Nakhlio.', 'تم التحقق من الهوية خلال صفقة عبر نخليو.'),
+  b_verified_d: D('Документ проверен администрацией Nakhlio.', 'A document was checked by the Nakhlio team.', 'تحقق فريق نخليو من وثيقة الهوية.'),
   b_helper: D('Помощник Меджлиса', 'Majlis helper', 'مساعد المجلس'),
-  b_helper_d: D('Ответы отметили «Помогло» 25+ раз.', 'Answers marked “Helpful” 25+ times.', 'وُسمت إجاباته بـ«أفادني» أكثر من 25 مرة.'),
+  b_helper_d: D('Другие отметили «Помогло» 10+ раз на его вопросах и ответах в Меджлисе. Даётся автоматически.', 'Others marked “Helpful” 10+ times on their Majlis posts and answers. Given automatically.', 'وسم الآخرون منشوراته وإجاباته في المجلس بـ«أفادني» 10 مرات فأكثر. تُمنح تلقائيًا.'),
   b_mentor: D('Наставник', 'Mentor', 'مرشد'),
-  b_mentor_d: D('Ответы отметили «Помогло» 45+ раз.', 'Answers marked “Helpful” 45+ times.', 'وُسمت إجاباته بـ«أفادني» أكثر من 45 مرة.'),
+  b_mentor_d: D('Другие отметили «Помогло» 30+ раз. Даётся автоматически.', 'Others marked “Helpful” 30+ times. Given automatically.', 'وسمه الآخرون بـ«أفادني» 30 مرة فأكثر. تُمنح تلقائيًا.'),
   b_seller: D('Надёжный продавец', 'Trusted seller', 'بائع موثوق'),
-  b_seller_d: D('2+ отзыва и рейтинг 4,8+.', '2+ reviews and a 4.8+ rating.', 'تقييمان أو أكثر ومعدل 4.8 فأعلى.'),
+  b_seller_d: D('3+ отзыва от людей, которые писали ему, и средняя оценка 4,5+. Даётся автоматически.', '3+ reviews from people who messaged them, average 4.5+. Given automatically.', '3 تقييمات فأكثر ممن راسلوه، بمعدل 4.5 فأعلى. تُمنح تلقائيًا.'),
   b_none: D('Пока нет значков — помогайте в Меджлисе и проводите сделки через Nakhlio.', 'No badges yet — help others in the Majlis and make deals through Nakhlio.', 'لا شارات بعد — ساعد الآخرين في المجلس وأتمّ صفقاتك عبر نخليو.'),
 };
 })();

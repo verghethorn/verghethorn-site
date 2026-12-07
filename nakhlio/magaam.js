@@ -1317,11 +1317,11 @@ if (LV) {
       + (me ? '' : '<button class="m10dm" data-act="mgwrite" data-v="' + p.author + '" data-draft="' + esc(M10('about_photo')) + '">' + ic('send') + '<span>' + M10('write_author') + '</span></button>') + '</div>'
       + (p.caption ? '<p class="m10cap">' + link(p.author, '<b>' + esc(mname(p.author)) + '</b>') + ' ' + esc(trText('p' + p.id, p.caption, p.lang)) + '</p>' + trBadge('p' + p.id) : '') + admBtns(p) + '</article>'; };
   V.mgfeed = () => { const r = ready(); if (r) return r; const rel = R(); const BL = rel.blocked || new Set(); const all = feedList();
-    const list = all && all.filter(p => !BL.has(p.author) && (FT !== 'contacts' || p.author === meId() || rel.friends.has(p.author)));
+    const F = rel.follow || new Set(); const list = all && all.filter(p => !BL.has(p.author)).map((p, i) => [p, i]).sort((a, b) => (F.has(b[0].author) && Date.now() - new Date(b[0].created_at) < 3 * 864e5 ? 1 : 0) - (F.has(a[0].author) && Date.now() - new Date(a[0].created_at) < 3 * 864e5 ? 1 : 0) || a[1] - b[1]).map(x => x[0]);
     const seg = '<div class="m10seg">' + [['all', 'for_you'], ['contacts', 'f_contacts']].map(([k, l]) => '<button class="' + (FT === k ? 'on' : '') + '" data-act="mgft" data-v="' + k + '">' + M10(l) + '</button>').join('') + '</div>';
     const body = list === undefined ? loading : list.length ? list.map(card10).join('') + (all.length >= EXN ? '<button class="m8btn m10more" data-act="mgfmore">' + M10('more') + '</button>' : '')
       : '<div class="m8empty">' + mgLogo() + '<p>' + M10(FT === 'contacts' ? 'feed_empty_c' : 'feed_empty') + '</p><button class="m8btn dark" data-act="mgcreate">' + ic('plus') + M10('create') + '</button></div>';
-    return wrapView('mgfeed', '<div class="m10feed">' + storiesRow8() + seg + '<div class="m10list">' + body + '</div></div>', ''); };
+    return wrapView('mgfeed', '<div class="m10feed">' + storiesRow8() + '<div class="m10list">' + body + '</div></div>', ''); };
   V.mg = () => V.mgfeed();
   V.mgexplore = () => { const r = ready(); if (r) return r; const q = SQ10.trim();
     const ppl = q ? want('mg:pp10:' + q, () => LV.mgPeople(q)) : null; const grid = q ? null : feedList();
@@ -1339,7 +1339,7 @@ if (LV) {
   const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="reel"><span class="m8ic">' + ic('play') + '</span><span class="grow"><span class="m8r1"><b>' + L(T12.new_reel) + '</b></span><span class="m8r2"><span>' + L(T12.new_reel_d) + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
     w.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); if (b.dataset.x === 'post') addPhoto(); else if (b.dataset.x === 'reel') addReel(); else addStory(); }); };
   window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgexplore', 'search', 'search_t'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
-    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgexplore' && on === 'mgreels') || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && on === 'mgmine');
+    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgexplore' && on === 'mgreels') || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && (on === 'mgmine' || on === 'mgset'));
     return '<nav class="mgnav mgnav5 m8nav m10nav">' + tabs.map(([v, i, k, n]) => v === '+' ? '<button class="m10plus" data-act="mgcreate" aria-label="' + M10(k) + '">' + ic(i) + '</button>' : '<button class="' + (isOn(v) ? 'on' : '') + (v === 'mgme' ? ' m13me' : '') + '" data-act="mggo" data-v="' + v + '">' + (v === 'mgme' ? meIco() : ic(i)) + (n ? '<em class="mgtabn num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '<span>' + (v === 'mgme' ? esc(meName13()) : M10(k)) + '</span></button>').join('') + '</nav>'; };
 
   /* ===== Magaam 10 profile: Instagram layout — photo + numbers, name, about, buttons, 3-column grid ===== */
@@ -1353,16 +1353,16 @@ if (LV) {
     const yr = (pr.created_at || '').slice(0, 4);
     const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>'; const nAds = ads14(uid).length;
     const lng = pr.ui_lang ? '<span class="p10lang">' + small('globe') + esc(langName(pr.ui_lang)) + (!me && pr.ui_lang !== NK.lang ? ' · ' + M('tr_for_you') : '') + '</span>' : '';
-    const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : '';
+    const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : me ? '<button class="p15bio" data-act="mgedit">' + ic('plus') + L(P15.add_bio) + '</button>' : '';
     const admActs = isAdmin() && !me ? '<button class="p10b ' + (pr.verified ? '' : 'pri') + '" data-act="mgaflag" data-v="' + uid + '" data-f="verified" data-x="' + (pr.verified ? 0 : 1) + '">' + FXM(pr.verified ? 'act_unverify' : 'act_verify') + '</button><button class="p10b" data-act="mgawarn" data-v="' + uid + '">' + FXM('act_warn') + '</button><button class="p10b" style="color:#C2352B" data-act="mgaflag" data-v="' + uid + '" data-f="banned" data-x="' + (pr.banned ? 0 : 1) + '">' + FXM(pr.banned ? 'act_unban' : 'act_ban') + '</button><button class="p10b sq" data-act="admuser" data-v="' + uid + '" aria-label="' + FXM('adm') + '">' + ic('dots') + '</button>' : '';
     const acts = admActs || (me ? '<button class="p10b" data-act="mgedit">' + MP('edit') + '</button><button class="p10b" data-act="mginvite">' + MP('share') + '</button><button class="p10b sq" data-act="mgcreate" aria-label="' + M10('create') + '">' + ic('plus') + '</button>'
       : blk ? '<button class="p10b" data-act="mgunblock" data-v="' + uid + '">' + M('unblock') + '</button>'
-      : '<button class="p10b pri" data-act="mgdm" data-v="' + uid + '">' + M('write') + '</button>' + (fr ? '<button class="p10b" disabled>' + small('check') + M8('in_contacts') + '</button>' : rel.out.has(uid) ? '<button class="p10b" disabled>' + small('check') + M('to_contacts') + '</button>' : '<button class="p10b" data-act="mgfriend" data-v="' + uid + '">' + M('to_contacts') + '</button>') + '<button class="p10b sq" data-act="mgumenu" data-v="' + uid + '" aria-label="' + M('more_l') + '">' + ic('dots') + '</button>');
+      : (rel.follow && rel.follow.has(uid) ? '<button class="p10b" data-act="mgfollow" data-v="' + uid + '">' + small('check') + L(P15.following_btn) + '</button>' : '<button class="p10b pri" data-act="mgfollow" data-v="' + uid + '">' + L(P15.follow) + '</button>') + '<button class="p10b" data-act="mgdm" data-v="' + uid + '">' + M('write') + '</button>' + '<button class="p10b sq" data-act="mgumenu" data-v="' + uid + '" aria-label="' + M('more_l') + '">' + ic('dots') + '</button>');
     const grid = list.length ? '<div class="p10grid">' + list.map(p => '<button class="m10tile" data-act="mgpost" data-v="' + p.id + '">' + (p.media_type === 'video' ? '<video src="' + esc(p.media_url) + '#t=0.5" muted playsinline preload="metadata"></video>' + ic('play') : '<img src="' + esc(p.media_url) + '" alt="" loading="lazy" decoding="async">') + '</button>').join('') + '</div>'
       : '<div class="p10empty"><span>' + ic('camera') + '</span><b>' + MP('no_posts') + '</b>' + (me ? '<button class="m8btn dark" data-act="mgaddphoto">' + ic('plus') + MP('first') + '</button>' : '') + '</div>';
-    return '<div class="p10">' + (pr.mg_handle ? '<div class="p10h">@' + esc(pr.mg_handle) + '</div>' : '')
-      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + (nAds ? num(nf(nAds), L(P14.ads_n)) : num(nf(st), MP('stories'))) + (yr ? num(yr, MP('since')) : '') + '</div></div>'
-      + '<div class="p10info"><b class="p10name">' + esc(mname(uid)) + vm(uid) + '</b>' + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + (pr.dist && window.DIST && DIST[pr.dist] ? '<span class="p10lang">' + small('pin') + esc(loc(pr.dist)) + '</span>' : '') + '</div>'
+    return '<div class="p10">' + ((pr.mg_handle || me) ? '<div class="p10h' + (me ? ' p15h' : '') + '">' + (pr.mg_handle ? '@' + esc(pr.mg_handle) : '') + (me ? '<button class="p15set" data-act="mggo" data-v="mgset" aria-label="' + L(P15.settings) + '">' + ic('gear') + '<span>' + L(P15.settings) + '</span></button>' : '') + '</div>' : '')
+      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + num(nf(cnt15(uid)[1]), L(P15.followers)) + num(nf(cnt15(uid)[2]), L(P15.following)) + '</div></div>'
+      + '<div class="p10info"><b class="p10name">' + esc(mname(uid)) + vm(uid) + '</b>' + (window.__bdg16 ? window.__bdg16(uid, pr) : '') + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + (pr.dist && window.DIST && DIST[pr.dist] ? '<span class="p10lang">' + small('pin') + esc(loc(pr.dist)) + '</span>' : '') + '</div>'
       + '<div class="p10acts">' + acts + '</div>' + tabs14(uid, grid) + '</div>'; };
   V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof10(p.id), ''); };
   V.mgmine = () => { const r = ready(); if (r) return r; return wrapView('mgmine', prof10(meId()), ''); };
@@ -1489,8 +1489,8 @@ if (LV) {
   const TAB14 = {};
   const ads14 = (uid) => { try { return (NK.lstAll ? NK.lstAll() : []).filter(x => x.seller && x.seller.uid === uid && !x.hidden); } catch (e) { return []; } };
   const tabs14 = (uid, grid) => { const ads = ads14(uid); const tab = TAB14[uid] || (ads.length && !photosOf(uid).length ? 'ads' : 'media');
-    const head = '<div class="p10tabs p14tabs"><button class="' + (tab === 'media' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="media">' + ic('grid') + '<span>' + L(P14.media) + '</span></button><button class="' + (tab === 'ads' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="ads">' + ic('tag') + '<span>' + L(P14.ads) + (ads.length ? ' <small class="num">' + nf(ads.length) + '</small>' : '') + '</span></button></div>';
-    const body = tab === 'ads' ? (ads.length ? '<div class="p14ads">' + ads.map(x => NK.lstCard(x, 1)).join('') + '</div>' : '<div class="p10empty"><span>' + ic('tag') + '</span><b>' + L(P14.no_ads) + '</b></div>') : grid;
+    const head = '<div class="p10tabs p14tabs"><button class="' + (tab === 'media' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="media">' + ic('grid') + '<span>' + L(P14.media) + '</span></button><button class="' + (tab === 'ads' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="ads">' + ic('tag') + '<span>' + L(P14.ads) + (ads.length ? ' <small class="num">' + nf(ads.length) + '</small>' : '') + '</span></button>' + (window.__rev16 ? window.__rev16.tab(uid, tab) : '') + '</div>';
+    const body = tab === 'rev' && window.__rev16 ? window.__rev16.body(uid) : tab === 'ads' ? (ads.length ? '<div class="p14ads">' + ads.map(x => NK.lstCard(x, 1)).join('') + '</div>' : '<div class="p10empty"><span>' + ic('tag') + '</span><b>' + L(P14.no_ads) + '</b></div>') : grid;
     return head + body; };
   /* Nakhlio "person" page: same page as in Magaam, inside the Nakhlio frame */
   const person0 = V.person;
@@ -1501,10 +1501,66 @@ if (LV) {
   const upd14 = LV.updateProfile; LV.updateProfile = (patch) => { const pt = Object.assign({}, patch || {}); if (pt.mg_avatar && !pt.photo_url) pt.photo_url = pt.mg_avatar; if (pt.photo_url && !pt.mg_avatar) pt.mg_avatar = pt.photo_url; if ('mg_name' in pt && LV.profile && LV.profile.name) delete pt.mg_name; return upd14(pt); };
   const prev14 = window.MGACT;
   window.MGACT = (a, v, el) => {
-    if (!NK.S.me && ['mgdm', 'mgfriend', 'mgumenu', 'mgwrite'].includes(a)) { NK.authSheet(); return true; }
+    if (!NK.S.me && ['mgdm', 'mgfriend', 'mgumenu', 'mgwrite', 'mgfollow'].includes(a)) { NK.authSheet(); return true; }
     if (a === 'p14tab') { TAB14[v] = el && el.dataset.x; render(); return true; }
     return prev14(a, v, el);
   };
+
+  /* ===== Magaam 15: "Me" opens my page; followers / following; settings behind a button ===== */
+  const P15 = { followers: D('подписчики', 'followers', 'متابِعون'), following: D('подписки', 'following', 'يتابع'), follow: D('Подписаться', 'Follow', 'متابعة'), following_btn: D('Вы подписаны', 'Following', 'تتابعه'),
+    settings: D('Настройки', 'Settings', 'الإعدادات'), add_bio: D('Добавьте пару слов о себе', 'Add a few words about yourself', 'أضف كلمات عن نفسك') };
+  const cnt15 = (uid) => want('mg:cnt:' + uid, () => LV.counts(uid)) || [0, 0, 0];
+  const settings15 = V.mgme;
+  V.mgset = () => { const r = settings15(); if (r && r.html) r.html = r.html.replace(/<nav class="mgnav[\s\S]*<\/nav>$/, '') + nav('mgset'); return r; };
+  V.mgme = () => V.mgmine();
+
+  /* ===== Magaam 16: automatic badges (helper, mentor, seller), seller reviews, admin can switch a badge off ===== */
+  const P16 = { verified: D('Проверено Nakhlio', 'Verified by Nakhlio', 'موثّق من نخليو'), reviews: D('Отзывы', 'Reviews', 'التقييمات'), no_rev: D('Пока нет отзывов', 'No reviews yet', 'لا تقييمات بعد'),
+    leave: D('Оставить отзыв', 'Leave a review', 'اكتب تقييمًا'), yours: D('Ваш отзыв', 'Your review', 'تقييمك'), send: D('Отправить', 'Send', 'إرسال'), del: D('Удалить отзыв', 'Delete review', 'حذف التقييم'),
+    ph: D('Как прошла сделка? Пара слов для других покупателей', 'How did the deal go? A few words for other buyers', 'كيف كانت الصفقة؟ كلمات للمشترين الآخرين'),
+    need_chat: D('Отзыв можно оставить, если вы уже писали этому человеку в Magaam.', 'You can review someone after you have messaged them in Magaam.', 'يمكنك التقييم بعد مراسلة هذا الشخص في Magaam.'),
+    thanks: D('Спасибо за отзыв', 'Thanks for your review', 'شكرًا على تقييمك'), pick: D('Выберите оценку', 'Pick a rating', 'اختر التقييم'),
+    off: D('Снять значок', 'Remove badge', 'إزالة الشارة'), on: D('Вернуть значок', 'Restore badge', 'إعادة الشارة'), is_off: D('Снят администратором', 'Removed by an admin', 'أزالها المشرف'),
+    auto: D('Значок даётся автоматически, по делам человека на сайте.', 'This badge is given automatically, from what the person does on the site.', 'تُمنح الشارة تلقائيًا حسب نشاط الشخص في الموقع.'),
+    progress: D('Сейчас:', 'Now:', 'الآن:'), helps_n: D('отметок «Помогло»', '“Helpful” marks', 'وسم «أفادني»'), rev_n: D('отзывов, оценка', 'reviews, rating', 'تقييمات، المعدل') };
+  const B16 = { verified: ['shield', () => L(P16.verified), 'b_verified_d'], helper: ['star', () => FXM('b_helper'), 'b_helper_d'], mentor: ['star', () => FXM('b_mentor'), 'b_mentor_d'], seller: ['tag', () => FXM('b_seller'), 'b_seller_d'] };
+  const bst16 = (uid) => (window.LIVE ? want('bdg:' + uid, () => LV.badgeStats([uid]).then(r => (r || [])[0] || {})) : null) || {};
+  const earned16 = (uid, pr) => { const s = bst16(uid); const b = []; if (pr && pr.verified) b.push('verified');
+    const h = s.helps || 0; if (h >= 30) b.push('mentor'); else if (h >= 10) b.push('helper');
+    if ((s.reviews || 0) >= 3 && Number(s.rating) >= 4.5) b.push('seller'); return b; };
+  const offOf16 = (uid) => bst16(uid).badges_off || [];
+  window.__bdg16 = (uid, pr) => { const off = offOf16(uid); const got = earned16(uid, pr); const adm = isAdmin() && uid !== meId();
+    const list = got.filter(k => k !== 'verified' && (adm || !off.includes(k)));
+    if (!list.length) return '';
+    return '<span class="p16b">' + list.map(k => '<button class="p16chip' + (off.includes(k) ? ' off' : '') + '" data-act="b16" data-v="' + uid + '" data-x="' + k + '">' + small(B16[k][0]) + esc(B16[k][1]()) + '</button>').join('') + '</span>'; };
+  const stars16 = (n, act) => '<span class="p16st">' + [1, 2, 3, 4, 5].map(i => act ? '<button class="' + (i <= n ? 'on' : '') + '" data-act="rv16star" data-v="' + i + '" aria-label="' + i + '">★</button>' : '<i class="' + (i <= n ? 'on' : '') + '">★</i>').join('') + '</span>';
+  const RV16 = { stars: 0 };
+  window.__rev16 = {
+    tab: (uid, tab) => { const s = bst16(uid); return '<button class="' + (tab === 'rev' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="rev">' + ic('star') + '<span>' + L(P16.reviews) + (s.reviews ? ' <small class="num">' + nf(s.reviews) + '</small>' : '') + '</span></button>'; },
+    body: (uid) => { if (!window.LIVE) return '<div class="p10empty"><span>' + ic('star') + '</span><b>' + L(P16.no_rev) + '</b></div>';
+      const rows = want('rev:' + uid, () => LV.reviews(uid)); const me = uid === meId(); const s = bst16(uid);
+      if (rows === undefined) return '<div class="p16rev"><p class="p16note">…</p></div>';
+      const mine = (rows || []).find(r => r.author === meId());
+      const head = s.reviews ? '<div class="p16sum"><b class="num">' + nf(Number(s.rating), 1) + '</b>' + stars16(Math.round(Number(s.rating))) + '<small class="num">' + nf(s.reviews) + ' · ' + L(P16.reviews) + '</small></div>' : '';
+      const form = me ? '' : !NK.S.me ? '<button class="m8btn dark p16leave" data-act="mgdm" data-v="' + uid + '">' + L(P16.leave) + '</button>'
+        : '<div class="p16form"><b>' + L(mine ? P16.yours : P16.leave) + '</b>' + stars16(RV16.stars || (mine ? mine.stars : 0), 1) + '<textarea id="rv16t" rows="3" maxlength="1000" placeholder="' + esc(L(P16.ph)) + '">' + esc(mine ? mine.body || '' : '') + '</textarea><div class="p16fa"><button class="m8btn dark" data-act="rv16send" data-v="' + uid + '">' + L(P16.send) + '</button>' + (mine ? '<button class="m8btn" data-act="rv16del" data-v="' + mine.id + '" data-u="' + uid + '">' + L(P16.del) + '</button>' : '') + '</div><small class="p16note">' + L(P16.need_chat) + '</small></div>';
+      const list = (rows || []).map(r => '<div class="p16item"><div class="p16who">' + link(r.author, av(r.author, 'xs')) + link(r.author, '<b>' + esc(mname(r.author)) + '</b>') + stars16(r.stars) + '<small class="num">' + ago(r.created_at) + '</small>' + (isAdmin() && r.author !== meId() ? '<button class="mgic sm" data-act="rv16del" data-v="' + r.id + '" data-u="' + uid + '" aria-label="' + L(P16.del) + '">' + ic('x') + '</button>' : '') + '</div>' + (r.body ? '<p>' + esc(trText('rv' + r.id, r.body, r.lang)) + '</p>' : '') + '</div>').join('');
+      return '<div class="p16rev">' + head + form + (list || '<div class="p10empty"><span>' + ic('star') + '</span><b>' + L(P16.no_rev) + '</b></div>') + '</div>'; } };
+  const prev16 = window.MGACT;
+  window.MGACT = (a, v, el) => {
+    if (a === 'b16') { const k = el.dataset.x; const s = bst16(v); const off = offOf16(v).includes(k); const adm = isAdmin() && v !== meId();
+      const now = k === 'seller' ? (s.reviews || 0) + ' ' + L(P16.rev_n) + ' ' + (s.rating ? nf(Number(s.rating), 1) : '—') : (s.helps || 0) + ' ' + L(P16.helps_n);
+      const w = sheet('<div class="p16sheet"><i>' + ic(B16[k][0]) + '</i><h3>' + esc(B16[k][1]()) + '</h3><p>' + esc(FXM(B16[k][2])) + '</p>' + (adm ? '<small class="num">' + L(P16.progress) + ' ' + esc(now) + '</small>' + (off ? '<small class="p16offn">' + L(P16.is_off) + '</small>' : '') + '<button class="m8btn' + (off ? ' dark' : '') + '" id="b16t">' + L(off ? P16.on : P16.off) + '</button>' : '') + '</div>');
+      const b = w.querySelector('#b16t'); if (b) b.onclick = () => { b.disabled = true; LV.badgeOff(v, k, !off).then(() => { w.remove(); dropData('bdg:' + v); render(); }).catch(() => { b.disabled = false; toast(FXM('send_fail')); }); };
+      return true; }
+    if (a === 'rv16star') { RV16.stars = +v; document.querySelectorAll('.p16form .p16st button').forEach((b, i) => b.classList.toggle('on', i < +v)); return true; }
+    if (a === 'rv16send') { const rows = (want('rev:' + v, () => LV.reviews(v)) || []); const mine = rows.find(r => r.author === meId());
+      const st = RV16.stars || (mine ? mine.stars : 0); if (!st) { toast(L(P16.pick)); return true; }
+      const body = ((document.getElementById('rv16t') || {}).value || '').trim();
+      el.disabled = true; LV.saveReview(v, st, body, NK.lang).then(() => { RV16.stars = 0; dropData('rev:' + v); dropData('bdg:' + v); toast(L(P16.thanks)); render(); })
+        .catch(() => { el.disabled = false; toast(L(P16.need_chat)); }); return true; }
+    if (a === 'rv16del') { if (!confirm(L(P16.del) + '?')) return true; LV.delReview(+v).then(() => { const u = el.dataset.u; dropData('rev:' + u); dropData('bdg:' + u); render(); }).catch(() => toast(FXM('send_fail'))); return true; }
+    return prev16(a, v, el); };
 
 }
 try { if (document.querySelector('#root .app')) render(); } catch (e) {}
