@@ -5,7 +5,7 @@ const NK = window.NK;
 const { V, t, L, ic, esc, small, img, avatar, vmark, commentsBlock, loc, nf, toast, sheet, go, render, save, openDM, authSheet, resizeImg, txt, cur } = NK;
 const D = (ru, en, ar) => ({ ru, en, ar });
 const T = {
-  tag: D('Фото, сторис и рилс от тех, кто живёт в Медине', 'Photos, stories and reels from people living in Medina', 'صور وقصص وريلز من سكان المدينة'),
+  tag: D('Фото и сторис от тех, кто живёт в Медине', 'Photos and stories from people living in Medina', 'صور وقصص وريلز من سكان المدينة'),
   feed: D('Лента', 'Feed', 'الرئيسية'),
   reels: D('Рилс', 'Reels', 'ريلز'),
   create: D('Создать', 'Create', 'إنشاء'),
@@ -91,7 +91,7 @@ const T = {
   all_posts: D('Все публикации', 'All posts', 'كل المنشورات'),
   more: D('Показать ещё', 'Show more', 'عرض المزيد'),
   nobody: D('Никого не нашли', 'Nobody found', 'لم نجد أحداً'),
-  attach_media: D('Фото или видео', 'Photo or video', 'صورة أو فيديو'),
+  attach_media: D('Фото', 'Photo', 'صورة'),
   take_photo: D('Сделать фото', 'Take a photo', 'التقاط صورة'),
   voice: D('Голосовое', 'Voice message', 'رسالة صوتية'),
   rec_hint: D('Идёт запись… Нажмите «Отправить» или ✕', 'Recording… Tap Send or ✕', 'جارٍ التسجيل… اضغط «إرسال» أو ✕'),
@@ -115,7 +115,7 @@ const T = {
   t_photo: D('Фото', 'Photo', 'صورة'),
   t_story: D('Сторис', 'Story', 'قصة'),
   t_reel: D('Рилс', 'Reel', 'ريل'),
-  pick: D('Выбрать фото или видео', 'Choose a photo or video', 'اختر صورة أو فيديو'),
+  pick: D('Выбрать фото', 'Choose a photo', 'اختر صورة'),
   caption: D('Подпись', 'Caption', 'الوصف'),
   caption_ph: D('Расскажите, что здесь…', 'Say something about it…', 'اكتب شيئاً عنها…'),
   video_note: D('В прототипе видео хранится до закрытия страницы.', 'In the prototype, videos are kept until the page is closed.', 'في النموذج الأولي يُحفظ الفيديو حتى إغلاق الصفحة.'),
@@ -397,7 +397,7 @@ function createSheet(kind) {
   let type = kind || 'post', file = null;
   const w = sheet(`<h3>${M('new_post')}</h3>
     <div class="seg mgseg">${['post', 'story', 'reel'].map(x => `<button type="button" data-ty="${x}" class="${x === type ? 'on' : ''}">${M(x === 'post' ? 't_photo' : x === 'story' ? 't_story' : 't_reel')}</button>`).join('')}</div>
-    <label class="mgpick"><input type="file" id="mgfile" accept="image/*,video/*" hidden><span id="mgprev">${ic('camera')}<b>${M('pick')}</b></span></label>
+    <label class="mgpick"><input type="file" id="mgfile" accept="image/*" hidden><span id="mgprev">${ic('camera')}<b>${M('pick')}</b></span></label>
     <div class="field"><label for="mgcap">${M('caption')}</label><textarea id="mgcap" rows="2" placeholder="${M('caption_ph')}"></textarea></div>
     <p class="note" style="font-size:12px">${M('video_note')}</p>
     <button class="btn primary full mgbtn" id="mgpub" style="margin-top:10px">${t('publish')}</button>`);
@@ -547,7 +547,7 @@ if (LV) {
   /* live create */
   const createLive = (kind) => { let type = kind || 'post', file = null, data = null;
     const w = sheet(`<h3>${M('moment_new')}</h3>
-      <label class="mgpick"><input type="file" id="mgfile" accept="image/*,video/*" hidden><span id="mgprev">${ic('camera')}<b>${M('pick')}</b></span></label>
+      <label class="mgpick"><input type="file" id="mgfile" accept="image/*" hidden><span id="mgprev">${ic('camera')}<b>${M('pick')}</b></span></label>
       <div class="field"><label for="mgcap">${M('caption')}</label><textarea id="mgcap" rows="2" placeholder="${M('caption_ph')}"></textarea></div>
       <p class="note" style="font-size:12px">${M('rules')}</p><button class="btn primary full mgbtn" id="mgpub" style="margin-top:10px">${t('publish')}</button>`);
     w.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { type = b.dataset.ty; w.querySelectorAll('[data-ty]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -738,7 +738,7 @@ if (LV) {
   const fmtDur = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const attachSheet = () => { const w = sheet(`<div class="mgmsheet"><button data-x="lib">${ic('camera')}${M('attach_media')}</button><button data-x="cam">${ic('camera')}${M('take_photo')}</button></div>`);
     w.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); pickMedia(b.dataset.x === 'cam'); }); };
-  const pickMedia = (camera) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = camera ? 'image/*' : 'image/*,video/*'; if (camera) inp.capture = 'environment'; inp.multiple = !camera;
+  const pickMedia = (camera) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = camera ? 'image/*' : 'image/*'; if (camera) inp.capture = 'environment'; inp.multiple = !camera;
     inp.onchange = async () => { for (const f of [...inp.files].slice(0, 10)) await sendFile(f); }; inp.click(); };
   const sendFile = async (f) => { if (!openChat) return; const id = openChat.id;
     if (f.size > 50 * 1048576) { toast(FXM('too_big')); return; }
@@ -1148,13 +1148,22 @@ if (LV) {
     const rows = list.map(c => { const un = Number(c.unread || 0); const mineLast = c.last_sender === meId(); const rd = c.other_read && new Date(c.other_read) >= new Date(c.last_at);
       return `<button class="m8row ${un ? 'un' : ''}" data-act="mgopen" data-v="${c.id}" data-u="${c.other}" data-nm="${esc(mname(c.other).toLowerCase())}">${ringAv(c.other, 'md')}<span class="grow"><span class="m8r1"><b>${esc(mname(c.other))}${vm(c.other)}</b><small class="num">${shortTime(c.last_at)}</small></span><span class="m8r2"><span>${mineLast ? `<i class="mgtick ${rd ? 'rd' : ''}">${rd ? '✓✓' : '✓'}</i> ` : ''}${esc(mineLast ? c.last_body || '' : trText('lb' + c.id + (c.last_body || '').length, c.last_body || '', prof(c.other).ui_lang))}</span>${un ? `<em class="num">${un > 99 ? '99+' : un}</em>` : ''}</span></span></button>`; }).join('');
     return wrapView('mgchats', `<div class="m8wrap"><div class="m10hd"><h1 class="m8big">${M8('chats')}</h1><button class="m8btn sm" data-act="mggo" data-v="mgcontacts">${ic('users')}${M8('contacts')}${window.__mgReq ? `<em class="mgtabn num">${window.__mgReq}</em>` : ''}</button></div><div class="m8search">${ic('search')}<input type="search" placeholder="${M('search')}" aria-label="${M('search')}" oninput="var q=this.value.toLowerCase();document.querySelectorAll('.m8row').forEach(function(e){e.hidden=e.dataset.nm.indexOf(q)<0})"></div>
-      <div class="m8list">${teamRow()}${inb === undefined ? loading : rows || `<div class="m8empty">${mgLogo()}<p>${M('no_chats')}</p><button class="m8btn dark" data-act="mggo" data-v="mgcontacts">${M8('contacts')}</button></div>`}</div>
+      ${modeSw20()}<div class="m8list">${teamRow()}${isAdmin() ? '' : inb === undefined ? loading : rows || `<div class="m8empty">${mgLogo()}<p>${M('no_chats')}</p><button class="m8btn dark" data-act="mggo" data-v="mgcontacts">${M8('contacts')}</button></div>`}</div>
       <p class="m8note">${small('translate')} ${M8('tr_auto')}</p></div>`, ''); };
   V.mg = () => V.mgchats();
   /* messages from the Nakhlio administration (warnings, verification answers) live in the team chat */
-  const teamRow = () => { if (isAdmin() || !NK.liveSyncChats) return ''; NK.liveSyncChats(); const sc = (NK.S.chats || {}).support; if (!sc || !sc.msgs || !sc.msgs.length) return '';
-    const m = sc.msgs[sc.msgs.length - 1]; const tx = m ? (NK.txt ? NK.txt(m.text) : String(m.text || '')) : '';
-    return `<button class="m8row" data-act="go" data-v="chat" data-id="support" data-nm="nakhlio ${esc(FXM('nk_admin').toLowerCase())}"><span class="mgav md m8nkav">${NKL}</span><span class="grow"><span class="m8r1"><b>${esc(FXM('nk_admin'))}</b>${small('shield')}<small class="num">${sc.t ? shortTime(sc.t) : ''}</small></span><span class="m8r2"><span>${esc(tx)}</span></span></span></button>`; };
+  const P20 = { me: D('Личный', 'Personal', 'شخصي'), adm: D('Администратор', 'Administrator', 'المشرف'),
+    note: D('Вы в режиме администратора: здесь обращения в поддержку. Пользователи видят ответ от «Команда Nakhlio», не ваше имя. Личные чаты — во вкладке «Личный».', 'Administrator mode: support requests are here. Users see replies from “Nakhlio team”, not your name. Your own chats are under “Personal”.', 'وضع المشرف: هنا طلبات الدعم. يرى المستخدمون الرد من «فريق نخليو» وليس اسمك. محادثاتك الخاصة في «شخصي».'),
+    none: D('Новых обращений нет', 'No support requests', 'لا توجد طلبات'), req: D('Заявка', 'Request', 'طلب') };
+  const modeSw20 = () => NK.canAdmin() ? `<div class="m20sw"><button class="${isAdmin() ? '' : 'on'}" data-act="${isAdmin() ? 'admmode' : 'noop'}">${ic('user')}${L(P20.me)}</button><button class="${isAdmin() ? 'on' : ''}" data-act="${isAdmin() ? 'noop' : 'admmode'}">${ic('shield')}${L(P20.adm)}</button></div>${isAdmin() ? `<p class="m20note">${L(P20.note)}</p>` : ''}` : '';
+  const sRow20 = (k, c, nm, avh) => { const m = c.msgs && c.msgs[c.msgs.length - 1]; const tx = m ? (NK.txt ? NK.txt(m.text) : String(m.text || '')) : '';
+    return `<button class="m8row" data-act="go" data-v="chat" data-id="${esc(k)}" data-nm="${esc(String(nm).toLowerCase())}">${avh}<span class="grow"><span class="m8r1"><b>${esc(nm)}</b>${c.topic ? `<small class="m20tag">${L(P20.req)}</small>` : small('shield')}<small class="num">${c.t ? shortTime(c.t) : ''}</small></span><span class="m8r2"><span>${esc(tx)}</span></span></span></button>`; };
+  /* support chats: personal mode — my requests to the Nakhlio team; admin mode — every request from users */
+  const teamRow = () => { if (!NK.liveSyncChats) return ''; NK.liveSyncChats(); const all = NK.S.chats || {}; const adm = isAdmin();
+    const keys = Object.keys(all).filter(k => { const c = all[k]; if (!c || !c.live || c.kind !== 'support') return false; return adm ? k.startsWith('A:') : !/^[ADO]:/.test(k) && c.msgs && c.msgs.length; }).sort((a, b) => (all[b].t || 0) - (all[a].t || 0));
+    if (adm) { const ids = [...new Set(keys.map(k => all[k].user1).filter(Boolean))]; if (ids.length) want('mg:admprof:' + ids.length, () => LV.prof(ids));
+      return keys.length ? keys.map(k => sRow20(k, all[k], mname(all[k].user1), av(all[k].user1, 'md'))).join('') : `<div class="m8empty">${mgLogo()}<p>${L(P20.none)}</p></div>`; }
+    return keys.map(k => sRow20(k, all[k], FXM('nk_admin'), `<span class="mgav md m8nkav">${NKL}</span>`)).join(''); };
 
   /* contacts */
   V.mgcontacts = () => { const r = ready(); if (r) return r; const rel = R(); const n = reqCount();
@@ -1198,7 +1207,7 @@ if (LV) {
       const f = w.querySelector('.m8sv-reply'); if (f) { const inp = f.querySelector('input'); inp.onfocus = () => { clearTimeout(tm); const b = w.querySelector('.m8sv-bars b.run'); if (b) b.style.animationPlayState = 'paused'; if (v) v.pause(); };
         f.onsubmit = async (e) => { e.preventDefault(); const tx = inp.value.trim(); if (!tx) return; try { const c = await LV.mgChat(a); await LV.mgSend(c.id, '↩︎ ' + tx, NK.lang); inp.value = ''; inp.blur(); toast(M9('story_sent')); dropData('mg:inbox'); next(); } catch (er) { fail0(er); } }; } };
     show(); };
-  const addStory = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*';
+  const addStory = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
       const isV = f.type.startsWith('video'); const data = isV ? null : await resizeImg(f, 1920, 0.86);
       const w = sheet(`<h3>${M9('add_story')}</h3><div class="m8stprev">${isV ? `<video src="${URL.createObjectURL(f)}" muted autoplay loop playsinline></video>` : `<img src="${data}" alt="">`}</div><div class="field"><input id="m8stc" maxlength="200" placeholder="${M9('story_cap')}"></div><button class="btn primary full mgbtn" id="m8stgo">${t('publish')}</button>`);
@@ -1336,7 +1345,7 @@ if (LV) {
       + (c.author !== meId() ? '<button class="mglink" data-act="mgreport" data-v="' + c.id + '" data-t="comment">' + t('report') + '</button>' : '') + (isAdmin() || c.author === meId() ? '<button class="mglink" data-act="mgcdel" data-v="' + c.id + '" data-p="' + x.id + '">' + FXM('act_delete') + '</button>' : '') + '</div></div>').join('');
     return wrapView('mgpost', '<div class="m10feed one"><div class="m10list">' + card10(ALL[x.id]) + '</div><div class="m10cms"><h4>' + M10('comments_t') + '</h4>' + (cms || '<p class="m8note">' + M10('no_cm') + '</p>')
       + '<div class="mgcbox"><textarea id="mgcin" rows="1" placeholder="' + M10('comment_ph') + '"></textarea><button class="btn primary mgbtn" data-act="mgcsend" data-v="' + x.id + '" aria-label="' + M10('comments_t') + '">' + ic('send') + '</button></div></div></div>', ''); };
-  const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="reel"><span class="m8ic">' + ic('play') + '</span><span class="grow"><span class="m8r1"><b>' + L(T12.new_reel) + '</b></span><span class="m8r2"><span>' + L(T12.new_reel_d) + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
+  const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
     w.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); if (b.dataset.x === 'post') addPhoto(); else if (b.dataset.x === 'reel') addReel(); else addStory(); }); };
   window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgexplore', 'search', 'search_t'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
     const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgexplore' && on === 'mgreels') || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && (on === 'mgmine' || on === 'mgset'));
@@ -1351,7 +1360,7 @@ if (LV) {
     const rel = R(); const fr = rel.friends.has(uid); const blk = rel.blocked && rel.blocked.has(uid); const by = storyMap(); const st = (by[uid] || []).length;
     const list = photosOf(uid).filter(p => !p.hidden && p.media_url);
     const yr = (pr.created_at || '').slice(0, 4);
-    const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>'; const nAds = ads14(uid).length;
+    const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>'; const numB = (n, l, act, v) => '<button class="p10n p18n" data-act="' + act + '" data-v="' + v + '"><b class="num">' + n + '</b><small>' + l + '</small></button>'; const nAds = ads14(uid).length;
     const lng = pr.ui_lang ? '<span class="p10lang">' + small('globe') + esc(langName(pr.ui_lang)) + (!me && pr.ui_lang !== NK.lang ? ' · ' + M('tr_for_you') : '') + '</span>' : '';
     const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : me ? '<button class="p15bio" data-act="mgedit">' + ic('plus') + L(P15.add_bio) + '</button>' : '';
     const admActs = isAdmin() && !me ? '<button class="p10b ' + (pr.verified ? '' : 'pri') + '" data-act="mgaflag" data-v="' + uid + '" data-f="verified" data-x="' + (pr.verified ? 0 : 1) + '">' + FXM(pr.verified ? 'act_unverify' : 'act_verify') + '</button><button class="p10b" data-act="mgawarn" data-v="' + uid + '">' + FXM('act_warn') + '</button><button class="p10b" style="color:#C2352B" data-act="mgaflag" data-v="' + uid + '" data-f="banned" data-x="' + (pr.banned ? 0 : 1) + '">' + FXM(pr.banned ? 'act_unban' : 'act_ban') + '</button><button class="p10b sq" data-act="admuser" data-v="' + uid + '" aria-label="' + FXM('adm') + '">' + ic('dots') + '</button>' : '';
@@ -1361,7 +1370,7 @@ if (LV) {
     const grid = list.length ? '<div class="p10grid">' + list.map(p => '<button class="m10tile" data-act="mgpost" data-v="' + p.id + '">' + (p.media_type === 'video' ? '<video src="' + esc(p.media_url) + '#t=0.5" muted playsinline preload="metadata"></video>' + ic('play') : '<img src="' + esc(p.media_url) + '" alt="" loading="lazy" decoding="async">') + '</button>').join('') + '</div>'
       : '<div class="p10empty"><span>' + ic('camera') + '</span><b>' + MP('no_posts') + '</b>' + (me ? '<button class="m8btn dark" data-act="mgaddphoto">' + ic('plus') + MP('first') + '</button>' : '') + '</div>';
     return '<div class="p10">' + (NK.__nkf && pr.mg_handle ? '<div class="p10h">@' + esc(pr.mg_handle) + '</div>' : '')
-      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + num(nf(cnt15(uid)[1]), L(P15.followers)) + num(nf(cnt15(uid)[2]), L(P15.following)) + '</div></div>'
+      + '<div class="p10top"><button class="p10av" data-act="' + (me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', '') + '</button><div class="p10nums">' + numB(nf(ads14(uid).length), L(P14.ads).toLowerCase(), 'fl18ads', uid) + numB(nf(cnt15(uid)[1]), L(P15.followers), 'fl18in', uid) + numB(nf(cnt15(uid)[2]), L(P15.following), 'fl18out', uid) + '</div></div>'
       + '<div class="p10info"><b class="p10name">' + esc(mname(uid)) + (NK.__nkf ? vm(uid) : '') + '</b>' + (window.__bdg16 ? window.__bdg16(uid, pr) : '') + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + (pr.dist && window.DIST && DIST[pr.dist] ? '<span class="p10lang">' + small('pin') + esc(loc(pr.dist)) + '</span>' : '') + '</div>'
       + '<div class="p10acts">' + acts + '</div>' + tabs14(uid, grid) + '</div>'; };
   V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof10(p.id), ''); };
@@ -1449,7 +1458,7 @@ if (LV) {
   /* search: shortcuts to useful things inside Nakhlio, then people / photos */
   const explore10 = V.mgexplore; V.mgexplore = () => { const r = explore10(); if (!r || !r.html || SQ10.trim()) return r;
     const q = (act, v, icn, k, cls) => '<button class="m12q ' + cls + '" data-act="' + act + '" data-v="' + v + '">' + ic(icn) + '<span>' + L(T12[k]) + '</span></button>';
-    const chips = '<h4 class="m8h">' + L(T12.quick) + '</h4><div class="m12qs">' + q('m13open', '', 'play', 'q_video', 'c1') + q('go', 'services', 'headset', 'q_work', 'c2') + q('go', 'ads', 'tag', 'q_ads', 'c3') + q('go', 'housing', 'home', 'q_house', 'c4') + '</div>';
+    const chips = '<h4 class="m8h">' + L(T12.quick) + '</h4><div class="m12qs">' + q('go', 'services', 'headset', 'q_work', 'c2') + q('go', 'ads', 'tag', 'q_ads', 'c3') + q('go', 'housing', 'home', 'q_house', 'c4') + '</div>';
     return Object.assign({}, r, { html: r.html.replace('<div class="m10grid">', chips + '<div class="m10grid">') }); };
   const addReel = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/mp4,video/quicktime,video/webm,video/*';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
@@ -1483,14 +1492,14 @@ if (LV) {
   };
 
   /* ===== Magaam 14: one person page for Nakhlio and Magaam; one name and photo ===== */
-  const P14 = { ads: D('Объявления', 'Listings', 'الإعلانات'), media: D('Фото и видео', 'Photos & videos', 'صور وفيديو'), ads_n: D('объявления', 'listings', 'إعلانات'),
+  const P14 = { ads: D('Объявления', 'Listings', 'الإعلانات'), media: D('Фото', 'Photos', 'صور'), ads_n: D('объявления', 'listings', 'إعلانات'),
     no_ads: D('Пока нет объявлений', 'No listings yet', 'لا إعلانات بعد'), name_hint: D('Имя то же, что в Nakhlio. Изменить его можно в профиле Nakhlio.', 'Same name as in Nakhlio. You can change it in your Nakhlio profile.', 'الاسم نفسه كما في نخليو. يمكنك تغييره من ملفك في نخليو.'),
     title: D('Профиль', 'Profile', 'الملف') };
   const TAB14 = {};
   const ads14 = (uid) => { try { return (NK.lstAll ? NK.lstAll() : []).filter(x => x.seller && x.seller.uid === uid && !x.hidden); } catch (e) { return []; } };
-  const tabs14 = (uid, grid) => { if (!NK.__nkf) return '<div class="p17sep"></div>' + grid; const ads = ads14(uid); const tab = TAB14[uid] || (ads.length && !photosOf(uid).length ? 'ads' : 'media');
-    const head = '<div class="p10tabs p14tabs"><button class="' + (tab === 'media' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="media">' + ic('grid') + '<span>' + L(P14.media) + '</span></button><button class="' + (tab === 'ads' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="ads">' + ic('tag') + '<span>' + L(P14.ads) + (ads.length ? ' <small class="num">' + nf(ads.length) + '</small>' : '') + '</span></button>' + (window.__rev16 ? window.__rev16.tab(uid, tab) : '') + '</div>';
-    const body = tab === 'rev' && window.__rev16 ? window.__rev16.body(uid) : tab === 'ads' ? (ads.length ? '<div class="p14ads">' + ads.map(x => NK.lstCard(x, 1)).join('') + '</div>' : '<div class="p10empty"><span>' + ic('tag') + '</span><b>' + L(P14.no_ads) + '</b></div>') : grid;
+  const tabs14 = (uid, grid) => { if (!NK.__nkf) return ''; const ads = ads14(uid); const tab = TAB14[uid] === 'rev' ? 'rev' : 'ads';
+    const head = '<div class="p10tabs p14tabs"><button class="' + (tab === 'ads' ? 'on' : '') + '" data-act="p14tab" data-v="' + uid + '" data-x="ads">' + ic('tag') + '<span>' + L(P14.ads) + (ads.length ? ' <small class="num">' + nf(ads.length) + '</small>' : '') + '</span></button>' + (window.__rev16 ? window.__rev16.tab(uid, tab) : '') + '</div>';
+    const body = tab === 'rev' && window.__rev16 ? window.__rev16.body(uid) : tab === 'ads' ? (ads.length ? '<div class="p14ads">' + ads.map(x => NK.lstCard(x, 1)).join('') + '</div>' : '<div class="p10empty"><span>' + ic('tag') + '</span><b>' + L(P14.no_ads) + '</b></div>') : '';
     return head + body; };
   /* Nakhlio "person" page: same page as in Magaam, inside the Nakhlio frame */
   const person0 = V.person;
@@ -1568,6 +1577,30 @@ if (LV) {
   V.mgme = () => { const r = ready(); if (r) return r; return wrapView('mgme', dskBar17() + prof10(meId()), ttl17(meId())); };
   V.mgmine = () => { const r = ready(); if (r) return r; return wrapView('mgmine', prof10(meId()), ttl17(meId())); };
   V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof10(p.id), ttl17(p.id)); };
+
+  /* ===== Magaam 18 (v85): no videos for now; every photo opens as a normal post ===== */
+  V.mgreels = () => V.mgexplore();
+  { const A18 = window.MGACT; window.MGACT = function (act, v, el) {
+    if (act === 'm13open') { if (v) window.MGACT('mgpost', v); else window.MGACT('mggo', 'mgexplore'); return true; }
+    if (act === 'm12add') { toast(LV && LV.UT_NOVID ? LV.UT_NOVID : 'Видео пока не принимаем'); return true; }
+    return A18.apply(this, arguments); }; }
+
+  /* ===== Magaam 19 (v85): Magaam is a messenger only — chats, people, my page; no photos, feed or stories ===== */
+  const P19 = { chats: D('Чаты', 'Chats', 'الدردشات'), people: D('Люди', 'People', 'أشخاص'), me: D('Я', 'Me', 'أنا'),
+    followers: D('Подписчики', 'Followers', 'المتابِعون'), following: D('Подписки', 'Following', 'يتابع'), nobody: D('Пока никого', 'Nobody yet', 'لا أحد بعد'), write: D('Написать', 'Message', 'مراسلة') };
+  window.__nav10 = (on) => { const tabs = [['mgchats', 'chat', L(P19.chats), window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgfind', 'search', L(P19.people), window.__mgReq], ['mgme', 'user', '', 0]];
+    const isOn = (v) => on === v || (v === 'mgchats' && (on === 'mg' || on === 'mgcontacts' || on === 'mgchat')) || (v === 'mgme' && (on === 'mgmine' || on === 'mgset')) || (v === 'mgfind' && (on === 'mgexplore' || on === 'mgp'));
+    return '<nav class="mgnav mgnav5 m8nav m10nav m19nav">' + tabs.map(([v, i, k, n]) => '<button class="' + (isOn(v) ? 'on' : '') + (v === 'mgme' ? ' m13me' : '') + '" data-act="mggo" data-v="' + v + '">' + (v === 'mgme' ? meIco() : ic(i)) + (n ? '<em class="mgtabn num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '<span>' + (v === 'mgme' ? esc(meName13()) : k) + '</span></button>').join('') + '</nav>'; };
+  ['mg', 'mgfeed', 'mgexplore', 'mgreels', 'mgpost', 'mgmoments'].forEach(k => { V[k] = () => V.mgchats(); });
+  const fl19 = (uid, which) => { const w = sheet('<h3>' + L(which === 'in' ? P19.followers : P19.following) + '</h3><div class="m8list p19list">' + loading + '</div>');
+    LV.followList(uid, which).then(ids => { const box = w.querySelector('.p19list'); if (!box) return; const list = ids.filter(id => { const p = LV.cached(id); return p && !p.banned; });
+      box.innerHTML = list.length ? list.map(id => '<button class="m8row" data-act="mgp" data-v="' + id + '">' + av(id, 'md') + '<span class="grow"><span class="m8r1"><b>' + esc(mname(id)) + '</b>' + vm(id) + '</span>' + (LV.cached(id).mg_handle ? '<span class="m8r2"><span>@' + esc(LV.cached(id).mg_handle) + '</span></span>' : '') + '</span>' + ic('chev', 'flip chev') + '</button>').join('') : '<p class="m8note">' + L(P19.nobody) + '</p>';
+      box.addEventListener('click', (e) => { if (e.target.closest('[data-act]')) w.remove(); }); }).catch(() => { const box = w.querySelector('.p19list'); if (box) box.innerHTML = '<p class="m8note">' + FXM('send_fail') + '</p>'; }); };
+  { const A19 = window.MGACT; window.MGACT = function (a, v, el) {
+    if (a === 'fl18in' || a === 'fl18out') { fl19(v, a === 'fl18in' ? 'in' : 'out'); return true; }
+    if (a === 'fl18ads') { if ((NK.stack[NK.stack.length - 1] || {}).v === 'person') { TAB14[v] = 'ads'; render(); setTimeout(() => { const t = document.querySelector('.p14tabs'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; } TAB14[v] = 'ads'; NK.go('person', { id: v }); return true; }
+    if (a === 'mgcreate') return A19('mggo', 'mgcontacts'); if (a === 'mgaddphoto' || a === 'mgaddstory' || a === 'mgstory' || a === 'm12add') return true;
+    return A19.apply(this, arguments); }; }
 
 }
 try { if (document.querySelector('#root .app')) render(); } catch (e) {}

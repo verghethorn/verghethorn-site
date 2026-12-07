@@ -55,7 +55,7 @@ const b64ToBlob = (d) => { const [h, b] = d.split(','); const bin = atob(b); con
    video: MP4 / MOV / WebM, up to 50 MB on the server; a bigger video is first made smaller here (1080p up to 6 Mbit/s when it fits, 720p for long videos). */
 const STD = {
   avatar: 800, mg_avatar: 800, cover: 1600, photo: 1440, post: 1440, story: 1920, item: 1600, ad: 1600, chat: 2048, m: 1600,
-  MIN_SIDE: 320, MAX_IN_MB: 25, MAX_MB: 50, SHRINK_MB: 45,
+  VIDEO_ON: false, MIN_SIDE: 320, MAX_IN_MB: 25, MAX_MB: 50, SHRINK_MB: 45,
   VIDEO_SEC: { reel: 60, story: 30, post: 60, chat: 180 }
 };
 L.STD = STD;
@@ -63,6 +63,7 @@ const UT = { up: { ru: 'Загрузка', en: 'Uploading', ar: 'جارٍ الر
   small: { ru: 'Фото слишком маленькое: нужно не меньше 320 пикселей по короткой стороне.', en: 'The photo is too small: at least 320 pixels on the short side.', ar: 'الصورة صغيرة جدًا: 320 بكسل على الأقل للضلع القصير.' },
   bigph: { ru: 'Фото больше 25 МБ. Выберите другое фото.', en: 'The photo is over 25 MB. Pick another one.', ar: 'الصورة أكبر من 25 ميغابايت. اختر صورة أخرى.' },
   bigv: { ru: 'Видео больше 50 МБ, а этот телефон не умеет его сжать. Снимите в 1080p или укоротите видео.', en: 'The video is over 50 MB and this phone cannot shrink it. Film in 1080p or make it shorter.', ar: 'الفيديو أكبر من 50 ميغابايت ولا يمكن تصغيره هنا. صوّر بدقة 1080p أو اجعله أقصر.' },
+  novid: { ru: 'Видео пока не принимаем — можно загрузить только фото.', en: 'Videos are not accepted for now — photos only.', ar: 'لا نقبل الفيديو حاليًا — الصور فقط.' },
   longv: { ru: 'Видео слишком длинное. Можно до {n} секунд.', en: 'The video is too long. Up to {n} seconds.', ar: 'الفيديو طويل جدًا. حتى {n} ثانية.' },
   net: { ru: 'Не удалось загрузить. Проверьте интернет и попробуйте ещё раз.', en: 'Upload failed. Check the internet and try again.', ar: 'تعذّر الرفع. تحقّق من الإنترنت وحاول مجددًا.' } };
 const ut = (k, n) => { const lg = (window.NK && window.NK.lang) || document.documentElement.lang || 'ru'; const d = UT[k]; return (d[lg] || d.en || d.ru).replace('{n}', n); };
@@ -128,7 +129,7 @@ L.upload = async (fileOrData, kind) => {
   let type = (blob.type || '').split(';')[0];
   if (!type && blob.name) type = /\.mov$/i.test(blob.name) ? 'video/quicktime' : /\.(mp4|m4v)$/i.test(blob.name) ? 'video/mp4' : /\.webm$/i.test(blob.name) ? 'video/webm' : /\.(png)$/i.test(blob.name) ? 'image/png' : 'image/jpeg';
   if (type.startsWith('image/') && !/heic/.test(type)) { blob = await fitPhoto(blob, kind); type = (blob.type || type).split(';')[0]; }
-  else if (type.startsWith('video/')) { blob = await fitVideo(blob, kind); type = (blob.type || type).split(';')[0]; }
+  else if (type.startsWith('video/')) { if (!STD.VIDEO_ON) throw uErr(ut('novid')); blob = await fitVideo(blob, kind); type = (blob.type || type).split(';')[0]; }
   if (blob.size > STD.MAX_MB * 1048576) throw uErr(type.startsWith('video') ? ut('bigv') : ut('bigph'));
   const ext = ((type.split('/')[1]) || 'jpg').replace('quicktime', 'mov').replace('jpeg', 'jpg').replace('x-m4a', 'm4a');
   const path = L.user.id + '/' + (kind || 'm') + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
@@ -191,7 +192,7 @@ L.mgUserChats = async (uid) => { const rows = ok(await sb.from('mg_chats').selec
 L.mgChatById = async (id) => ok(await sb.from('mg_chats').select('*').eq('id', id).maybeSingle());
 L.mgMessages = async (chatId) => { const rows = ok(await sb.from('mg_messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: false }).limit(300)); return rows.reverse(); };
 L.mgSend = async (chatId, body, lang, media_url, reply_to, media_kind, media_meta, product_id) => ok(await sb.from('mg_messages').insert({ chat_id: chatId, sender: L.user.id, body: body || '', lang: L.detectLang(body, lang) || '', media_url: media_url || null, reply_to: reply_to || null, media_kind: media_kind || (media_url ? 'image' : null), media_meta: media_meta || null, product_id: product_id || null }).select().single());
-L.explore = async (n) => { const rows = ok(await sb.from('mg_posts').select(POSTSEL).in('type', ['post', 'reel']).eq('hidden', false).order('created_at', { ascending: false }).range(0, (n || 30) - 1)).map(norm); await L.prof(rows.map(r => r.author)); return rows; };
+L.explore = async (n) => { const rows = ok(await sb.from('mg_posts').select(POSTSEL).in('type', ['post', 'reel']).neq('media_type', 'video').eq('hidden', false).order('created_at', { ascending: false }).range(0, (n || 30) - 1)).map(norm); await L.prof(rows.map(r => r.author)); return rows; };
 /* verification ("blue check") requests */
 L.geoCheck = async (pos) => { const r = await sb.functions.invoke('geo-check', { body: pos || {} }); if (r.error) throw r.error; return r.data; };
 L.verifyMine = async () => { const r = await sb.from('verify_requests').select('*').eq('user_id', L.user.id).order('created_at', { ascending: false }).limit(1); return (r.data || [])[0] || null; };
@@ -268,13 +269,15 @@ L.counts = async (id) => {
 /* Magaam */
 const POSTSEL = '*, mg_likes(user_id), mg_comments(count)';
 const norm = (p) => { const me = L.user && L.user.id; return Object.assign(p, { likes: (p.mg_likes || []).length, liked: (p.mg_likes || []).some(x => x.user_id === me), ncm: ((p.mg_comments || [])[0] || {}).count || 0 }); };
-L.posts = async (type, author) => {
-  let q = sb.from('mg_posts').select(POSTSEL); q = type === 'grid' ? q.in('type', ['post', 'reel']) : q.eq('type', type || 'post'); q = q.order('created_at', { ascending: false }).limit(60);
+L.posts = async (type, author) => { if (type === 'story') return [];
+  let q = sb.from('mg_posts').select(POSTSEL); q = type === 'grid' ? q.in('type', ['post', 'reel']) : q.eq('type', type || 'post'); q = q.neq('media_type', 'video').order('created_at', { ascending: false }).limit(60);
   if (author) q = q.eq('author', author);
   if (type === 'story') q = q.gte('created_at', new Date(Date.now() - 864e5).toISOString());
   const rows = ok(await q).map(norm); await L.prof(rows.map(r => r.author)); return rows;
 };
-L.post = async (id) => { const p = ok(await sb.from('mg_posts').select(POSTSEL).eq('id', id).maybeSingle()); if (!p) return null; norm(p);
+/* followers (which = 'in') or following ('out') of a person: ids, with profiles loaded */
+L.followList = async (id, which) => { const rows = ok(await sb.from('follows').select('follower,followee').eq(which === 'in' ? 'followee' : 'follower', id).limit(500)); const ids = rows.map(r => which === 'in' ? r.follower : r.followee); await L.prof(ids); return ids; };
+L.post = async (id) => { const p = ok(await sb.from('mg_posts').select(POSTSEL).eq('id', id).maybeSingle()); if (!p || p.media_type === 'video') return null; norm(p);
   p.comments = ok(await sb.from('mg_comments').select('*').eq('post_id', id).order('created_at')); await L.prof([p.author].concat(p.comments.map(c => c.author))); return p; };
 L.createPost = async (f) => ok(await sb.from('mg_posts').insert(Object.assign({ author: L.user.id }, f)).select().single());
 L.like = async (id, on) => { if (on) await sb.from('mg_likes').insert({ post_id: id, user_id: L.user.id }); else await sb.from('mg_likes').delete().eq('post_id', id).eq('user_id', L.user.id); };
