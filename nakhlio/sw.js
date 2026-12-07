@@ -1,8 +1,8 @@
-const CACHE = 'nakhlio-v61';
-const V = 'v=61';
+const CACHE = 'nakhlio-v62';
+const V = 'v=62';
 const B = '/nakhlio/';
 const HOME = new URL('./', self.registration.scope).href;
-const CORE = [HOME, B + 'index.html', B + 'app.js?' + V, B + 'data.js?' + V, B + 'community.js?' + V, B + 'services.js?' + V, B + 'mgdata.js?' + V, B + 'magaam.js?' + V, B + 'live.js?' + V, B + 'vendor/supabase-2.118.0.js', B + 'i18n.js?' + V, B + 'icon-192.png', B + 'img/mgapp/icon-192.png'];
+const CORE = [HOME, B + 'index.html', B + 'app.js?' + V, B + 'data.js?' + V, B + 'community.js?' + V, B + 'services.js?' + V, B + 'mgdata.js?' + V, B + 'magaam.js?' + V, B + 'live.js?' + V, B + 'vendor/supabase-2.118.0.js', B + 'i18n.js?' + V, B + 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -31,7 +31,7 @@ const setN = (n) => caches.open(BADGE).then(c => c.put('n', new Response(String(
 self.addEventListener('message', e => { if (e.data && typeof e.data.badge === 'number') setN(e.data.badge); });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch (x) { d = { title: 'Nakhlio', body: e.data ? e.data.text() : '' }; }
-  const icon = d.app === 'magaam' ? B + 'img/mgapp/icon-192.png' : B + 'icon-192.png';
+  const icon = B + 'icon-192.png';
   e.waitUntil(getN().then(n => { n++; return setN(n).then(() => Promise.all([
     self.registration.showNotification(d.title || 'Nakhlio', { body: d.body || '', icon, badge: icon, tag: d.tag || undefined, renotify: !!d.tag, silent: !!d.silent, data: { url: d.url || HOME } }),
     self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(() => {}) : null])); }));

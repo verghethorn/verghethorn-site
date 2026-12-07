@@ -24,11 +24,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1170x2532.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1125x2436.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/s-750x1334.png">
-<script>(function(){var inMg=location.pathname.indexOf('/magaam')===0;if(!inMg&&/[?&]mg=1/.test(location.search)){location.replace('/magaam/'+location.search.replace(/([?&])mg=1&?/,'$1').replace(/[?&]$/,''));return;}window.MG_APP=inMg;if(!window.MG_APP)return;document.title='Magaam';
-var q=function(s){return document.querySelector(s)};var S={"(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1320x2868.png", "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1290x2796.png", "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1284x2778.png", "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1242x2688.png", "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)": "img/mgapp/s-828x1792.png", "(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1206x2622.png", "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1179x2556.png", "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1170x2532.png", "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)": "img/mgapp/s-1125x2436.png", "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)": "img/mgapp/s-750x1334.png"};
-var m=q('link[rel=manifest]');if(m)m.href='/magaam/manifest.webmanifest';var a=q('link[rel=apple-touch-icon]');if(a)a.href='/nakhlio/img/mgapp/icon-180.png?v=2';var ic=q('link[rel=icon]');if(ic)ic.href='/nakhlio/img/mgapp/icon-192.png?v=2';var t=q('meta[name=apple-mobile-web-app-title]');if(t)t.content='Magaam';
-var th=q('meta[name=theme-color]');if(th)th.content='#FFFFFF';
-document.querySelectorAll('link[rel=apple-touch-startup-image]').forEach(function(l){if(S[l.media])l.href=S[l.media]});})();</script>
+<script>window.MG_APP=false;</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
@@ -363,6 +359,13 @@ a{color:inherit;text-decoration:none}
 .gate p{margin:0;opacity:.86;font-size:15px;line-height:1.55;max-width:34ch}
 .gate .illus{display:flex;justify-content:center;margin:22px 0 6px}
 .gate .illus svg{width:min(250px,64vw);height:auto}
+.gate .gate-choice{display:grid;gap:10px;margin:18px 0 4px}
+.camwrap{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.camwrap video{width:100%;height:100%;object-fit:cover}
+.camwrap .camframe{position:absolute;left:6%;right:6%;top:45%;transform:translateY(-50%);aspect-ratio:1.42;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+.camwrap .camhint{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:16px;right:16px;margin:0;text-align:center;color:#fff;font-weight:700;font-size:16px;text-shadow:0 1px 3px #000}
+.camwrap .cambar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);display:flex;align-items:center;justify-content:space-around}
+.camwrap .camshot{width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid rgba(255,255,255,.45);background-clip:padding-box}
 .gate .steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .gate .steps li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4}
 .gate .steps .n{width:30px;height:30px;border-radius:15px;background:var(--date);color:#2f1d00;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
@@ -1185,20 +1188,19 @@ html.gtop .hero-sbar{height:calc(var(--sat) + 2px)}
 .m8sv-reply button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}.m8sv-reply svg{width:20px;height:20px}
 .m8stprev{border-radius:18px;overflow:hidden;background:#000;margin:6px 0 4px}.m8stprev img,.m8stprev video{display:block;width:100%;max-height:52vh;object-fit:contain}
 </style>
-<script>if(window.MG_APP){var sp=document.getElementById('splash');sp.style.background='#000016';sp.querySelector('.sp-in').innerHTML='<img class="sp-wm" src="img/mgapp/wordmark.png" alt="MAGAAM">'}</script>
 <script>(function(){var t0=Date.now(),done=false;window.__hideSplash=function(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;var w=Math.max(0,1600-(Date.now()-t0));if(sessionStorage.getItem('nk_sp'))w=0;try{sessionStorage.setItem('nk_sp','1')}catch(e){}setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},400)},w)};setTimeout(window.__hideSplash,8000);document.addEventListener('DOMContentLoaded',function(){var r=document.getElementById('root');if(!r)return;if(r.firstElementChild)return window.__hideSplash();new MutationObserver(function(m,ob){if(r.firstElementChild){ob.disconnect();window.__hideSplash()}}).observe(r,{childList:true})})})();</script>
 <div id="root"></div>
 <div class="toast-box" id="toasts"></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>window.NAKHLIO_V = 61;</script>
-<script defer src="i18n.js?v=61"></script>
-<script defer src="data.js?v=61"></script>
-<script defer src="community.js?v=61"></script>
-<script defer src="services.js?v=61"></script>
+<script>window.NAKHLIO_V = 62;</script>
+<script defer src="i18n.js?v=62"></script>
+<script defer src="data.js?v=62"></script>
+<script defer src="community.js?v=62"></script>
+<script defer src="services.js?v=62"></script>
 <script defer src="vendor/supabase-2.118.0.js"></script>
-<script defer src="live.js?v=61"></script>
-<script defer src="app.js?v=61"></script>
-<script defer src="mgdata.js?v=61"></script>
-<script defer src="magaam.js?v=61"></script>
+<script defer src="live.js?v=62"></script>
+<script defer src="app.js?v=62"></script>
+<script defer src="mgdata.js?v=62"></script>
+<script defer src="magaam.js?v=62"></script>
 </body>
 </html>

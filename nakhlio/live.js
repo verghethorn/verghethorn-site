@@ -41,6 +41,7 @@ L.verifyCode = async (email, token) => {
 };
 L.fetchProfile = async (id) => ok(await sb.from('profiles').select('*').eq('id', id).maybeSingle());
 L.createProfile = async (f) => { L.profile = ok(await sb.from('profiles').insert(Object.assign({ id: L.user.id }, f)).select().single()); return L.profile; };
+L.setBirthYear = async (y) => ok(await sb.from('profile_private').insert({ id: L.user.id, birth_year: y }));
 L.updateProfile = async (f) => { L.profile = ok(await sb.from('profiles').update(f).eq('id', L.user.id).select().single()); return L.profile; };
 L.signOut = async () => { await sb.auth.signOut(); L.user = null; L.profile = null; };
 L.email = () => (L.user && L.user.email) || '';
@@ -116,9 +117,9 @@ L.verifySubmit = async (blob, app, purpose) => { const path = `${L.user.id}/doc-
 L.verifyList = async () => { const rows = ok(await sb.from('verify_requests').select('*').eq('status', 'pending').order('created_at').limit(50)); await L.prof(rows.map(r => r.user_id)); return rows; };
 L.verifyDoc = async (path) => { const r = await sb.storage.from('verify').createSignedUrl(path, 600); return r.data ? r.data.signedUrl : null; };
 L.verifyDecide = async (req, approve, note) => {
-  if (approve) await L.setFlag(req.user_id, { verified: true });
-  ok(await sb.from('verify_requests').update({ status: approve ? 'approved' : 'rejected', note: note || '', reviewed_by: L.user.id, reviewed_at: new Date().toISOString() }).eq('id', req.id));
-  await sb.storage.from('verify').remove([req.doc_path]); };
+  // one transaction in the DB: request status + verified flag
+  const path = ok(await sb.rpc('verify_decide', { p_id: req.id, p_approve: !!approve, p_note: note || '' }));
+  await sb.storage.from('verify').remove([path || req.doc_path]); };
 L.mgDelete = async (id) => ok(await sb.from('mg_messages').update({ deleted: true, body: '', media_url: null }).eq('id', id));
 L.mgRead = async (chatId) => sb.from('mg_reads').upsert({ chat_id: chatId, user_id: L.user.id, read_at: new Date().toISOString() });
 L.mgOtherRead = async (chatId) => { const r = await sb.from('mg_reads').select('*').eq('chat_id', chatId).neq('user_id', L.user.id).maybeSingle(); return r.data ? r.data.read_at : null; };
@@ -219,7 +220,7 @@ const TC = (() => { try { return JSON.parse(localStorage.getItem('nakhlio_tr') |
 L.translate = async (text, from, to) => {
   if (!text || !from || !to || from === to) return null;
   const k = from + '|' + to + '|' + text; if (TC[k]) return TC[k];
-  try { const r = await fetch(URL_ + '/functions/v1/translate', { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY }, body: JSON.stringify({ text, from, to }) });
+  try { const tok = ((await sb.auth.getSession()).data.session || {}).access_token; const r = await fetch(URL_ + '/functions/v1/translate', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json', apikey: KEY }, tok ? { authorization: 'Bearer ' + tok } : {}), body: JSON.stringify({ text, from, to }) });
     const j = await r.json(); if (j && j.text) { TC[k] = j.text; try { localStorage.setItem('nakhlio_tr', JSON.stringify(TC)); } catch (e) {} return j.text; } } catch (e) {}
   try {
     const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=' + from + '|' + to);

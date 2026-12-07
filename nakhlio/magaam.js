@@ -307,7 +307,6 @@ function rulesModal() {
   host.appendChild(w);
 }
 const wrapView = (on, body, title) => (setTimeout(rulesModal, 60), { html: `<div class="mg">${top(title, on)}${body}</div>${nav(on)}` });
-const mobileOnly = () => ({ html: `<div class="mg">${top()}<div class="mgwrap" style="text-align:center;padding-top:40px">${mgLogo('big')}<h2 style="margin:14px 0 6px"><img class="mgwm" src="img/mgapp/wordmark-dark.png" alt="MAGAAM"></h2><p class="note">${esc(L(FX.mg_mobile))}</p></div></div>` });
 const lock = () => ({ html: `<div class="mg">${top()}<div class="mgwrap" style="text-align:center;padding-top:40px">${mgLogo('big')}<h2 style="margin:14px 0 6px"><img class="mgwm" src="img/mgapp/wordmark-dark.png" alt="MAGAAM"></h2><p class="note">${M('tag')}</p><p class="note">${t('spaces_guest')}</p><button class="btn primary full mgbtn" data-act="startreg" style="margin-top:16px">${t('create_profile')}</button></div></div>` });
 
 function postCard(p) {
@@ -326,12 +325,12 @@ function storiesRow() {
   return `<div class="mgstories">${meItem}${STORIES.map(([n], i) => `<button class="mgst ${g.seen[n] ? 'seen' : ''}" data-act="mgstory" data-v="${i}">${mgAv(n, 'md')}<span>${esc(n)}</span></button>`).join('')}</div>`;
 }
 
-V.mg = () => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); return wrapView('mg', `${storiesRow()}<div class="mgfeed">${allPosts().map(postCard).join('')}</div><p class="note mgrules">${small('info')} ${M('rules')}</p>`); };
+V.mg = () => { if (!NK.S.me) return lock(); return wrapView('mg', `${storiesRow()}<div class="mgfeed">${allPosts().map(postCard).join('')}</div><p class="note mgrules">${small('info')} ${M('rules')}</p>`); };
 
-V.mgpost = (p) => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); const x = findPost(p.id); if (!x) return V.mg();
+V.mgpost = (p) => { if (!NK.S.me) return lock(); const x = findPost(p.id); if (!x) return V.mg();
   return wrapView('mg', `<div class="mgfeed">${postCard(Object.assign({ cm: [] }, x))}</div><div class="mgwrap"><h4 style="margin:6px 0 10px">${t('comments_t')}</h4>${commentsBlock('mg:' + x.id, x.cm || [], { nodm: true })}</div>`); };
 
-V.mgreels = () => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); const g = st(); setTimeout(rulesModal, 60);
+V.mgreels = () => { if (!NK.S.me) return lock(); const g = st(); setTimeout(rulesModal, 60);
   const list = g.mine.filter(x => x.type === 'reel').concat(REELS);
   return { html: `<div class="mg mgdark">${top(M('reels'))}<div class="mgreels">${list.map(r => `<section class="mgreel">
     ${sessionMedia[r.id + ':v'] ? `<video src="${sessionMedia[r.id + ':v']}" playsinline muted loop autoplay></video>` : `<div class="kb" style="background-image:url(${media(r)})"></div>`}
@@ -358,10 +357,10 @@ function profileView(n) {
     <div class="mgpact">${actions}</div>${!me && !fr ? `<p class="note" style="text-align:center;margin-top:8px">${small('lock')} ${M('dm_lock')}</p>` : ''}
     <div class="mggrid">${posts.length ? posts.map(x => `<button data-act="mgpost" data-v="${x.id}" style="background-image:url(${media(x)})"></button>`).join('') : `<p class="note" style="grid-column:1/-1;text-align:center;padding:20px 0">${M('no_posts')}</p>`}</div></div>`;
 }
-V.mgme = () => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); return wrapView('mgme', profileView('@me'), t('profile_l')); };
-V.mgp = (p) => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); return wrapView('', profileView(p.id), esc(p.id)); };
+V.mgme = () => { if (!NK.S.me) return lock(); return wrapView('mgme', profileView('@me'), t('profile_l')); };
+V.mgp = (p) => { if (!NK.S.me) return lock(); return wrapView('', profileView(p.id), esc(p.id)); };
 
-V.mgfriends = () => { if (!NK.isPhone()) return mobileOnly(); if (!NK.S.me) return lock(); const g = st();
+V.mgfriends = () => { if (!NK.S.me) return lock(); const g = st();
   const inc = g.inc.filter(n => !g.friends[n]);
   const fl = Object.keys(g.friends);
   const people = Object.keys(BASE).filter(n => !g.friends[n]);
@@ -469,7 +468,7 @@ if (LV) {
   const trText = (key, text, from) => { if (!text || !from || from === NK.lang) return text; if (TRC[key]) return TRC[key].tr && ORIG[key] ? text : TRC[key].t; TRC[key] = { t: text, from }; LV.translate(text, from, NK.lang).then(r => { if (r && r !== text) { TRC[key] = { t: r, tr: true, from }; if (cur().v === 'mgchat' && document.getElementById('mgthread')) paintThread(); else render(); } }); return text; };
   const trBadge = (key) => TRC[key] && TRC[key].tr ? `<button class="mgtrp" data-act="mgorig" data-v="${key}">${small('translate')}${ORIG[key] ? M('show_tr') : `${M('tr_from')} · ${esc(langName(TRC[key].from))}`}<em>${ORIG[key] ? '' : ' · ' + M('original')}</em></button>` : '';
   const ago = (d) => { const h = Math.max(0, Math.round((Date.now() - new Date(d)) / 36e5)); return agoTxt(h); };
-  const ready = () => { if (!NK.isPhone()) return mobileOnly(); if (window.MG_APP && !NK.isStandalone()) return installGate(); if (LV.ready && LV.user && !(LV.profile && LV.profile.mg_on)) return setupView(); if (!NK.S.me || (LV.ready && !LV.user)) return landing(); acceptPending(); runPending(); if (cur().v !== 'mgchat') inboxTick(); return null; };
+  const ready = () => { if (!NK.S.me || (LV.ready && (!LV.user || !LV.profile))) return lock(); if (LV.profile && !LV.profile.mg_on) return setupView(); acceptPending(); runPending(); if (cur().v !== 'mgchat') inboxTick(); return null; };
   const runPending = () => { const pp = NK.S.mgPending; if (!pp || !(LV.profile && LV.profile.mg_on)) return; delete NK.S.mgPending; save(); setTimeout(() => { if (pp.support) NK.openSupport(); else window.MGACT('mgwrite', pp.u, { dataset: { draft: pp.draft || '' } }); }, 0); };
   const loading = `<p class="note" style="text-align:center;padding:30px 0">…</p>`;
   const R = () => want('mg:rel', () => LV.rel()) || { friends: new Set(), out: new Set(), inc: [], follow: new Set() };
@@ -598,7 +597,7 @@ if (LV) {
   let accepting = false;
   const acceptPending = () => { const c = invCode(); if (!c || accepting || !LV.user || !(LV.profile && LV.profile.mg_on)) return; accepting = true;
     LV.acceptInvite(c).then(inv => { delete S_().mgInvite; save(); accepting = false; if (inv) { LV.prof([inv]).then(() => { toast(M('inv_ok') + ' ' + mname(inv)); dropData('mg:'); render(); }); } }).catch(e => { console.warn(e); accepting = false; delete S_().mgInvite; save(); }); };
-  const inviteLink = () => 'https://verghethorn.com/magaam/?i=' + ((LV.profile || {}).invite_code || '');
+  const inviteLink = () => 'https://verghethorn.com/nakhlio/?i=' + ((LV.profile || {}).invite_code || '');
   const inviteCard = () => `<button class="mginvcard" data-act="mginvite"><i>${ic('plus')}</i><span><b>${M('invite')}</b><small>${M('invite_d')}</small></span></button>`;
   const inviteSheet = () => { const link = inviteLink(), text = M('inv_text');
     const copy = () => { const done = () => toast(M('copied')); (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + link) : Promise.reject()).then(done).catch(() => { const ta = document.createElement('textarea'); ta.value = text + ' ' + link; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }); };

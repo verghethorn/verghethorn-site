@@ -194,7 +194,8 @@ function gateInApp() {
     <h1>${t('inapp_title')}</h1><p>${t('inapp_text')}</p>
     <div class="illus">${phoneIllus()}</div>
     <div class="push"><button class="btn primary full" data-act="copylink">${ic('copy')}${t('copy_link')}</button>
-    ${DEMO ? `<button class="btn ghostw full" data-act="demoskip">${t('demo_continue')}</button>` : ''}</div></div>`;
+    <button class="btn ghostw full" data-act="webok">${t('web_continue')}</button>
+      ${DEMO ? `<button class="btn ghostw full" data-act="demoskip">${t('demo_continue')}</button>` : ''}</div></div>`;
 }
 function gateInstall() {
   const pf = platform();
@@ -202,10 +203,13 @@ function gateInstall() {
   root.innerHTML = `<div class="gate">${langPillGate()}
     <div class="brand">${logo('rgba(255,255,255,.12)')}Nakhlio</div>
     <h1>${t('install_title')}</h1><p>${t('install_text')}</p>
-    <div class="illus">${phoneIllus()}</div>
+    ${pf !== 'ios' ? `<div class="gate-choice">
+      <button class="btn primary full" data-act="install">${ic('plus')}${t('install_btn')}</button>
+      <button class="btn ghostw full" data-act="webok">${t('web_continue')}</button>
+    </div>` : ''}
     <ol class="steps">${steps.map((s, i) => `<li><span class="n">${nf(i + 1)}</span><span>${s}</span></li>`).join('')}</ol>
     <div class="push">
-      ${pf !== 'ios' ? `<button class="btn primary full" data-act="install">${ic('plus')}${t('install_btn')}</button><p class="small">${t('install_menu')}</p>` : ''}
+      ${pf !== 'ios' ? `<p class="small">${t('install_menu')}</p>` : `<button class="btn ghostw full" data-act="webok">${t('web_continue')}</button>`}
       ${DEMO ? `<button class="btn ghostw full" data-act="demoskip">${t('demo_continue')}</button>` : ''}
     </div></div>`;
 }
@@ -327,7 +331,7 @@ const LX = {
   need_vf_t: X3('Нужна верификация', 'Verification needed', 'التحقق مطلوب'),
   need_vf_d: X3('Размещать объявления могут только жители Медины. Чтобы размещать объявления и предлагать услуги, подтвердите личность: фото профиля, где видно ваше лицо, и фото паспорта или икамы. Мы проверим в течение 48 часов. Читать, искать и писать можно и без проверки.', 'Only people in Medina can post listings. To post listings or offer services, confirm your identity: a profile photo showing your face and a photo of your passport or iqama. We check within 48 hours. Reading, searching and messaging work without it.', 'نشر الإعلانات متاح لسكان المدينة المنورة فقط. لنشر الإعلانات أو تقديم الخدمات، أكّد هويتك: صورة شخصية يظهر فيها وجهك وصورة الجواز أو الإقامة. نتحقق خلال 48 ساعة. التصفح والبحث والمراسلة متاحة دون تحقق.'),
   need_vf_go: X3('Пройти верификацию', 'Get verified', 'ابدأ التحقق'),
-  vf_wait: X3('Ваша заявка на проверке — обычно до 48 часов. Как только подтвердим, вы сможете размещать объявления.', 'Your request is being reviewed — usually within 48 hours. Once confirmed, you can post listings.', 'طلبك قيد المراجعة — عادة خلال 48 ساعة. بعد التأكيد يمكنك نشر الإعلانات.'),
+  vf_wait: X3('Ваша заявка на проверке — обычно 24–48 часов. Как только подтвердим, вы сможете размещать объявления.', 'Your request is being reviewed — usually within 24–48 hours. Once confirmed, you can post listings.', 'طلبك قيد المراجعة — عادة خلال 24–48 ساعة. بعد التأكيد يمكنك نشر الإعلانات.'),
   term_l: X3('Срок', 'Term', 'المدة'), daily: X3('Посуточно', 'Daily', 'يومي'), monthly: X3('Помесячно', 'Monthly', 'شهري'), yearly: X3('Контракт на год', 'Yearly contract', 'عقد سنوي'),
   htype: X3('Тип жилья', 'Type of home', 'نوع السكن'), h_apt: X3('Квартира', 'Apartment', 'شقة'), h_studio: X3('Студия', 'Studio', 'استوديو'), h_room: X3('Комната', 'Room', 'غرفة'), h_bed: X3('Место в комнате', 'Bed in a shared room', 'سرير في غرفة مشتركة'), h_villa: X3('Вилла или дом', 'Villa or house', 'فيلا أو بيت'),
   aud_l: X3('Для кого', 'For whom', 'لمن'), any: X3('Для всех', 'Anyone', 'للجميع'), walk_l: X3('Пешком до Харама, мин', 'Walk to the Haram, min', 'مشياً إلى الحرم، دقيقة'),
@@ -853,13 +857,13 @@ function pledgeView(which) {
 const blocked = (which, key) => ({ tabs: true, html: topbar(t('s_' + which)) + `<div class="wrap"><div class="empty">${emptyIllus('lock')}<b>${t(key)}</b></div></div>` });
 V.men = () => {
   if (!S.me) return guestLock(t('s_men'), t('spaces_guest'));
-  if (S.me.gender === 'f' && !isOwner()) return blocked('men', 'men_only');
+  if (S.me.gender !== 'm' && !isOwner()) return blocked('men', 'men_only');
   if (!S.pledge.men) return pledgeView('men');
   return spaceView('men');
 };
 V.women = () => {
   if (!S.me) return guestLock(t('s_women'), t('spaces_guest'));
-  if (S.me.gender === 'm' && !isOwner()) return blocked('women', 'women_only_m');
+  if (S.me.gender !== 'f' && !isOwner()) return blocked('women', 'women_only_m');
   if (!S.pledge.women) return pledgeView('women');
   return spaceView('women');
 };
@@ -890,9 +894,9 @@ V.days = () => ({ tabs: true, html: topbar(t('days_title')) + `<div class="wrap"
 
 /* ---------- registration & profiles ---------- */
 const REGX = {
-  en: { reg_title: 'Create your profile', reg_sub: 'One minute, no passwords. Your phone and e-mail are never shown to other people.', step: 'Step', of: 'of', phone_l: 'Phone number', phone_ph: '5X XXX XXXX', get_code: 'Get the code', code_title: 'Enter the code', code_sub: 'We sent an SMS to', demo_code: 'Demo: the code is 1234', code_l: 'Code from SMS', change_num: 'Change number', resend: 'Send again', name_l: 'Your name', name_ph: 'How should people call you?', email_l: 'E-mail', gender_l: 'I am', male: 'a man', female: 'a woman', gender_note: 'Needed for the men’s and women’s spaces. Not shown on your profile.', photos_l: 'Profile photos', photos_hint: 'Up to 3. The first one is your main photo. You can use a picture instead of your face.', add: 'Add', about_l: 'About me', about_ph: 'For example: from Kazan, in Medina with my family, I bake cakes to order', job_l: 'What I do', job_ph: 'For example: student, electrician, home baker', optional: 'optional', next: 'Continue', finish: 'Done — open Nakhlio', err_phone: 'Enter the number without the country code: 9–10 digits.', err_code: 'The code has 4 digits. Demo code: 1234.', err_name: 'Enter your name, at least 2 letters.', err_email: 'Check the e-mail: it should look like name@mail.com', err_gender: 'Choose one option.', edit_profile: 'Edit profile', logout: 'Log out', save_l: 'Save', saved_ok: 'Profile saved', v_phone: 'Phone verified', v_email: 'E-mail verified', v_nakhlio: 'Checked by Nakhlio', since_l: 'On Nakhlio since', reviews_l: 'Reviews', listings_l: 'Listings', no_listings: 'No listings yet', no_reviews: 'No reviews yet', report_user: 'Report', profile_l: 'Profile', district_l: 'District', langs_l: 'Languages', men_only: 'This space is for men only', women_only_m: 'This space is for women only', main_photo: 'main', remove: 'Remove', men_lock: 'For verified men only', men_lock_text: 'To keep this space safe, a male moderator confirms every member with a short voice call. It takes 2 minutes.', auth_t: 'Create a profile to continue', auth_d: 'You can browse without signing up. To write, reply, comment and post ads — create a profile in 1 minute. No passwords.', create_profile: 'Create a profile', later: 'Later', guest_d: 'Browse freely. Create a profile to write messages, comment and post ads.', chats_guest: 'Your messages will appear here after you create a profile.', spaces_guest: 'This space is for members only. Create a profile to join.' },
-  ru: { reg_title: 'Создайте профиль', reg_sub: 'Одна минута, без паролей. Телефон и e-mail никогда не показываются другим людям.', step: 'Шаг', of: 'из', phone_l: 'Номер телефона', phone_ph: '5X XXX XXXX', get_code: 'Получить код', code_title: 'Введите код', code_sub: 'Мы отправили SMS на', demo_code: 'Демо: код 1234', code_l: 'Код из SMS', change_num: 'Изменить номер', resend: 'Отправить ещё раз', name_l: 'Ваше имя', name_ph: 'Как к вам обращаться?', email_l: 'E-mail', gender_l: 'Я', male: 'мужчина', female: 'женщина', gender_note: 'Нужно для мужского и женского пространства. В профиле не показывается.', photos_l: 'Фото профиля', photos_hint: 'До 3 фото. Первое — главное. Можно поставить не своё фото, а картинку.', add: 'Добавить', about_l: 'О себе', about_ph: 'Например: из Казани, в Медине с семьёй, пеку торты на заказ', job_l: 'Чем занимаюсь', job_ph: 'Например: студент, электрик, домашний кондитер', optional: 'по желанию', next: 'Дальше', finish: 'Готово — открыть Nakhlio', err_phone: 'Введите номер без кода страны: 9–10 цифр.', err_code: 'Код — 4 цифры. Демо-код: 1234.', err_name: 'Введите имя, хотя бы 2 буквы.', err_email: 'Проверьте e-mail: он должен быть вида name@mail.com', err_gender: 'Выберите вариант.', edit_profile: 'Редактировать профиль', logout: 'Выйти', save_l: 'Сохранить', saved_ok: 'Профиль сохранён', v_phone: 'Телефон подтверждён', v_email: 'E-mail подтверждён', v_nakhlio: 'Проверен Nakhlio', since_l: 'На Nakhlio с', reviews_l: 'Отзывы', listings_l: 'Объявления', no_listings: 'Пока нет объявлений', no_reviews: 'Пока нет отзывов', report_user: 'Пожаловаться', profile_l: 'Профиль', district_l: 'Район', langs_l: 'Языки', men_only: 'Этот раздел только для мужчин', women_only_m: 'Этот раздел только для женщин', main_photo: 'главное', remove: 'Убрать', men_lock: 'Только для проверенных мужчин', men_lock_text: 'Чтобы здесь было безопасно, модератор-мужчина подтверждает каждого участника коротким голосовым звонком. Это 2 минуты.', auth_t: 'Создайте профиль, чтобы продолжить', auth_d: 'Смотреть можно без регистрации. Чтобы писать, отвечать, комментировать и размещать объявления — создайте профиль за 1 минуту. Без паролей.', create_profile: 'Создать профиль', later: 'Позже', guest_d: 'Смотрите всё свободно. Чтобы писать, комментировать и размещать объявления — создайте профиль.', chats_guest: 'Ваши сообщения появятся здесь после того, как вы создадите профиль.', spaces_guest: 'Этот раздел только для участников. Создайте профиль, чтобы войти.' },
-  ar: { reg_title: 'أنشئ ملفك الشخصي', reg_sub: 'دقيقة واحدة بدون كلمات مرور. رقمك وبريدك لا يظهران للآخرين أبداً.', step: 'الخطوة', of: 'من', phone_l: 'رقم الجوال', phone_ph: '5X XXX XXXX', get_code: 'أرسل الرمز', code_title: 'أدخل الرمز', code_sub: 'أرسلنا رسالة إلى', demo_code: 'تجريبي: الرمز 1234', code_l: 'رمز التحقق', change_num: 'تغيير الرقم', resend: 'إعادة الإرسال', name_l: 'اسمك', name_ph: 'بماذا يناديك الناس؟', email_l: 'البريد الإلكتروني', gender_l: 'أنا', male: 'رجل', female: 'امرأة', gender_note: 'مطلوب لمساحة الرجال ومساحة النساء، ولا يظهر في ملفك.', photos_l: 'صور الملف', photos_hint: 'حتى 3 صور، الأولى هي الرئيسية. يمكنك وضع صورة رمزية بدل صورتك.', add: 'إضافة', about_l: 'نبذة عني', about_ph: 'مثال: من قازان، أعيش في المدينة مع عائلتي وأخبز الكيك حسب الطلب', job_l: 'ماذا أعمل', job_ph: 'مثال: طالب، كهربائي، صانعة حلويات', optional: 'اختياري', next: 'متابعة', finish: 'تم — افتح نخليو', err_phone: 'أدخل الرقم بدون رمز الدولة: 9–10 أرقام.', err_code: 'الرمز 4 أرقام. الرمز التجريبي: 1234.', err_name: 'أدخل اسمك، حرفان على الأقل.', err_email: 'تحقق من البريد: يجب أن يكون مثل name@mail.com', err_gender: 'اختر أحد الخيارين.', edit_profile: 'تعديل الملف', logout: 'تسجيل الخروج', save_l: 'حفظ', saved_ok: 'تم حفظ الملف', v_phone: 'الجوال موثّق', v_email: 'البريد موثّق', v_nakhlio: 'موثّق من نخليو', since_l: 'في نخليو منذ', reviews_l: 'التقييمات', listings_l: 'الإعلانات', no_listings: 'لا توجد إعلانات بعد', no_reviews: 'لا توجد تقييمات بعد', report_user: 'إبلاغ', profile_l: 'الملف', district_l: 'الحي', langs_l: 'اللغات', men_only: 'هذه المساحة للرجال فقط', women_only_m: 'هذه المساحة للنساء فقط', main_photo: 'رئيسية', remove: 'حذف', men_lock: 'للرجال الموثّقين فقط', men_lock_text: 'حفاظاً على الأمان، يؤكد مشرف كل عضو بمكالمة صوتية قصيرة مدتها دقيقتان.', auth_t: 'أنشئ ملفك للمتابعة', auth_d: 'يمكنك التصفح بدون تسجيل. للمراسلة والرد والتعليق ونشر الإعلانات أنشئ ملفك خلال دقيقة، بدون كلمات مرور.', create_profile: 'إنشاء ملف', later: 'لاحقاً', guest_d: 'تصفّح بحرية. أنشئ ملفك للمراسلة والتعليق ونشر الإعلانات.', chats_guest: 'ستظهر رسائلك هنا بعد إنشاء ملفك.', spaces_guest: 'هذه المساحة للأعضاء فقط. أنشئ ملفك للدخول.' },
+  en: { reg_title: 'Create your profile', reg_sub: 'One minute, no passwords. Your e-mail is never shown to other people.', step: 'Step', of: 'of', phone_l: 'Phone number', phone_ph: '5X XXX XXXX', get_code: 'Get the code', code_title: 'Enter the code', code_sub: 'We sent an SMS to', demo_code: 'Demo: the code is 1234', code_l: 'Code from SMS', change_num: 'Change number', resend: 'Send again', name_l: 'Your name', name_ph: 'How should people call you?', email_l: 'E-mail', gender_l: 'I am', male: 'a man', female: 'a woman', gender_note: 'Needed for the men’s and women’s spaces. Not shown on your profile.', photos_l: 'Profile photo', photos_hint: 'One photo. For the ✓ badge it must clearly show your face.', add: 'Add', about_l: 'About me', about_ph: 'For example: from Kazan, in Medina with my family, I bake cakes to order', job_l: 'What I do', job_ph: 'For example: student, electrician, home baker', optional: 'optional', next: 'Continue', finish: 'Done — open Nakhlio', err_phone: 'Enter the number without the country code: 9–10 digits.', err_code: 'The code has 4 digits. Demo code: 1234.', err_name: 'Enter your name, at least 2 letters.', err_email: 'Check the e-mail: it should look like name@mail.com', err_gender: 'Choose one option.', edit_profile: 'Edit profile', logout: 'Log out', save_l: 'Save', saved_ok: 'Profile saved', v_phone: 'Phone verified', v_email: 'E-mail verified', v_nakhlio: 'Checked by Nakhlio', since_l: 'On Nakhlio since', reviews_l: 'Reviews', listings_l: 'Listings', no_listings: 'No listings yet', no_reviews: 'No reviews yet', report_user: 'Report', profile_l: 'Profile', district_l: 'District', langs_l: 'Languages', men_only: 'This space is for men only', women_only_m: 'This space is for women only', main_photo: 'main', remove: 'Remove', men_lock: 'For verified men only', men_lock_text: 'To keep this space safe, a male moderator confirms every member with a short voice call. It takes 2 minutes.', auth_t: 'Create a profile to continue', auth_d: 'You can browse without signing up. To write, reply, comment and post ads — create a profile in 1 minute. No passwords.', create_profile: 'Create a profile', later: 'Later', guest_d: 'Browse freely. Create a profile to write messages, comment and post ads.', chats_guest: 'Your messages will appear here after you create a profile.', spaces_guest: 'This space is for members only. Create a profile to join.' },
+  ru: { reg_title: 'Создайте профиль', reg_sub: 'Одна минута, без паролей. Ваш e-mail никогда не показывается другим людям.', step: 'Шаг', of: 'из', phone_l: 'Номер телефона', phone_ph: '5X XXX XXXX', get_code: 'Получить код', code_title: 'Введите код', code_sub: 'Мы отправили SMS на', demo_code: 'Демо: код 1234', code_l: 'Код из SMS', change_num: 'Изменить номер', resend: 'Отправить ещё раз', name_l: 'Ваше имя', name_ph: 'Как к вам обращаться?', email_l: 'E-mail', gender_l: 'Я', male: 'мужчина', female: 'женщина', gender_note: 'Нужно для мужского и женского пространства. В профиле не показывается.', photos_l: 'Фото профиля', photos_hint: 'Одно фото. Для галочки ✓ на нём должно быть хорошо видно ваше лицо.', add: 'Добавить', about_l: 'О себе', about_ph: 'Например: из Казани, в Медине с семьёй, пеку торты на заказ', job_l: 'Чем занимаюсь', job_ph: 'Например: студент, электрик, домашний кондитер', optional: 'по желанию', next: 'Дальше', finish: 'Готово — открыть Nakhlio', err_phone: 'Введите номер без кода страны: 9–10 цифр.', err_code: 'Код — 4 цифры. Демо-код: 1234.', err_name: 'Введите имя, хотя бы 2 буквы.', err_email: 'Проверьте e-mail: он должен быть вида name@mail.com', err_gender: 'Выберите вариант.', edit_profile: 'Редактировать профиль', logout: 'Выйти', save_l: 'Сохранить', saved_ok: 'Профиль сохранён', v_phone: 'Телефон подтверждён', v_email: 'E-mail подтверждён', v_nakhlio: 'Проверен Nakhlio', since_l: 'На Nakhlio с', reviews_l: 'Отзывы', listings_l: 'Объявления', no_listings: 'Пока нет объявлений', no_reviews: 'Пока нет отзывов', report_user: 'Пожаловаться', profile_l: 'Профиль', district_l: 'Район', langs_l: 'Языки', men_only: 'Этот раздел только для мужчин', women_only_m: 'Этот раздел только для женщин', main_photo: 'главное', remove: 'Убрать', men_lock: 'Только для проверенных мужчин', men_lock_text: 'Чтобы здесь было безопасно, модератор-мужчина подтверждает каждого участника коротким голосовым звонком. Это 2 минуты.', auth_t: 'Создайте профиль, чтобы продолжить', auth_d: 'Смотреть можно без регистрации. Чтобы писать, отвечать, комментировать и размещать объявления — создайте профиль за 1 минуту. Без паролей.', create_profile: 'Создать профиль', later: 'Позже', guest_d: 'Смотрите всё свободно. Чтобы писать, комментировать и размещать объявления — создайте профиль.', chats_guest: 'Ваши сообщения появятся здесь после того, как вы создадите профиль.', spaces_guest: 'Этот раздел только для участников. Создайте профиль, чтобы войти.' },
+  ar: { reg_title: 'أنشئ ملفك الشخصي', reg_sub: 'دقيقة واحدة بدون كلمات مرور. بريدك لا يظهر للآخرين أبداً.', step: 'الخطوة', of: 'من', phone_l: 'رقم الجوال', phone_ph: '5X XXX XXXX', get_code: 'أرسل الرمز', code_title: 'أدخل الرمز', code_sub: 'أرسلنا رسالة إلى', demo_code: 'تجريبي: الرمز 1234', code_l: 'رمز التحقق', change_num: 'تغيير الرقم', resend: 'إعادة الإرسال', name_l: 'اسمك', name_ph: 'بماذا يناديك الناس؟', email_l: 'البريد الإلكتروني', gender_l: 'أنا', male: 'رجل', female: 'امرأة', gender_note: 'مطلوب لمساحة الرجال ومساحة النساء، ولا يظهر في ملفك.', photos_l: 'صورة الملف', photos_hint: 'صورة واحدة. للحصول على علامة ✓ يجب أن يظهر وجهك بوضوح.', add: 'إضافة', about_l: 'نبذة عني', about_ph: 'مثال: من قازان، أعيش في المدينة مع عائلتي وأخبز الكيك حسب الطلب', job_l: 'ماذا أعمل', job_ph: 'مثال: طالب، كهربائي، صانعة حلويات', optional: 'اختياري', next: 'متابعة', finish: 'تم — افتح نخليو', err_phone: 'أدخل الرقم بدون رمز الدولة: 9–10 أرقام.', err_code: 'الرمز 4 أرقام. الرمز التجريبي: 1234.', err_name: 'أدخل اسمك، حرفان على الأقل.', err_email: 'تحقق من البريد: يجب أن يكون مثل name@mail.com', err_gender: 'اختر أحد الخيارين.', edit_profile: 'تعديل الملف', logout: 'تسجيل الخروج', save_l: 'حفظ', saved_ok: 'تم حفظ الملف', v_phone: 'الجوال موثّق', v_email: 'البريد موثّق', v_nakhlio: 'موثّق من نخليو', since_l: 'في نخليو منذ', reviews_l: 'التقييمات', listings_l: 'الإعلانات', no_listings: 'لا توجد إعلانات بعد', no_reviews: 'لا توجد تقييمات بعد', report_user: 'إبلاغ', profile_l: 'الملف', district_l: 'الحي', langs_l: 'اللغات', men_only: 'هذه المساحة للرجال فقط', women_only_m: 'هذه المساحة للنساء فقط', main_photo: 'رئيسية', remove: 'حذف', men_lock: 'للرجال الموثّقين فقط', men_lock_text: 'حفاظاً على الأمان، يؤكد مشرف كل عضو بمكالمة صوتية قصيرة مدتها دقيقتان.', auth_t: 'أنشئ ملفك للمتابعة', auth_d: 'يمكنك التصفح بدون تسجيل. للمراسلة والرد والتعليق ونشر الإعلانات أنشئ ملفك خلال دقيقة، بدون كلمات مرور.', create_profile: 'إنشاء ملف', later: 'لاحقاً', guest_d: 'تصفّح بحرية. أنشئ ملفك للمراسلة والتعليق ونشر الإعلانات.', chats_guest: 'ستظهر رسائلك هنا بعد إنشاء ملفك.', spaces_guest: 'هذه المساحة للأعضاء فقط. أنشئ ملفك للدخول.' },
 };
 for (const k in REGX) Object.assign(I18N[k], REGX[k]);
 for (const k of ['ru', 'en', 'ar']) { I18N[k].s_services = SVC_TEXT.title[k]; I18N[k].s_services_d = SVC_TEXT.sub[k]; }
@@ -941,7 +945,7 @@ function profileForm(d, forEdit) {
     <div class="field"><label for="remail">${t('email_l')} *</label><input id="remail" type="email" inputmode="email" value="${esc(d.email || '')}" placeholder="name@mail.com" autocomplete="email">${fieldErr('email')}</div>
     ${forEdit ? '' : `<div class="field"><label>${t('gender_l')} *</label><div class="seg gsel"><button type="button" class="${d.gender === 'm' ? 'on' : ''}" data-g="m">${t('male')}</button><button type="button" class="${d.gender === 'f' ? 'on' : ''}" data-g="f">${t('female')}</button></div><small class="hint">${t('gender_note')}</small>${fieldErr('gender')}</div>`}
     <div class="field"><label>${t('photos_l')} <span class="opt-l">${t('optional')}</span></label>
-      <div class="pgrid">${[0, 1, 2].map(i => photos[i] ? `<div class="pslot" style="background-image:url(${photos[i]})">${i === 0 ? `<span class="pmain">${t('main_photo')}</span>` : ''}<button type="button" class="prm" data-rm="${i}" aria-label="${t('remove')}">${ic('x')}</button></div>` : `<label class="pslot empty">${ic('camera')}<span>${t('add')}</span><input type="file" accept="image/*" data-pi="${i}" hidden></label>`).join('')}</div>
+      <div class="pgrid">${[0].map(i => photos[i] ? `<div class="pslot" style="background-image:url(${photos[i]})">${i === 0 ? `<span class="pmain">${t('main_photo')}</span>` : ''}<button type="button" class="prm" data-rm="${i}" aria-label="${t('remove')}">${ic('x')}</button></div>` : `<label class="pslot empty">${ic('camera')}<span>${t('add')}</span><input type="file" accept="image/*" data-pi="${i}" hidden></label>`).join('')}</div>
       <small class="hint">${t('photos_hint')}</small></div>
     <div class="field"><label for="rjob">${t('job_l')} <span class="opt-l">${t('optional')}</span></label><input id="rjob" value="${esc(d.job || '')}" placeholder="${t('job_ph')}"></div>
     <div class="field"><label for="rabout">${t('about_l')} <span class="opt-l">${t('optional')}</span></label><textarea id="rabout" rows="3" placeholder="${t('about_ph')}">${esc(d.about || '')}</textarea></div>
@@ -951,7 +955,7 @@ function bindProfileForm(scope, d) {
   scope.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => { const fe = el.parentElement.querySelector('.ferr'); if (fe) fe.remove(); }));
   scope.querySelectorAll('.gsel button').forEach(b => b.addEventListener('click', () => { const fe = b.closest('.field').querySelector('.ferr'); if (fe) fe.remove(); }));
   scope.querySelectorAll('.gsel button').forEach(b => b.addEventListener('click', () => { d.gender = b.dataset.g; scope.querySelectorAll('.gsel button').forEach(x => x.classList.toggle('on', x === b)); }));
-  scope.querySelectorAll('input[data-pi]').forEach(inp => inp.addEventListener('change', async () => { const f = inp.files[0]; if (!f) return; const u = await resizeImg(f); if (!u) return; d.photos = (d.photos || []).concat(u).slice(0, 3); collect(scope, d); reg.errs = {}; d._rerender(); }));
+  scope.querySelectorAll('input[data-pi]').forEach(inp => inp.addEventListener('change', async () => { const f = inp.files[0]; if (!f) return; const u = await resizeImg(f); if (!u) return; d.photos = [u]; collect(scope, d); reg.errs = {}; d._rerender(); }));
   scope.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { d.photos.splice(+b.dataset.rm, 1); collect(scope, d); reg.errs = {}; d._rerender(); }));
 }
 function collect(scope, d) {
@@ -1041,6 +1045,27 @@ function notifSheet() {
     else { await pushDisable(); S.notifOn = false; save(); toast(t('saved_ok')); } });
   p2.addEventListener('change', () => { S.sound = p2.checked; save(); unlockAudio(); if (S.sound) { lastChime = 0; chime(); } if (LV && LV.user) LV.updateProfile({ notify_sound: S.sound }).catch(() => {}); });
 }
+/* passport photo: live camera only, inside the page (no gallery, no file picker) */
+function cameraShot() {
+  return new Promise((done) => {
+    const need = () => { sheet(`<h3>${small('camera')} ${FXL('vf_s2')}</h3><p style="line-height:1.55">${FXL('cam_need')}</p><button class="btn green full" data-close>${t('understood')}</button>`); done(null); };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return need();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(stream => {
+      const o = document.createElement('div'); o.className = 'camwrap';
+      o.innerHTML = `<video playsinline autoplay muted></video><div class="camframe"></div><p class="camhint">${FXL('cam_hint')}</p>
+        <div class="cambar"><button class="btn soft" data-c="x">${t('back')}</button><button class="camshot" data-c="shot" aria-label="${FXL('vf_s2')}"></button><span style="width:84px"></span></div>`;
+      document.body.appendChild(o);
+      const v = o.querySelector('video'); v.srcObject = stream;
+      const close = (val) => { stream.getTracks().forEach(tr => tr.stop()); o.remove(); done(val); };
+      o.querySelector('[data-c=x]').onclick = () => close(null);
+      o.querySelector('[data-c=shot]').onclick = () => {
+        const w0 = v.videoWidth, h0 = v.videoHeight; if (!w0 || !h0) return;
+        const k = Math.min(1, 2000 / Math.max(w0, h0)); const c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); close(c.toDataURL('image/jpeg', 0.9));
+      };
+    }).catch(e => { console.warn(e); need(); });
+  });
+}
 async function verifySheet(mg, purpose, geoOk) {
   if (!LV || !LV.user) return;
   const pr = LV.profile || {}; if (pr.verified) { toast(FXL('vf_done')); return; }
@@ -1056,7 +1081,7 @@ async function verifySheet(mg, purpose, geoOk) {
     <button class="btn green full" id="vfgo" style="margin-top:12px">${FXL('vf_send')}</button>`);
   const pick = (cb, cam) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; if (cam) inp.setAttribute('capture', 'environment'); inp.onchange = async () => { const f = inp.files[0]; if (f) cb(await resizeImg(f, 2000, 0.9)); }; inp.click(); };
   const ph = w.querySelector('#vfph'); if (ph) ph.onclick = () => pick(async d => { try { const url = await LV.upload(d, 'avatar'); const np = await LV.updateProfile(mg ? { mg_avatar: url } : { photo_url: url }); S.me = meFrom(np); save(); w.remove(); verifySheet(mg); } catch (e) { toast(FXL('send_fail')); } });
-  w.querySelector('#vfdoc').onclick = () => pick(d => { if (!d) return; doc = d; const row = w.querySelector('#vfdocrow'); row.classList.add('ok'); row.querySelector('.vfn').textContent = '✓'; row.querySelector('#vfdoc').outerHTML = `<span class="av" style="background:url(${d}) center/cover;border-radius:8px"></span>`; }, true);
+  w.querySelector('#vfdoc').onclick = () => cameraShot().then(d => { if (!d) return; doc = d; const row = w.querySelector('#vfdocrow'); row.classList.add('ok'); row.querySelector('.vfn').textContent = '✓'; row.querySelector('#vfdoc').outerHTML = `<span class="av" style="background:url(${d}) center/cover;border-radius:8px"></span>`; });
   w.querySelector('#vfgo').onclick = async (ev) => { const er = w.querySelector('#vferr'); const show = (k) => { er.hidden = false; er.textContent = FXL(k); };
     if (!photo) { w.querySelector('.vfstep').classList.add('bad'); return show('vf_need_photo'); } if (!doc) { w.querySelector('#vfdocrow').classList.add('bad'); return show('vf_need_doc'); }
     const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
@@ -1090,6 +1115,7 @@ function openDeep(url) {
   if (g === 'friends') { stack = [{ v: 'mgfriends' }]; return render(true); }
   if ((g === 'operator' || g === 'reports' || g === 'verify') && canAdmin()) { S.adminMode = true; save(); stack = [{ v: 'profile' }, { v: 'operator', k: g === 'operator' ? 'chats' : g }]; return render(true); }
   if (g === 'chats') { stack = [{ v: 'chats' }]; return render(true); }
+  if (g === 'mg') { stack = [{ v: 'mg' }]; return render(true); }
 }
 let unlocked = false;
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -1124,11 +1150,29 @@ function gateRegLive() {
     <button class="btn primary full" style="margin-top:18px" data-lr="verify">${t('next')}</button>
     <div style="display:flex;justify-content:space-between;margin-top:14px"><button class="link" data-lr="back">${FXL('change_email')}</button><button class="link" data-lr="send2">${t('resend')}</button></div>
     <p class="note" style="margin-top:14px">${FXL('spam_hint')}</p>`;
-  else body = `<h1>${t('reg_title')}</h1><p class="lead">${t('reg_sub')}</p><div id="pform">${profileForm(Object.assign(lreg, { email: lreg.email || LV.email() }))}</div>
+  else {
+    const ph = (lreg.photos || [])[0];
+    const yNow = new Date().getFullYear(); const years = []; for (let y = yNow - 18; y >= 1920; y--) years.push(y);
+    body = `<h1>${t('reg_title')}</h1><p class="lead">${t('reg_sub')}</p><div id="pform">
+    <div class="field"><label>${FXL('avatar_l')} <span class="opt-l">${t('optional')}</span></label>
+      <div class="pgrid">${ph ? `<div class="pslot" style="background-image:url(${ph})"><button type="button" class="prm" data-rm="0" aria-label="${t('remove')}">${ic('x')}</button></div>` : `<label class="pslot empty">${ic('camera')}<span>${t('add')}</span><input type="file" accept="image/*" data-pi="0" hidden></label>`}</div>
+      <small class="hint">${FXL('avatar_hint')}</small></div>
+    <div class="field"><label for="rname">${FXL('full_name_l')} *</label><input id="rname" maxlength="60" value="${esc(lreg.name || '')}" autocomplete="name">${err('name')}</div>
+    <div class="field"><label for="rlogin">${FXL('login_l')} *</label><input id="rlogin" maxlength="24" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ahmed.k" value="${esc(lreg.login || '')}"><small class="hint">${FXL('login_hint')}</small>${err('login')}</div>
+    <div class="field"><label>${t('gender_l')} *</label><div class="seg gsel"><button type="button" class="${lreg.gender === 'm' ? 'on' : ''}" data-g="m">${t('male')}</button><button type="button" class="${lreg.gender === 'f' ? 'on' : ''}" data-g="f">${t('female')}</button></div><small class="hint">${FXL('gender_lock')}</small>${err('gender')}</div>
+    <div class="field"><label for="rbyear">${FXL('byear_l')} *</label><select id="rbyear"><option value="">—</option>${years.map(y => `<option value="${y}" ${String(lreg.byear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select><small class="hint">${FXL('byear_hint')}</small>${err('byear')}</div>
+    </div>
     <button class="btn primary full" style="margin-top:20px" data-lr="finish">${t('finish')}</button>`;
+  }
   root.innerHTML = `<div class="gate light reg"><div style="display:flex;align-items:center;justify-content:space-between"><div class="brand" style="color:var(--palm)">${logo()}Nakhlio</div><button class="link" data-lr="cancel">${t('later')}</button></div>${prog}${body}</div>`;
   const scope = root.querySelector('.reg');
-  if (st === 3) { lreg._rerender = () => gateRegLive(); bindProfileForm(scope, lreg); const em = scope.querySelector('#remail'); if (em) em.readOnly = true; }
+  const regGrab = () => { const v = (id) => ((scope.querySelector('#' + id) || {}).value || '').trim(); lreg.name = v('rname'); lreg.login = v('rlogin').toLowerCase().replace(/^@/, ''); lreg.byear = v('rbyear'); };
+  if (st === 3) {
+    lreg._rerender = () => gateRegLive();
+    scope.querySelectorAll('.gsel button').forEach(b => b.addEventListener('click', () => { lreg.gender = b.dataset.g; scope.querySelectorAll('.gsel button').forEach(x => x.classList.toggle('on', x === b)); }));
+    const pi = scope.querySelector('input[data-pi]'); if (pi) pi.addEventListener('change', async () => { const f = pi.files[0]; if (!f) return; const u = await resizeImg(f); if (!u) return; regGrab(); lreg.photos = [u]; gateRegLive(); });
+    const rm = scope.querySelector('[data-rm]'); if (rm) rm.addEventListener('click', () => { regGrab(); lreg.photos = []; gateRegLive(); });
+  }
   const f = scope.querySelector('#lemail, #lcode, #rname'); if (f) setTimeout(() => f.focus(), 50);
   const busy = (b, on) => { b.disabled = on; b.style.opacity = on ? .6 : 1; };
   scope.querySelectorAll('[data-lr]').forEach(b => b.addEventListener('click', async () => {
@@ -1151,11 +1195,20 @@ function gateRegLive() {
       busy(b, false); return gateRegLive();
     }
     if (a === 'finish') {
-      collect(scope, lreg); lreg.email = LV.email(); const e = validate(lreg); if (Object.keys(e).length) { reg.errs = e; lreg._rerender(); reg.errs = {}; return; }
+      regGrab(); lreg.email = LV.email();
+      if (!lreg.name || lreg.name.length < 2) lreg.errs.name = FXL('name_err');
+      if (!/^[a-z][a-z0-9_.]{2,23}$/.test(lreg.login || '')) lreg.errs.login = FXL('login_bad');
+      if (!lreg.gender) lreg.errs.gender = FXL('gender_err');
+      if (!lreg.byear) lreg.errs.byear = FXL('byear_err');
+      if (Object.keys(lreg.errs).length) return gateRegLive();
       busy(b, true);
       try {
+        const taken = await LV.byHandle(lreg.login).catch(() => null); if (taken) { lreg.errs.login = FXL('login_taken'); return gateRegLive(); }
         let photo_url = null; if (lreg.photos && lreg.photos[0]) photo_url = lreg.photos[0].startsWith('data:') ? await LV.upload(lreg.photos[0], 'avatar') : lreg.photos[0];
-        const pr = await LV.createProfile({ name: lreg.name, gender: lreg.gender, about: lreg.about || '', job: lreg.job || '', dist: lreg.dist || '', ui_lang: lang, photo_url });
+        let pr;
+        try { pr = await LV.createProfile({ name: lreg.name, gender: lreg.gender, ui_lang: lang, photo_url, mg_on: true, mg_name: lreg.name, mg_avatar: photo_url, mg_handle: lreg.login }); }
+        catch (e) { if (/handle|duplicate|23505/i.test((e && (e.message || e.code)) || '')) { lreg.errs.login = FXL('login_taken'); return gateRegLive(); } throw e; }
+        await LV.setBirthYear(+lreg.byear).catch(e => console.warn(e));
         applyLive(pr); lreg = { step: 1, email: '', errs: {} }; toast(t('saved_ok')); return boot();
       } catch (e) { toast(FXL('send_fail')); console.warn(e); busy(b, false); }
     }
@@ -1646,6 +1699,7 @@ root.addEventListener('click', (e) => {
     case 'toastdemo': toast(t('published')); break;
     case 'deskdemo': S.desk = true; save(); boot(); break;
     case 'demoskip': S.demoSkip = true; save(); boot(); break;
+    case 'webok': S.webOk = true; save(); boot(); break;
     case 'copylink': try { navigator.clipboard.writeText(location.href).then(() => toast(t('copied'))).catch(() => toast(location.href)); } catch (er) { toast(location.href); } break;
     case 'install':
       if (bip) { bip.prompt(); bip.userChoice.then(r => { if (r.outcome === 'accepted') { S.installed = true; save(); } bip = null; }); }
@@ -1710,7 +1764,7 @@ function adSheetLive() {
     try { const photos = photo ? [await LV.upload(photo, 'ad')] : []; const pr = w.querySelector('#adp').value.trim(); const cat = w.querySelector('#adcat').value;
       await LV.addItem({ kind: 'ad', cat, title: ti, price: cat === 'free' ? '0 SAR' : pr ? pr + ' SAR' : '', descr: w.querySelector('#add').value.trim(), photos, dist: w.querySelector('#adds').value, lang });
       w.remove(); toast(t('published')); dropData('c:items'); if (cur().v !== 'ads') go('ads'); else render();
-    } catch (e) { console.warn(e); toast(FXL('send_fail')); b.disabled = false; }
+    } catch (e) { console.warn(e); b.disabled = false; if (/verify_required/.test(String(e && (e.message || e)))) { w.remove(); needVerified(() => {}); } else toast(FXL('send_fail')); }
   });
 }
 function parcelSheetLive() {
@@ -1728,7 +1782,7 @@ function parcelSheetLive() {
   btn.addEventListener('click', () => { const to = w.querySelector('#pt').value.trim(); if (!to) { fieldBad(w, w.querySelector('#pt'), XL('err_req')); return; }
     const pr0 = LV.profile || {}; if (kind === 'flying' && !(pr0.verified || pr0.is_admin || pr0.is_owner)) { w.remove(); needVerified(() => {}, 'parcels'); return; } btn.disabled = true;
     LV.addItem({ kind: 'parcel', cat: kind, route_from: w.querySelector('#pf').value.trim() || 'Medina', route_to: to, pdate: w.querySelector('#pr2').value || null, kg: parseFloat(w.querySelector('#pr3').value) || null, descr: w.querySelector('#pdx').value.trim(), lang })
-      .then(() => { w.remove(); toast(t('published')); dropData('c:items'); if (cur().v !== 'parcels') go('parcels'); else render(); }).catch(e => { toast(FXL('send_fail')); btn.disabled = false; }); });
+      .then(() => { w.remove(); toast(t('published')); dropData('c:items'); if (cur().v !== 'parcels') go('parcels'); else render(); }).catch(e => { btn.disabled = false; if (/verify_required/.test(String(e && (e.message || e)))) { w.remove(); needVerified(() => {}); } else toast(FXL('send_fail')); }); });
 }
 const scrollEnd = () => window.scrollTo(0, document.body.scrollHeight);
 
@@ -1827,7 +1881,7 @@ const TR_LANGS = ['ur', 'id', 'ms', 'tr', 'bn', 'hi', 'fa', 'fr'];
 const trTried = {};
 function boot() {
   if (!boot.dl) { boot.dl = true; if (/[?&](go|chat|shop|u)=/.test(location.search)) setTimeout(() => openDeep(location.href), 0); if (!window.MG_APP) setBadge(0); }
-  if (window.MG_APP && !boot.inv) { boot.inv = true; const m = location.search.match(/[?&]i=([a-z0-9]+)/i); if (m) { S.mgInvite = m[1].toLowerCase(); save(); } }
+  if (!boot.inv) { boot.inv = true; const m = location.search.match(/[?&]i=([a-z0-9]+)/i); if (m) { S.mgInvite = m[1].toLowerCase(); save(); } }
   if (LV && !LV.ready && !boot.bg) {
     // signed-in before: show the app from the saved state at once, refresh the session in the background
     if (S.me && S.me.live) { boot.bg = true; LV.init().then(pr => { applyLive(pr); dropData(); if (!pr || (S.faceidCred && !unlocked) || !document.querySelector('.app')) boot(); else render(); }).catch(e => { console.warn(e); LV.ready = true; }); }
@@ -1842,8 +1896,8 @@ function boot() {
   const desk = !isPhone();
   document.body.classList.toggle('dsk', desk);
   if (!desk) {
-    if (!window.MG_APP && isInApp() && !isStandalone() && !(DEMO && S.demoSkip)) return gateInApp();
-    if (!window.MG_APP && !isStandalone() && !(DEMO && S.demoSkip) && !S.installed) return gateInstall();
+    if (!window.MG_APP && isInApp() && !isStandalone() && !S.webOk && !(DEMO && S.demoSkip)) return gateInApp();
+    if (!window.MG_APP && !isStandalone() && !S.webOk && !(DEMO && S.demoSkip) && !S.installed) return gateInstall();
   }
   if (!S.lang) { if (window.MG_APP) { S.lang = lang; save(); } else return gateLang(false); }
   if (stack.length && stack[stack.length - 1].v === 'lang' && !document.querySelector('.app')) stack = [{ v: 'home' }];
