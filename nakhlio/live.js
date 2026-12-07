@@ -39,7 +39,7 @@ L.verifyCode = async (email, token) => {
   }
   ok(r); L.user = r.data.user; L.profile = await L.fetchProfile(L.user.id); return L.profile;
 };
-L.fetchProfile = async (id) => ok(await sb.from('profiles').select('*').eq('id', id).maybeSingle());
+L.fetchProfile = async (id) => ok(await sb.from(L.user && id === L.user.id ? 'profiles' : 'profiles_pub').select('*').eq('id', id).maybeSingle());
 L.createProfile = async (f) => { L.profile = ok(await sb.from('profiles').insert(Object.assign({ id: L.user.id }, f)).select().single()); return L.profile; };
 L.setBirthYear = async (y) => ok(await sb.from('profile_private').insert({ id: L.user.id, birth_year: y }));
 L.updateProfile = async (f) => { L.profile = ok(await sb.from('profiles').update(f).eq('id', L.user.id).select().single()); return L.profile; };
@@ -141,9 +141,9 @@ L.upload = async (fileOrData, kind) => {
 
 /* profiles cache */
 const PC = {};
-L.prof = async (ids) => { const need = [...new Set(ids.filter(id => id && !PC[id]))]; if (need.length) { const rows = ok(await sb.from('profiles').select('*').in('id', need)); rows.forEach(r => PC[r.id] = r); } return PC; };
+L.prof = async (ids) => { const need = [...new Set(ids.filter(id => id && !PC[id]))]; if (need.length) { const rows = ok(await sb.from('profiles_pub').select('*').in('id', need)); rows.forEach(r => PC[r.id] = r); } return PC; };
 L.cached = (id) => PC[id] || null;
-L.people = async () => { const rows = ok(await sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(200)); rows.forEach(r => PC[r.id] = r); return rows; };
+L.people = async () => { const rows = ok(await sb.from('profiles_pub').select('*').order('created_at', { ascending: false }).limit(200)); rows.forEach(r => PC[r.id] = r); return rows; };
 
 /* chats */
 L.myChats = async () => {
@@ -183,7 +183,7 @@ L.onMessage = (cb) => { L.listeners.push(cb); if (chan) return; chan = sb.channe
 /* Magaam: invites, own profile, messenger */
 L.inviteInfo = async (code) => { const r = await sb.rpc('invite_info', { code }); return r.error ? null : r.data; };
 L.acceptInvite = async (code) => ok(await sb.rpc('accept_invite', { code }));
-L.mgPeople = async (q) => { let s = sb.from('profiles').select('*').eq('mg_on', true).eq('banned', false); if (q) { const c = q.replace(/[%_,()@]/g, '').trim(); s = s.or(`mg_name.ilike.%${c}%,name.ilike.%${c}%,mg_handle.ilike.%${c}%` + (/^[a-z0-9]{6,12}$/i.test(c) ? `,invite_code.eq.${c.toLowerCase()}` : '')); } const rows = ok(await s.order('created_at', { ascending: false }).limit(60)); rows.forEach(r => PC[r.id] = r); return rows; };
+L.mgPeople = async (q) => { let s = sb.from('profiles_pub').select('*').eq('mg_on', true).eq('banned', false); if (q) { const c = q.replace(/[%_,()@]/g, '').trim(); s = s.or(`mg_name.ilike.%${c}%,name.ilike.%${c}%,mg_handle.ilike.%${c}%` + (/^[a-z0-9]{6,12}$/i.test(c) ? `,invite_code.eq.${c.toLowerCase()}` : '')); } const rows = ok(await s.order('created_at', { ascending: false }).limit(60)); rows.forEach(r => PC[r.id] = r); return rows; };
 L.mgInbox = async () => { const rows = ok(await sb.rpc('mg_inbox')); await L.prof(rows.map(r => r.other)); return rows; };
 L.mgChat = async (other) => { const me = L.user.id;
   const rows = ok(await sb.from('mg_chats').select('*').or(`and(user1.eq.${me},user2.eq.${other}),and(user1.eq.${other},user2.eq.${me})`));
@@ -198,7 +198,8 @@ L.geoCheck = async (pos) => { const r = await sb.functions.invoke('geo-check', {
 L.verifyMine = async () => { const r = await sb.from('verify_requests').select('*').eq('user_id', L.user.id).order('created_at', { ascending: false }).limit(1); return (r.data || [])[0] || null; };
 L.verifySubmit = async (blob, app, purpose) => { const path = `${L.user.id}/doc-${Date.now()}.jpg`; ok(await sb.storage.from('verify').upload(path, blob, { contentType: 'image/jpeg', upsert: false }));
   return ok(await sb.from('verify_requests').insert({ user_id: L.user.id, doc_path: path, app: app || 'nakhlio', purpose: purpose || null }).select().single()); };
-L.verifyList = async () => { const rows = ok(await sb.from('verify_requests').select('*').eq('status', 'pending').order('created_at').limit(50)); await L.prof(rows.map(r => r.user_id)); return rows; };
+L.verifyList = async () => { const rows = ok(await sb.from('verify_requests').select('*').eq('status', 'pending').order('created_at').limit(50)); await L.prof(rows.map(r => r.user_id));
+  const bp = rows.length ? ((await sb.from('profile_private').select('id,birth_year').in('id', rows.map(r => r.user_id))).data || []) : []; rows.forEach(r => { const b = bp.find(x => x.id === r.user_id); r.byear = b ? b.birth_year : null; }); return rows; };
 L.verifyDoc = async (path) => { const r = await sb.storage.from('verify').createSignedUrl(path, 600); return r.data ? r.data.signedUrl : null; };
 L.verifyDecide = async (req, approve, note) => {
   // one transaction in the DB: request status + verified flag
@@ -225,12 +226,12 @@ L.product = async (id) => { const p = ok(await sb.from('mg_products').select('*'
 L.addProduct = async (f) => ok(await sb.from('mg_products').insert(Object.assign({ seller: L.user.id }, f)).select().single());
 L.updProduct = async (id, f) => ok(await sb.from('mg_products').update(Object.assign({ updated_at: new Date().toISOString() }, f)).eq('id', id).select().single());
 L.delProduct = async (id) => ok(await sb.from('mg_products').delete().eq('id', id));
-L.shops = async (o) => { o = o || {}; let s = sb.from('profiles').select('*').eq('shop_on', true).eq('banned', false);
+L.shops = async (o) => { o = o || {}; let s = sb.from('profiles_pub').select('*').eq('shop_on', true).eq('banned', false);
   if (o.cat) s = s.eq('shop_cat', o.cat); if (o.sub) s = s.eq('shop_sub', o.sub); if (o.country) s = s.eq('country', o.country); if (o.city) s = s.eq('city', o.city);
   if (o.q) { const q = clean(o.q).replace(/^@/, ''); s = s.or(`shop_name.ilike.%${q}%,mg_handle.ilike.%${q}%,shop_about.ilike.%${q}%`); }
   const rows = ok(await s.order('created_at', { ascending: false }).limit(o.n || 30)); rows.forEach(r => PC[r.id] = r); return rows; };
 L.handleFree = async (h) => { const r = await sb.rpc('handle_free', { h }); if (r.error) throw r.error; return !!r.data; };
-L.byHandle = async (h) => { const r = await sb.from('profiles').select('*').eq('mg_handle', String(h).toLowerCase().replace(/^@/, '')).maybeSingle(); if (r.data) PC[r.data.id] = r.data; return r.data; };
+L.byHandle = async (h) => { const r = await sb.from('profiles_pub').select('*').eq('mg_handle', String(h).toLowerCase().replace(/^@/, '')).maybeSingle(); if (r.data) PC[r.data.id] = r.data; return r.data; };
 L.favIds = async () => { const r = await sb.from('mg_favs').select('product_id'); return new Set((r.data || []).map(x => x.product_id)); };
 L.favs = async () => { const ids = [...await L.favIds()]; if (!ids.length) return []; const rows = ok(await sb.from('mg_products').select('*').in('id', ids)); await L.prof(rows.map(r => r.seller)); return rows; };
 L.fav = async (id, on) => on ? sb.from('mg_favs').upsert({ user_id: L.user.id, product_id: id }) : sb.from('mg_favs').delete().eq('user_id', L.user.id).eq('product_id', id);

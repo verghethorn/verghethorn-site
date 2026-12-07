@@ -1167,6 +1167,15 @@ function notifSheet() {
   p2.addEventListener('change', () => { S.sound = p2.checked; save(); unlockAudio(); if (S.sound) { lastChime = 0; chime(); } if (LV && LV.user) LV.updateProfile({ notify_sound: S.sound }).catch(() => {}); });
 }
 /* passport photo: live camera only, inside the page (no gallery, no file picker) */
+function qrShot() {
+  return new Promise((done) => {
+    const url = location.origin + location.pathname + '?go=passport';
+    const w = sheet(`<h3>${small('camera')} ${FXL('vf_qr_t')}</h3><div id="vfqr" style="display:flex;justify-content:center;margin:6px 0 14px"></div><p style="line-height:1.6;font-size:14px">${FXL('vf_qr_d')}</p><button class="btn green full" data-close>${t('understood')}</button><button class="link" id="vfcam" style="display:block;margin:12px auto 0">${FXL('vf_qr_cam')}</button>`);
+    try { new QRCode(w.querySelector('#vfqr'), { text: url, width: 200, height: 200, colorDark: '#0F5C4C', colorLight: '#ffffff' }); } catch (e) { w.querySelector('#vfqr').innerHTML = `<a href="${esc(url)}" dir="ltr">${esc(url)}</a>`; }
+    w.querySelector('#vfcam').onclick = () => { w.remove(); cameraShot().then(done); };
+    w.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => done(null)));
+  });
+}
 function cameraShot() {
   return new Promise((done) => {
     const need = () => { sheet(`<h3>${small('camera')} ${FXL('vf_s2')}</h3><p style="line-height:1.55">${FXL('cam_need')}</p><button class="btn green full" data-close>${t('understood')}</button>`); done(null); };
@@ -1187,22 +1196,23 @@ function cameraShot() {
     }).catch(e => { console.warn(e); need(); });
   });
 }
-async function verifySheet(mg, purpose, geoOk) {
+async function verifySheet(mg, purpose, geoOk, fromQr) {
   if (!LV || !LV.user) return;
   const pr = LV.profile || {}; if (pr.verified) { toast(FXL('vf_done')); return; }
   const last = await LV.verifyMine().catch(() => null);
   if (last && last.status === 'pending') { sheet(`<h3>${small('check')} ${FXL('vf_t')}</h3><p style="line-height:1.55">${FXL('vf_pending')}</p><button class="btn green full" data-close>${t('understood')}</button>`); return; }
-  if (!geoOk && !pr.is_admin && !pr.is_owner) return geoGate(() => verifySheet(mg, purpose, true));
+  if (!geoOk && !pr.is_admin && !pr.is_owner) return geoGate(() => verifySheet(mg, purpose, true, fromQr));
   const photo = mg ? (pr.mg_avatar || pr.photo_url) : pr.photo_url; let doc = null;
-  const w = sheet(`<h3>${small('check')} ${FXL('vf_t')}</h3><p class="note" style="margin:0 0 12px;line-height:1.5">${FXL('vf_d')}</p>
+  const w = sheet(`<h3>${small('check')} ${FXL('vf_t')}</h3><p class="note" style="margin:0 0 12px;line-height:1.5"><b>${FXL('vf_adult')}</b> ${FXL('vf_d')}</p>${fromQr ? `<div class="banner green" style="font-size:13px;margin-bottom:10px">${ic('camera')}<div>${FXL('vf_qr_here')}</div></div>` : ''}
     ${last && last.status === 'rejected' ? `<div class="banner" style="font-size:13px;margin-bottom:10px">${ic('info')}<div>${FXL('vf_rejected')}${last.note ? ': ' + esc(last.note) : ''}</div></div>` : ''}
     <div class="vfstep ${photo ? 'ok' : ''}"><span class="vfn">${photo ? '✓' : '1'}</span><div class="grow"><b>${FXL('vf_s1')}</b><small>${FXL(photo ? 'vf_s1_ok' : 'vf_s1_no')}</small></div>${photo ? `<span class="av" style="background:url(${esc(photo)}) center/cover"></span>` : `<button class="btn sm soft" id="vfph">${small('camera')}${t('add')}</button>`}</div>
     <div class="vfstep" id="vfdocrow"><span class="vfn">2</span><div class="grow"><b>${FXL('vf_s2')}</b><small>${FXL('vf_s2_d')}</small></div><button class="btn sm soft" id="vfdoc">${small('camera')}${t('add')}</button></div>
     <p class="note" style="font-size:12px;margin:10px 0 0;line-height:1.45">${small('lock')} ${FXL('vf_privacy')}</p><p class="ferr" id="vferr" hidden></p>
     <button class="btn green full" id="vfgo" style="margin-top:12px">${FXL('vf_send')}</button>`);
+  if (fromQr) document.body.appendChild(w);
   const pick = (cb, cam) => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; if (cam) inp.setAttribute('capture', 'environment'); inp.onchange = async () => { const f = inp.files[0]; if (f) cb(await resizeImg(f, 2000, 0.9)); }; inp.click(); };
   const ph = w.querySelector('#vfph'); if (ph) ph.onclick = () => pick(async d => { try { const url = await LV.upload(d, 'avatar'); const np = await LV.updateProfile(mg ? { mg_avatar: url } : { photo_url: url }); S.me = meFrom(np); save(); w.remove(); verifySheet(mg); } catch (e) { toast(FXL('send_fail')); } });
-  w.querySelector('#vfdoc').onclick = () => cameraShot().then(d => { if (!d) return; doc = d; const row = w.querySelector('#vfdocrow'); row.classList.add('ok'); row.querySelector('.vfn').textContent = '✓'; row.querySelector('#vfdoc').outerHTML = `<span class="av" style="background:url(${d}) center/cover;border-radius:8px"></span>`; });
+  w.querySelector('#vfdoc').onclick = () => (isPhone() || fromQr ? cameraShot() : qrShot()).then(d => { if (!d) return; doc = d; const row = w.querySelector('#vfdocrow'); row.classList.add('ok'); row.querySelector('.vfn').textContent = '✓'; row.querySelector('#vfdoc').outerHTML = `<span class="av" style="background:url(${d}) center/cover;border-radius:8px"></span>`; });
   w.querySelector('#vfgo').onclick = async (ev) => { const er = w.querySelector('#vferr'); const show = (k) => { er.hidden = false; er.textContent = FXL(k); };
     if (!photo) { w.querySelector('.vfstep').classList.add('bad'); return show('vf_need_photo'); } if (!doc) { w.querySelector('#vfdocrow').classList.add('bad'); return show('vf_need_doc'); }
     const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
@@ -1235,6 +1245,8 @@ function openDeep(url) {
   if (uu && !ch && window.LIVE && LIVE.byHandle) { LIVE.byHandle(uu).then(p => { if (p) { stack = [{ v: 'mg' }, { v: p.shop_on ? 'mgshop' : 'mgp', id: p.id }]; render(true); } }).catch(() => {}); return; }
   if (g === 'friends') { stack = [{ v: 'mgfriends' }]; return render(true); }
   if ((g === 'operator' || g === 'reports' || g === 'verify') && canAdmin()) { S.adminMode = true; save(); stack = [{ v: 'profile' }, { v: 'operator', k: g === 'operator' ? 'chats' : g }]; return render(true); }
+  if (g === 'passport' && LV && !LV.ready && !(openDeep.w > 40)) { openDeep.w = (openDeep.w || 0) + 1; return setTimeout(() => openDeep(url), 300); }
+  if (g === 'passport') { if (LV && LV.user && LV.profile) { stack = [{ v: 'profile' }]; render(true); setTimeout(() => verifySheet(false, null, false, true), 300); } else { S.vfAfter = 1; save(); setTimeout(() => boot(), 50); } return; }
   if (g === 'chats') { stack = [{ v: 'chats' }]; return render(true); }
   if (g === 'mg') { stack = [{ v: 'mg' }]; return render(true); }
 }
@@ -1372,7 +1384,7 @@ function gateRegLive() {
       if (Object.keys(lreg.errs).length) return gateRegLive();
       busy(b, true);
       try {
-        const taken = await LV.byHandle(lreg.login).catch(() => null); if (taken) { lreg.errs.login = FXL('login_taken'); return gateRegLive(); }
+        const taken = LV.handleFree ? !(await LV.handleFree(lreg.login).catch(() => true)) : await LV.byHandle(lreg.login).catch(() => null); if (taken) { lreg.errs.login = FXL('login_taken'); return gateRegLive(); }
         let photo_url = null; if (lreg.photos && lreg.photos[0]) photo_url = lreg.photos[0].startsWith('data:') ? await LV.upload(lreg.photos[0], 'avatar') : lreg.photos[0];
         let pr;
         try { pr = await LV.createProfile({ name: lreg.name, gender: lreg.gender, ui_lang: lang, photo_url, mg_on: true, mg_name: lreg.name, mg_avatar: photo_url, mg_handle: lreg.login }); }
@@ -1729,7 +1741,7 @@ const operatorView = (p) => {
     else if (k === 'verify') { const vr = want('adm:vf', () => LV.verifyList());
       body = vr === undefined ? `<p class="note">…</p>` : !vr || !vr.length ? `<p class="note">${FXL('vf_none')}</p>` : `<div class="list one">${vr.map(r => { const pr = LV.cached(r.user_id) || {}; const docU = want('adm:vfd:' + r.id, () => LV.verifyDoc(r.doc_path));
         return `<div class="card"><div style="display:flex;gap:10px;align-items:center"><button class="pbtn" data-act="admuser" data-v="${r.user_id}">${liveAv(r.user_id, 'lg')}</button><div style="flex:1;min-width:0"><b>${esc(pr.name || '…')}${pr.mg_name && pr.mg_name !== pr.name ? ` · ${esc(pr.mg_name)}` : ''}</b><div class="sub">${r.app === 'magaam' ? 'Magaam' : 'Nakhlio'} · ${new Date(r.created_at).toLocaleString(locale())}</div>${r.purpose ? `<div class="tag gold" style="margin-top:4px">${esc(XL('wants'))}: ${esc(r.purpose === 'services' ? XL('svc_title') : r.purpose === 'ads' ? t('s_ads') : t('s_' + r.purpose))}</div>` : ''}</div></div>
-          <div class="vfcmp"><figure><span style="background-image:url(${esc(pr.photo_url || pr.mg_avatar || '')})"></span><figcaption>${FXL('vf_s1')}</figcaption></figure>${pr.mg_avatar && pr.mg_avatar !== pr.photo_url ? `<figure><span style="background-image:url(${esc(pr.mg_avatar)})"></span><figcaption>Magaam</figcaption></figure>` : ''}<figure class="doc">${docU ? `<a href="${esc(docU)}" target="_blank" rel="noopener"><span style="background-image:url(${esc(docU)})"></span></a>` : '<span></span>'}<figcaption>${FXL('vf_s2')}</figcaption></figure></div>
+          <div class="vfcmp"><figure><span style="background-image:url(${esc(pr.photo_url || pr.mg_avatar || '')})"></span><figcaption>${FXL('vf_s1')}</figcaption></figure>${pr.mg_avatar && pr.mg_avatar !== pr.photo_url ? `<figure><span style="background-image:url(${esc(pr.mg_avatar)})"></span><figcaption>Magaam</figcaption></figure>` : ''}<div class="banner" style="font-size:12.5px;margin:8px 0">${ic('info')}<div>${FXL('vf_age_chk')}${r.byear ? ` · ${FXL('byear_l')}: <b class="num">${r.byear}</b>` : ` · <b>${FXL('vf_age_none')}</b>`}</div></div><figure class="doc">${docU ? `<a href="${esc(docU)}" target="_blank" rel="noopener"><span style="background-image:url(${esc(docU)})"></span></a>` : '<span></span>'}<figcaption>${FXL('vf_s2')}</figcaption></figure></div>
           <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm green" data-act="vfyes" data-v="${r.id}">${small('check')}${FXL('vf_approve')}</button><button class="btn sm soft" data-act="vfno" data-v="${r.id}">${FXL('vf_reject')}</button></div></div>`; }).join('')}</div>`; }
     else if (k === 'umg' && isOwner()) { const ds = want('adm:umg:' + p.uid, () => LV.mgUserChats(p.uid));
       body = `<h3 style="margin:0 0 10px">${esc(pname(p.uid))} · ${FXL('tab_dms')} · Magaam</h3>` + (ds === undefined ? `<p class="note">…</p>` : !ds || !ds.length ? `<p class="note">${FXL('no_dms')}</p>` : `<div class="list one">${ds.map(c => { const o = c.user1 === p.uid ? c.user2 : c.user1; return `<button class="row-card" data-act="admmgw" data-v="${c.id}">${liveAv(o)}<span class="grow"><span class="ttl" style="display:block">${esc(pname(p.uid))} ↔ ${esc(pname(o))}</span><span class="sub" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.last_body || '')}</span></span><small class="num">${new Date(c.last_at).toLocaleDateString(locale())}</small></button>`; }).join('')}</div>`); }
@@ -1803,7 +1815,7 @@ root.addEventListener('click', (e) => {
     case 'vfopen': verifySheet(v === 'mg'); break;
     case 'vfyes': case 'vfno': { const reqs = (DATA['adm:vf'] || {}).v || []; const rq = reqs.find(x => String(x.id) === v); if (!rq) break; const yes = a === 'vfyes';
       const note = yes ? '' : prompt(FXL('vf_reason')); if (!yes && note === null) break;
-      LV.verifyDecide(rq, yes, note || '').then(() => LV.warn(rq.user_id, yes ? FXL('vf_ok_msg') : FXL('vf_no_msg') + (note ? ' ' + note : ''), lang)).then(() => { toast(t('saved_ok')); dropData('adm:'); render(); }).catch(e => { console.warn(e); toast(FXL('send_fail')); }); break; }
+      LV.verifyDecide(rq, yes, note || '').then(() => LV.warn(rq.user_id, yes ? FXL('vf_ok_msg') : FXL('vf_no_msg') + (note ? ' ' + note : ''), lang)).then(() => { toast(t('saved_ok')); dropData('adm:'); render(); }).catch(e => { console.warn(e); toast(/under_18/.test(String(e && (e.message || e))) ? FXL('vf_age_chk') : FXL('send_fail')); }); break; }
     case 'admmgw': LV.mgChatById(v).then(c => { if (!c) return toast(FXL('send_fail')); return LV.prof([c.user1, c.user2]).then(() => go('mgchat', { id: c.id, u: c.user1, w: c.user2 })); }).catch(() => toast(FXL('send_fail'))); break;
     case 'ldelmsg': if (confirm(FXL('act_delete') + '?')) LV.deleteMessage(v).then(() => { toast(FXL('act_delete') + ' ✓'); }).catch(() => toast(FXL('send_fail'))); break;
     case 'admdone': LV.closeReport(v).then(() => { dropData('reports'); dropData('adm:stats'); render(); }); break;
@@ -2080,12 +2092,15 @@ function boot() {
   const desk = !isPhone();
   document.body.classList.toggle('dsk', desk);
   if (!desk) {
-    if (!window.MG_APP && isInApp() && !isStandalone() && !S.webOk && !(DEMO && S.demoSkip)) return gateInApp();
-    if (!window.MG_APP && !isStandalone() && !S.webOk && !(DEMO && S.demoSkip) && !S.installed) return gateInstall();
+    const vfLink = /[?&]go=passport/.test(location.search);
+    if (!window.MG_APP && isInApp() && !isStandalone() && !S.webOk && !vfLink && !(DEMO && S.demoSkip)) return gateInApp();
+    if (!window.MG_APP && !isStandalone() && !S.webOk && !vfLink && !(DEMO && S.demoSkip) && !S.installed) return gateInstall();
   }
   if (!S.lang) { if (window.MG_APP) { S.lang = lang; save(); } else return gateLang(false); }
   if (stack.length && stack[stack.length - 1].v === 'lang' && !document.querySelector('.app')) stack = [{ v: 'home' }];
   render(true);
+  if (S.vfAfter && LV && LV.user && LV.profile) { delete S.vfAfter; save(); setTimeout(() => verifySheet(false, null, false, true), 400); }
+  else if (S.vfAfter && LV && LV.ready && !LV.user && !boot.vfHint) { boot.vfHint = 1; setTimeout(() => { const w = sheet(`<h3>${small('camera')} ${FXL('vf_qr_t')}</h3><p style="line-height:1.55">${FXL('vf_qr_login')}</p><button class="btn green full" id="vfin">${FXL('vf_qr_in')}</button>`); document.body.appendChild(w); w.querySelector('#vfin').onclick = () => { w.remove(); authSheet(); }; }, 500); }
 }
 if (LV) {
   ADS.length = 0; PARCELS.length = 0; Object.keys(POSTS).forEach(k => { POSTS[k] = []; }); FAMILY.length = 0;
