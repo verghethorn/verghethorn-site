@@ -290,11 +290,11 @@ const mgAv = (n, sz) => `<span class="mgav ${sz || ''}">${avatar(n)}</span>`;
 const pLink = (n, inner) => `<button class="pbtn" data-act="mgp" data-v="${esc(n)}">${inner}</button>`;
 const capHtml = (p) => { const tr = p.who !== '@me' && LANG_OF[p.who] && LANG_OF[p.who] !== NK.lang; return `${esc(txt(p.cap || ''))}${tr ? `<span class="mgtr">${small('translate')}${t('auto_tr')}</span>` : ''}`; };
 
-const ROOTS = ['mg', 'mgfeed', 'mgexplore', 'mgchats', 'mgcontacts', 'mgme'];
+const ROOTS = ['mg', 'mgfeed', 'mgexplore', 'mgreels', 'mgchats', 'mgcontacts', 'mgme'];
 const langPill = () => `<button class="mglangpill" data-act="mglangs" aria-label="${t('language')}">${ic('globe')}<span dir="ltr">${esc(String(NK.lang || 'ru').toUpperCase())}</span></button>`;
 const top = (title, on) => { const live = !!window.LIVE; const root = !live || ROOTS.includes(on);
   const lead = !root ? `<button class="mgic" data-act="mgback" aria-label="${t('back')}">${ic('back', 'flip')}</button>` : live && !window.MG_APP ? `<button class="m11nk" data-act="tab" data-v="home" aria-label="Nakhlio">${ic('back', 'flip')}Nakhlio</button>` : '';
-  return `<header class="mgtop">${lead}<div class="mgbrand">${title ? `<b>${title}</b>` : '<img class="mgwm" src="img/mgapp/wordmark-dark.png" alt="MAGAAM">'}</div><div class="mgtopr">${window.MG_APP && root ? langPill() : ''}${live && root && on === 'mgchats' ? `<button class="mgic" data-act="mgplusmenu" aria-label="${M('create')}">${ic('plus')}</button>` : ''}</div></header>`; };
+  return `<header class="mgtop">${lead}<div class="mgbrand">${title ? `<b>${title}</b>` : '<img class="mgwm" src="img/mgapp/wordmark-dark.png" alt="MAGAAM">'}</div><div class="mgtopr">${window.MG_APP && root ? langPill() : ''}${live && on === 'mgfeed' ? `<button class="mgic" data-act="mggo" data-v="mgexplore" aria-label="search">${ic('search')}</button>` : ''}${live && root && on === 'mgchats' ? `<button class="mgic" data-act="mgplusmenu" aria-label="${M('create')}">${ic('plus')}</button>` : ''}</div></header>`; };
 const nav = (on) => window.LIVE && window.__nav10 ? window.__nav10(on) : window.LIVE ? `<nav class="mgnav mgnav5 m8nav">${[['mgchats', 'chat', 'chats', window.__mgUnread], ['mgcontacts', 'users', 'contacts', window.__mgReq], ['mgme', 'user', 'me_t', 0]].map(([v, i2, k, n]) => `<button class="${on === v || (v === 'mgchats' && on === 'mg') || (v === 'mgme' && on === 'mgmine') ? 'on' : ''}" data-act="mggo" data-v="${v}">${ic(i2)}${n ? `<em class="mgtabn num">${n > 99 ? '99+' : n}</em>` : ''}<span>${M(k)}</span></button>`).join('')}</nav>` : _navOld(on);
 const _navOld = (on) => `<nav class="mgnav">${[['mg', 'home', 'feed'], window.LIVE ? ['mgexplore', 'search', 'explore'] : ['mgreels', 'play', 'reels'], ['mgnew', 'plus', 'create'], window.LIVE ? ['mgchats', 'chat', 'chats'] : ['mgfriends', 'users', 'friends'], ['mgme', 'user', null]].map(([v, i, k]) =>
   v === 'mgnew' ? `<button class="mgplus" data-act="mgnew" aria-label="${M('create')}">${ic('plus')}</button>`
@@ -1037,7 +1037,7 @@ if (LV) {
     const fail = (e) => { console.warn(e); toast(FXM('send_fail')); };
     const reload = (k) => { dropData(k || 'mg:'); render(); };
     switch (a) {
-      case 'mglike': { const p = ALL[v]; if (!p) return true; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; render(); LV.like(v, p.liked).catch(fail); return true; }
+      case 'mglike': { const p = ALL[v]; if (!p) return true; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; render(); LV.like(v, p.liked).catch(e => { console.warn(e); toast(FXM('send_fail')); }); return true; }
       case 'mgdbl': { const now = Date.now(); if (el._t && now - el._t < 320) { const p = ALL[v]; if (p && !p.liked) { p.liked = true; p.likes++; LV.like(v, true).catch(fail); } el.classList.add('pop'); setTimeout(render, 450); } el._t = now; return true; }
       case 'mgfollow': { const rel = R(); const on = !rel.follow.has(v); if (on) rel.follow.add(v); else rel.follow.delete(v); render(); LV.follow(v, on).then(() => reload('mg:cnt:')).catch(fail); return true; }
       case 'mgfriend': LV.addContact(v).then(() => { toast(M('added_contact')); reload('mg:rel'); }).catch(fail); return true;
@@ -1169,7 +1169,7 @@ if (LV) {
 
   /* stories: only you and your contacts, 24 hours */
   const S8 = () => NK.S.mgSeen8 || (NK.S.mgSeen8 = {});
-  const T9 = { your_story: D('Ваша история', 'Your story', 'قصتك'), add_story: D('Добавить историю', 'Add a story', 'إضافة قصة'), reply_story: D('Ответить…', 'Reply…', 'رد…'), story_sent: D('Отправлено в чат', 'Sent to the chat', 'أُرسل إلى الدردشة'), change_photo: D('Сменить фото', 'Change photo', 'تغيير الصورة'), story_pub: D('История опубликована', 'Story posted', 'تم نشر القصة'), story_cap: D('Подпись (необязательно)', 'Caption (optional)', 'تعليق (اختياري)'), photos: D('Фото', 'Photos', 'الصور'), add_photo: D('Добавить фото', 'Add a photo', 'إضافة صورة'), photo_pub: D('Фото добавлено', 'Photo added', 'تمت إضافة الصورة'), photo_del: D('Удалить фото', 'Delete photo', 'حذف الصورة'), no_photos: D('Пока нет фото', 'No photos yet', 'لا توجد صور بعد'), story_btn: D('История', 'Story', 'قصة') };
+  const T9 = { your_story: D('История', 'Story', 'قصتي'), add_story: D('Добавить историю', 'Add a story', 'إضافة قصة'), reply_story: D('Ответить…', 'Reply…', 'رد…'), story_sent: D('Отправлено в чат', 'Sent to the chat', 'أُرسل إلى الدردشة'), change_photo: D('Сменить фото', 'Change photo', 'تغيير الصورة'), story_pub: D('История опубликована', 'Story posted', 'تم نشر القصة'), story_cap: D('Подпись (необязательно)', 'Caption (optional)', 'تعليق (اختياري)'), photos: D('Фото', 'Photos', 'الصور'), add_photo: D('Добавить фото', 'Add a photo', 'إضافة صورة'), photo_pub: D('Фото добавлено', 'Photo added', 'تمت إضافة الصورة'), photo_del: D('Удалить фото', 'Delete photo', 'حذف الصورة'), no_photos: D('Пока нет фото', 'No photos yet', 'لا توجد صور بعد'), story_btn: D('История', 'Story', 'قصة') };
   const M9 = (k) => L(T9[k]);
   const storyMap = () => { const rel = R(); const list = want('mg:stories8', () => LV.posts('story')) || []; const by = {};
     list.slice().reverse().forEach(s => { if (s.author === meId() || rel.friends.has(s.author)) (by[s.author] = by[s.author] || []).push(s); }); return by; };
@@ -1304,7 +1304,7 @@ if (LV) {
     new_story: D('История', 'Story', 'قصة'), new_story_d: D('Видят контакты, 24 часа', 'Contacts see it for 24 hours', 'تراها جهات الاتصال لمدة 24 ساعة'),
     write_author: D('Написать', 'Message', 'راسل'), about_photo: D('Здравствуйте! Пишу по поводу вашего фото.', 'Hello! I am writing about your photo.', 'مرحبًا! أكتب بخصوص صورتك.'),
     more: D('Показать ещё', 'Show more', 'عرض المزيد'), comments_t: D('Комментарии', 'Comments', 'التعليقات'), comment_ph: D('Ваш комментарий…', 'Your comment…', 'تعليقك…'), no_cm: D('Пока нет комментариев', 'No comments yet', 'لا تعليقات بعد'),
-    chats: D('Чаты', 'Chats', 'الدردشات'), me_t: D('Я', 'Me', 'أنا'),
+    chats: D('Чаты', 'Chats', 'الدردشات'), me_t: D('Я', 'Me', 'أنا'), video: D('Видео', 'Videos', 'فيديو'),
   };
   const M10 = (k) => L(T10[k]);
   let FT = 'all', SQ10 = '', EXN = 30;
@@ -1336,10 +1336,10 @@ if (LV) {
       + (c.author !== meId() ? '<button class="mglink" data-act="mgreport" data-v="' + c.id + '" data-t="comment">' + t('report') + '</button>' : '') + (isAdmin() || c.author === meId() ? '<button class="mglink" data-act="mgcdel" data-v="' + c.id + '" data-p="' + x.id + '">' + FXM('act_delete') + '</button>' : '') + '</div></div>').join('');
     return wrapView('mgpost', '<div class="m10feed one"><div class="m10list">' + card10(ALL[x.id]) + '</div><div class="m10cms"><h4>' + M10('comments_t') + '</h4>' + (cms || '<p class="m8note">' + M10('no_cm') + '</p>')
       + '<div class="mgcbox"><textarea id="mgcin" rows="1" placeholder="' + M10('comment_ph') + '"></textarea><button class="btn primary mgbtn" data-act="mgcsend" data-v="' + x.id + '" aria-label="' + M10('comments_t') + '">' + ic('send') + '</button></div></div></div>', ''); };
-  const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
-    w.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); if (b.dataset.x === 'post') addPhoto(); else addStory(); }); };
-  window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgexplore', 'search', 'search_t'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
-    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && on === 'mgmine');
+  const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="reel"><span class="m8ic">' + ic('play') + '</span><span class="grow"><span class="m8r1"><b>' + L(T12.new_reel) + '</b></span><span class="m8r2"><span>' + L(T12.new_reel_d) + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
+    w.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); if (b.dataset.x === 'post') addPhoto(); else if (b.dataset.x === 'reel') addReel(); else addStory(); }); };
+  window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgreels', 'play', 'video'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
+    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost' || on === 'mgexplore')) || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && on === 'mgmine');
     return '<nav class="mgnav mgnav5 m8nav m10nav">' + tabs.map(([v, i, k, n]) => v === '+' ? '<button class="m10plus" data-act="mgcreate" aria-label="' + M10(k) + '">' + ic(i) + '</button>' : '<button class="' + (isOn(v) ? 'on' : '') + '" data-act="mggo" data-v="' + v + '">' + ic(i) + (n ? '<em class="mgtabn num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '<span>' + M10(k) + '</span></button>').join('') + '</nav>'; };
 
   /* ===== Magaam 10 profile: Instagram layout — photo + numbers, name, about, buttons, 3-column grid ===== */
@@ -1379,10 +1379,10 @@ if (LV) {
   const chatRow11 = (c, on) => { const un = Number(c.unread || 0); const mine = c.last_sender === meId();
     return '<button class="m11c ' + (un ? 'un ' : '') + (on ? 'on' : '') + '" data-act="mgopen" data-v="' + c.id + '" data-u="' + c.other + '">' + ringAv(c.other, 'md') + '<span class="grow"><span class="m11c1"><b>' + esc(mname(c.other)) + vm(c.other) + '</b><small class="num">' + shortTime(c.last_at) + '</small></span><span class="m11c2"><span>' + (mine ? '<i class="mgtick">✓</i> ' : '') + esc(mine ? c.last_body || '' : trText('lb' + c.id + (c.last_body || '').length, c.last_body || '', prof(c.other).ui_lang)) + '</span>' + (un ? '<em class="num">' + (un > 99 ? '99+' : un) + '</em>' : '') + '</span></span></button>'; };
   const side11 = (on) => { const uc = window.__mgUnreadChats(); const rq = reqCount();
-    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgchats' && on === 'mgchat') || (v === 'mgme' && on === 'mgmine');
+    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost' || on === 'mgexplore')) || (v === 'mgchats' && on === 'mgchat') || (v === 'mgme' && on === 'mgmine');
     const it = (v, i, label, n) => '<button class="' + (isOn(v) ? 'on' : '') + '" data-act="mggo" data-v="' + v + '">' + ic(i) + '<span>' + label + '</span>' + (n ? '<em class="num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '</button>';
     return '<nav class="m11side"><div class="m11brand">' + mgLogo('m11logo') + '<img src="img/mgapp/wordmark-dark.png" alt="MAGAAM"></div>'
-      + it('mgfeed', 'home', M10('feed')) + it('mgexplore', 'search', M10('search_t')) + it('mgchats', 'chat', M10('chats'), uc) + it('mgcontacts', 'users', M11('contacts'), rq) + it('mgme', 'user', M10('me_t'))
+      + it('mgfeed', 'home', M10('feed')) + it('mgexplore', 'search', M10('search_t')) + it('mgreels', 'play', M10('video')) + it('mgchats', 'chat', M10('chats'), uc) + it('mgcontacts', 'users', M11('contacts'), rq) + it('mgme', 'user', M10('me_t'))
       + '<button class="m11create" data-act="mgcreate">' + ic('plus') + '<span>' + M10('create') + '</span></button>'
       + '<button class="m11back" data-act="tab" data-v="home">' + ic('back', 'flip') + '<span>' + M11('back_nk') + '</span></button></nav>'; };
   const right11 = () => { const inb = inbox11(); const uc = window.__mgUnreadChats(); const rq = reqCount(); const pr = LV.profile || {};
@@ -1422,6 +1422,54 @@ if (LV) {
     }
     return prev8(a, v, el);
   };
+  /* ===== Magaam 12: Videos (full-screen, swipe up), video upload, autoplay in the feed, useful shortcuts in Search ===== */
+  const T12 = { new_reel: D('Видео', 'Video', 'فيديو'), new_reel_d: D('Короткое видео до 60 секунд', 'A short video up to 60 seconds', 'فيديو قصير حتى 60 ثانية'),
+    empty: D('Здесь будут короткие видео людей из Медины. Снимите первое!', 'Short videos from people in Medina will appear here. Make the first one!', 'ستظهر هنا مقاطع قصيرة من أهل المدينة. صوّر أول مقطع!'),
+    sound: D('Нажмите — звук', 'Tap for sound', 'اضغط للصوت'), cap: D('Подпись к видео', 'Caption', 'وصف الفيديو'), pub: D('Видео опубликовано', 'Video published', 'تم نشر الفيديو'),
+    long: D('Видео длиннее 60 секунд', 'The video is longer than 60 seconds', 'الفيديو أطول من 60 ثانية'),
+    quick: D('Полезное рядом', 'Useful nearby', 'مفيد بالقرب منك'), q_video: D('Видео', 'Videos', 'فيديو'), q_work: D('Подработка и услуги', 'Side jobs & services', 'أعمال وخدمات'), q_ads: D('Объявления', 'Classifieds', 'إعلانات'), q_house: D('Жильё', 'Housing', 'سكن'), about_v: D('Здравствуйте! Пишу по поводу вашего видео.', 'Hello! I am writing about your video.', 'مرحبًا! أكتب بخصوص الفيديو الخاص بك.') };
+  let MUTED = true; const SND = (m) => m ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const reelsList = () => keep(want('mg:reels12', () => LV.posts('reel')));
+  V.mgreels = () => { const r = ready(); if (r) return r; setTimeout(rulesModal, 60); const BL = R().blocked || new Set(); const all = reelsList(); const list = all && all.filter(x => !BL.has(x.author) && !x.hidden);
+    const one = (x) => { const me = x.author === meId(); return '<section class="m12r" data-id="' + x.id + '"><video src="' + esc(x.media_url) + '" playsinline loop preload="metadata"' + (MUTED ? ' muted' : '') + '></video><button class="m12tap" data-act="m12snd" aria-label="' + L(T12.sound) + '"></button><i class="m12snd">' + SND(MUTED) + '</i>'
+      + '<div class="m12side"><button class="' + (x.liked ? 'on' : '') + '" data-act="m12like" data-v="' + x.id + '">' + ic('heart') + '<small class="num">' + nf(x.likes || 0) + '</small></button><button data-act="mgpost" data-v="' + x.id + '">' + ic('chat') + '<small class="num">' + nf(x.ncm || 0) + '</small></button>' + (me ? '' : '<button data-act="mgwrite" data-v="' + x.author + '" data-draft="' + esc(L(T12.about_v)) + '">' + ic('send') + '<small>' + M10('write_author') + '</small></button>') + '<button data-act="mgpmenu" data-v="' + x.id + '">' + ic('dots') + '</button></div>'
+      + '<div class="m12info">' + link(x.author, ringAv(x.author, 'sm') + '<b>' + esc(mname(x.author)) + '</b>' + vm(x.author)) + (x.caption ? '<p>' + esc(me ? x.caption : trText('p' + x.id, x.caption, x.lang)) + '</p>' : '') + '</div></section>'; };
+    const body = list === undefined ? '<div class="m12load">' + loading + '</div>' : list.length ? list.map(one).join('') : '<div class="m12empty">' + mgLogo() + '<p>' + L(T12.empty) + '</p><button class="m8btn dark" data-act="m12add">' + ic('plus') + L(T12.new_reel) + '</button></div>';
+    setTimeout(reelsWire, 30);
+    return { html: '<div class="mg m12wrap"><button class="m12nk" data-act="tab" data-v="home">' + ic('back', 'flip') + 'Nakhlio</button><div class="m12reels" id="m12reels">' + body + '</div></div>' + nav('mgreels') }; };
+  let reelObs = null;
+  const reelsWire = () => { const box = document.getElementById('m12reels'); if (!box || box._w) return; box._w = 1; if (reelObs) reelObs.disconnect();
+    reelObs = new IntersectionObserver((es) => es.forEach(e => { const vd = e.target.querySelector('video'); if (!vd) return; if (e.isIntersecting && e.intersectionRatio > 0.6) { vd.muted = MUTED; vd.play().catch(() => {}); } else vd.pause(); }), { threshold: [0, 0.6, 1] });
+    box.querySelectorAll('.m12r').forEach(x => reelObs.observe(x)); };
+  /* feed: videos play by themselves while on screen, silently */
+  let feedObs = null;
+  const feedWire = () => { const vids = document.querySelectorAll('.m10media video:not([data-w])'); if (!vids.length) return; if (!feedObs) feedObs = new IntersectionObserver((es) => es.forEach(e => { const vd = e.target; if (e.isIntersecting && e.intersectionRatio > 0.6) vd.play().catch(() => {}); else vd.pause(); }), { threshold: [0, 0.6] });
+    vids.forEach(vd => { vd.dataset.w = 1; vd.muted = true; vd.removeAttribute('controls'); feedObs.observe(vd); }); };
+  const feed10 = V.mgfeed; V.mgfeed = () => { setTimeout(feedWire, 60); return feed10(); }; V.mg = () => V.mgfeed();
+  /* search: shortcuts to useful things inside Nakhlio, then people / photos */
+  const explore10 = V.mgexplore; V.mgexplore = () => { const r = explore10(); if (!r || !r.html || SQ10.trim()) return r;
+    const q = (act, v, icn, k, cls) => '<button class="m12q ' + cls + '" data-act="' + act + '" data-v="' + v + '">' + ic(icn) + '<span>' + L(T12[k]) + '</span></button>';
+    const chips = '<h4 class="m8h">' + L(T12.quick) + '</h4><div class="m12qs">' + q('mggo', 'mgreels', 'play', 'q_video', 'c1') + q('go', 'services', 'headset', 'q_work', 'c2') + q('go', 'ads', 'tag', 'q_ads', 'c3') + q('go', 'housing', 'home', 'q_house', 'c4') + '</div>';
+    return Object.assign({}, r, { html: r.html.replace('<div class="m10grid">', chips + '<div class="m10grid">') }); };
+  const addReel = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/mp4,video/quicktime,video/webm,video/*';
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (f.size > 50 * 1048576) { toast(FXM('too_big')); return; }
+      const url0 = URL.createObjectURL(f); const dur = await new Promise(res => { const vd = document.createElement('video'); vd.preload = 'metadata'; vd.onloadedmetadata = () => res(vd.duration || 0); vd.onerror = () => res(0); vd.src = url0; });
+      if (dur > 61) { toast(L(T12.long)); return; }
+      const w = sheet('<h3>' + L(T12.new_reel) + '</h3><div class="m8stprev"><video src="' + url0 + '" muted autoplay loop playsinline></video></div><div class="field"><input id="m12c" maxlength="300" placeholder="' + L(T12.cap) + '"></div><button class="btn primary full mgbtn" id="m12go">' + t('publish') + '</button>');
+      w.querySelector('#m12go').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
+        try { const url = await LV.upload(f, 'reel'); await LV.createPost({ type: 'reel', media_url: url, media_type: 'video', caption: w.querySelector('#m12c').value.trim(), lang: NK.lang, dist: '' });
+          w.remove(); toast(L(T12.pub)); dropData('mg:reels12'); dropData('mg:feed10'); dropData('mg:ph:'); window.MGACT('mggo', 'mgreels'); } catch (e) { console.warn(e); b.disabled = false; b.textContent = t('publish'); toast(FXM('send_fail')); } }; };
+    inp.click(); };
+  const prev12 = window.MGACT;
+  window.MGACT = (a, v, el) => {
+    switch (a) {
+      case 'm12add': addReel(); return true;
+      case 'm12snd': { MUTED = !MUTED; document.querySelectorAll('.m12r video').forEach(vd => { vd.muted = MUTED; }); document.querySelectorAll('.m12snd').forEach(i => { i.innerHTML = SND(MUTED); i.classList.remove('show'); void i.offsetWidth; i.classList.add('show'); }); return true; }
+      case 'm12like': { const p = ALL[v]; if (!p) return true; p.liked = !p.liked; p.likes = (p.likes || 0) + (p.liked ? 1 : -1); if (el) { el.classList.toggle('on', p.liked); const sm = el.querySelector('small'); if (sm) sm.textContent = nf(p.likes); } LV.like(v, p.liked).catch(e => { console.warn(e); toast(FXM('send_fail')); }); return true; }
+    }
+    return prev12(a, v, el);
+  };
+
 }
 try { if (document.querySelector('#root .app')) render(); } catch (e) {}
 })();
