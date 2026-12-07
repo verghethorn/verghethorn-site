@@ -912,7 +912,7 @@ V.majlis = () => {
   if (!S.rulesOk) setTimeout(rulesSheet, 250);
   return { tabs: true, html: topbar(t('s_majlis')) + `<div class="wrap">
   <div class="card" style="background:var(--palm);color:#fff;display:flex;gap:14px;align-items:center"><span style="width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none">${ic('majlis').replace('<svg', '<svg style="width:28px;height:28px"')}</span><div><b style="font-size:17px">${t('s_majlis')}</b><div style="opacity:.85;font-size:13.5px">${t('majlis_tag')}</div></div></div>
-  <button class="banner" style="margin-top:12px;width:100%;text-align:start" data-act="rules">${ic('info')}<div><b>${t('rules_title')}</b>${t('rules_text').split('.')[0]}.</div></button>
+  <button class="banner" style="margin-top:12px;width:100%;text-align:start" data-act="rules">${ic('info')}<div><b>${t('rules_title')}</b>${t('rules_text').split('<br>')[0]}</div></button>
   <div class="topics" style="margin-top:14px">${TOPICS.map((k, i) => `<button class="topic" data-act="go" data-v="topic" data-id="${k}"><i class="b-${TOPIC_C[i % 5]} c-${TOPIC_C[i % 5]}">${ic(TOPIC_IC[k])}</i><span>${t('t_' + k)}<small class="num">${nf(postsFor(k).length)} · ${nf(postsFor(k).reduce((a, p) => a + (p.a || []).length, 0))} ${tn('answers', postsFor(k).reduce((a, p) => a + (p.a || []).length, 0))}</small></span></button>`).join('')}</div>
   </div>` };
 };
@@ -1698,7 +1698,7 @@ function adminProfile() {
     <div style="margin-top:14px">${admSwitch()}</div></div>` };
 }
 V.about = () => ({ tabs: true, html: topbar(t('about')) + `<div class="wrap"><div class="card" style="text-align:center"><div style="width:72px;margin:0 auto 10px">${logo()}</div><b style="font-size:20px">Nakhlio</b><p style="margin:10px 0 0;line-height:1.6">${t('about_text')}</p></div>
-  <div class="kv" style="margin-top:14px">${LV ? '' : `<div><span>${t('license')}</span><b>FAL-1200000000 (${t('example')})</b></div>`}<div><span>${t('verified').split('·')[0]}</span><b>✓</b></div></div><p class="note" style="margin-top:14px;text-align:center">${LV ? FXL('photo_credit_live') : t('photo_credit')}</p></div>` });
+  ${LV ? '' : `<div class="kv" style="margin-top:14px"><div><span>${t('license')}</span><b>FAL-1200000000 (${t('example')})</b></div></div><p class="note" style="margin-top:14px;text-align:center">${t('photo_credit')}</p>`}<button class="banner" style="margin-top:14px;width:100%;text-align:start" data-act="rules">${ic('info')}<div><b>${t('rules_title')}</b>${t('rules_text').split('<br>')[0]}</div></button></div>` });
 V.lang = () => ({ tabs: true, html: topbar(t('language')) + `<div class="wrap"><div class="langs" style="margin-top:4px">${LANGS.map(l => `<button class="lang ${l.code === lang ? 'on' : ''}" data-act="setlang" data-v="${l.code}" dir="${l.dir}"><b>${l.name}</b><small>${l.latin}</small></button>`).join('')}</div></div>` });
 function admUserSheet(uid) {
   const u = LV.cached(uid); if (!u) return; const meId = meU();
