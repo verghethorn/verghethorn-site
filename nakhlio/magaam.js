@@ -644,7 +644,7 @@ if (LV) {
   const reqBanner = (other, id) => { if (WATCH[id] || isAdmin()) return ''; const rel = R(); const nm = esc(mname(other).split(' ')[0]);
     if (rel.blocked && rel.blocked.has(other)) return `<div class="mgreqb blk"><b>${small('lock')} ${M('blk_you')}</b><div class="mgreqa"><button class="m8btn" data-act="mgunblock" data-v="${other}">${M('unblock')}</button></div></div>`;
     if (rel.friends.has(other)) return ''; const list = MGM[id] || []; if (!list.length || list.some(m => m.sender === meId())) return '';
-    return `<div class="mgreqb"><b>${M('req_new').replace('{n}', nm)}</b><small>${M('req_new_d')}</small><div class="mgreqa"><button class="m8btn dark" data-act="mgfriend" data-v="${other}">${ic('plus')}${M('to_contacts')}</button><button class="m8btn" data-act="mgblock" data-v="${other}">${M('block')}</button><button class="m8btn" style="color:#C2352B" data-act="mgureport" data-v="${other}">${small('flag')}${t('report')}</button></div></div>`; };
+    return `<div class="mgreqb"><b>${M('req_new').replace('{n}', nm)}</b><small>${M('req_new_d')}</small><div class="mgreqa"><button class="m8btn" data-act="mgblock" data-v="${other}">${M('block')}</button><button class="m8btn" style="color:#C2352B" data-act="mgureport" data-v="${other}">${small('flag')}${t('report')}</button></div></div>`; };
   V.mgchat = (p) => { const r = ready(); if (r) return r; const id = p.id, other = p.u;
     if (p.w) { WATCH[id] = { a: p.u, b: p.w };
       if (!MGM[id] && !p._l) { p._l = 1; Promise.all([LV.mgMessages(id), LV.prof([p.u, p.w])]).then(([ms]) => { MGM[id] = ms; if (cur().v === 'mgchat' && cur().id === id) { render(); scrollEnd(); } }).catch(e => { console.warn(e); toast(FXM('send_fail')); }); }
@@ -1092,7 +1092,7 @@ if (LV) {
       case 'mgmenu': { const pr = LV.profile || {}; const w = sheet(`<div class="mgmsheet"><button data-x="notif">${ic('siren')}${FXM('notif_t')}</button><button data-x="invite">${ic('users')}${M('invite')}</button>${pr.verified ? '' : `<button data-x="vf">${ic('check')}${FXM('vf_t')}</button>`}<button data-x="cover">${ic('camera')}${M('cover')}</button>${NK.canAdmin() ? `<button data-x="adm">${ic('shield')}${FXM(isAdmin() ? 'adm_mode_off' : 'adm_mode_on')}</button>` : ''}</div>`);
         w.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); const x = b.dataset.x; if (x === 'notif') NK.notifSheet(); if (x === 'invite') inviteSheet(); if (x === 'vf') NK.verifySheet(true); if (x === 'adm') { NK.S.adminMode = !NK.S.adminMode; save(); render(); } if (x === 'cover') pickImg(async d => { try { const url = await LV.upload(d, 'cover'); const np = await LV.updateProfile({ cover_url: url }); NK.S.me = NK.meFrom(np); save(); render(); } catch (er) { fail(er); } }, 1600); }); return true; }
       case 'mgumenu': { const rel = R(); const inC = rel.contacts && rel.contacts.has(v); const bl = rel.blocked && rel.blocked.has(v);
-        const w = sheet(`<div class="mgmsheet">${inC ? `<button data-x="unc">${ic('x')}${M('remove_contact')}</button>` : rel.friends.has(v) ? '' : `<button data-x="add">${ic('plus')}${M('to_contacts')}</button>`}<button data-x="${bl ? 'unbl' : 'bl'}">${ic('lock')}${M(bl ? 'unblock' : 'block')}</button><button data-x="rep" class="bad">${ic('flag')}${t('report')}</button></div>`);
+        const w = sheet(`<div class="mgmsheet"><button data-x="${bl ? 'unbl' : 'bl'}">${ic('lock')}${M(bl ? 'unblock' : 'block')}</button><button data-x="rep" class="bad">${ic('flag')}${t('report')}</button></div>`);
         w.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); const x = b.dataset.x; const run = (act) => window.MGACT(act, v, el);
           if (x === 'add') run('mgfriend'); if (x === 'unc') run('mguncontact'); if (x === 'bl') run('mgblock'); if (x === 'unbl') run('mgunblock'); if (x === 'rep') run('mgureport'); }); return true; }
       case 'mgpmenu': { const p = ALL[v] || {}; const mine = p.author === meId(); const w = sheet(`<div class="mgmsheet"><button data-x="open">${ic('chat')}${M('all_comments')}</button><button data-x="share">${ic('send')}${M('share')}</button>${mine ? `<button data-x="del" class="bad">${ic('x')}${M('del_msg')}</button>` : `<button data-x="rep" class="bad">${ic('flag')}${t('report')}</button>`}</div>`);
@@ -1601,6 +1601,56 @@ if (LV) {
     if (a === 'fl18ads') { if ((NK.stack[NK.stack.length - 1] || {}).v === 'person') { TAB14[v] = 'ads'; render(); setTimeout(() => { const t = document.querySelector('.p14tabs'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; } TAB14[v] = 'ads'; NK.go('person', { id: v }); return true; }
     if (a === 'mgcreate') return A19('mggo', 'mgcontacts'); if (a === 'mgaddphoto' || a === 'mgaddstory' || a === 'mgstory' || a === 'm12add') return true;
     return A19.apply(this, arguments); }; }
+
+  /* ===== Magaam 21: a plain messenger for chats about listings — no friends, contacts, people search or follows ===== */
+  const P21 = { about: D('По объявлению', 'About the listing', 'بخصوص الإعلان'), set: D('Профиль и настройки', 'Profile and settings', 'الملف والإعدادات'),
+    empty_t: D('Здесь будут ваши переписки', 'Your conversations will be here', 'ستظهر محادثاتك هنا'),
+    empty_d: D('Откройте объявление в Nakhlio и нажмите «Написать» — разговор появится здесь.', 'Open a listing on Nakhlio and tap “Write” — the conversation will appear here.', 'افتح إعلانًا في نخليو واضغط «اكتب» — ستظهر المحادثة هنا.'),
+    to_ads: D('К объявлениям', 'Browse listings', 'إلى الإعلانات'), edit: D('Изменить профиль', 'Edit profile', 'تعديل الملف'), write: D('Написать', 'Write', 'اكتب') };
+  window.__nav10 = (on) => { if (!isDsk()) return '';
+    if (on === 'mgchats') return side11(on) + '<section class="m11pane"><div>' + mgLogo('m11big') + '<b>' + M11('pick') + '</b><p>' + L(P21.empty_d) + '</p></div></section>';
+    return side11(on) + right11(); };
+  const GEAR21 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  /* short person card: photo, name, verified, job, description, language */
+  const card21 = (uid) => { const me = uid === meId(); const pr = me ? LV.profile || {} : (LV.cached(uid) || want('mg:pf:' + uid, () => LV.fetchProfile(uid)) || {}); const rel = R(); const blk = rel.blocked && rel.blocked.has(uid);
+    const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : '';
+    const lng = pr.ui_lang ? '<span class="p10lang">' + small('globe') + esc(langName(pr.ui_lang)) + (!me && pr.ui_lang !== NK.lang ? ' · ' + M('tr_for_you') : '') + '</span>' : '';
+    const acts = me ? '<button class="p10b" data-act="mgedit">' + L(P21.edit) + '</button>'
+      : blk ? '<button class="p10b" data-act="mgunblock" data-v="' + uid + '">' + M('unblock') + '</button>'
+      : '<button class="p10b pri" data-act="mgdm" data-v="' + uid + '">' + L(P21.write) + '</button><button class="p10b sq" data-act="mgumenu" data-v="' + uid + '" aria-label="' + M('more_l') + '">' + ic('dots') + '</button>' + (isAdmin() ? '<button class="p10b sq" data-act="admuser" data-v="' + uid + '" aria-label="' + FXM('adm') + '">' + ic('shield') + '</button>' : '');
+    return '<div class="p10 m21card"><div class="m21av">' + ringAv(uid, 'xl', '') + '</div><div class="p10info"><b class="p10name">' + esc(mname(uid)) + vm(uid) + '</b>' + (window.__bdg16 ? window.__bdg16(uid, pr) : '')
+      + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + '</div><div class="p10acts">' + acts + '</div></div>'; };
+  V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgme(); return wrapView('mgp', '<div class="m8wrap">' + card21(p.id) + '</div>', ''); };
+  const SET21 = V.mgset;
+  const strip21 = (h) => h.replace(/<button class="m8row sys" data-act="(mghandle|mgphmy|mginvite|mgcontacts|mgfind)"[\s\S]*?<\/button>/g, '');
+  V.mgset = () => { const r = SET21(); if (r && r.html) r.html = strip21(r.html); return r; };
+  V.mgme = () => { const r = SET21(); if (!r || !r.html) return r;
+    r.html = strip21(r.html).replace(/<button class="mgic m17menu"[\s\S]*?<\/button>/, '').replace(/<button class="m8row sys" data-act="mgedit"[\s\S]*?<\/button>/, '')
+      .replace('class="m8mecard" data-act="mggo" data-v="mgmine"', 'class="m8mecard" data-act="mgedit"').replace(/<small>Magaam ID:[^<]*<\/small>/, '<small>' + L(P21.edit) + '</small>'); return r; };
+  V.mgmine = () => V.mgme(); V.mgfind = () => V.mgchats(); V.mgcontacts = () => V.mgchats();
+  const CH21 = V.mgchats;
+  V.mgchats = () => { const r = CH21(); if (!r || !r.html) return r;
+    r.html = r.html.replace(/<button class="m8btn sm" data-act="mggo" data-v="mgcontacts">[\s\S]*?<\/button>/, '')
+      .replace(/<button class="mgic" data-act="mgplusmenu"[^>]*>[\s\S]*?<\/button>/, '<button class="mgic m21set" data-act="mggo" data-v="mgme" aria-label="' + L(P21.set) + '">' + GEAR21 + '</button>')
+      .replace(/<div class="m8empty">([\s\S]*?)<p>[^<]*<\/p><button class="m8btn dark" data-act="mggo" data-v="mgcontacts">[\s\S]*?<\/button><\/div>/, (m0, logo) => '<div class="m8empty m21empty">' + logo + '<p><b>' + L(P21.empty_t) + '</b>' + L(P21.empty_d) + '</p><button class="m8btn dark" data-act="tab" data-v="home">' + L(P21.to_ads) + '</button></div>');
+    return r; };
+  V.mg = () => V.mgchats();
+  /* the listing a chat is about: kept on the first message sent from a listing (media_meta.ref), shown as a card on top of the chat */
+  const PREF21 = {}; const SENT21 = {}; let PEND21 = null;
+  const refOf21 = (id) => { if (PREF21[id]) return PREF21[id]; const l = MGM[id] || []; for (let i = l.length - 1; i >= 0; i--) { const mm = l[i].media_meta; if (mm && mm.ref && mm.ref.id) return mm.ref; } return null; };
+  const refHtml21 = (id) => { const x = refOf21(id); if (!x) return ''; return '<button class="m21ref" data-act="mgref" data-v="' + esc(x.k + '|' + x.id) + '">' + (x.ph ? '<img src="' + esc(x.ph) + '" alt="" loading="lazy">' : '<i>' + ic('tag') + '</i>') + '<span class="grow"><small>' + L(P21.about) + '</small><b>' + esc(x.t || '') + '</b>' + (x.p ? '<em class="num">' + esc(x.p) + '</em>' : '') + '</span>' + ic('chev', 'flip chev') + '</button>'; };
+  const fill21 = (id, n) => { const s = document.getElementById('m21slot'); if (!s || s.dataset.c !== id) return; const h = refHtml21(id); if (h && !s.innerHTML) s.innerHTML = h; else if (!h && n < 20) setTimeout(() => fill21(id, n + 1), 300); };
+  const C21 = V.mgchat;
+  V.mgchat = (p) => { if (PEND21 && p && PEND21.u === p.u) { PREF21[p.id] = PEND21.ref; PEND21 = null; } const r = C21(p); if (!r || !r.html || !p) return r;
+    const i = r.html.indexOf('</header>'); if (i >= 0) { r.html = r.html.slice(0, i + 9) + '<div id="m21slot" data-c="' + esc(p.id) + '">' + refHtml21(p.id) + '</div>' + r.html.slice(i + 9); setTimeout(() => fill21(p.id, 0), 300); } return r; };
+  if (LV && LV.mgSend && !LV.__s21) { LV.__s21 = 1; const S0 = LV.mgSend; LV.mgSend = function (chatId, body, lang, url, rp, kind, meta, pid) { const x = PREF21[chatId]; const k = x ? x.k + '|' + x.id : '';
+    if (x && SENT21[chatId] !== k && !url && !meta && body) { meta = { ref: x }; SENT21[chatId] = k; } return S0.call(this, chatId, body, lang, url, rp, kind, meta, pid); }; }
+  { const A21 = window.MGACT; window.MGACT = function (a, v, el) {
+    if (a === 'mgwrite') { let ref = null; try { ref = el && el.dataset && el.dataset.ref ? JSON.parse(el.dataset.ref) : null; } catch (e) {} PEND21 = ref ? { u: v, ref } : null; }
+    if (a === 'mgref') { const [k, id] = String(v).split('|'); if (k && id) NK.go(k === 'lst' ? 'lst' : 'item', { id }); return true; }
+    if (a === 'mgperson') { NK.go('mgp', { id: v }); return true; }
+    if (a === 'mginvite' || a === 'mgfriend' || a === 'mgfollow' || a === 'mgplusmenu' || a === 'mgcontacts') return true;
+    return A21.apply(this, arguments); }; }
 
 }
 try { if (document.querySelector('#root .app')) render(); } catch (e) {}
