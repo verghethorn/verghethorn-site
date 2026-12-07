@@ -293,7 +293,7 @@ const capHtml = (p) => { const tr = p.who !== '@me' && LANG_OF[p.who] && LANG_OF
 const ROOTS = ['mg', 'mgfeed', 'mgexplore', 'mgchats', 'mgcontacts', 'mgme'];
 const langPill = () => `<button class="mglangpill" data-act="mglangs" aria-label="${t('language')}">${ic('globe')}<span dir="ltr">${esc(String(NK.lang || 'ru').toUpperCase())}</span></button>`;
 const top = (title, on) => { const live = !!window.LIVE; const root = !live || ROOTS.includes(on);
-  const lead = !root ? `<button class="mgic" data-act="mgback" aria-label="${t('back')}">${ic('back', 'flip')}</button>` : live && !window.MG_APP ? `<button class="mgic" data-act="tab" data-v="home" aria-label="Nakhlio">${ic('back', 'flip')}</button>` : '';
+  const lead = !root ? `<button class="mgic" data-act="mgback" aria-label="${t('back')}">${ic('back', 'flip')}</button>` : live && !window.MG_APP ? `<button class="m11nk" data-act="tab" data-v="home" aria-label="Nakhlio">${ic('back', 'flip')}Nakhlio</button>` : '';
   return `<header class="mgtop">${lead}<div class="mgbrand">${title ? `<b>${title}</b>` : '<img class="mgwm" src="img/mgapp/wordmark-dark.png" alt="MAGAAM">'}</div><div class="mgtopr">${window.MG_APP && root ? langPill() : ''}${live && root && on === 'mgchats' ? `<button class="mgic" data-act="mgplusmenu" aria-label="${M('create')}">${ic('plus')}</button>` : ''}</div></header>`; };
 const nav = (on) => window.LIVE && window.__nav10 ? window.__nav10(on) : window.LIVE ? `<nav class="mgnav mgnav5 m8nav">${[['mgchats', 'chat', 'chats', window.__mgUnread], ['mgcontacts', 'users', 'contacts', window.__mgReq], ['mgme', 'user', 'me_t', 0]].map(([v, i2, k, n]) => `<button class="${on === v || (v === 'mgchats' && on === 'mg') || (v === 'mgme' && on === 'mgmine') ? 'on' : ''}" data-act="mggo" data-v="${v}">${ic(i2)}${n ? `<em class="mgtabn num">${n > 99 ? '99+' : n}</em>` : ''}<span>${M(k)}</span></button>`).join('')}</nav>` : _navOld(on);
 const _navOld = (on) => `<nav class="mgnav">${[['mg', 'home', 'feed'], window.LIVE ? ['mgexplore', 'search', 'explore'] : ['mgreels', 'play', 'reels'], ['mgnew', 'plus', 'create'], window.LIVE ? ['mgchats', 'chat', 'chats'] : ['mgfriends', 'users', 'friends'], ['mgme', 'user', null]].map(([v, i, k]) =>
@@ -1338,9 +1338,66 @@ if (LV) {
       + '<div class="mgcbox"><textarea id="mgcin" rows="1" placeholder="' + M10('comment_ph') + '"></textarea><button class="btn primary mgbtn" data-act="mgcsend" data-v="' + x.id + '" aria-label="' + M10('comments_t') + '">' + ic('send') + '</button></div></div></div>', ''); };
   const createSheet = () => { const w = sheet('<h3>' + M10('create') + '</h3><div class="m8list"><button class="m8row sys" data-x="post"><span class="m8ic">' + ic('camera') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_post') + '</b></span><span class="m8r2"><span>' + M10('new_post_d') + '</span></span></span></button><button class="m8row sys" data-x="story"><span class="m8ic">' + ic('plus') + '</span><span class="grow"><span class="m8r1"><b>' + M10('new_story') + '</b></span><span class="m8r2"><span>' + M10('new_story_d') + '</span></span></span></button></div>');
     w.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; w.remove(); if (b.dataset.x === 'post') addPhoto(); else addStory(); }); };
-  window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgexplore', 'search', 'search_t'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
+  window.__nav10 = (on) => { const tabs = [['mgfeed', 'home', 'feed'], ['mgexplore', 'search', 'search_t'], ['+', 'plus', 'create'], ['mgchats', 'chat', 'chats', window.__mgUnreadChats ? window.__mgUnreadChats() : window.__mgUnread], ['mgme', 'user', 'me_t', window.__mgReq]];
     const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgchats' && on === 'mgcontacts') || (v === 'mgme' && on === 'mgmine');
     return '<nav class="mgnav mgnav5 m8nav m10nav">' + tabs.map(([v, i, k, n]) => v === '+' ? '<button class="m10plus" data-act="mgcreate" aria-label="' + M10(k) + '">' + ic(i) + '</button>' : '<button class="' + (isOn(v) ? 'on' : '') + '" data-act="mggo" data-v="' + v + '">' + ic(i) + (n ? '<em class="mgtabn num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '<span>' + M10(k) + '</span></button>').join('') + '</nav>'; };
+
+  /* ===== Magaam 10 profile: Instagram layout — photo + numbers, name, about, buttons, 3-column grid ===== */
+  const TP = { posts: D('публикации', 'posts', 'منشورات'), stories: D('истории', 'stories', 'قصص'), since: D('в Magaam', 'on Magaam', 'في Magaam'),
+    edit: D('Редактировать', 'Edit profile', 'تعديل الملف'), share: D('Поделиться', 'Share profile', 'مشاركة الملف'), no_posts: D('Пока нет публикаций', 'No posts yet', 'لا منشورات بعد'), first: D('Добавьте первое фото', 'Add your first photo', 'أضف أول صورة') };
+  const MP = (k) => L(TP[k]);
+  const prof10 = (uid) => {
+    const me = uid === meId(); const pr = me ? LV.profile || {} : (LV.cached(uid) || want('mg:pf:' + uid, () => LV.fetchProfile(uid)) || {});
+    const rel = R(); const fr = rel.friends.has(uid); const blk = rel.blocked && rel.blocked.has(uid); const by = storyMap(); const st = (by[uid] || []).length;
+    const list = photosOf(uid).filter(p => !p.hidden && p.media_url);
+    const yr = (pr.created_at || '').slice(0, 4);
+    const num = (n, l) => '<div class="p10n"><b class="num">' + n + '</b><small>' + l + '</small></div>';
+    const lng = pr.ui_lang ? '<span class="p10lang">' + small('globe') + esc(langName(pr.ui_lang)) + (!me && pr.ui_lang !== NK.lang ? ' · ' + M('tr_for_you') : '') + '</span>' : '';
+    const bio = pr.mg_bio ? '<p class="p10bio">' + esc(me ? pr.mg_bio : trText('a' + uid, pr.mg_bio, pr.ui_lang)) + '</p>' : '';
+    const admActs = isAdmin() && !me ? '<button class="p10b ' + (pr.verified ? '' : 'pri') + '" data-act="mgaflag" data-v="' + uid + '" data-f="verified" data-x="' + (pr.verified ? 0 : 1) + '">' + FXM(pr.verified ? 'act_unverify' : 'act_verify') + '</button><button class="p10b" data-act="mgawarn" data-v="' + uid + '">' + FXM('act_warn') + '</button><button class="p10b" style="color:#C2352B" data-act="mgaflag" data-v="' + uid + '" data-f="banned" data-x="' + (pr.banned ? 0 : 1) + '">' + FXM(pr.banned ? 'act_unban' : 'act_ban') + '</button><button class="p10b sq" data-act="admuser" data-v="' + uid + '" aria-label="' + FXM('adm') + '">' + ic('dots') + '</button>' : '';
+    const acts = admActs || (me ? '<button class="p10b" data-act="mgedit">' + MP('edit') + '</button><button class="p10b" data-act="mginvite">' + MP('share') + '</button><button class="p10b sq" data-act="mgcreate" aria-label="' + M10('create') + '">' + ic('plus') + '</button>'
+      : blk ? '<button class="p10b" data-act="mgunblock" data-v="' + uid + '">' + M('unblock') + '</button>'
+      : '<button class="p10b pri" data-act="mgdm" data-v="' + uid + '">' + M('write') + '</button>' + (fr ? '<button class="p10b" disabled>' + small('check') + M8('in_contacts') + '</button>' : rel.out.has(uid) ? '<button class="p10b" disabled>' + small('check') + M('to_contacts') + '</button>' : '<button class="p10b" data-act="mgfriend" data-v="' + uid + '">' + M('to_contacts') + '</button>') + '<button class="p10b sq" data-act="mgumenu" data-v="' + uid + '" aria-label="' + M('more_l') + '">' + ic('dots') + '</button>');
+    const grid = list.length ? '<div class="p10grid">' + list.map(p => '<button class="m10tile" data-act="mgpost" data-v="' + p.id + '">' + (p.media_type === 'video' ? '<video src="' + esc(p.media_url) + '#t=0.5" muted playsinline preload="metadata"></video>' + ic('play') : '<img src="' + esc(p.media_url) + '" alt="" loading="lazy" decoding="async">') + '</button>').join('') + '</div>'
+      : '<div class="p10empty"><span>' + ic('camera') + '</span><b>' + MP('no_posts') + '</b>' + (me ? '<button class="m8btn dark" data-act="mgaddphoto">' + ic('plus') + MP('first') + '</button>' : '') + '</div>';
+    return '<div class="p10">' + (pr.mg_handle ? '<div class="p10h">@' + esc(pr.mg_handle) + '</div>' : '')
+      + '<div class="p10top"><button class="p10av" data-act="' + (st ? 'mgstory' : me ? 'mgstav' : 'noop') + '" data-v="' + uid + '">' + ringAv(uid, 'xl', by) + (me ? '<i class="p10plus" data-act="mgaddstory">' + ic('plus') + '</i>' : '') + '</button><div class="p10nums">' + num(nf(list.length), MP('posts')) + num(nf(st), MP('stories')) + (yr ? num(yr, MP('since')) : '') + '</div></div>'
+      + '<div class="p10info"><b class="p10name">' + esc(mname(uid)) + vm(uid) + '</b>' + (pr.job ? '<span class="p10job">' + esc(me ? pr.job : trText('j' + uid, pr.job, pr.ui_lang)) + '</span>' : '') + bio + lng + (pr.dist && window.DIST && DIST[pr.dist] ? '<span class="p10lang">' + small('pin') + esc(loc(pr.dist)) + '</span>' : '') + '</div>'
+      + '<div class="p10acts">' + acts + '</div><div class="p10tabs"><span class="on">' + ic('grid') + '</span></div>' + grid + '</div>'; };
+  V.mgp = (p) => { const r = ready(); if (r) return r; if (p.id === meId()) return V.mgmine(); return wrapView('mgp', prof10(p.id), ''); };
+  V.mgmine = () => { const r = ready(); if (r) return r; return wrapView('mgmine', prof10(meId()), ''); };
+
+  /* ===== Magaam 11: our own desktop — menu on the left, content in the middle, live chats on the right; chats as two panes like WhatsApp Web ===== */
+  const T11 = { msgs: D('Сообщения', 'Messages', 'الرسائل'), all_chats: D('Все чаты', 'All chats', 'كل الدردشات'), no_chats: D('Пока нет переписок', 'No conversations yet', 'لا محادثات بعد'),
+    pick: D('Выберите чат слева', 'Pick a chat on the left', 'اختر محادثة من اليسار'), pick_d: D('Пишите на своём языке — собеседник прочитает на своём.', 'Write in your language — they read it in theirs.', 'اكتب بلغتك — وسيقرأها بلغته.'),
+    reqs: D('Заявки в контакты', 'Contact requests', 'طلبات الاتصال'), my_prof: D('Мой профиль', 'My profile', 'ملفي'), back_nk: D('Назад в Nakhlio', 'Back to Nakhlio', 'العودة إلى Nakhlio'),
+    unread_n: D('Непрочитанных', 'Unread', 'غير مقروءة'), contacts: D('Контакты', 'Contacts', 'جهات الاتصال') };
+  const M11 = (k) => L(T11[k]);
+  const isDsk = () => document.body.classList.contains('dsk');
+  const inbox11 = () => { const inb = want('mg:inbox', () => LV.mgInbox()); const BL = R().blocked || new Set(); return inb && inb.filter(c => !BL.has(c.other)).sort((a, b) => new Date(b.last_at) - new Date(a.last_at)); };
+  window.__mgUnreadChats = () => (LV.user && NK.S.me ? inbox11() || [] : []).filter(c => Number(c.unread || 0) > 0).length;
+  const chatRow11 = (c, on) => { const un = Number(c.unread || 0); const mine = c.last_sender === meId();
+    return '<button class="m11c ' + (un ? 'un ' : '') + (on ? 'on' : '') + '" data-act="mgopen" data-v="' + c.id + '" data-u="' + c.other + '">' + ringAv(c.other, 'md') + '<span class="grow"><span class="m11c1"><b>' + esc(mname(c.other)) + vm(c.other) + '</b><small class="num">' + shortTime(c.last_at) + '</small></span><span class="m11c2"><span>' + (mine ? '<i class="mgtick">✓</i> ' : '') + esc(mine ? c.last_body || '' : trText('lb' + c.id + (c.last_body || '').length, c.last_body || '', prof(c.other).ui_lang)) + '</span>' + (un ? '<em class="num">' + (un > 99 ? '99+' : un) + '</em>' : '') + '</span></span></button>'; };
+  const side11 = (on) => { const uc = window.__mgUnreadChats(); const rq = reqCount();
+    const isOn = (v) => on === v || (v === 'mgfeed' && (on === 'mg' || on === 'mgpost')) || (v === 'mgchats' && on === 'mgchat') || (v === 'mgme' && on === 'mgmine');
+    const it = (v, i, label, n) => '<button class="' + (isOn(v) ? 'on' : '') + '" data-act="mggo" data-v="' + v + '">' + ic(i) + '<span>' + label + '</span>' + (n ? '<em class="num">' + (n > 99 ? '99+' : n) + '</em>' : '') + '</button>';
+    return '<nav class="m11side"><div class="m11brand">' + mgLogo('m11logo') + '<img src="img/mgapp/wordmark-dark.png" alt="MAGAAM"></div>'
+      + it('mgfeed', 'home', M10('feed')) + it('mgexplore', 'search', M10('search_t')) + it('mgchats', 'chat', M10('chats'), uc) + it('mgcontacts', 'users', M11('contacts'), rq) + it('mgme', 'user', M10('me_t'))
+      + '<button class="m11create" data-act="mgcreate">' + ic('plus') + '<span>' + M10('create') + '</span></button>'
+      + '<button class="m11back" data-act="tab" data-v="home">' + ic('back', 'flip') + '<span>' + M11('back_nk') + '</span></button></nav>'; };
+  const right11 = () => { const inb = inbox11(); const uc = window.__mgUnreadChats(); const rq = reqCount(); const pr = LV.profile || {};
+    const list = inb === undefined ? loading : inb.length ? inb.slice(0, 7).map(c => chatRow11(c, false)).join('') : '<p class="m8note">' + M11('no_chats') + '</p>';
+    return '<aside class="m11right"><button class="m11me" data-act="mggo" data-v="mgmine">' + av(meId(), 'md') + '<span class="grow"><b>' + esc(mname(meId())) + vm(meId()) + '</b><small>' + (pr.mg_handle ? '@' + esc(pr.mg_handle) : M11('my_prof')) + '</small></span></button>'
+      + (rq ? '<button class="m11req" data-act="mggo" data-v="mgcontacts">' + ic('users') + '<span>' + M11('reqs') + '</span><em class="num">' + rq + '</em></button>' : '')
+      + '<section class="m11box"><header><b>' + M11('msgs') + '</b>' + (uc ? '<span class="m11pill">' + M11('unread_n') + ': <span class="num">' + uc + '</span></span>' : '') + '</header>' + list + '<button class="m11all" data-act="mggo" data-v="mgchats">' + M11('all_chats') + ' ' + ic('chev', 'flip') + '</button></section>'
+      + '<p class="m11tip">' + small('translate') + ' ' + M11('pick_d') + '</p></aside>'; };
+  const navMobile10 = window.__nav10;
+  window.__nav10 = (on) => { if (!isDsk()) return navMobile10(on);
+    if (on === 'mgchats') return side11(on) + '<section class="m11pane"><div>' + mgLogo('m11big') + '<b>' + M11('pick') + '</b><p>' + M11('pick_d') + '</p></div></section>';
+    return side11(on) + right11(); };
+  const chat10 = V.mgchat;
+  V.mgchat = (p) => { const r = chat10(p); if (!r || !r.html || p.w || !isDsk()) return r;
+    const inb = inbox11() || []; return Object.assign({}, r, { html: r.html + side11('mgchat') + '<aside class="m11clist"><h2>' + M10('chats') + '</h2>' + inb.map(c => chatRow11(c, c.id === p.id)).join('') + '</aside>' }); };
 
   const prev8 = window.MGACT;
   window.MGACT = (a, v, el) => {

@@ -1215,20 +1215,92 @@ html.gtop .hero-sbar{height:calc(var(--sat) + 2px)}
 @media (min-width:700px){.m10grid{grid-template-columns:repeat(3,1fr)}}
 .m10hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.m10hd .m8btn{position:relative}.m10hd .mgtabn{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#FF3B30;color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center}
 .dnav .mglogo.tabmg{width:20px;height:18px;flex:none;--mg-gap:#fff}
+.mg.mgchatv .mgthread{justify-content:flex-end;padding-top:16px}.mg.mgchatv,.dsk .mg.mgchatv{padding-bottom:0!important}.view:has(>.mgchatv){padding-bottom:0!important}
+/* ===== Magaam 10 profile (Instagram layout) ===== */
+.p10{max-width:600px;margin:0 auto;background:#fff;min-height:calc(100vh - 120px);padding-bottom:30px}
+.p10h{text-align:center;font-weight:700;font-size:16px;padding:10px 0 2px}
+.p10top{display:flex;align-items:center;gap:22px;padding:12px 16px 8px}
+.p10av{position:relative;border:0;background:none;padding:0;flex:none}.p10av .mgav.xl{width:86px;height:86px;padding:0;background:#E5E5EA}
+.p10plus{position:absolute;inset-inline-end:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#0A84FF;color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center}.p10plus svg{width:13px;height:13px;stroke-width:3}
+.p10nums{flex:1;min-width:0;display:flex;gap:6px;text-align:center}.p10n{flex:1;min-width:0}.p10n b{display:block;font-size:18px;font-weight:700}.p10n small{display:block;font-size:12.5px;line-height:1.25;color:#3A3A3C}
+.p10info{padding:4px 16px 0;display:flex;flex-direction:column;gap:3px}.p10name{font-size:15px;font-weight:700}.p10job{font-size:14px;color:#8E8E93}
+.p10bio{margin:2px 0 0;font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.p10lang{display:flex;align-items:center;gap:5px;font-size:13px;color:#8E8E93}.p10lang svg{width:13px;height:13px}
+.p10acts{display:flex;gap:6px;padding:12px 16px}.p10b{flex:1;height:34px;border:0;border-radius:9px;background:#EFEFF4;color:#1C1C1E;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:0 8px}.p10b.pri{background:#0A84FF;color:#fff}.p10b.sq{flex:none;width:36px;padding:0}.p10b svg{width:16px;height:16px}.p10b:disabled{opacity:.6}
+.p10tabs{display:flex;justify-content:center;border-top:.5px solid #DBDBDB}.p10tabs span{flex:1;display:flex;justify-content:center;padding:10px 0;border-top:1px solid transparent;margin-top:-.5px;color:#8E8E93}.p10tabs span.on{border-top-color:#1C1C1E;color:#1C1C1E}.p10tabs svg{width:22px;height:22px}
+.p10grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.p10empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 20px;color:#8E8E93;text-align:center}.p10empty>span{width:64px;height:64px;border-radius:50%;border:2px solid #1C1C1E;color:#1C1C1E;display:flex;align-items:center;justify-content:center}.p10empty>span svg{width:30px;height:30px}.p10empty b{color:#1C1C1E;font-size:17px}
+.dsk .p10{border-radius:14px;margin-top:10px;overflow:hidden}.dsk .p10av .mgav.xl{width:120px;height:120px}.dsk .p10top{gap:40px;padding:20px 24px 10px}.dsk .p10info,.dsk .p10acts{padding-inline:24px}
+/* ===== Magaam 11: our own look (logo blue + orange, warm sand background, Manrope) and the desktop layout ===== */
+.mg,.mgnav{--mg-acc:#1456D6;--mg-or:#FF7A1F;--mg-bg:#F6F4EF;--mg-ink:#0E1430;--mg-ink2:#6B7186;--mg-line:#E7E3DA;--mg-grad:linear-gradient(135deg,#1456D6,#FF7A1F)}
+.mg{font-family:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif}
+.mgnav.m8nav{background:rgba(255,255,255,.94);border-top:1px solid var(--mg-line)}
+.mgnav.m8nav button{min-height:48px}.mgnav.m8nav button.on{color:var(--mg-acc)!important}.mgnav.m8nav button span{font-size:11px;font-weight:700}
+.mgnav.m8nav .mgtabn,.m8r2 em,.m11c2 em{background:var(--mg-or)!important;color:#fff}
+.mgnav.m10nav .m10plus{background:var(--mg-grad);box-shadow:0 6px 16px rgba(20,86,214,.28)}
+.m8ring.new{background:var(--mg-grad)}
+.m10seg button.on{background:var(--mg-ink)}
+.m10post{border-radius:18px;margin:0 10px 12px;overflow:hidden;box-shadow:0 1px 2px rgba(14,20,48,.05)}
+.m10act button.on{color:var(--mg-or)}.m10act button.on svg{fill:var(--mg-or)}
+.m10act .m10dm{background:var(--mg-acc);height:36px}
+.p10b.pri{background:var(--mg-acc)}.p10plus{background:var(--mg-acc)}.p10{border-radius:0}
+.mgtop .m11nk{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 6px;border:0;border-radius:17px;background:rgba(15,92,76,.09);color:#0F5C4C;font:inherit;font-size:13px;font-weight:700}.mgtop .m11nk svg{width:16px;height:16px}
+/* desktop: menu | content | chats */
+.dsk .view:has(>.m11side){display:grid;grid-template-columns:232px minmax(0,1fr) 330px;grid-template-areas:"side main right";gap:28px;max-width:1280px;margin:0 auto;padding:0 24px!important;align-items:start}
+.dsk .view:has(>.m11side)>.mg{grid-area:main;max-width:none;margin:0;padding-bottom:40px;min-width:0;background:transparent}
+.dsk .view:has(>.m11side)>.mg>.mgtop:not(:has([data-act=mgback])){display:none}
+.dsk .view:has(>.m11side)>.mg>.mgtop{position:sticky;top:67px;background:var(--mg-bg)}
+.m11side{grid-area:side;position:sticky;top:67px;height:calc(100vh - 67px);display:flex;flex-direction:column;gap:4px;padding:18px 0;--mg-acc:#1456D6;--mg-or:#FF7A1F;font-family:'Manrope',system-ui,sans-serif}
+.m11brand{display:flex;align-items:center;gap:10px;padding:4px 12px 18px}.m11brand .mglogo{width:34px;height:30px;--mg-gap:#F6F4EF}.m11brand img{height:20px;width:auto}
+.m11side>button{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border:0;border-radius:14px;background:none;color:#0E1430;font:inherit;font-size:15.5px;font-weight:600;text-align:start;position:relative}
+.m11side>button svg{width:24px;height:24px;flex:none}.m11side>button:hover{background:rgba(14,20,48,.05)}
+.m11side>button.on{background:#fff;color:#1456D6;font-weight:800;box-shadow:0 1px 3px rgba(14,20,48,.08)}
+.m11side>button em{margin-inline-start:auto;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#FF7A1F;color:#fff;font-size:12px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.m11side .m11create{margin-top:12px;justify-content:center;background:linear-gradient(135deg,#1456D6,#FF7A1F);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(20,86,214,.25)}.m11side .m11create:hover{filter:brightness(1.05);background:linear-gradient(135deg,#1456D6,#FF7A1F)}
+.m11side .m11back{margin-top:auto;color:#0F5C4C;font-size:14px}
+.m11right{grid-area:right;position:sticky;top:67px;max-height:calc(100vh - 67px);overflow:auto;padding:18px 0;display:flex;flex-direction:column;gap:12px;font-family:'Manrope',system-ui,sans-serif;--mg-acc:#1456D6;--mg-or:#FF7A1F;--mg-line:#E7E3DA}
+.m11me,.m11req{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:16px;padding:12px;text-align:start;font:inherit;color:#0E1430}.m11me .grow{flex:1;min-width:0}.m11me b{display:block;font-size:15px}.m11me small{color:#6B7186;font-size:13px}
+.m11req{background:#FFF3EA;font-weight:700}.m11req svg{width:20px;height:20px;color:#FF7A1F}.m11req span{flex:1}.m11req em{min-width:22px;height:22px;border-radius:11px;background:#FF7A1F;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.m11box{background:#fff;border-radius:18px;overflow:hidden}.m11box header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 6px}.m11box header b{font-size:16px}
+.m11pill{font-size:12px;font-weight:700;color:#C2500E;background:#FFF0E5;border-radius:10px;padding:3px 8px}
+.m11all{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:44px;border:0;border-top:1px solid #F0EDE6;background:none;color:#1456D6;font:inherit;font-weight:700}.m11all svg{width:14px;height:14px}
+.m11tip{font-size:12.5px;color:#6B7186;line-height:1.45;margin:0 6px}.m11tip svg{width:13px;height:13px;vertical-align:-2px}
+.m11c{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:9px 14px;text-align:start;font:inherit;color:#0E1430}.m11c:hover{background:#F7F5F0}.m11c.on{background:#EEF3FF}
+.m11c .mgav.md{width:44px;height:44px;flex:none}.m11c .grow{flex:1;min-width:0}
+.m11c1{display:flex;align-items:baseline;gap:6px}.m11c1 b{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m11c1 small{font-size:12px;color:#8E8E93}
+.m11c2{display:flex;align-items:center;gap:6px;margin-top:2px}.m11c2>span{flex:1;min-width:0;font-size:13.5px;color:#6B7186;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m11c2 em{min-width:20px;height:20px;border-radius:10px;padding:0 6px;font-size:11.5px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.m11c.un .m11c1 small{color:#FF7A1F;font-weight:700}.m11c.un .m11c2>span{color:#0E1430;font-weight:600}
+/* desktop chats: menu | list | conversation */
+.dsk .view:has(>.m11pane),.dsk .view:has(>.m11clist){grid-template-columns:232px 360px minmax(0,1fr);grid-template-areas:"side list main";gap:0 18px}
+.dsk .view:has(>.m11pane)>.mg{grid-area:list;position:sticky;top:67px;height:calc(100vh - 67px);overflow:auto;background:#fff;border-radius:0;padding-bottom:20px}
+.dsk .view:has(>.m11pane)>.mg .m8wrap{padding:14px 12px}
+.m11pane{grid-area:main;position:sticky;top:67px;height:calc(100vh - 67px);display:flex;align-items:center;justify-content:center;text-align:center;color:#6B7186;font-family:'Manrope',system-ui,sans-serif}
+.m11pane>div{max-width:320px}.m11pane .mglogo{width:84px;height:72px;margin:0 auto 14px;display:block;--mg-gap:#F6F4EF}.m11pane b{display:block;color:#0E1430;font-size:18px;margin-bottom:6px}.m11pane p{margin:0;font-size:14px;line-height:1.5}
+.m11clist{grid-area:list;position:sticky;top:67px;height:calc(100vh - 67px);overflow:auto;background:#fff;font-family:'Manrope',system-ui,sans-serif}.m11clist h2{font-size:24px;font-weight:800;margin:16px 14px 8px;color:#0E1430}
+.dsk .view:has(>.m11clist)>.mg.mgchatv{grid-area:main;min-height:calc(100vh - 67px);border-radius:0;max-width:none;margin:0}
+.dsk .view:has(>.m11clist) .mgctop{top:67px}
+.dsk .view:has(>.m11clist) .mgthread{padding-bottom:16px}
+.dsk .view:has(>.m11clist) .mgcomp{position:sticky;bottom:0;max-width:none;margin:0;left:auto;right:auto}
+.dsk .view:has(>.m11side) .m10post{margin:0 0 16px}
+.mgnav.m10nav .m10plus{color:#fff!important;opacity:1}.mgnav.m10nav .m10plus svg{stroke:#fff}
+.m10seg button{height:38px;padding:0 18px;font-size:14.5px}
+.m10post header .mgic.sm{width:40px;height:40px}
+.m10feed .m8stories{padding-inline:14px!important}
+.mg .mgthread.m8th.cards .mgbrow.me{background:#1456D6}.mg .m8th.cards .mgbrow.me .mgtick.rd{color:#FFC59A}
 </style>
 <script>(function(){var t0=Date.now(),done=false;window.__hideSplash=function(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;var w=Math.max(0,1600-(Date.now()-t0));if(sessionStorage.getItem('nk_sp'))w=0;try{sessionStorage.setItem('nk_sp','1')}catch(e){}setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},400)},w)};setTimeout(window.__hideSplash,8000);document.addEventListener('DOMContentLoaded',function(){var r=document.getElementById('root');if(!r)return;if(r.firstElementChild)return window.__hideSplash();new MutationObserver(function(m,ob){if(r.firstElementChild){ob.disconnect();window.__hideSplash()}}).observe(r,{childList:true})})})();</script>
 <div id="root"></div>
 <div class="toast-box" id="toasts"></div>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>window.NAKHLIO_V = 74;</script>
-<script defer src="i18n.js?v=74"></script>
-<script defer src="data.js?v=74"></script>
-<script defer src="community.js?v=74"></script>
-<script defer src="services.js?v=74"></script>
+<script>window.NAKHLIO_V = 76;</script>
+<script defer src="i18n.js?v=76"></script>
+<script defer src="data.js?v=76"></script>
+<script defer src="community.js?v=76"></script>
+<script defer src="services.js?v=76"></script>
 <script defer src="vendor/supabase-2.118.0.js"></script>
-<script defer src="live.js?v=74"></script>
-<script defer src="app.js?v=74"></script>
-<script defer src="mgdata.js?v=74"></script>
-<script defer src="magaam.js?v=74"></script>
+<script defer src="live.js?v=76"></script>
+<script defer src="app.js?v=76"></script>
+<script defer src="mgdata.js?v=76"></script>
+<script defer src="magaam.js?v=76"></script>
 </body>
 </html>
