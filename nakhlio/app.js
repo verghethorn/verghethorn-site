@@ -37,6 +37,7 @@ const img = (name) => (name && /^(https?:|data:|blob:)/.test(name) ? name : 'img
 
 /* ---------- icons ---------- */
 const P = {
+  scissors: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12', truck: 'M14 17V5H2v12h3M14 8h4l4 4v5h-3M14 17h-4M7.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', laptop: 'M5 5h14a1 1 0 0 1 1 1v10H4V6a1 1 0 0 1 1-1zM2 19h20', dumbbell: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12',
   home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z', heart: 'M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.6 5c2 0 3.4 1.2 5.4 3.3C14 6.2 15.4 5 17.4 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5', back: 'M15 5l-7 7 7 7', chev: 'M9 5l7 7-7 7',
@@ -324,8 +325,8 @@ const LX = {
   post_h: X3('Сдать жильё', 'List a home', 'اعرض سكناً'), post_t: X3('Сдать транспорт', 'List a vehicle', 'اعرض مركبة'), post_s: X3('Предложить услугу', 'Offer a service', 'اعرض خدمة'),
   new_h: X3('Новое объявление: жильё', 'New listing: home', 'إعلان جديد: سكن'), new_t: X3('Новое объявление: транспорт', 'New listing: vehicle', 'إعلان جديد: مركبة'), new_s: X3('Новое объявление: услуга', 'New listing: service', 'إعلان جديد: خدمة'),
   res_banner: X3('Объявления размещают сами жители. Каждый автор прошёл проверку личности ✓', 'Listings are posted by residents themselves. Every author has passed an identity check ✓', 'ينشر الإعلانات السكان أنفسهم. كل معلن اجتاز التحقق من الهوية ✓'),
-  svc_title: X3('Услуги', 'Services', 'الخدمات'), svc_sub: X3('Предлагают проверенные жители: переводчики, сопровождение, выпечка и многое другое.', 'Offered by verified residents: translators, escorts, home baking and much more.', 'يقدّمها سكان موثّقون: مترجمون ومرافقة ومخبوزات منزلية وغير ذلك.'),
-  svc_home_d: X3('От жителей: переводчики, сопровождение, выпечка', 'From residents: translators, escorts, baking', 'من السكان: ترجمة ومرافقة ومخبوزات'),
+  svc_title: X3('Услуги', 'Services', 'الخدمات'), svc_sub: X3('Предлагают проверенные жители: домашняя еда, трансфер, переводчики и многое другое. Выберите раздел.', 'Offered by verified residents: home food, transfers, translators and much more. Pick a category.', 'يقدّمها سكان موثّقون: أكل بيتي وتوصيل وترجمة والمزيد. اختر القسم.'),
+  svc_home_d: X3('От жителей: домашняя еда, трансфер, переводчики и многое другое', 'From residents: home food, transfers, translators and much more', 'من السكان: أكل بيتي وتوصيل وترجمة والمزيد'),
   v_owner: X3('Проверенный автор', 'Verified author', 'معلن موثّق'),
   none_yet: X3('Пока нет объявлений', 'No listings yet', 'لا إعلانات بعد'), none_yet_d: X3('Разместите первое — это бесплатно.', 'Post the first one — it’s free.', 'انشر أول إعلان — مجاناً.'),
   need_vf_t: X3('Нужна верификация', 'Verification needed', 'التحقق مطلوب'),
@@ -387,7 +388,7 @@ const LX = {
   h4_loc: X3('Медина — Саудовская Аравия', 'Medina — Saudi Arabia', 'المدينة المنورة — المملكة العربية السعودية'),
   err_req: X3('Заполните это поле.', 'Fill in this field.', 'املأ هذا الحقل.'),
   fresh: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'),
-  count_n: X3('объявл.', 'listings', 'إعلانات'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
+  count_n: X3('объявл.', 'listings', 'إعلانات'), svc_latest: X3('Новые объявления', 'New listings', 'أحدث الإعلانات'), svc_be_first: X3('Здесь пока никого. Предложите эту услугу первым.', 'Nobody here yet. Be the first to offer this service.', 'لا أحد هنا بعد. كن أول من يقدّم هذه الخدمة.'), loading: X3('Загружаем…', 'Loading…', 'جارٍ التحميل…'),
 };
 const XL = (k) => L(LX[k]);
 function fieldBad(w, el, msg) {
@@ -397,11 +398,19 @@ function fieldBad(w, el, msg) {
   const clear = () => { f.classList.remove('bad'); m.remove(); f.removeEventListener('input', clear); f.removeEventListener('change', clear); f.removeEventListener('click', clear); };
   f.addEventListener('input', clear); f.addEventListener('change', clear); if (!fc) f.addEventListener('click', clear);
 }
-const SVCK = [['escort', 'hand', X3('Сопровождение', 'Escort & assistance', 'مرافقة ومساعدة')], ['translate', 'translate', X3('Переводчик', 'Translator', 'مترجم')], ['guide', 'pin', X3('Гид и зиярат', 'Guide & ziyarah', 'مرشد وزيارات')],
-  ['driver', 'car', X3('Водитель и трансфер', 'Driver & transfer', 'سائق وتوصيل')], ['airport', 'plane', X3('Встреча в аэропорту', 'Airport pick-up', 'استقبال من المطار')], ['food', 'cake', X3('Выпечка и домашняя еда', 'Baking & home food', 'مخبوزات وأكل بيتي')],
-  ['beauty', 'palette', X3('Красота', 'Beauty', 'تجميل')], ['repair', 'gear', X3('Ремонт и мастера', 'Repairs & handymen', 'صيانة وحرفيون')], ['cleaning', 'cleaning', X3('Уборка', 'Cleaning', 'تنظيف')],
-  ['kids', 'family', X3('Няня и дети', 'Nanny & kids', 'مربية وأطفال')], ['teach', 'grad', X3('Репетитор и Коран', 'Tutoring & Quran', 'دروس وقرآن')], ['docs', 'contract', X3('Помощь с документами', 'Help with paperwork', 'مساعدة في المعاملات')],
-  ['photo', 'camera', X3('Фото и видео', 'Photo & video', 'تصوير')], ['delivery', 'box', X3('Доставка и покупки', 'Delivery & shopping', 'توصيل ومشتريات')], ['other', 'dots', X3('Другое', 'Other', 'أخرى')]];
+const SVCK = [['food', 'kitchen', X3('Домашняя еда', 'Home food', 'أكل بيتي')], ['baking', 'cake', X3('Выпечка и торты', 'Baking & cakes', 'مخبوزات وكعك')],
+  ['driver', 'car', X3('Водитель и трансфер', 'Driver & transfer', 'سائق وتوصيل')], ['airport', 'plane', X3('Встреча в аэропорту', 'Airport pick-up', 'استقبال من المطار')],
+  ['escort', 'hand', X3('Сопровождение', 'Escort & assistance', 'مرافقة ومساعدة')], ['translate', 'translate', X3('Переводчик', 'Translator', 'مترجم')],
+  ['guide', 'pin', X3('Гид и зиярат', 'Guide & ziyarah', 'مرشد وزيارات')], ['umrah', 'moon', X3('Помощь с умрой', 'Umrah help', 'مساعدة في العمرة')],
+  ['docs', 'contract', X3('Помощь с документами', 'Help with paperwork', 'مساعدة في المعاملات')], ['teach', 'grad', X3('Репетитор и Коран', 'Tutoring & Quran', 'دروس وقرآن')],
+  ['kids', 'family', X3('Няня и дети', 'Nanny & kids', 'مربية وأطفال')], ['care', 'medic', X3('Уход за пожилыми', 'Elderly care', 'رعاية كبار السن')],
+  ['beauty', 'palette', X3('Красота', 'Beauty', 'تجميل')], ['tailor', 'scissors', X3('Швея и ателье', 'Tailoring', 'خياطة')],
+  ['cleaning', 'cleaning', X3('Уборка', 'Cleaning', 'تنظيف')], ['laundry', 'washer', X3('Стирка и глажка', 'Laundry & ironing', 'غسيل وكي')],
+  ['repair', 'gear', X3('Ремонт и мастера', 'Repairs & handymen', 'صيانة وحرفيون')], ['moving', 'truck', X3('Переезд и грузчики', 'Moving & movers', 'نقل عفش')],
+  ['delivery', 'box', X3('Доставка и покупки', 'Delivery & shopping', 'توصيل ومشتريات')], ['tech', 'laptop', X3('Телефоны и компьютеры', 'Phones & computers', 'جوالات وكمبيوتر')],
+  ['photo', 'camera', X3('Фото и видео', 'Photo & video', 'تصوير')], ['design', 'layers', X3('Дизайн и реклама', 'Design & ads', 'تصميم وإعلان')],
+  ['events', 'star', X3('Праздники и мероприятия', 'Parties & events', 'حفلات ومناسبات')], ['fitness', 'dumbbell', X3('Спорт и тренер', 'Sport & coaching', 'رياضة ومدرب')],
+  ['other', 'dots', X3('Другое', 'Other', 'أخرى')]];
 const svcK = (k) => SVCK.find(x => x[0] === k) || SVCK[SVCK.length - 1];
 const VK = [['cars', 'car', 'v_car'], ['scooters', 'scooter', 'v_sco'], ['escooters', 'kick', 'v_esc'], ['bikes', 'walk', 'v_bike']];
 const HT = ['apt', 'studio', 'room', 'bed', 'villa'];
@@ -449,11 +458,20 @@ function liveTransport(p) {
     <button class="btn soft full" style="margin-top:16px" data-act="lstnew" data-v="transport">${ic('plus')}${XL('post_t')}</button></div>` };
 }
 function liveServices(p) {
-  const c = p.c || 'all'; const items = LST.services.filter(x => c === 'all' || x.cat === c);
+  const all = LST.services.filter(x => !x.hidden); const cnt = (k) => all.filter(x => x.cat === k).length;
+  const c = p.id || p.c || '';
+  if (c && c !== 'all') {
+    const k = svcK(c); const items = all.filter(x => x.cat === k[0]);
+    return { tabs: true, html: topbar(L(k[2]), { right: postBtn('services') }) + `<div class="wrap">
+    <div class="card svc-head"><span>${ic(k[1])}</span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
+    ${items.length ? lstList(items, 'services') : `<div class="empty">${emptyIllus('chat')}<b>${XL('none_yet')}</b>${XL('svc_be_first')}</div>`}
+    <button class="btn primary full" style="margin-top:16px" data-act="lstnew" data-v="services" data-id="${k[0]}">${ic('plus')}${XL('post_s')}</button></div>` };
+  }
+  const C = ['palm', 'sky', 'date', 'clay', 'rose'];
   return { tabs: true, html: topbar(XL('svc_title'), { right: postBtn('services') }) + `<div class="wrap">
-    <div class="banner green" style="margin-bottom:12px">${ic('shield')}<div>${XL('svc_sub')}</div></div>
-    <div class="chips"><button class="chip ${c === 'all' ? 'on' : ''}" data-act="svcc" data-v="all">${t('all')}</button>${SVCK.map(([k, i, n]) => `<button class="chip ${k === c ? 'on' : ''}" data-act="svcc" data-v="${k}">${ic(i)}${esc(L(n))}</button>`).join('')}</div>
-    <div class="count">${nf(items.length)} ${XL('count_n')}</div>${lstList(items, 'services')}
+    <div class="card svc-head"><span>${ic('headset')}</span><div><b>${XL('svc_title')}</b><div>${XL('svc_sub')}</div></div></div>
+    <div class="topics" style="margin-top:14px">${SVCK.map(([k, i, n], j) => `<button class="topic" data-act="go" data-v="services" data-id="${k}"><i class="b-${C[j % 5]} c-${C[j % 5]}">${ic(i)}</i><span>${esc(L(n))}<small class="num">${nf(cnt(k))} ${XL('count_n')}</small></span></button>`).join('')}</div>
+    ${all.length ? `<h3 class="svc-h">${XL('svc_latest')}</h3>${lstList(all.slice(0, 6), 'services')}` : ''}
     <button class="btn soft full" style="margin-top:16px" data-act="lstnew" data-v="services">${ic('plus')}${XL('post_s')}</button></div>` };
 }
 V.lst = (p) => {
@@ -489,8 +507,8 @@ async function needVerified(then, purpose) {
   const w = sheet(`<h3>${small('shield')} ${XL('need_vf_t')}</h3><p style="line-height:1.55;margin:0 0 14px">${XL('need_vf_d')}</p><button class="btn green full" id="nvgo">${small('check')}${XL('need_vf_go')}</button><button class="btn soft full" style="margin-top:8px" data-close>${t('later')}</button>`);
   w.querySelector('#nvgo').onclick = () => { w.remove(); verifySheet(false, purpose); };
 }
-function lstSheet(sec) {
-  const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? 'translate' : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : 'hour' }; const photos = [];
+function lstSheet(sec, pre) {
+  const pr = LV.profile || {}; const st = { term: sec === 'housing' ? 'daily' : 'daily', cat: sec === 'transport' ? 'cars' : sec === 'services' ? (pre && SVCK.some(x => x[0] === pre) ? pre : 'translate') : '', unit: sec === 'housing' ? 'night' : sec === 'transport' ? 'day' : 'hour' }; const photos = [];
   const segH = (id, opts, on) => `<div class="seg" id="${id}">${opts.map(([v, lb]) => `<button type="button" class="${v === on ? 'on' : ''}" data-v="${v}">${lb}</button>`).join('')}</div>`;
   const units = sec === 'housing' ? ['night', 'month', 'year', 'neg'] : sec === 'transport' ? ['day', 'month', 'year', 'neg'] : ['hour', 'job', 'day', 'kg', 'neg'];
   const distSel = `<select id="lsd">${Object.keys(DIST).map(k => `<option value="${k}" ${k === ((S.me && S.me.dist) || 'central') ? 'selected' : ''}>${esc(loc(k))}</option>`).join('')}</select>`;
@@ -504,7 +522,7 @@ function lstSheet(sec) {
       <div class="field"><label>${XL('term_l')}</label>${segH('lsterm', [['daily', XL('daily')], ['monthly', XL('monthly')], ['yearly', XL('yearly')]], 'daily')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${num('lsy', t('year'), '2022')}${num('lss', t('seats'), '5')}</div>
       <div class="field" id="lsgearf"><label>${t('gearbox')}</label>${segH('lsgear', [['auto', t('auto')], ['manual', XL('manual')]], 'auto')}</div>`
-    : `<div class="field"><label for="lscs">${XL('scat')}</label><select id="lscs">${SVCK.map(([k, , n]) => `<option value="${k}" ${k === 'translate' ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
+    : `<div class="field"><label for="lscs">${XL('scat')}</label><select id="lscs">${SVCK.map(([k, , n]) => `<option value="${k}" ${k === st.cat ? 'selected' : ''}>${esc(L(n))}</option>`).join('')}</select></div>
       <div class="field"><label for="lsl">${XL('langs_l')}</label><input id="lsl" maxlength="80" value="${esc((S.me && S.me.langs) || '')}"></div>`;
   const w = sheet(`<h3>${XL(sec === 'housing' ? 'new_h' : sec === 'transport' ? 'new_t' : 'new_s')}</h3>
     <div class="field"><label>${XL('photos_l')}${sec === 'services' ? ` <span class="opt-l">${t('optional')}</span>` : ' *'}</label><div class="lsths" id="lsth"></div><small class="hint">${XL('photos_h')}</small></div>
@@ -619,7 +637,7 @@ const SSTOP = new Set(['в', 'во', 'на', 'у', 'и', 'с', 'со', 'к', 'п
 const SINTENT = {
   housing: ['квартир', 'жиль', 'комнат', 'студи', 'аренд', 'сним', 'снять', 'дом', 'вилл', 'кроват', 'койк', 'отел', 'гостиниц', 'ночлег', 'посуточ', 'apartment', 'flat', 'room', 'studio', 'house', 'housing', 'rent', 'villa', 'bed', 'hotel', 'stay', 'accommodation', 'شقه', 'شقق', 'سكن', 'غرفه', 'استوديو', 'ايجار', 'فيلا', 'فندق', 'سرير', 'فلیٹ', 'کمرہ', 'مکان', 'کرایہ', 'daire', 'oda', 'kiral', 'ev', 'apartemen', 'kamar', 'sewa', 'rumah', 'bilik', 'appartement', 'chambre', 'logement', 'location', 'louer', 'आवास', 'कमरा', 'किराय', 'ফ্ল্যাট', 'বাসা', 'ভাড়া', 'آپارتمان', 'اتاق', 'اجاره', 'خانه'],
   transport: ['машин', 'авто', 'такси', 'самокат', 'скутер', 'мопед', 'велосипед', 'велик', 'прокат', 'водител', 'трансфер', 'car', 'auto', 'taxi', 'scooter', 'bike', 'bicycle', 'driver', 'transfer', 'transport', 'vehicle', 'سياره', 'سيارات', 'تاكسي', 'سكوتر', 'دراجه', 'سائق', 'مواصلات', 'گاڑی', 'ٹیکسی', 'araba', 'taksi', 'mobil', 'motor', 'kereta', 'voiture', 'vélo', 'velo', 'गाड़ी', 'টাক্সি', 'গাড়ি', 'ماشین', 'تاکسی'],
-  services: ['услуг', 'переводч', 'перевод', 'гид', 'экскурс', 'зиярат', 'сопровожд', 'няня', 'уборк', 'ремонт', 'мастер', 'repair', 'service', 'translator', 'translat', 'guide', 'tour', 'ziyarat', 'escort', 'nanny', 'cleaning', 'cleaner', 'خدمه', 'خدمات', 'مترجم', 'ترجمه', 'مرشد', 'زياره', 'تنظيف', 'صيانه', 'سروس', 'مترجم', 'hizmet', 'çevirmen', 'rehber', 'jasa', 'penerjemah', 'pemandu', 'perkhidmatan', 'traducteur', 'guide', 'सेवा', 'अनुवाद', 'সেবা', 'অনুবাদ', 'خدمت'],
+  services: ['услуг', 'трансфер', 'водител', 'домашн', 'торт', 'швея', 'ателье', 'стирк', 'переезд', 'грузчик', 'умр', 'сиделк', 'фотограф', 'дизайн', 'праздник', 'тренер', 'transfer', 'driver', 'home food', 'cake', 'tailor', 'laundry', 'moving', 'umrah', 'elderly', 'photographer', 'design', 'events', 'coach', 'نقل عفش', 'خياط', 'غسيل', 'عمره', 'سائق', 'переводч', 'перевод', 'гид', 'экскурс', 'зиярат', 'сопровожд', 'няня', 'уборк', 'ремонт', 'мастер', 'repair', 'service', 'translator', 'translat', 'guide', 'tour', 'ziyarat', 'escort', 'nanny', 'cleaning', 'cleaner', 'خدمه', 'خدمات', 'مترجم', 'ترجمه', 'مرشد', 'زياره', 'تنظيف', 'صيانه', 'سروس', 'مترجم', 'hizmet', 'çevirmen', 'rehber', 'jasa', 'penerjemah', 'pemandu', 'perkhidmatan', 'traducteur', 'guide', 'सेवा', 'अनुवाद', 'সেবা', 'অনুবাদ', 'خدمت'],
   parcels: ['посылк', 'передач', 'передать', 'груз', 'доставк', 'parcel', 'package', 'deliver', 'courier', 'send', 'طرد', 'شحن', 'توصيل', 'پارسل', 'kargo', 'paket', 'kiriman', 'bungkusan', 'colis', 'पार्सल', 'পার্সেল', 'بسته'],
   ads: ['объявлен', 'продам', 'продаю', 'купить', 'куплю', 'еда', 'выпечк', 'одежд', 'ads', 'sell', 'buy', 'sale', 'food', 'clothes', 'اعلان', 'بيع', 'شراء', 'اكل'],
 };
@@ -1640,7 +1658,7 @@ root.addEventListener('click', (e) => {
     case 'svcc': cur().c = v; render(); break;
     case 'sharesite': { const url = 'https://verghethorn.com/nakhlio/', text = XL('share_site_text'); const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => toast(XL('copied'))).catch(() => {});
       if (navigator.share) navigator.share({ title: 'Nakhlio', text, url }).catch(e => { if (e && e.name === 'NotAllowedError') copy(); }); else copy(); break; }
-    case 'lstnew': needVerified(() => lstSheet(v), v); break;
+    case 'lstnew': needVerified(() => lstSheet(v, id), v); break;
     case 'lstdel': { if (!confirm(XL('del_q'))) break; LV.delItem(v).then(() => { toast(FXL('act_delete') + ' ✓'); dropData('c:items'); back(); }).catch(() => toast(FXL('send_fail'))); break; }
     case 'kind': cur().kind = v; render(); break;
     case 'filter': cur().f = v; render(); break;
