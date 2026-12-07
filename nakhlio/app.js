@@ -269,7 +269,10 @@ V.home = () => {
   const np = nextPrayer();
   const [cc, rate] = CUR[lang] || CUR.en;
   const per = rate / 3.75;
-  const featured = LV ? lstAll().sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 8) : HOUSING.filter(h => h.featured).concat(TRANSPORT.filter(x => x.featured).slice(0, 2));
+  const allNew = LV ? lstAll().slice().sort((a, b) => new Date(b.at) - new Date(a.at)) : [];
+  const HS = S.homeSec || 'all';
+  const homeChips = () => { const secs = ['housing', 'transport', 'services', 'ads'].filter(k => allNew.some(x => x.section === k)); if (secs.length < 2) return ''; return `<div class="homechips">${['all'].concat(secs).map(k => `<button class="${HS === k ? 'on' : ''} hc-${k}" data-act="homesec" data-v="${k}">${k === 'all' ? L(P78.all) : t('s_' + k)}<small class="num">${nf(k === 'all' ? allNew.length : allNew.filter(x => x.section === k).length)}</small></button>`).join('')}</div>`; };
+  const featured = LV ? (HS === 'all' ? allNew : allNew.filter(x => x.section === HS)).slice(0, 10) : HOUSING.filter(h => h.featured).concat(TRANSPORT.filter(x => x.featured).slice(0, 2));
   const prow = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].map(k => `<div class="${k === np.nx ? 'on' : ''}">${t(k)}<b class="num">${hm(np.pt[k])}</b></div>`).join('');
   const nextDay = DAYS.map(d => ({ d, left: Math.ceil((new Date(d.date + 'T00:00:00+03:00') - Date.now()) / 864e5) })).filter(x => x.left >= 0)[0];
   return { tabs: true, raw: true, html: `
@@ -291,8 +294,9 @@ V.home = () => {
       <button class="bigcat svc" data-act="go" data-v="services"><span class="svc-icons">${['bank', 'box', 'palette', 'car', 'user'].map(i => `<i>${ic(i)}</i>`).join('')}</span><span><b>${LV ? XL('svc_title') : t('s_services')}</b><small>${LV ? XL('svc_home_d') : t('s_services_d')}</small></span></button>
     </div>
     <div class="cats" style="margin-top:18px">${SECTIONS.filter(s => !['housing', 'transport', 'services'].includes(s.k)).map(s => `<button class="cat" data-act="go" data-v="${s.k}"><i class="b-${s.c} c-${s.c}">${s.k === 'mg' && window.mgLogo ? mgLogo('sec') : ic(s.ic)}</i>${t('s_' + s.k)}</button>`).join('')}</div>
-    <div class="sec"><h3>${LV ? XL('fresh') : t('featured')}</h3><button data-act="go" data-v="housing">${t('see_all')}</button></div>
-    ${featured.length ? `<div class="hscroll">${featured.map(x => x.section ? lstCard(x) : x.kind ? trCard(x) : houseCard(x)).join('')}</div>` : `<button class="card" data-act="lstnew" data-v="housing" style="display:flex;gap:12px;align-items:center;width:100%;text-align:start"><i class="addic">${ic('plus')}</i><span><b>${XL('none_yet')}</b><small style="display:block;color:var(--ink-2)">${XL('none_yet_d')}</small></span></button>`}
+    <div class="sec"><h3>${LV ? XL('fresh') : t('featured')}</h3><button data-act="go" data-v="${HS && HS !== 'all' ? HS : 'housing'}">${t('see_all')}</button></div>
+    ${LV && featured.length ? homeChips() : ''}
+    ${featured.length ? `<div class="hscroll" id="homefresh">${featured.map(x => x.section ? lstCard(x, 1) : x.kind ? trCard(x) : houseCard(x)).join('')}</div>` : `<button class="card" data-act="lstnew" data-v="housing" style="display:flex;gap:12px;align-items:center;width:100%;text-align:start"><i class="addic">${ic('plus')}</i><span><b>${XL('none_yet')}</b><small style="display:block;color:var(--ink-2)">${XL('none_yet_d')}</small></span></button>`}
     ${nextDay ? `<button class="card" data-act="go" data-v="days" style="display:flex;gap:14px;align-items:center;width:100%;text-align:start;margin-top:18px"><span class="prayer-ico" style="background:var(--palm-tint);color:var(--palm)">${ic('calendar')}</span><span style="flex:1;min-width:0"><small style="color:var(--ink-2);font-weight:600;font-size:12px">${t('s_days')}</small><b style="display:block">${esc(L(nextDay.d.name))}</b></span><b class="num" style="color:var(--palm);text-align:end">${nf(nextDay.left)}<small style="display:block;font-size:11px;color:var(--ink-2);font-weight:600">${t('days_left')}</small></b></button>` : ''}
     ${LV ? `<button class="card supcard" data-act="support"><span class="prayer-ico" style="background:var(--date-tint);color:var(--date-2)">${ic('headset')}</span><span class="grow"><b>${XL('support_t')}</b><small>${XL('support_d')}</small></span>${ic('chev', 'flip chev')}</button>` : ''}
     <div class="mini" style="margin-top:12px">
@@ -473,7 +477,11 @@ const unitTxt = (u) => u === 'neg' || u === 'fix' ? '' : XL('u_' + u);
 const lstPrice = (x) => x.section === 'ads' && x.cat === 'free' ? XL('free_p') : x.unit === 'neg' || x.price == null ? XL('u_neg') : money(x.price) + (x.d && x.d.neg ? ' · ' + XL('neg_s') : '');
 const sellerVer = (x) => { const p = LV && LV.cached(x.seller.uid); return !!(p && p.verified); };
 const lstLoading = () => LV && !(DATA['c:items'] && DATA['c:items'].v);
-function lstCard(x) {
+const P78 = { menu_me: X3('Мой профиль', 'My profile', 'حسابي'), out: X3('Выйти из аккаунта', 'Sign out', 'تسجيل الخروج'), out_q: X3('Выйти из аккаунта? Войти снова можно в любой момент.', 'Sign out? You can sign in again at any time.', 'تسجيل الخروج؟ يمكنك الدخول مجددًا في أي وقت.'), all: X3('Все', 'All', 'الكل') };
+const meFirst = () => { const n = S.me && S.me.name ? String(S.me.name).trim().split(/\s+/)[0] : ''; return n.length > 12 ? n.slice(0, 11) + '…' : n; };
+const meTab = (on) => S.me ? `<span class="metab${on ? ' on' : ''}">${avatar('@me', 'sm')}</span>` : '';
+const secTag = (x) => { const s = x.section; const lbl = s === 'services' ? L(svcK(x.cat)[2]) : s === 'ads' ? L(adK(x.cat)[2]) : t('s_' + s); return `<span class="sectag st-${s}">${esc(lbl)}</span>`; };
+function lstCard(x, tag) {
   const ph = x.photos[0]; const s = x.section;
   const meta = s === 'housing' ? `<span>${ic('bed')}${esc(htLabel(htKey(x)))}</span><span>${ic('pin')}${esc(loc(x.dist))}</span>${x.d.walk ? `<span>${ic('walk')}${nf(x.d.walk)} ${t('min')}</span>` : ''}`
     : s === 'transport' ? `${x.d.year ? `<span>${ic('calendar')}${nfy(x.d.year)}</span>` : ''}${x.d.seats ? `<span>${ic('seat')}${nf(x.d.seats)}</span>` : ''}<span>${ic('pin')}${esc(loc(x.dist))}</span>`
@@ -481,7 +489,7 @@ function lstCard(x) {
     : `<span>${ic(svcK(x.cat)[1])}${esc(L(svcK(x.cat)[2]))}</span><span>${ic('pin')}${esc(loc(x.dist))}</span>`;
   const face = ph ? `<img src="${img(ph)}" alt="" loading="lazy">` : `<span class="lph b-date c-date">${ic(s === 'services' ? svcK(x.cat)[1] : s === 'ads' ? adK(x.cat)[1] : s === 'transport' ? 'car' : 'home').replace('<svg', '<svg style="width:44px;height:44px"')}</span>`;
   return `<div class="lcard"><button data-act="go" data-v="lst" data-id="${x.id}" style="display:block;width:100%;text-align:start">
-    <div class="ph">${face}${sellerVer(x) ? `<span class="chip-on-photo">${ic('shield')}${XL('v_owner')}</span>` : ''}${x.d && x.d.urgent ? `<span class="chip-on-photo urgent">${XL('urgent_tag')}</span>` : ''}${sampleTag(x)}</div>
+    <div class="ph">${face}${tag ? secTag(x) : ''}${sellerVer(x) ? `<span class="chip-on-photo">${ic('shield')}${XL('v_owner')}</span>` : ''}${x.d && x.d.urgent ? `<span class="chip-on-photo urgent">${XL('urgent_tag')}</span>` : ''}${sampleTag(x)}</div>
     <div class="body"><div class="ttl">${esc(txt(x.title))}</div><div class="meta">${meta}</div>
     <div class="price num">${esc(lstPrice(x))} <small>${esc(unitTxt(x.unit))}</small></div></div></button>${heart(x.id)}</div>`;
 }
@@ -1761,6 +1769,8 @@ root.addEventListener('click', (e) => {
   switch (a) {
     case 'startreg': gateReg(); break;
     case 'go': go(v, id ? { id } : {}); break;
+    case 'homesec': S.homeSec = v; render(); break;
+    case 'pmenu': if (!S.me) { tab('profile'); break; } { const w = sheet(`<div class="pmenu"><div class="pmhead">${avatar('@me', 'lg')}<span><b>${esc(S.me.name || '')}</b><small dir="ltr">${esc([S.me.phone, S.me.email].filter(Boolean)[0] || '')}</small></span></div><button class="btn full" data-pm="me">${ic('user')}${L(P78.menu_me)}</button><button class="btn full pmout" data-act="logout">${ic('back', 'flip')}${L(P78.out)}</button></div>`); w.addEventListener('click', (e) => { const b = e.target.closest('[data-pm]'); if (!b) return; w.remove(); tab('profile'); }); } break;
     case 'docedit': docSheet(v); break;
     case 'opk': cur().k = v; render(); break;
     case 'admuser': admUserSheet(v); break;
@@ -1802,7 +1812,7 @@ root.addEventListener('click', (e) => {
     case 'sorder': orderSheet(v); break;
     case 'profile': if (v === '@me') tab('profile'); else go('person', { id: v }); break;
     case 'reportuser': toast(t('reported')); break;
-    case 'logout': if (LV) { LV.signOut().finally(() => { delete S.me; delete S.faceidCred; for (const k of Object.keys(S.chats)) delete S.chats[k]; save(); stack = [{ v: 'home' }]; boot(); }); break; } delete S.me; save(); stack = [{ v: 'home' }]; boot(); break;
+    case 'logout': if (!confirm(L(P78.out_q))) break; if (LV) { LV.signOut().finally(() => { delete S.me; delete S.faceidCred; for (const k of Object.keys(S.chats)) delete S.chats[k]; save(); stack = [{ v: 'home' }]; boot(); }); break; } delete S.me; save(); stack = [{ v: 'home' }]; boot(); break;
     case 'reply': replyTo[el.dataset.k] = v; openC[el.dataset.k] = true; render(); focusBox(el.dataset.k); break;
     case 'unreply': replyTo[el.dataset.k] = null; render(); break;
     case 'comment': openC[el.dataset.k] = !openC[el.dataset.k]; render(); if (openC[el.dataset.k]) focusBox(el.dataset.k); break;
@@ -1989,7 +1999,7 @@ function render(scrollTop) {
   setDoc();
   const c = cur(); const fn = V[c.v] || V.home; const r = fn(c);
   const rootTabs = ['home', 'explore', 'chats', 'saved', 'profile'];
-  const tabsHtml = r.tabs ? `<nav class="tabbar">${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const on = stack[0].v === v; const n = v === 'chats' ? (LV && window.__mgUnreadChats ? window.__mgUnreadChats() : Object.keys(S.chats).length) : 0; return `<button class="tab ${on ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : ic(v === 'profile' && isAdmin() ? 'shield' : i)}${v === 'profile' && isAdmin() ? FXL('adm_short') : v === 'chats' && LV ? 'Magaam' : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav>` : '';
+  const tabsHtml = r.tabs ? `<nav class="tabbar">${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const on = stack[0].v === v; const n = v === 'chats' ? (LV && window.__mgUnreadChats ? window.__mgUnreadChats() : Object.keys(S.chats).length) : 0; return `<button class="tab ${on ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : v === 'profile' && S.me && !isAdmin() ? meTab(on) : ic(v === 'profile' && isAdmin() ? 'shield' : i)}${v === 'profile' && isAdmin() ? FXL('adm_short') : v === 'chats' && LV ? 'Magaam' : v === 'profile' && S.me ? esc(meFirst() || t('tab_profile')) : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav>` : '';
   const cta = r.cta ? `<div class="cta-bar">${r.cta}</div>` : '';
   const rchip = r.composer === 'room' && c.replyTo ? `<div class="rchip">${t('reply_to')} <b>${esc(c.replyTo)}</b><button data-act="rclear" aria-label="${t('close')}">${small('x')}</button></div>` : '';
   const comp = r.composer ? `<div class="composer">${rchip}${r.composer === 'chat' && !(S.chats[c.id] && S.chats[c.id].live) ? `<button class="share" data-act="sharenum" aria-label="${t('share_number')}" title="${t('share_number')}">${ic('phone')}</button>` : ''}<textarea id="msg" rows="1" placeholder="${r.composer === 'room' ? t('write_room') : t('type_msg')}" aria-label="${t('type_msg')}">${esc(c.draft || '')}</textarea><button class="send" id="sendBtn" aria-label="send">${ic('send', 'flip')}</button></div>` : '';
@@ -1997,7 +2007,7 @@ function render(scrollTop) {
   const keep = !scrollTop && scroller ? window.scrollY : 0;
   const dsk = document.body.classList.contains('dsk');
   const html = r.raw && r.html.trim().startsWith('<div class="gallery') || r.html.trim().startsWith('<div class="item-head') ? `<div class="detail">${r.html}</div>` : r.html;
-  const dnav = dsk ? `<header class="dnav"><div class="dnav-in"><button class="brand" data-act="tab" data-v="home" style="color:var(--palm)">${logo()}Nakhlio</button><nav>${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const n = v === 'chats' ? (LV && window.__mgUnreadChats ? window.__mgUnreadChats() : Object.keys(S.chats).length) : 0; return `<button class="${stack[0].v === v ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : ic(i)}${v === 'chats' && LV ? 'Magaam' : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav><button class="lang-pill dark" data-act="go" data-v="lang">${ic('globe')}${esc((LANGS.find(l => l.code === lang) || {}).name)}</button></div></header>` : '';
+  const dnav = dsk ? `<header class="dnav"><div class="dnav-in"><button class="brand" data-act="tab" data-v="home" style="color:var(--palm)">${logo()}Nakhlio</button><nav>${[['home', 'home'], ['explore', 'grid'], ['chats', 'chat'], ['saved', 'heart'], ['profile', 'user']].map(([v, i]) => { const n = v === 'chats' ? (LV && window.__mgUnreadChats ? window.__mgUnreadChats() : Object.keys(S.chats).length) : 0; if (v === 'profile' && S.me && !isAdmin()) return `<button class="mepill ${stack[0].v === v ? 'on' : ''}" data-act="pmenu">${avatar('@me', 'sm')}<span>${esc(meFirst() || t('tab_profile'))}</span>${ic('chev', 'rot90')}</button>`; return `<button class="${stack[0].v === v ? 'on' : ''}" data-act="tab" data-v="${v}">${v === 'chats' && LV && window.mgLogo ? mgLogo('tabmg') : ic(i)}${v === 'chats' && LV ? 'Magaam' : t('tab_' + v)}${n ? `<span class="dot num">${nf(n)}</span>` : ''}</button>`; }).join('')}</nav><button class="lang-pill dark" data-act="go" data-v="lang">${ic('globe')}${esc((LANGS.find(l => l.code === lang) || {}).name)}</button></div></header>` : '';
   const ae = document.activeElement; const keepF = ae && ['usq', 'q2'].includes(ae.id) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
   const navKey = stack.length + ':' + c.v + ':' + (c.id || '') + ':' + (c.uid || ''); const still = navKey === lastNavKey; lastNavKey = navKey;
   const admOn = !!(LV && isAdmin()); document.documentElement.classList.toggle('admon', admOn);

@@ -1317,20 +1317,52 @@ html.gtop .hero-sbar{height:calc(var(--sat) + 2px)}
 .dsk .view:has(>.m11side) .m12wrap{grid-area:main;background:transparent}
 .dsk .view:has(>.m12wrap){background:var(--mg-bg,#F6F4EF)}
 .m12wrap{position:relative}.m12nk{position:absolute;top:14px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 14px 0 8px;border-radius:19px;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 14px/1 Manrope,system-ui,sans-serif}.m12nk svg{width:18px;height:18px}.dsk .m12nk{display:none}
+
+/* v78: me in header, sign-out menu, new listings by kind */
+.dsk .dnav nav button.mepill{gap:8px;padding:0 10px 0 5px;border:1px solid var(--line);border-radius:22px;height:42px}
+.dsk .dnav nav button.mepill .av.sm{width:32px;height:32px;border-radius:50%}
+.dsk .dnav nav button.mepill>svg{width:14px;height:14px;transform:rotate(90deg);opacity:.6}
+.dsk .dnav nav button.mepill span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.metab{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;padding:2px;box-shadow:0 0 0 1.5px transparent}
+.metab .av.sm{width:24px;height:24px;border-radius:50%}
+.metab.on{box-shadow:0 0 0 2px var(--palm)}
+.pmenu{display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
+.pmhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}.pmhead .av.lg{border-radius:50%}
+.pmhead b{display:block;font-size:17px}.pmhead small{color:var(--ink-2);font-size:13px}
+.pmenu .btn{justify-content:flex-start;gap:10px;height:52px;font-size:16px}
+.pmenu .pmout{color:#C0392B}
+.homechips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 12px;padding-bottom:2px}
+.homechips::-webkit-scrollbar{display:none}
+.homechips button{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--ink)}
+.homechips button small{font-size:12px;color:var(--ink-2);font-weight:600}
+.homechips button.on{background:var(--ink);border-color:var(--ink);color:#fff}.homechips button.on small{color:rgba(255,255,255,.75)}
+.sectag{position:absolute;bottom:10px;inset-inline-start:10px;height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:12px;font-size:12px;font-weight:800;color:#fff;max-width:calc(100% - 20px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.sectag.st-housing{background:#1F7A5A}.sectag.st-transport{background:#1456D6}.sectag.st-services{background:#E06A1B}.sectag.st-ads{background:#7A4FD6}
+
+/* Magaam 13 */
+.m13av{display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.m13av .mgav.xs{width:26px;height:26px;border:2px solid transparent}
+.mgnav .m13me.on .m13av .mgav.xs{border-color:var(--mg-acc,#1456D6)}
+.mgnav .m13me span:last-child{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m12r.m13ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+.m13bg{position:absolute;inset:-30px;background:center/cover;filter:blur(28px) brightness(.55);z-index:0}
+.m13heart{position:absolute;left:50%;top:45%;z-index:3;width:110px;height:110px;margin:-55px 0 0 -55px;color:#FF7A1F;pointer-events:none;animation:m13h .9s ease forwards}
+.m13heart svg{width:100%;height:100%;fill:#FF7A1F;stroke:#FF7A1F;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+@keyframes m13h{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.1);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 </style>
 <script>(function(){var t0=Date.now(),done=false;window.__hideSplash=function(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;var w=Math.max(0,1600-(Date.now()-t0));if(sessionStorage.getItem('nk_sp'))w=0;try{sessionStorage.setItem('nk_sp','1')}catch(e){}setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},400)},w)};setTimeout(window.__hideSplash,8000);document.addEventListener('DOMContentLoaded',function(){var r=document.getElementById('root');if(!r)return;if(r.firstElementChild)return window.__hideSplash();new MutationObserver(function(m,ob){if(r.firstElementChild){ob.disconnect();window.__hideSplash()}}).observe(r,{childList:true})})})();</script>
 <div id="root"></div>
 <div class="toast-box" id="toasts"></div>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>window.NAKHLIO_V = 77;</script>
-<script defer src="i18n.js?v=77"></script>
-<script defer src="data.js?v=77"></script>
-<script defer src="community.js?v=77"></script>
-<script defer src="services.js?v=77"></script>
+<script>window.NAKHLIO_V = 78;</script>
+<script defer src="i18n.js?v=78"></script>
+<script defer src="data.js?v=78"></script>
+<script defer src="community.js?v=78"></script>
+<script defer src="services.js?v=78"></script>
 <script defer src="vendor/supabase-2.118.0.js"></script>
-<script defer src="live.js?v=77"></script>
-<script defer src="app.js?v=77"></script>
-<script defer src="mgdata.js?v=77"></script>
-<script defer src="magaam.js?v=77"></script>
+<script defer src="live.js?v=78"></script>
+<script defer src="app.js?v=78"></script>
+<script defer src="mgdata.js?v=78"></script>
+<script defer src="magaam.js?v=78"></script>
 </body>
 </html>
