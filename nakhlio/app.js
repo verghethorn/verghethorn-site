@@ -400,7 +400,7 @@ function fieldBad(w, el, msg) {
 }
 const SVCK = [['food', 'kitchen', X3('Домашняя еда', 'Home food', 'أكل بيتي')], ['baking', 'cake', X3('Выпечка и торты', 'Baking & cakes', 'مخبوزات وكعك')],
   ['driver', 'car', X3('Водитель и трансфер', 'Driver & transfer', 'سائق وتوصيل')], ['airport', 'plane', X3('Встреча в аэропорту', 'Airport pick-up', 'استقبال من المطار')],
-  ['escort', 'hand', X3('Сопровождение', 'Escort & assistance', 'مرافقة ومساعدة')], ['translate', 'translate', X3('Переводчик', 'Translator', 'مترجم')],
+  ['escort', 'hand', X3('Сопро­вождение', 'Escort & assistance', 'مرافقة ومساعدة')], ['translate', 'translate', X3('Переводчик', 'Translator', 'مترجم')],
   ['guide', 'pin', X3('Гид и зиярат', 'Guide & ziyarah', 'مرشد وزيارات')], ['umrah', 'moon', X3('Помощь с умрой', 'Umrah help', 'مساعدة في العمرة')],
   ['docs', 'contract', X3('Помощь с документами', 'Help with paperwork', 'مساعدة في المعاملات')], ['teach', 'grad', X3('Репетитор и Коран', 'Tutoring & Quran', 'دروس وقرآن')],
   ['kids', 'family', X3('Няня и дети', 'Nanny & kids', 'مربية وأطفال')], ['care', 'medic', X3('Уход за пожилыми', 'Elderly care', 'رعاية كبار السن')],
@@ -463,16 +463,15 @@ function liveServices(p) {
   if (c && c !== 'all') {
     const k = svcK(c); const items = all.filter(x => x.cat === k[0]);
     return { tabs: true, html: topbar(L(k[2]), { right: postBtn('services') }) + `<div class="wrap">
-    <div class="card svc-head"><span>${ic(k[1])}</span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
+    <div class="card svc-top"><span>${ic(k[1])}</span><div><b>${esc(L(k[2]))}</b><div>${nf(items.length)} ${XL('count_n')}</div></div></div>
     ${items.length ? lstList(items, 'services') : `<div class="empty">${emptyIllus('chat')}<b>${XL('none_yet')}</b>${XL('svc_be_first')}</div>`}
     <button class="btn primary full" style="margin-top:16px" data-act="lstnew" data-v="services" data-id="${k[0]}">${ic('plus')}${XL('post_s')}</button></div>` };
   }
   const C = ['palm', 'sky', 'date', 'clay', 'rose'];
-  return { tabs: true, html: topbar(XL('svc_title'), { right: postBtn('services') }) + `<div class="wrap">
-    <div class="card svc-head"><span>${ic('headset')}</span><div><b>${XL('svc_title')}</b><div>${XL('svc_sub')}</div></div></div>
-    <div class="topics" style="margin-top:14px">${SVCK.map(([k, i, n], j) => `<button class="topic" data-act="go" data-v="services" data-id="${k}"><i class="b-${C[j % 5]} c-${C[j % 5]}">${ic(i)}</i><span>${esc(L(n))}<small class="num">${nf(cnt(k))} ${XL('count_n')}</small></span></button>`).join('')}</div>
-    ${all.length ? `<h3 class="svc-h">${XL('svc_latest')}</h3>${lstList(all.slice(0, 6), 'services')}` : ''}
-    <button class="btn soft full" style="margin-top:16px" data-act="lstnew" data-v="services">${ic('plus')}${XL('post_s')}</button></div>` };
+  return { tabs: true, html: topbar(XL('svc_title')) + `<div class="wrap">
+    <div class="card svc-top"><span>${ic('headset')}</span><div><b>${XL('svc_title')}</b><div>${XL('svc_sub')}</div></div></div>
+    <div class="topics" style="margin-top:14px">${SVCK.map(([k, i, n], j) => `<button class="topic" data-act="go" data-v="services" data-id="${k}"><i class="svc-ph b-${C[j % 5]} c-${C[j % 5]}">${ic(i)}<img src="img/svc/${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></i><span>${esc(L(n))}<small class="num">${nf(cnt(k))} ${XL('count_n')}</small></span></button>`).join('')}</div>
+    ${all.length ? `<h3 class="svc-h">${XL('svc_latest')}</h3>${lstList(all.slice(0, 6), 'services')}` : ''}</div>` };
 }
 V.lst = (p) => {
   const x = lstFind(p.id); if (!x) return lstLoading() ? { tabs: true, html: topbar('') + `<p class="note" style="text-align:center;padding:40px">${XL('loading')}</p>` } : V.home();
