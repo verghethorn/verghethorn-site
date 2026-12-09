@@ -141,8 +141,14 @@ L.upload = async (fileOrData, kind) => {
 
 /* profiles cache */
 const PC = {};
-L.prof = async (ids) => { const need = [...new Set(ids.filter(id => id && !PC[id]))]; if (need.length) { const rows = ok(await sb.from('profiles_pub').select('*').in('id', need)); rows.forEach(r => PC[r.id] = r); } return PC; };
-L.cached = (id) => PC[id] || null;
+L.prof = async (ids) => { const need = [...new Set(ids.filter(id => id && !PC[id]))]; if (need.length) { const rows = ok(await sb.from('profiles_pub').select('*').in('id', need)); rows.forEach(r => PC[r.id] = r); } sysFix(); return PC; };
+L.cached = (id) => { if (id === L.SYS && !PC[id]) { PC[id] = { id }; sysFix(); } return PC[id] || null; };
+/* v94: in admin mode everything goes out from the shared system account "Administrator" (logo, no name) */
+L.SYS = '0a11d000-0000-4000-8000-00000000a11d';
+L.asAdmin = () => false; L.sysLabel = () => 'Administrator';
+const sysFix = () => { const p = PC[L.SYS]; if (p) { p.name = p.mg_name = L.sysLabel(); p.photo_url = p.mg_avatar = 'icon-192.png'; p.gender = null; p.about = p.mg_bio = ''; } };
+L.isSys = (id) => id === L.SYS;
+L.meAs = () => (L.asAdmin() ? L.SYS : L.user && L.user.id);
 L.people = async () => { const rows = ok(await sb.from('profiles_pub').select('*').order('created_at', { ascending: false }).limit(200)); rows.forEach(r => PC[r.id] = r); return rows; };
 
 /* chats */
@@ -175,7 +181,7 @@ L.dmChat = async (other) => {
 };
 L.chat = async (id) => ok(await sb.from('chats').select('*').eq('id', id).maybeSingle());
 L.messages = async (chatId) => ok(await sb.from('messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: true }).limit(500));
-L.send = async (chatId, body, lang) => ok(await sb.from('messages').insert({ chat_id: chatId, sender: L.user.id, body, lang: L.detectLang(body, lang) }).select().single());
+L.send = async (chatId, body, lang) => L.asAdmin() ? ok(await sb.rpc('adm_send', { p_chat: chatId, p_body: body, p_lang: L.detectLang(body, lang) })) : ok(await sb.from('messages').insert({ chat_id: chatId, sender: L.user.id, body, lang: L.detectLang(body, lang) }).select().single());
 L.deleteMessage = async (id) => ok(await sb.from('messages').delete().eq('id', id));
 let chan = null;
 L.onMessage = (cb) => { L.listeners.push(cb); if (chan) return; chan = sb.channel('msgs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (p) => L.listeners.forEach(f => { try { f(p.new); } catch (e) {} })).subscribe(); };
@@ -184,14 +190,14 @@ L.onMessage = (cb) => { L.listeners.push(cb); if (chan) return; chan = sb.channe
 L.inviteInfo = async (code) => { const r = await sb.rpc('invite_info', { code }); return r.error ? null : r.data; };
 L.acceptInvite = async (code) => ok(await sb.rpc('accept_invite', { code }));
 L.mgPeople = async (q) => { let s = sb.from('profiles_pub').select('*').eq('mg_on', true).eq('banned', false); if (q) { const c = q.replace(/[%_,()@]/g, '').trim(); s = s.or(`mg_name.ilike.%${c}%,name.ilike.%${c}%,mg_handle.ilike.%${c}%` + (/^[a-z0-9]{6,12}$/i.test(c) ? `,invite_code.eq.${c.toLowerCase()}` : '')); } const rows = ok(await s.order('created_at', { ascending: false }).limit(60)); rows.forEach(r => PC[r.id] = r); return rows; };
-L.mgInbox = async () => { const rows = ok(await sb.rpc('mg_inbox')); await L.prof(rows.map(r => r.other)); return rows; };
-L.mgChat = async (other) => { const me = L.user.id;
+L.mgInbox = async () => { const rows = ok(await sb.rpc(L.asAdmin() ? 'adm_mg_inbox' : 'mg_inbox')); await L.prof(rows.map(r => r.other)); return rows; };
+L.mgChat = async (other) => { if (L.asAdmin()) return ok(await sb.rpc('adm_mg_chat', { other })); const me = L.user.id;
   const rows = ok(await sb.from('mg_chats').select('*').or(`and(user1.eq.${me},user2.eq.${other}),and(user1.eq.${other},user2.eq.${me})`));
   if (rows[0]) return rows[0]; return ok(await sb.from('mg_chats').insert({ user1: me, user2: other }).select().single()); };
 L.mgUserChats = async (uid) => { const rows = ok(await sb.from('mg_chats').select('*').or(`user1.eq.${uid},user2.eq.${uid}`).order('last_at', { ascending: false }).limit(100)); await L.prof(rows.flatMap(c => [c.user1, c.user2])); return rows; };
 L.mgChatById = async (id) => ok(await sb.from('mg_chats').select('*').eq('id', id).maybeSingle());
 L.mgMessages = async (chatId) => { const rows = ok(await sb.from('mg_messages').select('*').eq('chat_id', chatId).order('created_at', { ascending: false }).limit(300)); return rows.reverse(); };
-L.mgSend = async (chatId, body, lang, media_url, reply_to, media_kind, media_meta, product_id) => ok(await sb.from('mg_messages').insert({ chat_id: chatId, sender: L.user.id, body: body || '', lang: L.detectLang(body, lang) || '', media_url: media_url || null, reply_to: reply_to || null, media_kind: media_kind || (media_url ? 'image' : null), media_meta: media_meta || null, product_id: product_id || null }).select().single());
+L.mgSend = async (chatId, body, lang, media_url, reply_to, media_kind, media_meta, product_id) => L.asAdmin() ? ok(await sb.rpc('adm_mg_send', { p_chat: chatId, p_body: body || '', p_lang: L.detectLang(body, lang) || '', p_media_url: media_url || null, p_reply_to: reply_to || null, p_media_kind: media_kind || (media_url ? 'image' : null), p_media_meta: media_meta || null, p_product_id: product_id || null })) : ok(await sb.from('mg_messages').insert({ chat_id: chatId, sender: L.user.id, body: body || '', lang: L.detectLang(body, lang) || '', media_url: media_url || null, reply_to: reply_to || null, media_kind: media_kind || (media_url ? 'image' : null), media_meta: media_meta || null, product_id: product_id || null }).select().single());
 L.explore = async (n) => { const rows = ok(await sb.from('mg_posts').select(POSTSEL).in('type', ['post', 'reel']).neq('media_type', 'video').eq('hidden', false).order('created_at', { ascending: false }).range(0, (n || 30) - 1)).map(norm); await L.prof(rows.map(r => r.author)); return rows; };
 /* verification ("blue check") requests */
 L.geoCheck = async (pos) => { const r = await sb.functions.invoke('geo-check', { body: pos || {} }); if (r.error) throw r.error; return r.data; };
@@ -206,8 +212,8 @@ L.verifyDecide = async (req, approve, note) => {
   const path = ok(await sb.rpc('verify_decide', { p_id: req.id, p_approve: !!approve, p_note: note || '' }));
   await sb.storage.from('verify').remove([path || req.doc_path]); };
 L.mgDelete = async (id) => ok(await sb.from('mg_messages').update({ deleted: true, body: '', media_url: null }).eq('id', id));
-L.mgRead = async (chatId) => sb.from('mg_reads').upsert({ chat_id: chatId, user_id: L.user.id, read_at: new Date().toISOString() });
-L.mgOtherRead = async (chatId) => { const r = await sb.from('mg_reads').select('*').eq('chat_id', chatId).neq('user_id', L.user.id).maybeSingle(); return r.data ? r.data.read_at : null; };
+L.mgRead = async (chatId) => L.asAdmin() ? sb.rpc('adm_mg_read', { p_chat: chatId }) : sb.from('mg_reads').upsert({ chat_id: chatId, user_id: L.user.id, read_at: new Date().toISOString() });
+L.mgOtherRead = async (chatId) => { const r = await sb.from('mg_reads').select('*').eq('chat_id', chatId).neq('user_id', L.user.id).neq('user_id', L.SYS).maybeSingle(); return r.data ? r.data.read_at : null; };
 let mgchan = null; L.mgListeners = [];
 L.onMg = (cb) => { L.mgListeners.push(cb); if (mgchan) return; mgchan = sb.channel('mgmsg')
   .on('postgres_changes', { event: '*', schema: 'public', table: 'mg_messages' }, (p) => L.mgListeners.forEach(f => { try { f('msg', p.new, p.eventType); } catch (e) {} }))
@@ -333,7 +339,7 @@ L.addItem = async (f) => ok(await sb.from('items').insert(Object.assign({ author
 L.delItem = async (id) => ok(await sb.from('items').delete().eq('id', id));
 L.delForum = async (id) => ok(await sb.from('forum_posts').delete().eq('id', id));
 L.comments = async (prefix) => { const rows = ok(await sb.from('comments').select('*').like('target', prefix + '%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };
-L.addComment = async (target, body, lang, to_name, as_admin) => ok(await sb.from('comments').insert({ target, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
+L.addComment = async (target, body, lang, to_name, as_admin) => as_admin ? ok(await sb.rpc('adm_comment', { p_target: target, p_body: body, p_lang: L.detectLang(body, lang), p_to_name: to_name || '' })) : ok(await sb.from('comments').insert({ target, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
 L.delComment2 = async (id) => ok(await sb.from('comments').delete().eq('id', id));
 L.badgeStats = async (uids) => ok(await sb.rpc('badge_stats', { uids }));
 L.reviews = async (seller) => { const rows = ok(await sb.from('reviews').select('*').eq('seller', seller).order('created_at', { ascending: false }).limit(200)); await L.prof(rows.map(r => r.author)); return rows; };
@@ -343,7 +349,7 @@ L.badgeOff = async (uid, badge, off) => ok(await sb.rpc('badge_off', { uid, badg
 L.helpful = async () => ok(await sb.from('helpful').select('*').limit(5000));
 L.setHelpful = async (target, on) => { if (on) await sb.from('helpful').insert({ target, user_id: L.user.id }); else await sb.from('helpful').delete().eq('target', target).eq('user_id', L.user.id); };
 L.roomMsgs = async (space) => { const rows = ok(await sb.from('room_messages').select('*').like('room', space + ':%').order('created_at').limit(2000)); await L.prof(rows.map(r => r.author)); return rows; };
-L.roomSend = async (room, body, lang, to_name, as_admin) => ok(await sb.from('room_messages').insert({ room, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
+L.roomSend = async (room, body, lang, to_name, as_admin) => as_admin ? ok(await sb.rpc('adm_room', { p_room: room, p_body: body, p_lang: L.detectLang(body, lang), p_to_name: to_name || '' })) : ok(await sb.from('room_messages').insert({ room, author: L.user.id, body, lang: L.detectLang(body, lang), to_name: to_name || '', as_admin: !!as_admin }).select().single());
 L.delRoomMsg = async (id) => ok(await sb.from('room_messages').delete().eq('id', id));
 L.events = async () => { const rows = ok(await sb.from('events').select('*, event_going(user_id)').order('created_at', { ascending: false }).limit(200)); await L.prof(rows.map(r => r.author)); return rows; };
 L.addEvent = async (f) => ok(await sb.from('events').insert(Object.assign({ author: L.user.id }, f)).select().single());
@@ -358,5 +364,8 @@ L.itemChat = async (itemId, other) => {
 let rchan = null; L.roomListeners = [];
 L.onRoom = (cb) => { L.roomListeners.push(cb); if (rchan) return; rchan = sb.channel('rooms').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'room_messages' }, (p) => L.roomListeners.forEach(f => { try { f(p.new); } catch (e) {} })).subscribe(); };
 
+/* v94: in admin mode nothing may be posted from the admin's personal account (only from "Administrator") */
+['createPost', 'comment', 'forumPost', 'addItem', 'saveReview', 'addEvent'].forEach(k => { const f = L[k]; if (typeof f === 'function') L[k] = function () { if (L.asAdmin()) return Promise.reject(new Error('admin_mode')); return f.apply(this, arguments); }; });
 window.LIVE = L;
 })();
+

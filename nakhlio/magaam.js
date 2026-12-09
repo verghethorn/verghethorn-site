@@ -159,7 +159,7 @@ const T = {
   write_mg: D('Написать в Magaam', 'Message on Magaam', 'راسل في Magaam'),
   r5: D('Общайтесь уважительно: без оскорблений, угроз и спама.', 'Be respectful: no insults, threats or spam.', 'تحدّث باحترام: بلا إهانات أو تهديد أو رسائل مزعجة.'),
   r6: D('Не обманывайте и не просите деньги у незнакомых людей.', 'Don’t deceive others or ask strangers for money.', 'لا تخدع أحداً ولا تطلب المال من الغرباء.'),
-  adm_anon: D('Пользователи видят вас только как «Администрация Nakhlio» — без имени и фото.', 'Users see you only as “Nakhlio Administration” — no name or photo.', 'يراك المستخدمون فقط كـ«إدارة نخليو» — بلا اسم أو صورة.'),
+  adm_anon: D('Пользователи видят вас только как «Администратор» — без имени и фото.', 'Users see you only as “Administrator” — no name or photo.', 'يراك المستخدمون فقط كـ«المشرف» — بلا اسم أو صورة.'),
   h_change1: D('Изменить (1 раз)', 'Change (once)', 'تغيير (مرة واحدة)'),
   h_now: D('Сейчас ваш Magaam ID:', 'Your Magaam ID now:', 'معرّفك في Magaam الآن:'),
   inv_code_l: D('Код приглашения', 'Invitation code', 'رمز الدعوة'),
@@ -454,7 +454,7 @@ const LV = window.LIVE;
 if (LV) {
   const { want, dropData, liveAv, isAdmin } = NK;
   const FXM = (k) => L(window.FX[k]);
-  const meId = () => LV.user && LV.user.id;
+  const meId = () => (LV.meAs ? LV.meAs() : LV.user && LV.user.id);
   const prof = (uid) => (uid === meId() && LV.profile) || LV.cached(uid) || {};
   const mname = (uid) => { const p = prof(uid); return p.name || p.mg_name || '…'; };
   const mphoto = (uid) => { const p = prof(uid); return p.photo_url || p.mg_avatar || ''; };
@@ -1148,10 +1148,10 @@ if (LV) {
     const rows = list.map(c => { const un = Number(c.unread || 0); const mineLast = c.last_sender === meId(); const rd = c.other_read && new Date(c.other_read) >= new Date(c.last_at);
       return `<button class="m8row ${un ? 'un' : ''}" data-act="mgopen" data-v="${c.id}" data-u="${c.other}" data-nm="${esc(mname(c.other).toLowerCase())}">${ringAv(c.other, 'md')}<span class="grow"><span class="m8r1"><b>${esc(mname(c.other))}${vm(c.other)}</b><small class="num">${shortTime(c.last_at)}</small></span><span class="m8r2"><span>${mineLast ? `<i class="mgtick ${rd ? 'rd' : ''}">${rd ? '✓✓' : '✓'}</i> ` : ''}${esc(mineLast ? c.last_body || '' : trText('lb' + c.id + (c.last_body || '').length, c.last_body || '', prof(c.other).ui_lang))}</span>${un ? `<em class="num">${un > 99 ? '99+' : un}</em>` : ''}</span></span></button>`; }).join('');
     return wrapView('mgchats', `<div class="m8wrap"><div class="m10hd"><h1 class="m8big">${M8('chats')}</h1><button class="m8btn sm" data-act="mggo" data-v="mgcontacts">${ic('users')}${M8('contacts')}${window.__mgReq ? `<em class="mgtabn num">${window.__mgReq}</em>` : ''}</button></div><div class="m8search">${ic('search')}<input type="search" placeholder="${M('search')}" aria-label="${M('search')}" oninput="var q=this.value.toLowerCase();document.querySelectorAll('.m8row').forEach(function(e){e.hidden=e.dataset.nm.indexOf(q)<0})"></div>
-      ${modeSw20()}<div class="m8list">${teamRow()}${isAdmin() ? '' : inb === undefined ? loading : rows || `<div class="m8empty">${mgLogo()}<p>${M('no_chats')}</p><button class="m8btn dark" data-act="mggo" data-v="mgcontacts">${M8('contacts')}</button></div>`}</div>
+      ${modeSw20()}<div class="m8list">${teamRow()}${isAdmin() ? (rows || '') : inb === undefined ? loading : rows || `<div class="m8empty">${mgLogo()}<p>${M('no_chats')}</p><button class="m8btn dark" data-act="mggo" data-v="mgcontacts">${M8('contacts')}</button></div>`}</div>
       <p class="m8note">${small('translate')} ${M8('tr_auto')}</p></div>`, ''); };
   V.mg = () => V.mgchats();
-  /* messages from the Nakhlio administration (warnings, verification answers) live in the team chat */
+  /* messages from the Administrator (warnings, verification answers) live in the team chat */
   const P20 = { me: D('Личный', 'Personal', 'شخصي'), adm: D('Администратор', 'Administrator', 'المشرف'),
     note: D('Вы в режиме администратора: здесь обращения в поддержку. Пользователи видят ответ от «Команда Nakhlio», не ваше имя. Личные чаты — во вкладке «Личный».', 'Administrator mode: support requests are here. Users see replies from “Nakhlio team”, not your name. Your own chats are under “Personal”.', 'وضع المشرف: هنا طلبات الدعم. يرى المستخدمون الرد من «فريق نخليو» وليس اسمك. محادثاتك الخاصة في «شخصي».'),
     none: D('Новых обращений нет', 'No support requests', 'لا توجد طلبات'), req: D('Заявка', 'Request', 'طلب') };
