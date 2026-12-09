@@ -148,6 +148,7 @@ L.SYS = '0a11d000-0000-4000-8000-00000000a11d';
 L.asAdmin = () => false; L.sysLabel = () => 'Administrator';
 const sysFix = () => { const p = PC[L.SYS]; if (p) { p.name = p.mg_name = L.sysLabel(); p.photo_url = p.mg_avatar = 'icon-192.png'; p.gender = null; p.about = p.mg_bio = ''; } };
 L.isSys = (id) => id === L.SYS;
+L.admWait = async () => { const r = await sb.rpc('adm_wait'); return r.error ? 0 : Number(r.data || 0); };
 L.meAs = () => (L.asAdmin() ? L.SYS : L.user && L.user.id);
 L.people = async () => { const rows = ok(await sb.from('profiles_pub').select('*').order('created_at', { ascending: false }).limit(200)); rows.forEach(r => PC[r.id] = r); return rows; };
 

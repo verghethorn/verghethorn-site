@@ -1,5 +1,5 @@
-const CACHE = 'nakhlio-v94';
-const V = 'v=94';
+const CACHE = 'nakhlio-v95';
+const V = 'v=95';
 const B = '/nakhlio/';
 const HOME = new URL('./', self.registration.scope).href;
 const CORE = [HOME, B + 'index.html', B + 'app.js?' + V, B + 'data.js?' + V, B + 'community.js?' + V, B + 'services.js?' + V, B + 'mgdata.js?' + V, B + 'magaam.js?' + V, B + 'live.js?' + V, B + 'vendor/supabase-2.118.0.js', B + 'i18n.js?' + V, B + 'icon-192.png'];
@@ -37,7 +37,8 @@ self.addEventListener('push', e => {
     self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge(n).catch(() => {}) : null])); }));
 });
 self.addEventListener('notificationclick', e => {
-  e.notification.close(); const url = (e.notification.data && e.notification.data.url) || HOME;
+  e.notification.close(); let url = (e.notification.data && e.notification.data.url) || HOME;
+  if (B !== '/nakhlio/' && url.indexOf('/nakhlio/') === 0) url = B + url.slice(9);
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
     const base = url.split('?')[0];
     for (const w of ws) { if (w.url.indexOf(base) >= 0 || base.indexOf(new URL(w.url).pathname) === 0) { w.postMessage({ open: url }); return w.focus(); } }
