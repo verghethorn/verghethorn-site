@@ -8,6 +8,85 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'vertical-video-for-business', date: '2026-12-11', img: '/media/a/vertical-video-for-business.webp', page: 'commercials',
+  sources: [
+    ['Creator Handbook — Despite a 48% impressions drop, TikTok still beats every rival (Metricool “State of Social Media 2027”, 10 Dec 2026)', 'https://creatorhandbook.net/despite-a-48-impressions-drop-tiktok-still-beats-every-rival'],
+    ['Metricool — Instagram updates and news 2026', 'https://metricool.com/instagram-news/'],
+    ['GainApp — Social media updates, December 2026', 'https://blog.gainapp.com/social-media-updates/'],
+    ['Forbes — Instagram tests longer videos as Netflix expands short-form clips (15 Nov 2026)', 'https://www.forbes.com/sites/maureenkerr/2026/11/15/instagram-and-netflix-converge-on-video-discovery-from-opposite-ends/'],
+  ],
+  en: { title: 'Vertical video for business: Reels, Shorts and TikTok that actually sell in 2026', desc: 'Vertical video for business in 2026: what changed on Reels, YouTube Shorts and TikTok, which formats bring views, and how to plan short videos that sell.',
+    body: `<p>Vertical video for business is no longer an experiment. Reels, YouTube Shorts and TikTok are where most people first meet a brand, and the rules keep shifting. Here is what changed at the end of 2026, in plain words, and how to plan short videos that bring customers rather than just views.</p>
+<figure><img src="/media/a/vertical-video-formats-en.svg" width="1200" height="640" alt="Three video formats compared: vertical 9:16 for Reels, Shorts and TikTok, square 1:1 for the feed, horizontal 16:9 for YouTube and websites" loading="lazy" decoding="async"><figcaption>One shoot, three formats: plan vertical first and crop the rest.</figcaption></figure>
+<h2>What the latest numbers say</h2>
+<p>Metricool’s “State of Social Media 2027” study, reported on 10 December 2026, looked at more than 317 million posts. A few findings matter for any brand:</p>
+<ul>
+<li><b>TikTok still reaches furthest.</b> Impressions fell 48% year on year, yet an average TikTok post still gets more than 24,600 impressions, against about 8,830 on YouTube and 7,362 on Instagram.</li>
+<li><b>Brands crowd in.</b> Companies published 37% more TikTok content in 2026, so the bar for quality is rising.</li>
+<li><b>Reels are catching up.</b> TikTok videos now get about 25% more views than Reels; a year earlier it was more than double.</li>
+<li><b>Short is not always best.</b> On YouTube, long videos drew 32% more views than Shorts, while Shorts earned 17% more interactions.</li>
+</ul>
+<p>The takeaway: short vertical video opens the door, but it works best as part of a system with longer films, a website and a way to contact you.</p>
+<h2>What changed on the platforms</h2>
+<p>Instagram keeps pushing video. It is testing opening the app straight into Reels, and in December added Amazon product tags to Reels, up to 30 products per video. Its free Edits app exports 4K without a watermark. Instagram also warns that AI content without a label can be removed from recommendations, so be open about what is generated.</p>
+<p>YouTube now counts a view from the first frame (since 24 August 2026), which makes view numbers grow faster. TikTok’s Symphony tools now make AI ad clips of up to 30 seconds. More tools, more content, so a clear idea matters more than ever.</p>
+<h2>How long should a business video be?</h2>
+<p>Instagram’s own guidance for Reels is anywhere from 3 seconds to 3 minutes. In practice, think in jobs, not seconds:</p>
+<ul>
+<li><b>7–15 seconds</b> — one idea, one product, one feeling. Good for ads and launches.</li>
+<li><b>20–45 seconds</b> — a short story: problem, solution, result.</li>
+<li><b>60–90 seconds</b> — how it works, behind the scenes, a client case.</li>
+</ul>
+<p>Whatever the length, the first two or three seconds decide whether people stay. Start with the most interesting frame, not with a logo.</p>
+<h2>Five vertical formats that sell</h2>
+<ol>
+<li><b>Product in action</b> — the product solving a real problem, shot close and clean.</li>
+<li><b>Before and after</b> — a space, a service, a result.</li>
+<li><b>Behind the scenes</b> — how you make it; people trust what they can see.</li>
+<li><b>Answer a question</b> — one common customer question per video.</li>
+<li><b>Mini film</b> — a cinematic 20–30 second story that makes the brand memorable. See our guide to <a href="/articles/cinematic-advertising/">cinematic advertising</a>.</li>
+</ol>
+<h2>Plan it as one shoot</h2>
+<p>The cheapest way to get a month of content is to plan it in one production day. Write 8–12 short scripts, shoot vertical first, keep the important action in the centre of the frame, and crop square and horizontal versions for your feed, website and YouTube. Add captions: many people watch without sound. Then post regularly and look at what holds attention, not only at views.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We plan and produce vertical video for brands — from one launch clip to a monthly series — with classic shooting, AI and post-production in one team. See <a href="/commercials/">commercials</a> or how <a href="/articles/brand-commercial-production/">a brand commercial is made</a>. New work and behind-the-scenes go to our <a href="https://www.youtube.com/@verghethorn">YouTube</a> first.</p>` },
+  ru: { title: 'Вертикальное видео для бизнеса: Reels, Shorts и TikTok, которые продают в 2026', desc: 'Вертикальное видео для бизнеса в 2026: что изменилось в Reels, YouTube Shorts и TikTok, какие форматы дают просмотры и как снимать короткие ролики, которые продают.',
+    body: `<p>Вертикальное видео для бизнеса давно не эксперимент. Reels, YouTube Shorts и TikTok — это место, где люди впервые видят бренд, а правила там всё время меняются. Разбираем простыми словами, что изменилось в конце 2026 года и как снимать короткие ролики, которые приводят клиентов, а не только просмотры.</p>
+<figure><img src="/media/a/vertical-video-formats-ru.svg" width="1200" height="640" alt="Сравнение трёх форматов видео: вертикаль 9:16 для Reels, Shorts и TikTok, квадрат 1:1 для ленты, горизонталь 16:9 для YouTube и сайта" loading="lazy" decoding="async"><figcaption>Одна съёмка — три формата: снимайте вертикаль, остальное кадрируйте.</figcaption></figure>
+<h2>Что говорят свежие цифры</h2>
+<p>Исследование Metricool «State of Social Media 2027» (опубликовано 10 декабря 2026) охватило больше 317 млн публикаций. Для бизнеса важны несколько выводов:</p>
+<ul>
+<li><b>TikTok по-прежнему даёт самый большой охват.</b> Показы упали на 48% за год, но средний пост в TikTok всё равно набирает больше 24 600 показов — против примерно 8 830 в YouTube и 7 362 в Instagram.</li>
+<li><b>Брендов становится больше.</b> Компании выпустили в TikTok на 37% больше контента, поэтому планка качества растёт.</li>
+<li><b>Reels догоняют.</b> Видео в TikTok сейчас получают примерно на 25% больше просмотров, чем Reels, а год назад — больше чем вдвое.</li>
+<li><b>Коротко — не всегда лучше.</b> В YouTube длинные видео набрали на 32% больше просмотров, чем Shorts, зато Shorts получили на 17% больше реакций.</li>
+</ul>
+<p>Вывод: короткое вертикальное видео открывает дверь, но лучше всего работает вместе с длинными роликами, сайтом и понятным способом связаться с вами.</p>
+<h2>Что изменилось на площадках</h2>
+<p>Instagram делает ставку на видео. Он тестирует запуск приложения сразу с Reels, а в декабре добавил в Reels метки товаров Amazon — до 30 товаров в одном ролике. Бесплатное приложение Edits сохраняет видео в 4K без водяного знака. Ещё Instagram предупреждает: ИИ-контент без пометки могут убрать из рекомендаций, поэтому честно отмечайте сгенерированное.</p>
+<p>YouTube с 24 августа 2026 года засчитывает просмотр с первого кадра — цифры растут быстрее. TikTok в инструментах Symphony теперь делает рекламные ИИ-ролики до 30 секунд. Инструментов и контента всё больше, поэтому ясная идея важнее, чем когда-либо.</p>
+<h2>Какой длины делать рилс для бизнеса</h2>
+<p>Сам Instagram для Reels называет диапазон от 3 секунд до 3 минут. На практике лучше думать задачами, а не секундами:</p>
+<ul>
+<li><b>7–15 секунд</b> — одна мысль, один товар, одно чувство. Для рекламы и запусков.</li>
+<li><b>20–45 секунд</b> — короткая история: проблема, решение, результат.</li>
+<li><b>60–90 секунд</b> — как это работает, закулисье, кейс клиента.</li>
+</ul>
+<p>Какой бы ни была длина, первые 2–3 секунды решают, досмотрят ли ролик. Начинайте с самого интересного кадра, а не с логотипа.</p>
+<h2>Пять вертикальных форматов, которые продают</h2>
+<ol>
+<li><b>Товар в деле</b> — продукт решает реальную задачу, крупно и чисто.</li>
+<li><b>До и после</b> — помещение, услуга, результат.</li>
+<li><b>Закулисье</b> — как вы это делаете: люди доверяют тому, что видят.</li>
+<li><b>Ответ на вопрос</b> — один частый вопрос клиента в одном ролике.</li>
+<li><b>Мини-фильм</b> — кинематографичная история на 20–30 секунд, после которой бренд запоминается. Подробнее — в статье о <a href="/articles/cinematic-advertising/">кинематографичной рекламе</a>.</li>
+</ol>
+<h2>Снимайте контент на месяц за один день</h2>
+<p>Самый выгодный способ получить контент на месяц — спланировать его на один съёмочный день. Напишите 8–12 коротких сценариев, снимайте сначала вертикаль, держите главное действие в центре кадра, а квадрат и горизонталь для ленты, сайта и YouTube вырезайте из того же материала. Добавляйте субтитры: многие смотрят без звука. Потом публикуйте регулярно и смотрите, что удерживает внимание, а не только на просмотры.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы планируем и производим вертикальное видео для брендов — от одного ролика к запуску до ежемесячной серии: съёмка, ИИ и постпродакшн в одной команде. Смотрите <a href="/commercials/">рекламные ролики</a> или как <a href="/articles/brand-commercial-production/">создаётся рекламный ролик для бренда</a>. Новые работы и закулисье мы сначала выкладываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>` },
+},
+{
   slug: 'christmas-ads-2026', date: '2026-11-09', img: '/media/a/christmas-ads-2026.webp', page: 'commercials',
   sources: [
     ['John Lewis Partnership — Don’t give up on giving: John Lewis unveils its 2026 Christmas advert', 'https://www.johnlewispartnership.co.uk/media-centre/latest-news/2026/23969'],
