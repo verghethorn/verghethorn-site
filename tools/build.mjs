@@ -623,7 +623,7 @@ function redirect(from, to) {
 
 for (const d of ['work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
 const localize = html => html
-  .replace(/href="\/(?!media\/|static\/|ru\/|favicon|hermes|magaam|nakhlio)/g, 'href="/ru/')
+  .replace(/href="\/(?!media\/|static\/|ru\/|favicon|hermes)/g, 'href="/ru/')
   .replace(/(content|href)="https:\/\/verghethorn\.com\/(?!media\/|static\/|ru\/)/g, '$1="https://verghethorn.com/ru/')
   .replace(/"(url|item)":"https:\/\/verghethorn\.com\/(?!media\/|static\/|ru\/)/g, '"$1":"https://verghethorn.com/ru/');
 const alt = path => LANGS.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${SITE.url}${c === 'en' ? '' : '/' + c}${path}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE.url}${path}">`;
