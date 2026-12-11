@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nakhlio</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://nakhlio.com/">
 <script>
-// Magaam is now part of Nakhlio. Keep the invite code and any deep link, drop the old offline cache.
+// Nakhlio переехал на nakhlio.com. Удаляем старый офлайн-кэш и переходим, сохраняя ссылку (приглашение, чат, объявление).
 (function(){
-  if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf('/magaam/')>-1)r.unregister();});}).catch(function(){});}
-  var q=location.search||'';
-  location.replace('/nakhlio/'+q+(q?'&':'?')+'go=mg');
+  if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(/\/(nakhlio|magaam)\//.test(r.scope))r.unregister();});}).catch(function(){});}
+  if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){if(/^(nakhlio|magaam)/.test(k))caches.delete(k);});}).catch(function(){});}
+  var q=location.search||'';q=q+(q?'&':'?')+'go=mg';
+  location.replace('https://nakhlio.com/'+q+location.hash);
 })();
 </script></head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:40px">
-<p>Magaam теперь внутри Nakhlio. <a href="/nakhlio/?go=mg">Открыть Nakhlio</a></p>
+<p>Nakhlio теперь здесь: <a href="https://nakhlio.com/">nakhlio.com</a></p>
 </body></html>
