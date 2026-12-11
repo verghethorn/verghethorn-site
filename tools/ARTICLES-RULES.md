@@ -1,6 +1,7 @@
 # Rules for VERGHÉTHORN articles (verghethorn.com/articles/)
 
-Owner's instruction: three articles a week, professional level, built on fresh worldwide research — never written from memory alone.
+Owner's instruction: professional level, built on fresh worldwide research — never written from memory alone.
+From 11.12.2026 to 10.01.2027: one article every day, topics in order from `tools/ARTICLES-PLAN.md` (aimed at people who need video, websites, apps, chatbots, AI agents, CRM or reports done). Before and after this run: three articles a week.
 
 ## 1. Research first (every time)
 - Before writing, search the web for what happened **in the last 2–7 days** worldwide on the article's topic: industry news, company announcements, studies and reports, statements by directors, cinematographers, agencies and brands, festival and award news, new tools and equipment.
@@ -23,14 +24,15 @@ Owner's instruction: three articles a week, professional level, built on fresh w
 - No prices or quotes for VERGHÉTHORN services — send readers to /start/.
 
 ## 4. Linking
-- Each article has `page` = the matching service (films, commercials, agents, collab, design, nature); the page template adds the "Start a project" button, the service link and links to Instagram, YouTube and TikTok automatically.
+- Each article has `page` = the matching service (films, commercials, agents, collab, design, nature, websites, crm, chatbots, development); the page template adds the "Start a project" button, the service link and links to Instagram, YouTube and TikTok automatically.
 - Where natural, link inside the body to 1–2 of our pages (`/commercials/`, `/films/`, `/ai-agents/`, `/product-design/`, `/collaborations/`) or earlier articles (`/articles/<slug>/`). The /ru/ prefix is added automatically for Russian.
 
 ## 5. Technical
 - Add the article object at the TOP of the `ARTICLES` array in `tools/articles.mjs`: `{ slug, date: 'YYYY-MM-DD', img, page, sources: [[title, url], ...], en: { title, desc, body }, ru: { title, desc, body } }`.
 - `slug`: short English keyword phrase, lowercase, hyphens. `desc`: 140–160 characters.
 - `img`: one of the existing posters (`s-ads`, `s-films`, `s-collab`, `s-nature`, `p-pottery`, `c-fire`, `c-forest`, `c-ink`, `c-smoke`, `c-stars`, `reel`) or `/media/agent-call.webp`; choose the one that fits the topic and was used least recently.
-- Body HTML: `<p>`, `<h2>`, `<ul><li>`, `<b>`, `<a href="/...">` only. Escape backticks.
+- Body HTML: `<p>`, `<h2>`, `<ul>`/`<ol>` with `<li>`, `<b>`, `<a href="/...">`, and 1–2 `<figure><img ... loading="lazy"><figcaption>` illustrations. Escape backticks.
+- Illustrations (owner: a few, Apple-like, in moderation): the hero `img` plus 1–2 inside the body — a real freely licensed photo (Unsplash; credit in the caption) or a clean SVG diagram in the site's colours (#f5f5f7, #1d1d1f, #0071e3), one per language if it has text. WebP, ~1200–1600 px, under 200 KB, meaningful `alt`. No AI images of real people or holy sites, no women/fashion models, no alcohol. Files go to `media/a/`.
 - Then `node tools/build.mjs`, check the new pages exist in `articles/` and `ru/articles/`, check there are no errors, commit and push to `main`, and confirm the live URL returns 200.
 - After the article is live, notify search engines: `python3 tools/indexnow.py <EN url> <RU url> https://verghethorn.com/articles/ https://verghethorn.com/ru/articles/` (IndexNow → Bing, Yandex and others; 200/202 = OK). Google picks up new pages from sitemap.xml (listed in robots.txt) on its own.
 

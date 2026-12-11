@@ -518,6 +518,10 @@ html:has(body.sub) { scroll-padding-top: 110px; }
 .art-body h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; margin-top: 40px; line-height: 1.2; }
 .art-body ul { margin: 16px 0 0; padding-left: 22px; }
 .art-body li { margin-top: 8px; }
+.art-body ol { margin: 16px 0 0; padding-left: 22px; list-style: decimal; }
+.art-body figure { margin: 32px 0 8px; }
+.art-body figure img { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--gray); }
+.art-body figcaption { font-size: 14px; line-height: 1.45; color: var(--dim); margin-top: 10px; }
 .art-cta { margin-top: 56px; padding: 36px 28px; border-radius: 18px; background: var(--gray); text-align: center; }
 .art-cta h2 { font-size: 26px; font-weight: 600; }
 .art-cta p { color: var(--dim); margin-top: 8px; }

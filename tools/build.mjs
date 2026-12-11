@@ -19,7 +19,7 @@ const SHOWN_SVC = () => SERVICES.filter(F => !HIDDEN.includes(F.slug));
 const useLang = (code, C) => { LANG = code; ({ L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN } = C); SERVICES = [FILMS, COMMERCIALS, AGENTS, COLLAB, DESIGN]; };
 useLang('en', EN);
 const LUK = { 's-films': 'films', 's-ads': 'commercials', 'p-pottery': 'design', agent: 'agents' };
-const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/' };
+const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/', websites: '/websites/', crm: '/crm/', chatbots: '/chatbots/', development: '/development/' };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
