@@ -8,6 +8,94 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'order-business-website', date: '2026-12-12', img: '/media/a/order-business-website.webp', page: 'websites',
+  sources: [
+    ['The Turn Group — Did you start a new small business and need a website? (6 May 2026)', 'https://www.theturngroup.com/blog/did-you-start-a-new-small-business-and-need-a-website'],
+    ['Fit Small Business — How to make a small business website (July 2026)', 'https://fitsmallbusiness.com/small-business-website/'],
+    ['B12 — How long does it take to build a website? (2019)', 'https://www.b12.io/resource-center/website-design/how-long-does-it-take-to-build-a-website.html'],
+    ['web.dev (Google) — Web Vitals', 'https://web.dev/articles/vitals'],
+    ['Google Search Central — Mobile-first indexing best practices (updated 10 Dec 2025)', 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing'],
+  ],
+  en: { title: 'How to order a business website: steps, timeline and what to prepare', desc: 'How to order a business website without delays: the steps from brief to launch, a realistic timeline, what to prepare in advance and what to check before you pay.',
+    body: `<p>If you want to order a business website, the hardest part is rarely the code. Projects slow down because the goal is vague, the texts are not ready or nobody knows who owns the domain. Here is the whole path in plain words: the steps, a realistic timeline and a short list of what to prepare before you talk to a studio.</p>
+<figure><img src="/media/a/order-business-website-en.svg" width="1200" height="480" alt="Timeline of a small business website in five steps: brief in week 1, content in weeks 1–3, design in weeks 2–4, build in weeks 4–8, testing and launch in weeks 8–10" loading="lazy" decoding="async"><figcaption>Five steps from brief to launch. Content starts on day one, not after design.</figcaption></figure>
+<h2>Start with one sentence: what should the site do?</h2>
+<p>Before pages and colours, write down the single action you want a visitor to take: call, book, send a request, buy, or come to your shop. The Turn Group, a US web studio, puts this first in its 2026 guide, and it is good advice. That one sentence decides which pages you need and what goes on the first screen.</p>
+<p>Then decide what kind of site it is. A <b>landing page</b> sells one offer on one page. A <b>company website</b> has several pages: services, about, cases, contacts. An <b>online store or catalogue</b> needs products, filters and payments. Not sure? A studio can help you choose in the first call.</p>
+<h2>How to order a business website: the five steps</h2>
+<ol>
+<li><b>Brief and scope.</b> Goal, audience, list of pages, languages, examples you like, budget and deadline. The result is a written scope and a contract.</li>
+<li><b>Content.</b> Texts, photos, logo, prices, contacts. This runs in parallel with design, not after it.</li>
+<li><b>Design.</b> Layouts of the key pages, drawn for phones first and then for desktop.</li>
+<li><b>Build.</b> The working site: forms, basic SEO, analytics, speed.</li>
+<li><b>Testing and launch.</b> Every form and button checked on real phones, the sitemap submitted to Google, and the site goes live.</li>
+</ol>
+<h2>How long does a business website take?</h2>
+<p>Honest answer: it depends on scope and on how fast content arrives. Some reference points from 2026 sources:</p>
+<ul>
+<li>Fit Small Business estimates <b>1–4 weeks</b> for a freelancer-built site and <b>a month or more</b> for a custom or agency build.</li>
+<li>The Turn Group calls <b>6–10 weeks</b> normal for a properly built small business site, and warns that “a live site in a week” without a defined scope is usually a template swap.</li>
+<li>Older data from B12 (2019) adds that content creation is one of the main things that slows a launch down.</li>
+</ul>
+<p>A simple landing page can be faster than any of these. A store with hundreds of products will be slower.</p>
+<h2>What to prepare before you contact a studio</h2>
+<ul>
+<li><b>A domain in your own name.</b> Register it yourself or make sure it is registered to you. The Turn Group is blunt: do not let a developer register your domain in their name.</li>
+<li><b>Logo and brand colours</b>, even simple ones.</li>
+<li><b>Texts:</b> what you do, for whom, prices or “from” prices, answers to common questions, contacts and opening hours.</li>
+<li><b>Photos and video</b> of your real work, team or premises. Stock photos work, but your own build more trust.</li>
+<li><b>Three to five sites you like</b>, and one sentence on why.</li>
+<li><b>Legal basics:</b> a privacy policy, and terms or a returns policy if you sell online.</li>
+<li><b>Access list:</b> domain registrar, email, Google Business Profile, social accounts.</li>
+</ul>
+<h2>What to check before you pay</h2>
+<p>Google indexes the mobile version of your site. Its documentation says plainly that it uses the mobile version for indexing and ranking, and recommends responsive design. So ask to see every page on a phone, not only on a big screen.</p>
+<p>Speed matters too. Google’s Core Web Vitals call a page “good” when the main content loads within <b>2.5 seconds</b> (LCP), it reacts to taps within <b>200 milliseconds</b> (INP) and the layout barely jumps (CLS of <b>0.1</b> or less). Ask the studio how they meet these numbers.</p>
+<p>Finally, make sure the contract says who owns the code, the design and the domain, what happens after launch (fixes, hosting, updates) and how you will edit texts yourself.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We build <a href="/websites/">landing pages and company websites</a> that bring requests: brief, texts, design, build and launch in one team, in several languages if you need them. If you also need a promo clip for the first screen, we make <a href="/commercials/">commercials</a> too, and we share new work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us about your business on the <a href="/start/">start page</a> and we will reply with a plan.</p>
+<p><small>Cover photo: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'Как заказать сайт для бизнеса: этапы, сроки и что подготовить', desc: 'Как заказать сайт для бизнеса без затяжек: этапы от брифа до запуска, реальные сроки, что подготовить заранее и что проверить перед оплатой.',
+    body: `<p>Когда хотят заказать сайт для бизнеса, сложнее всего обычно не код. Проект затягивается, потому что цель размыта, тексты не готовы или никто не помнит, на кого оформлен домен. Разбираем весь путь простыми словами: этапы, реальные сроки и короткий список того, что подготовить до разговора со студией.</p>
+<figure><img src="/media/a/order-business-website-ru.svg" width="1200" height="480" alt="Этапы создания сайта для бизнеса: бриф на первой неделе, контент на 1–3 неделях, дизайн на 2–4, разработка на 4–8, тест и запуск на 8–10 неделях" loading="lazy" decoding="async"><figcaption>Пять этапов от брифа до запуска. Контент начинают собирать в первый же день, а не после дизайна.</figcaption></figure>
+<h2>Начните с одной фразы: что должен делать сайт?</h2>
+<p>До страниц и цветов запишите одно действие, которого вы ждёте от посетителя: позвонить, записаться, оставить заявку, купить или прийти в магазин. Американская веб-студия The Turn Group ставит это первым пунктом в своём руководстве 2026 года, и это правильно. Эта фраза определяет, какие страницы нужны и что будет на первом экране.</p>
+<p>Дальше решите, какой сайт нужен. <b>Лендинг</b> продаёт одно предложение на одной странице. <b>Сайт компании</b> — несколько страниц: услуги, о нас, кейсы, контакты. <b>Интернет-магазин или каталог</b> — товары, фильтры, оплата. Не уверены? Студия поможет выбрать на первом созвоне.</p>
+<h2>Как заказать сайт для бизнеса: пять этапов</h2>
+<ol>
+<li><b>Бриф и объём работ.</b> Цель, аудитория, список страниц, языки, примеры, которые нравятся, бюджет и срок. На выходе — письменное ТЗ и договор.</li>
+<li><b>Контент.</b> Тексты, фото, логотип, цены, контакты. Собирается параллельно с дизайном, а не после него.</li>
+<li><b>Дизайн.</b> Макеты главных страниц: сначала для телефона, потом для компьютера.</li>
+<li><b>Разработка.</b> Рабочий сайт: формы заявок, базовое SEO, аналитика, скорость.</li>
+<li><b>Тест и запуск.</b> Каждую форму и кнопку проверяют на настоящих телефонах, карту сайта отправляют в Google и Яндекс, сайт открывают.</li>
+</ol>
+<h2>Сколько делается сайт для бизнеса</h2>
+<p>Честно: зависит от объёма и от того, как быстро приходит контент. Ориентиры из источников 2026 года:</p>
+<ul>
+<li>Fit Small Business оценивает сайт у фрилансера в <b>1–4 недели</b>, а индивидуальный сайт в агентстве — в <b>месяц и больше</b>.</li>
+<li>The Turn Group называет нормой <b>6–10 недель</b> для хорошо сделанного сайта малого бизнеса и предупреждает: «сайт за неделю» без понятного ТЗ — это обычно просто чужой шаблон.</li>
+<li>Более старые данные B12 (2019) добавляют: подготовка контента — одна из главных причин, почему запуск откладывается.</li>
+</ul>
+<p>Простой лендинг можно сделать быстрее. Магазин на сотни товаров займёт больше времени.</p>
+<h2>Что подготовить до обращения в студию</h2>
+<ul>
+<li><b>Домен на ваше имя.</b> Зарегистрируйте сами или убедитесь, что владелец — вы. The Turn Group прямо советует не давать разработчику регистрировать домен на себя.</li>
+<li><b>Логотип и фирменные цвета</b>, пусть даже простые.</li>
+<li><b>Тексты:</b> чем вы занимаетесь, для кого, цены или «цены от», ответы на частые вопросы, контакты и часы работы.</li>
+<li><b>Фото и видео</b> вашей работы, команды, помещения. Стоковые фото подойдут, но свои вызывают больше доверия.</li>
+<li><b>3–5 сайтов, которые нравятся</b>, и одна фраза, чем именно.</li>
+<li><b>Юридический минимум:</b> политика конфиденциальности, а для продаж онлайн — условия и правила возврата.</li>
+<li><b>Доступы:</b> регистратор домена, почта, карточка компании в Google и Яндекс Бизнесе, соцсети.</li>
+</ul>
+<h2>Что проверить перед оплатой</h2>
+<p>Google индексирует мобильную версию сайта: в его документации прямо сказано, что для индексации и ранжирования используется версия для смартфонов, и рекомендуется адаптивный дизайн. Поэтому просите показать каждую страницу на телефоне, а не только на большом экране.</p>
+<p>Важна и скорость. По метрикам Google Core Web Vitals страница считается «хорошей», если главный контент загружается за <b>2,5 секунды</b> (LCP), реакция на нажатие — до <b>200 миллисекунд</b> (INP), а вёрстка почти не прыгает (CLS не больше <b>0,1</b>). Спросите студию, как они этого добиваются.</p>
+<p>И наконец, в договоре должно быть написано, кому принадлежат код, дизайн и домен, что происходит после запуска (правки, хостинг, обновления) и как вы сами будете менять тексты.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы делаем <a href="/websites/">лендинги и сайты компаний</a>, которые приносят заявки: бриф, тексты, дизайн, разработка и запуск в одной команде, при необходимости на нескольких языках. Если для первого экрана нужен ролик, снимем и <a href="/commercials/">рекламное видео</a>; новые работы мы выкладываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите о своём бизнесе на <a href="/start/">странице заявки</a>, и мы ответим с планом.</p>
+<p><small>Фото на обложке: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
   slug: 'vertical-video-for-business', date: '2026-12-11', img: '/media/a/vertical-video-for-business.webp', page: 'commercials',
   sources: [
     ['Creator Handbook — Despite a 48% impressions drop, TikTok still beats every rival (Metricool “State of Social Media 2027”, 10 Dec 2026)', 'https://creatorhandbook.net/despite-a-48-impressions-drop-tiktok-still-beats-every-rival'],
