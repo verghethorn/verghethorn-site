@@ -22,7 +22,7 @@ addEventListener('pointerdown', unlock, { once: true, passive: true });
 $$('[data-snd]').forEach(a => { a.addEventListener('pointerenter', () => sfx('soft')); a.addEventListener('click', () => sfx('pop')); });
 
 const sl = $('[data-sl]'), bg = $('[data-bg]'), txt = $('[data-text]');
-const cards = $$('[data-card]'), num = $('[data-num]'), prog = $('[data-prog]');
+const track = $('[data-cards]'), cards = $$('[data-card]'), num = $('[data-num]'), prog = $('[data-prog]');
 let cur = 0, busy = false, timer = 0;
 // a focused card at the edge must never scroll the slider sideways
 sl.addEventListener('scroll', () => { if (sl.scrollLeft) sl.scrollLeft = 0; });
@@ -68,6 +68,7 @@ const go = (n, user = false) => {
   sfx(cfg.snd[n] || 'whoosh');
   requestAnimationFrame(() => requestAnimationFrame(() => { fly.classList.add('go'); }));
   cur = n; textSwap(s); flip(order); paintMeta();
+  if (track.scrollLeft) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
   setTimeout(() => {
     const b = document.createElement('div'); b.className = 'sl-b on'; b.style.backgroundImage = `url('${big(s.id)}'),url('${card(s.id)}')`;
     bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); fly.remove(); busy = false;
@@ -80,7 +81,14 @@ $('[data-prev]').addEventListener('click', () => go(cur - 1, true));
 cards.forEach((li, i) => $('button', li).addEventListener('click', () => go(i, true)));
 $$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i, true); }));
 addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
-let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+// the card row scrolls by itself: finger on phones, trackpad / mouse drag on computers
+let drag = null, moved = false;
+track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = { x: e.clientX, l: track.scrollLeft }; moved = false; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = drag.l - dx; });
+addEventListener('pointerup', () => { if (!drag) return; drag = null; requestAnimationFrame(() => track.classList.remove('drag')); });
+track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+track.addEventListener('dragstart', e => e.preventDefault());
+let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.target.closest('[data-cards]') ? null : e.touches[0].clientX; }, { passive: true });
 sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; }, { passive: true });
 let inView = true, hover = false;
 new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .4 }).observe(sl);

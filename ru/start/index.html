@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://verghethorn.com/ru/start/">
 <link rel="alternate" hreflang="en" href="https://verghethorn.com/start/">
 <link rel="alternate" hreflang="ru" href="https://verghethorn.com/ru/start/">
+<link rel="alternate" hreflang="ar" href="https://verghethorn.com/ar/start/">
 <link rel="alternate" hreflang="x-default" href="https://verghethorn.com/start/">
 
 <meta name="theme-color" content="#ffffff">
@@ -25,13 +26,24 @@
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<script>
+// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
+// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,m=p.match(/^\/(ru|ar)(\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
+if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+if(want==='ar'&&/^\/articles\//.test(base))want='en';
+if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
+}catch(e){}})();
+</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=2c67f2da">
-<link rel="stylesheet" href="/static/css/imm.css?v=2c67f2da">
+<link rel="stylesheet" href="/static/css/site.css?v=27804aaa">
+<link rel="stylesheet" href="/static/css/imm.css?v=27804aaa">
 
 </head>
 <body class="sub start">
@@ -40,7 +52,7 @@
   <nav class="gn-in" aria-label="Главное меню">
     <a class="wm" href="/ru/" aria-label="VERGHÉTHORN — на главную">VERGH<i>É</i>THORN</a>
     <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/ru/">Главная</a></li><li><a href="/ru/films/">Фильмы</a></li><li><a href="/ru/commercials/">Рилсы</a></li><li><a href="/ru/websites/">Сайты</a></li><li><a href="/ru/crm/">CRM</a></li><li><a href="/ru/ai-agents/">AI</a></li><li><a href="/ru/prices/">Цены</a></li><li><a href="/ru/articles/">Журнал</a></li><li><a href="/ru/contact/">Контакты</a></li><li class="gn-cta"><a href="/ru/start/">Начать проект</a></li></ul>
-    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Язык"><span>RU</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en">English</a><a data-lang="ru" lang="ru" aria-current="true">Русский</a></div></div>
+    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Язык"><span>RU</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en">English</a><a data-lang="ru" lang="ru" aria-current="true">Русский</a><a data-lang="ar" lang="ar">العربية</a></div></div>
     <button class="snd" type="button" data-sound aria-pressed="true" aria-label="Выключить звук" data-on="Выключить звук" data-off="Включить звук"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
     <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="Меню"><i></i><i></i></button>
   </nav>
@@ -53,7 +65,7 @@
     <fieldset class="st-s rv"><legend><span>4</span>Расскажите о вашей идее.</legend><textarea name="idea" rows="5" placeholder="Несколько предложений об истории, бренде, чувстве, которое вы хотите передать…" maxlength="2000"></textarea></fieldset>
     <fieldset class="st-s rv"><legend><span>5</span>Как с вами связаться?</legend>
       <label class="fld"><span>Ваше имя</span><input name="name" autocomplete="name"></label>
-      <label class="fld"><span>Почта, телефон или Instagram</span><input name="contact" autocomplete="email" required></label>
+      <label class="fld"><span>Почта, телефон, Telegram или WhatsApp</span><input name="contact" autocomplete="email" required></label>
     </fieldset>
     <div class="st-send"><p class="st-err" data-err hidden>Выберите, что вы хотите создать, и оставьте способ связи.</p><button type="submit" class="pill big" data-send>Отправить запрос</button><p class="st-note">Запрос сразу уходит режиссёру. Регистрация не нужна.</p></div>
   </form>
@@ -64,8 +76,8 @@
   <div class="wrap">
     <p class="ft-note">Демо-видео, музыка и звуковые эффекты на сайте: Mixkit. Названия брендов в примерах вымышлены.</p>
     <div class="ft-cols"><div><h3>Создаём</h3><ul><li><a href="/ru/films/">Фильмы</a></li><li><a href="/ru/commercials/">Реклама</a></li><li><a href="/ru/product-design/">Дизайн продукта</a></li></ul></div><div><h3>AI</h3><ul><li><a href="/ru/ai-agents/">AI-агенты</a></li><li><a href="/ru/ai-agents/">Ассистенты-консьержи</a></li><li><a href="/ru/ai-agents/">Поддержка клиентов</a></li></ul></div><div><h3>Вместе</h3><ul><li><a href="/ru/collaborations/">Коллаборации</a></li><li><a href="/ru/collaborations/">Партнёрства</a></li></ul></div>
-      <div><h3>Контакты</h3><ul><li><a href="/ru/start/">Начать проект</a></li><li><a href="https://www.instagram.com/verghethorn.studio" rel="me noopener" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/@verghethorn" rel="me noopener" target="_blank">YouTube</a></li><li><a href="https://www.tiktok.com/@verghethorn_official" rel="me noopener" target="_blank">TikTok</a></li><li><a href="mailto:verghethorn@gmail.com">Почта</a></li></ul></div></div>
-    <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru" aria-current="true">Русский</a><span class="ft-sep" aria-hidden="true"></span><a href="/ru/articles/">Статьи</a><span aria-hidden="true">·</span><a href="/ru/development/">Разработка</a></p>
+      <div><h3>Контакты</h3><ul><li><a href="/ru/start/">Начать проект</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">Почта</a></li></ul></div></div>
+    <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru" aria-current="true">Русский</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/ru/articles/">Статьи</a><span aria-hidden="true">·</span><a href="/ru/development/">Разработка</a></p>
     <p class="ft-lang ft-biz"><a href="/ru/crm/">Разработка CRM под бизнес</a><span aria-hidden="true">·</span><a href="/ru/websites/">Сайты под ключ</a><span aria-hidden="true">·</span><a href="/ru/chatbots/">Чат-боты и ИИ-ассистенты</a></p>
     <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. Все права защищены.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
   </div>
@@ -78,6 +90,6 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href]');
 }, { capture: true });
 </script>
 <script type="application/json" id="start-cfg">{"mail":"verghethorn@gmail.com","subject":"⭐ New request (RU)","sending":"Отправляю…","copied":"Скопировано"}</script>
-<script type="module" src="/static/js/sub.js?v=2c67f2da"></script>
+<script type="module" src="/static/js/sub.js?v=27804aaa"></script>
 </body>
 </html>
