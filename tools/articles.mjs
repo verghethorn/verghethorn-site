@@ -2,8 +2,8 @@
 // Each article: slug, date, img (poster from /media/v or a full path), en / ru: { title, desc, body (HTML) }, cta page.
 
 export const ARTICLES_UI = {
-  en: { h1: 'Articles', sub: 'Notes on commercials, films and AI production from the VERGHÉTHORN studio.', read: 'Read', min: 'min read', more: 'More articles', src: 'Sources', watch: 'Watch the VERGHÉTHORN video', follow: 'Follow VERGHÉTHORN:', cta: { h: 'Have a project in mind?', p: 'Tell us about it — the director replies personally.', a: 'Start a project', b: 'See the service' }, title: 'Articles — commercials, cinematic advertising and AI video | VERGHÉTHORN', desc: 'Articles about brand commercials, cinematic advertising, product videos, fashion campaigns, hotel videos and AI agents — from the VERGHÉTHORN studio.' },
-  ru: { h1: 'Статьи', sub: 'Заметки студии VERGHÉTHORN о рекламе, кино и производстве с AI.', read: 'Читать', min: 'мин чтения', more: 'Другие статьи', src: 'Источники', watch: 'Смотреть видео VERGHÉTHORN', follow: 'VERGHÉTHORN в соцсетях:', cta: { h: 'Есть идея проекта?', p: 'Расскажите о ней — режиссёр ответит лично.', a: 'Начать проект', b: 'Смотреть услугу' }, title: 'Статьи — реклама для брендов, кинематографичная реклама и AI-видео | VERGHÉTHORN', desc: 'Статьи о рекламе для брендов, кинематографичной рекламе, видео о продукте, fashion-кампаниях, видео для отелей и AI-агентах — от студии VERGHÉTHORN.' },
+  en: { h1: 'Articles', sub: 'Notes on commercials, films and AI production from the VERGHÉTHORN studio.', read: 'Read', min: 'min read', more: 'More articles', src: 'Sources', watch: 'Watch the VERGHÉTHORN video', follow: 'Write to VERGHÉTHORN:', cta: { h: 'Have a project in mind?', p: 'Tell us about it — the director replies personally.', a: 'Start a project', b: 'See the service' }, title: 'Articles — commercials, cinematic advertising and AI video | VERGHÉTHORN', desc: 'Articles about brand commercials, cinematic advertising, product videos, fashion campaigns, hotel videos and AI agents — from the VERGHÉTHORN studio.' },
+  ru: { h1: 'Статьи', sub: 'Заметки студии VERGHÉTHORN о рекламе, кино и производстве с AI.', read: 'Читать', min: 'мин чтения', more: 'Другие статьи', src: 'Источники', watch: 'Смотреть видео VERGHÉTHORN', follow: 'Написать VERGHÉTHORN:', cta: { h: 'Есть идея проекта?', p: 'Расскажите о ней — режиссёр ответит лично.', a: 'Начать проект', b: 'Смотреть услугу' }, title: 'Статьи — реклама для брендов, кинематографичная реклама и AI-видео | VERGHÉTHORN', desc: 'Статьи о рекламе для брендов, кинематографичной рекламе, видео о продукте, fashion-кампаниях, видео для отелей и AI-агентах — от студии VERGHÉTHORN.' },
 };
 
 export const ARTICLES = [
@@ -53,7 +53,7 @@ export const ARTICLES = [
 <p>Speed matters too. Google’s Core Web Vitals call a page “good” when the main content loads within <b>2.5 seconds</b> (LCP), it reacts to taps within <b>200 milliseconds</b> (INP) and the layout barely jumps (CLS of <b>0.1</b> or less). Ask the studio how they meet these numbers.</p>
 <p>Finally, make sure the contract says who owns the code, the design and the domain, what happens after launch (fixes, hosting, updates) and how you will edit texts yourself.</p>
 <h2>How VERGHÉTHORN helps</h2>
-<p>We build <a href="/websites/">landing pages and company websites</a> that bring requests: brief, texts, design, build and launch in one team, in several languages if you need them. If you also need a promo clip for the first screen, we make <a href="/commercials/">commercials</a> too, and we share new work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us about your business on the <a href="/start/">start page</a> and we will reply with a plan.</p>
+<p>We build <a href="/websites/">landing pages and company websites</a> that bring requests: brief, texts, design, build and launch in one team, in several languages if you need them. If you also need a promo clip for the first screen, we make <a href="/commercials/">commercials</a> too. Tell us about your business on the <a href="/start/">start page</a> and we will reply with a plan.</p>
 <p><small>Cover photo: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
   ru: { title: 'Как заказать сайт для бизнеса: этапы, сроки и что подготовить', desc: 'Как заказать сайт для бизнеса без затяжек: этапы от брифа до запуска, реальные сроки, что подготовить заранее и что проверить перед оплатой.',
     body: `<p>Когда хотят заказать сайт для бизнеса, сложнее всего обычно не код. Проект затягивается, потому что цель размыта, тексты не готовы или никто не помнит, на кого оформлен домен. Разбираем весь путь простыми словами: этапы, реальные сроки и короткий список того, что подготовить до разговора со студией.</p>
@@ -92,7 +92,7 @@ export const ARTICLES = [
 <p>Важна и скорость. По метрикам Google Core Web Vitals страница считается «хорошей», если главный контент загружается за <b>2,5 секунды</b> (LCP), реакция на нажатие — до <b>200 миллисекунд</b> (INP), а вёрстка почти не прыгает (CLS не больше <b>0,1</b>). Спросите студию, как они этого добиваются.</p>
 <p>И наконец, в договоре должно быть написано, кому принадлежат код, дизайн и домен, что происходит после запуска (правки, хостинг, обновления) и как вы сами будете менять тексты.</p>
 <h2>Чем поможет VERGHÉTHORN</h2>
-<p>Мы делаем <a href="/websites/">лендинги и сайты компаний</a>, которые приносят заявки: бриф, тексты, дизайн, разработка и запуск в одной команде, при необходимости на нескольких языках. Если для первого экрана нужен ролик, снимем и <a href="/commercials/">рекламное видео</a>; новые работы мы выкладываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите о своём бизнесе на <a href="/start/">странице заявки</a>, и мы ответим с планом.</p>
+<p>Мы делаем <a href="/websites/">лендинги и сайты компаний</a>, которые приносят заявки: бриф, тексты, дизайн, разработка и запуск в одной команде, при необходимости на нескольких языках. Если для первого экрана нужен ролик, снимем и <a href="/commercials/">рекламное видео</a>. Расскажите о своём бизнесе на <a href="/start/">странице заявки</a>, и мы ответим с планом.</p>
 <p><small>Фото на обложке: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
 },
 {
@@ -137,7 +137,7 @@ export const ARTICLES = [
 <h2>Plan it as one shoot</h2>
 <p>The cheapest way to get a month of content is to plan it in one production day. Write 8–12 short scripts, shoot vertical first, keep the important action in the centre of the frame, and crop square and horizontal versions for your feed, website and YouTube. Add captions: many people watch without sound. Then post regularly and look at what holds attention, not only at views.</p>
 <h2>How VERGHÉTHORN helps</h2>
-<p>We plan and produce vertical video for brands — from one launch clip to a monthly series — with classic shooting, AI and post-production in one team. See <a href="/commercials/">commercials</a> or how <a href="/articles/brand-commercial-production/">a brand commercial is made</a>. New work and behind-the-scenes go to our <a href="https://www.youtube.com/@verghethorn">YouTube</a> first.</p>` },
+<p>We plan and produce vertical video for brands — from one launch clip to a monthly series — with classic shooting, AI and post-production in one team. See <a href="/commercials/">commercials</a> or how <a href="/articles/brand-commercial-production/">a brand commercial is made</a>.</p>` },
   ru: { title: 'Вертикальное видео для бизнеса: Reels, Shorts и TikTok, которые продают в 2026', desc: 'Вертикальное видео для бизнеса в 2026: что изменилось в Reels, YouTube Shorts и TikTok, какие форматы дают просмотры и как снимать короткие ролики, которые продают.',
     body: `<p>Вертикальное видео для бизнеса давно не эксперимент. Reels, YouTube Shorts и TikTok — это место, где люди впервые видят бренд, а правила там всё время меняются. Разбираем простыми словами, что изменилось в конце 2026 года и как снимать короткие ролики, которые приводят клиентов, а не только просмотры.</p>
 <figure><img src="/media/a/vertical-video-formats-ru.svg" width="1200" height="640" alt="Сравнение трёх форматов видео: вертикаль 9:16 для Reels, Shorts и TikTok, квадрат 1:1 для ленты, горизонталь 16:9 для YouTube и сайта" loading="lazy" decoding="async"><figcaption>Одна съёмка — три формата: снимайте вертикаль, остальное кадрируйте.</figcaption></figure>
@@ -172,7 +172,7 @@ export const ARTICLES = [
 <h2>Снимайте контент на месяц за один день</h2>
 <p>Самый выгодный способ получить контент на месяц — спланировать его на один съёмочный день. Напишите 8–12 коротких сценариев, снимайте сначала вертикаль, держите главное действие в центре кадра, а квадрат и горизонталь для ленты, сайта и YouTube вырезайте из того же материала. Добавляйте субтитры: многие смотрят без звука. Потом публикуйте регулярно и смотрите, что удерживает внимание, а не только на просмотры.</p>
 <h2>Чем поможет VERGHÉTHORN</h2>
-<p>Мы планируем и производим вертикальное видео для брендов — от одного ролика к запуску до ежемесячной серии: съёмка, ИИ и постпродакшн в одной команде. Смотрите <a href="/commercials/">рекламные ролики</a> или как <a href="/articles/brand-commercial-production/">создаётся рекламный ролик для бренда</a>. Новые работы и закулисье мы сначала выкладываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>` },
+<p>Мы планируем и производим вертикальное видео для брендов — от одного ролика к запуску до ежемесячной серии: съёмка, ИИ и постпродакшн в одной команде. Смотрите <a href="/commercials/">рекламные ролики</a> или как <a href="/articles/brand-commercial-production/">создаётся рекламный ролик для бренда</a>.</p>` },
 },
 {
   slug: 'christmas-ads-2026', date: '2026-11-09', img: '/media/a/christmas-ads-2026.webp', page: 'commercials',
@@ -216,7 +216,7 @@ export const ARTICLES = [
 <li><b>Let the idea choose the craft</b> — live action, stop-motion, VFX or AI.</li>
 <li><b>Plan the cut-downs from day one:</b> hero film, 30-second spots, vertical 9:16 and 6–10 second clips.</li>
 </ul>
-<p>You do not need a supermarket budget to apply this. A smaller brand can build a seasonal film around one character and one feeling, then cut it for every platform. We wrote about the full process in <a href="/articles/brand-commercial-production/">how a brand commercial is made</a>, and we share new films and behind-the-scenes on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p>You do not need a supermarket budget to apply this. A smaller brand can build a seasonal film around one character and one feeling, then cut it for every platform. We wrote about the full process in <a href="/articles/brand-commercial-production/">how a brand commercial is made</a>.</p>
 <p>VERGHÉTHORN creates <a href="/commercials/">cinematic brand commercials</a> with AI — from the seasonal idea to every format your campaign needs.</p>` },
   ru: { title: 'Рождественская реклама 2026: чему учат брендов праздничные ролики года', desc: 'Рождественская реклама 2026 от John Lewis, M&S, Tesco, Sainsbury’s и Aldi: какие ролики зрители оценили выше всего и что взять брендам для новогодней рекламы.',
     body: `<p>Рождественская реклама 2026 года вышла почти одновременно. С 1 по 9 ноября крупнейшие британские ритейлеры показали свои праздничные ролики, а зрительские панели оценили их уже в первые часы. Британский рождественский сезон — главный ежегодный срез того, как бренды делают праздничную рекламу. И хороший ориентир для всех, кто готовит новогоднюю рекламу для бренда.</p>
@@ -250,7 +250,7 @@ export const ARTICLES = [
 <li><b>Пусть идея выбирает технику</b> — живая съёмка, кукольная анимация, VFX или AI.</li>
 <li><b>Планируйте версии с самого начала:</b> основной фильм, 30-секундные ролики, вертикальные 9:16 и клипы на 6–10 секунд.</li>
 </ul>
-<p>Для этого не нужен бюджет супермаркета. Небольшой бренд может построить праздничный фильм вокруг одного персонажа и одного чувства и адаптировать его под все площадки. О процессе целиком мы писали в статье <a href="/articles/brand-commercial-production/">как создаётся рекламный ролик для бренда</a>, а новые фильмы и закулисье публикуем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p>Для этого не нужен бюджет супермаркета. Небольшой бренд может построить праздничный фильм вокруг одного персонажа и одного чувства и адаптировать его под все площадки. О процессе целиком мы писали в статье <a href="/articles/brand-commercial-production/">как создаётся рекламный ролик для бренда</a>.</p>
 <p>VERGHÉTHORN создаёт <a href="/commercials/">кинематографичную рекламу для брендов</a> с помощью AI — от праздничной идеи до всех форматов кампании.</p>` },
 },
 {

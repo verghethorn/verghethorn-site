@@ -6,12 +6,22 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import * as EN from './content.mjs';
 import * as RU from './content.ru.mjs';
+import * as AR from './content.ar.mjs';
+import { tr } from './i18n.ar.mjs';
 import { ARTICLES, ARTICLES_UI } from './articles.mjs';
 import { PORTFOLIO, PORTFOLIO_UI } from './portfolio.mjs';
 import { BIZ, BIZ_UI, CASE, CONTACT } from './biz.mjs';
 import { NAV, HOME, SLIDES } from './imm.mjs';
+// Arabic: made from the English copy through the table in i18n.ar.mjs
+NAV.ar = tr(NAV.en); HOME.ar = tr(HOME.en); SLIDES.ar = tr(SLIDES.en);
+// two-line slide titles read better rebuilt in Arabic word order
+{ const T2 = { studio: ['استوديو', 'رقمي'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
+BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ_UI.ar = tr(BIZ_UI.en); CASE.ar = tr(CASE.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
+PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
-const LANGS = [['en', 'English', EN], ['ru', 'Русский', RU]];
+const LANGS = [['en', 'English', EN], ['ru', 'Русский', RU], ['ar', 'العربية', AR]];
+const IMGL = () => LANG === 'ar' ? 'en' : LANG; // pictures with text exist in English and Russian
+const NOAR = p => p.startsWith('/articles/'); // articles are written in English and Russian only
 let LANG = 'en', L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN, SERVICES;
 const HIDDEN = ['crm-china'];
 const SHOWN = () => BIZ.filter(b => !HIDDEN.includes(b.slug));
@@ -89,7 +99,7 @@ ${CLICK_JS}`;
 
 function head({ title, desc, path, noindex = false, refresh = '', og = '/media/og.jpg', ld = '' }) {
   return `<!doctype html>
-<html lang="${LANG}" class="imm">
+<html lang="${LANG}"${LANG === 'ar' ? ' dir="rtl"' : ''} class="imm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -98,7 +108,7 @@ function head({ title, desc, path, noindex = false, refresh = '', og = '/media/o
 ${refresh}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">\n<!--ALT-->`}
 
 <meta name="theme-color" content="#ffffff">
-${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.verify.google}">\n` : ''}${SITE.verify.yandex ? `<meta name="yandex-verification" content="${SITE.verify.yandex}">\n` : ''}${SITE.verify.bing ? `<meta name="msvalidate.01" content="${SITE.verify.bing}">\n` : ''}<meta property="og:locale" content="${LANG === 'ru' ? 'ru_RU' : 'en_US'}">
+${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.verify.google}">\n` : ''}${SITE.verify.yandex ? `<meta name="yandex-verification" content="${SITE.verify.yandex}">\n` : ''}${SITE.verify.bing ? `<meta name="msvalidate.01" content="${SITE.verify.bing}">\n` : ''}<meta property="og:locale" content="${{ ru: 'ru_RU', ar: 'ar_SA' }[LANG] || 'en_US'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VERGHÉTHORN">
 <meta property="og:title" content="${esc(title)}">
@@ -110,13 +120,24 @@ ${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.ve
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<script>
+// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
+// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,m=p.match(/^\\/(ru|ar)(\\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
+if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+if(want==='ar'&&/^\\/articles\\//.test(base))want='en';
+if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
+}catch(e){}})();
+</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/css/site.css?v=${V}">
-<link rel="stylesheet" href="/static/css/imm.css?v=${V}">
+<link rel="stylesheet" href="/static/css/imm.css?v=${V}">${LANG === 'ar' ? '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..700&display=swap">' : ''}
 ${[].concat(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 </head>`;
 }
@@ -132,7 +153,7 @@ const slHeader = cur => `<header class="sl-h">
 
 function homeImm() {
   const S = SLIDES[LANG], chat = L.agents.chat;
-  const jsonld = { '@context': 'https://schema.org', ...ORG(), description: L.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru'], makesOffer: SHOWN_SVC().map(F => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: F.name, description: F.desc, url: `${SITE.url}/${F.slug}/` } })) };
+  const jsonld = { '@context': 'https://schema.org', ...ORG(), description: L.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru', 'ar'], makesOffer: SHOWN_SVC().map(F => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: F.name, description: F.desc, url: `${SITE.url}/${F.slug}/` } })) };
   const IMG = (id, s) => `/media/s/${id}-${s}.webp?v=${MV}`;
   const studio = [...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name]), ...SHOWN().map(B => [`/${B.slug}/`, B[LANG].name])];
   const s0 = S.s[0];
@@ -225,7 +246,7 @@ ${gnav(true)}
 ${seoBlock(F.seo)}
 
 <section class="tile hero dark fend" aria-labelledby="end-h">
-  <div class="t-txt"><h2 id="end-h">${F.end.h2}</h2><p class="ctas"><a class="pill" href="${go}">${F.end.a}</a><a class="pill ol" href="${SITE.social.instagram.href}" rel="noopener">${F.end.b}</a></p></div>
+  <div class="t-txt"><h2 id="end-h">${F.end.h2}</h2><p class="ctas"><a class="pill" href="${go}">${F.end.a}</a><a class="pill ol" href="${SITE.social.telegram.href}" rel="noopener">${F.end.b}</a></p></div>
   <div class="t-media">${media(F.endMedia)}</div>
 </section>
 </main>
@@ -274,7 +295,7 @@ ${footer(true)}
 const NEWEST = () => [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 const AIMG = a => (a.img.startsWith('/') ? a.img : `${V_(a.img)}.webp`) + `?v=${MV}`;
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString({ ru: 'ru-RU', ar: 'ar-u-ca-gregory-nu-latn' }[LANG] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const acard = a => { const T = a[LANG]; return `<a class="ac rv" href="/articles/${a.slug}/"><span class="ac-img"><img src="${AIMG(a)}" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>${T.title}</b><small>${T.desc}</small><em>${ARTICLES_UI[LANG].read} ${ARROW}</em></span></a>`; };
 function articlesIndex() {
   const U = ARTICLES_UI[LANG];
@@ -311,7 +332,7 @@ ${gnav(true)}
     <div class="art-body">${T.body}</div>
     ${a.yt ? `<figure class="art-yt"><button type="button" class="yt" data-yt="${esc(a.yt)}" aria-label="${U.watch}"><img src="https://i.ytimg.com/vi/${esc(a.yt)}/hqdefault.jpg" alt="" loading="lazy"><span aria-hidden="true">▶</span></button><figcaption><a href="https://www.youtube.com/watch?v=${esc(a.yt)}" target="_blank" rel="noopener">${U.watch} — YouTube</a></figcaption></figure>` : ''}
     ${a.sources && a.sources.length ? `<aside class="art-src"><h2>${U.src}</h2><ul>${a.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener nofollow" target="_blank">${t}</a></li>`).join('')}</ul></aside>` : ''}
-    <p class="art-follow">${U.follow} ${Object.entries(SITE.social).filter(([k]) => ['instagram', 'youtube', 'tiktok'].includes(k)).map(([, s]) => `<a href="${s.href}" rel="noopener me" target="_blank">${s.name}</a>`).join(' · ')}</p>
+    <p class="art-follow">${U.follow} ${Object.entries(SITE.social).map(([, s]) => `<a href="${s.href}" rel="noopener me" target="_blank">${s.name}</a>`).join(' · ')}</p>
     <aside class="art-cta"><h2>${U.cta.h}</h2><p>${U.cta.p}</p><p class="ctas"><a class="pill" href="/start/">${U.cta.a}</a><a class="lnk" href="${PAGE[svc]}">${U.cta.b} ›</a></p></aside>
   </article>
   <section class="art-more wrap"><h2>${U.more}</h2><div class="ac-grid">${others.map(acard).join('')}</div></section>
@@ -325,7 +346,7 @@ ${footer(true)}
 
 function portfolioPage() {
   const U = PORTFOLIO_UI[LANG];
-  const img = (p, n) => `/media/pf/${p.id}-${n}-${LANG}.jpg?v=${MV}`;
+  const img = (p, n) => `/media/pf/${p.id}-${n}-${IMGL()}.jpg?v=${MV}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: U.h1, url: `${SITE.url}/portfolio/`, inLanguage: LANG, hasPart: PORTFOLIO.map(p => ({ '@type': 'CreativeWork', name: p.name })) }, crumbs([L.ui.home, '/'], [U.h1, '/portfolio/'])];
   const item = (p, i) => `<article class="pf-p rv" id="${p.id}">
     <div class="pf-cover"><img src="${img(p, 1)}" alt="${esc(p.name)}" width="1600" height="900" ${i ? 'loading="lazy" ' : 'fetchpriority="high" '}decoding="async"></div>
@@ -369,7 +390,7 @@ document.addEventListener('click', e => {
 
 // Development services: /development/ hub, /crm/, /crm-china/, /websites/, /chatbots/, /cases/hermes-crm/ (tools/biz.mjs)
 const fmtRub = n => n.toLocaleString(LANG === 'ru' ? 'ru-RU' : 'en-US').replace(/,/g, LANG === 'ru' ? ' ' : ',');
-const bzImg = id => (id.startsWith('/') ? id : `/media/pf/${id}-${LANG}.jpg`) + `?v=${MV}`;
+const bzImg = id => (id.startsWith('/') ? id : `/media/pf/${id}-${IMGL()}.jpg`) + `?v=${MV}`;
 const bzSections = secs => secs.map(x => `<h2>${x.h}</h2>${(x.p || []).map(t => `<p>${t}</p>`).join('')}${x.list ? `<ul>${x.list.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`).join('');
 const bzFacts = (U, f) => `<dl class="bz-facts" aria-label="${U.facts}">${f.filter(([, v]) => !/\$\d/.test(v)).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${SHOWN().filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}<li><a href="/${CASE.slug}/">${U.case}: Hermes CRM</a></li><li><a href="/portfolio/">${PORTFOLIO_UI[LANG].nav}</a></li></ul></nav>`;
@@ -439,7 +460,7 @@ ${BZ_JS}
 }
 function casePage() {
   const U = BIZ_UI[LANG], T = CASE[LANG], path = `/${CASE.slug}/`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: T.desc, inLanguage: LANG, datePublished: '2026-11-29', dateModified: BUILD_DATE, image: `${SITE.url}/media/pf/${CASE.img[0]}-${LANG}.jpg`, url: `${SITE.url}${path}`, mainEntityOfPage: `${SITE.url}${path}`, author: ORG(), publisher: ORG(), about: { '@type': 'SoftwareApplication', name: 'Hermes CRM', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: ['ru', 'zh'] } }, crumbs([L.ui.home, '/'], [U.hub, '/development/'], [U.case + ': Hermes CRM', path])];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: T.desc, inLanguage: LANG, datePublished: '2026-11-29', dateModified: BUILD_DATE, image: `${SITE.url}/media/pf/${CASE.img[0]}-${IMGL()}.jpg`, url: `${SITE.url}${path}`, mainEntityOfPage: `${SITE.url}${path}`, author: ORG(), publisher: ORG(), about: { '@type': 'SoftwareApplication', name: 'Hermes CRM', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: ['ru', 'zh'] } }, crumbs([L.ui.home, '/'], [U.hub, '/development/'], [U.case + ': Hermes CRM', path])];
   return `${head({ title: T.title, desc: T.desc, path, og: '/media/og/cases/hermes-crm.jpg', ld })}
 <body class="sub arts bz">
 <a class="skip" href="#main">${L.skip}</a>
@@ -475,6 +496,7 @@ const PR = {
   en: { title: 'Prices: websites, CRM, chatbots, AI assistants, films and reels | VERGHÉTHORN', desc: 'VERGHÉTHORN prices in US dollars: websites from $250, CRM from $600, chatbots from $120, AI assistants from $400. Films and reels are quoted per project.', h1: 'Our prices', sub: 'Starting prices in US dollars. The exact price depends on the task — we send it in writing before work starts.', more: 'Details', see: 'See prices', film: 'Films, ads and reels', filmP: 'Every film and reel is different: length, locations, characters, music. Tell us the idea — we send the price within one working day.', filmA: 'Get a quote' },
   ru: { title: 'Цены: сайты, CRM, чат-боты, AI-ассистенты, фильмы и рилсы | VERGHÉTHORN', desc: 'Цены VERGHÉTHORN в долларах США: сайты от $250, CRM от $600, чат-боты от $120, AI-ассистенты от $400. Фильмы и рилсы — по проекту.', h1: 'Наши цены', sub: 'Стартовые цены в долларах США. Точная цена зависит от задачи — присылаем её письменно до начала работы.', more: 'Подробнее', see: 'Смотреть цены', film: 'Фильмы, реклама и рилсы', filmP: 'Каждый фильм и рилс разный: длительность, локации, персонажи, музыка. Расскажите идею — пришлём цену в течение рабочего дня.', filmA: 'Узнать цену' },
 };
+PR.ar = tr(PR.en);
 function pricesPage() {
   const P = PR[LANG], U = BIZ_UI[LANG];
   const ld = [{ '@context': 'https://schema.org', ...ORG(), url: `${SITE.url}/prices/`, makesOffer: SHOWN().flatMap(b => b[LANG].prices.map(([n, p]) => ({ '@type': 'Offer', name: n, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'USD' } }))) }, crumbs([L.ui.home, '/'], [P.h1, '/prices/'])];
@@ -498,18 +520,16 @@ ${footer(true)}
 
 // Contacts and the studio page
 const CT = {
-  en: { title: 'Contacts — VERGHÉTHORN', desc: 'Write to VERGHÉTHORN in Telegram, WhatsApp or by email. Instagram, YouTube and TikTok.', h1: 'Contacts', k: 'VERGHÉTHORN · Contacts', t: ['Let’s', 'talk'], open: 'Open', write: 'Write an email', copy: 'Copy', copied: 'Copied', note: 'Opens in a new tab — this page stays open, so you can come back any time.', sub: 'Write the way you like — the director replies personally, usually within an hour during the day.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Email', start: 'Start a project', startP: 'Prefer a short brief? Answer a few questions — it takes two minutes.' },
-  ru: { title: 'Контакты — VERGHÉTHORN', desc: 'Напишите VERGHÉTHORN в Telegram, WhatsApp или на почту. Instagram, YouTube и TikTok.', h1: 'Контакты', k: 'VERGHÉTHORN · Контакты', t: ['Давайте', 'поговорим'], open: 'Открыть', write: 'Написать письмо', copy: 'Скопировать', copied: 'Скопировано', note: 'Откроется в новой вкладке — эта страница останется открытой, сюда можно вернуться в любой момент.', sub: 'Пишите, как вам удобно — режиссёр отвечает лично, днём обычно в течение часа.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Почта', start: 'Начать проект', startP: 'Удобнее короткий бриф? Ответьте на несколько вопросов — это две минуты.' },
+  en: { title: 'Contacts — VERGHÉTHORN', desc: 'Write to VERGHÉTHORN in Telegram, WhatsApp or by email.', h1: 'Contacts', k: 'VERGHÉTHORN · Contacts', t: ['Let’s', 'talk'], open: 'Open', write: 'Write an email', copy: 'Copy', copied: 'Copied', note: 'Opens in a new tab — this page stays open, so you can come back any time.', sub: 'Write the way you like — the director replies personally, usually within an hour during the day.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Email', start: 'Start a project', startP: 'Prefer a short brief? Answer a few questions — it takes two minutes.' },
+  ru: { title: 'Контакты — VERGHÉTHORN', desc: 'Напишите VERGHÉTHORN в Telegram, WhatsApp или на почту.', h1: 'Контакты', k: 'VERGHÉTHORN · Контакты', t: ['Давайте', 'поговорим'], open: 'Открыть', write: 'Написать письмо', copy: 'Скопировать', copied: 'Скопировано', note: 'Откроется в новой вкладке — эта страница останется открытой, сюда можно вернуться в любой момент.', sub: 'Пишите, как вам удобно — режиссёр отвечает лично, днём обычно в течение часа.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Почта', start: 'Начать проект', startP: 'Удобнее короткий бриф? Ответьте на несколько вопросов — это две минуты.' },
 };
+CT.ar = tr(CT.en);
 function contactPage() {
   const C = CT[LANG];
   const ch = [
     { id: 'telegram', name: 'Telegram', v: CONTACT.tgName, h: CONTACT.tg, c1: '#2aa6df', c2: '#0b3a57', act: C.open + ' Telegram' },
     { id: 'whatsapp', name: 'WhatsApp', v: '+90 536 931 88 98', h: CONTACT.wa, c1: '#25d366', c2: '#0b4a2a', act: C.open + ' WhatsApp' },
     { id: 'email', name: C.mail, v: SITE.email, h: `mailto:${SITE.email}`, c1: '#e7b75b', c2: '#4a3410', act: C.write },
-    { id: 'instagram', name: 'Instagram', v: SITE.social.instagram.handle, h: SITE.social.instagram.href, c1: '#e1306c', c2: '#3b1060', act: C.open + ' Instagram' },
-    { id: 'youtube', name: 'YouTube', v: SITE.social.youtube.handle, h: SITE.social.youtube.href, c1: '#ff2a3d', c2: '#4a0c12', act: C.open + ' YouTube' },
-    { id: 'tiktok', name: 'TikTok', v: SITE.social.tiktok.handle, h: SITE.social.tiktok.href, c1: '#25f4ee', c2: '#3a0d1d', act: C.open + ' TikTok' },
   ];
   const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.title, url: `${SITE.url}/contact/`, inLanguage: LANG, mainEntity: { ...ORG(), email: SITE.email, telephone: '+905369318898', contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, telephone: '+905369318898', availableLanguage: ['English', 'Russian'], url: CONTACT.tg }], sameAs: [CONTACT.tg, ...Object.values(SITE.social).map(s => s.href)] } }, crumbs([L.ui.home, '/'], [C.h1, '/contact/'])];
@@ -552,10 +572,11 @@ const ST = {
     what: 'Что мы делаем', how: 'Как мы работаем', steps: [['Задача', 'Вы рассказываете задачу на созвоне или в коротком брифе. Мы спрашиваем главное: кто клиент и что должно измениться.'], ['План и цена', 'Присылаем план, сроки и фиксированную цену письменно до начала работы.'], ['Работа по шагам', 'Вы видите результат на каждом шаге — сценарий, дизайн, первая версия — и правите по ходу.'], ['Запуск и поддержка', 'Запускаем, передаём всё нужное и остаёмся на связи для доработок.']],
     who: 'Где работаем', whoP: 'Удалённо, по всему миру, на русском и английском, по договору. Оплата в долларах США.', cta: 'Начать проект', see: 'Смотреть цены' },
 };
+ST.ar = tr(ST.en);
 function studioPage() {
   const T = ST[LANG], S = SLIDES[LANG];
   const items = S.s.filter(x => x.id !== 'studio');
-  const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: T.title, url: `${SITE.url}/about/`, inLanguage: LANG, mainEntity: { ...ORG(), description: T.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru'] } }, crumbs([L.ui.home, '/'], [T.h1, '/about/'])];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: T.title, url: `${SITE.url}/about/`, inLanguage: LANG, mainEntity: { ...ORG(), description: T.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru', 'ar'] } }, crumbs([L.ui.home, '/'], [T.h1, '/about/'])];
   return `${head({ title: T.title, desc: T.desc, path: '/about/', og: '/media/og/about.jpg', ld })}
 <body class="sub arts bz">
 <a class="skip" href="#main">${L.skip}</a>
@@ -584,11 +605,14 @@ ${footer(true)}
 `;
 }
 
+const BH = {
+  en: { title: 'CRM, website and chatbot development for business | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: custom CRM, CRM for China–Russia trade, websites, chatbots and AI assistants. From $120, remote, under contract.', h1: 'Development for business', lead: 'CRM around your processes, websites that bring requests and assistants that answer your clients. We work remotely with companies in Russia, China, Türkiye and the UAE.' },
+  ru: { title: 'Разработка CRM, сайтов и чат-ботов для бизнеса | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: индивидуальные CRM, CRM для торговли с Китаем, сайты под ключ, чат-боты и ИИ-ассистенты. Цены от $120, работа удалённо по договору.', h1: 'Разработка для бизнеса', lead: 'CRM под ваши процессы, сайты, которые приводят заявки, и ассистенты, которые отвечают клиентам. Работаем удалённо — с компаниями из России, Китая, Турции и ОАЭ.' },
+};
+BH.ar = tr(BH.en);
 function bizHub() {
   const U = BIZ_UI[LANG];
-  const H = LANG === 'ru'
-    ? { title: 'Разработка CRM, сайтов и чат-ботов для бизнеса | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: индивидуальные CRM, CRM для торговли с Китаем, сайты под ключ, чат-боты и ИИ-ассистенты. Цены от $120, работа удалённо по договору.', h1: 'Разработка для бизнеса', lead: 'CRM под ваши процессы, сайты, которые приводят заявки, и ассистенты, которые отвечают клиентам. Работаем удалённо — с компаниями из России, Китая, Турции и ОАЭ.' }
-    : { title: 'CRM, website and chatbot development for business | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: custom CRM, CRM for China–Russia trade, websites, chatbots and AI assistants. From $120, remote, under contract.', h1: 'Development for business', lead: 'CRM around your processes, websites that bring requests and assistants that answer your clients. We work remotely with companies in Russia, China, Türkiye and the UAE.' };
+  const H = BH[LANG];
   const ld = [{ '@context': 'https://schema.org', ...ORG(), name: 'VERGHÉTHORN DIGITAL', description: H.desc, url: `${SITE.url}/development/`, makesOffer: BIZ.map(b => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: b[LANG].name, description: b[LANG].desc, url: `${SITE.url}/${b.slug}/` } })) }, crumbs([L.ui.home, '/'], [U.hub, '/development/'])];
   return `${head({ title: H.title, desc: H.desc, path: '/development/', og: '/media/og/development.jpg', ld })}
 <body class="sub arts bz">
@@ -621,12 +645,15 @@ function redirect(from, to) {
   mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
 }
 
-for (const d of ['work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
-const localize = html => html
-  .replace(/href="\/(?!media\/|static\/|ru\/|favicon|hermes)/g, 'href="/ru/')
-  .replace(/(content|href)="https:\/\/verghethorn\.com\/(?!media\/|static\/|ru\/)/g, '$1="https://verghethorn.com/ru/')
-  .replace(/"(url|item)":"https:\/\/verghethorn\.com\/(?!media\/|static\/|ru\/)/g, '"$1":"https://verghethorn.com/ru/');
-const alt = path => LANGS.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${SITE.url}${c === 'en' ? '' : '/' + c}${path}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE.url}${path}">`;
+for (const d of ['work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru', 'ar']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
+const localize = html => {
+  const L2 = LANG, skip = `media\\/|static\\/|ru\\/|ar\\/|favicon|hermes${L2 === 'ar' ? '|articles\\/' : ''}`;
+  return html
+    .replace(new RegExp(`href="\\/(?!${skip})`, 'g'), `href="/${L2}/`)
+    .replace(new RegExp(`(content|href)="https:\\/\\/verghethorn\\.com\\/(?!${skip})`, 'g'), `$1="https://verghethorn.com/${L2}/`)
+    .replace(new RegExp(`"(url|item)":"https:\\/\\/verghethorn\\.com\\/(?!${skip})`, 'g'), `"$1":"https://verghethorn.com/${L2}/`);
+};
+const alt = path => LANGS.filter(([c]) => !(c === 'ar' && NOAR(path))).map(([c]) => `<link rel="alternate" hreflang="${c}" href="${SITE.url}${c === 'en' ? '' : '/' + c}${path}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE.url}${path}">`;
 const out = (path, html) => {
   const dir = LANG === 'en' ? path : `/${LANG}${path}`;
   if (LANG !== 'en') html = localize(html);
@@ -648,12 +675,12 @@ for (const [code, , C] of LANGS) {
   out('/about/', studioPage());
   for (const B of SHOWN()) out(`/${B.slug}/`, bizPage(B));
   out(`/${CASE.slug}/`, casePage());
-  out('/articles/', articlesIndex());
-  for (const a of ARTICLES) out(`/articles/${a.slug}/`, articlePage(a));
-  for (const p of ['/', ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), `/${CASE.slug}/`, '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)]) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
+  if (code !== 'ar') { out('/articles/', articlesIndex()); for (const a of ARTICLES) out(`/articles/${a.slug}/`, articlePage(a)); }
+  for (const p of ['/', ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), `/${CASE.slug}/`, '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)].filter(p => !(code === 'ar' && NOAR(p)))) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
 }
 useLang('en', EN);
 old.forEach(([a, b]) => { redirect(a, b); redirect('/ru' + a, '/ru' + b); });
+useLang('ar', AR); old.forEach(([a, b]) => redirect('/ar' + a, '/ar' + b)); useLang('en', EN);
 writeFileSync(join(ROOT, '404.html'), notFound());
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
