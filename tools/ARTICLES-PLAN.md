@@ -7,7 +7,7 @@ Take the first line marked `○`, research fresh sources, write, publish, then m
 | # | Date | Topic (EN / RU search intent) | page | Status |
 |---|---|---|---|---|
 | 1 | 11.12 | Vertical video for business: Reels, Shorts, TikTok in 2026 / вертикальное видео для бизнеса | commercials | ✓ 11.12 `vertical-video-for-business` |
-| 2 | 12.12 | How to order a business website: steps, timeline, what to prepare / заказать сайт для бизнеса | websites | ○ |
+| 2 | 12.12 | How to order a business website: steps, timeline, what to prepare / заказать сайт для бизнеса | websites | ✓ 12.12 `order-business-website` |
 | 3 | 13.12 | AI chatbot for WhatsApp Business: how it works / чат-бот для WhatsApp | chatbots | ○ |
 | 4 | 14.12 | CRM for small business: when you need one and how to choose / CRM для малого бизнеса | crm | ○ |
 | 5 | 15.12 | How to brief a video production studio / как составить бриф на видео | commercials | ○ |
