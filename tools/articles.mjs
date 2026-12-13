@@ -8,6 +8,99 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'whatsapp-ai-chatbot', date: '2026-12-13', img: '/media/a/whatsapp-ai-chatbot.webp', page: 'chatbots',
+  sources: [
+    ['TechCrunch — WhatsApp changes its terms to bar general-purpose chatbots from its platform (18 Oct 2025, updated Jan 2026)', 'https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/'],
+    ['respond.io — WhatsApp general-purpose chatbots ban: what is allowed', 'https://respond.io/blog/whatsapp-chatbot-policy-2026'],
+    ['TechCrunch — Meta’s AI agent for WhatsApp Business is now available globally (3 Jun 2026)', 'https://techcrunch.com/2026/06/03/metas-ai-agent-for-whatsapp-business-is-now-available-globally/'],
+    ['WhatsApp Business blog (Meta) — Introducing Meta Business Agent (3 Jun 2026)', 'https://whatsappbusiness.com/blog/introducing-meta-business-agent-ai/'],
+    ['CX Today — Meta launches AI Business Agent for WhatsApp (8 Jul 2026)', 'https://cxtoday.com/meta-whatsapp-ai-business-agent'],
+    ['WhatsApp Business Platform pricing (Meta)', 'https://whatsappbusiness.com/products/platform-pricing/'],
+  ],
+  en: { title: 'AI chatbot for WhatsApp Business: how it works and what is allowed in 2026', desc: 'How an AI chatbot for WhatsApp Business works in 2026: what Meta allows, built-in Business Agent vs a custom bot, message pricing and how to launch one.',
+    body: `<p>Your customers already write to you on WhatsApp. An <b>AI chatbot for WhatsApp Business</b> answers them in seconds, at night and on weekends, books appointments and passes hot leads to your team. But in 2026 the rules changed, and not every bot is allowed. Here is how it works in plain words, what Meta permits and how to launch one without surprises.</p>
+<figure><img src="/media/a/whatsapp-ai-chatbot-en.svg" width="1200" height="480" alt="Four steps: the customer writes at any time, the bot answers from your prices and FAQ, hands off to a person when it can't help, and the lead is saved in CRM with the full chat" loading="lazy" decoding="async"><figcaption>A good WhatsApp bot answers what it knows and hands the rest to a person.</figcaption></figure>
+<h2>What an AI chatbot for WhatsApp actually does</h2>
+<p>It is a program connected to your business number. A customer sends a message, the bot reads it, understands the question and replies using <b>your</b> information: prices, opening hours, menu, catalogue, delivery rules. Older bots worked with buttons and fixed scripts. Modern ones understand free text and voice-to-text questions in several languages, which matters if your clients speak Arabic, English and Russian.</p>
+<p>Typical jobs:</p>
+<ul>
+<li>answering frequent questions (price, address, “are you open now?”);</li>
+<li>booking a table, a visit or a call;</li>
+<li>recommending a product from the catalogue and taking an order;</li>
+<li>qualifying a lead: budget, dates, what exactly is needed;</li>
+<li>handing the conversation to a manager when the question is complex.</li>
+</ul>
+<h2>What Meta allows in 2026, and what it banned</h2>
+<p>Since <b>15 January 2026</b> WhatsApp’s business terms prohibit general-purpose AI assistants on the Business Platform, TechCrunch reported. That is why ChatGPT, Perplexity and Microsoft’s bots left WhatsApp. The ban targets services where the AI itself is the product.</p>
+<p>Business bots are fine. Meta’s own example is a travel company’s customer-service bot, and the stated purpose of the API is to help businesses “provide customer support and send relevant updates”. Practical rule: your bot should talk about your business (support, bookings, orders, sales, FAQ) and be able to hand over to a human. A bot that chats about anything in the world is the wrong idea.</p>
+<h2>Two ways to get a WhatsApp AI chatbot</h2>
+<p><b>1. Meta Business Agent (built in).</b> In June 2026 Meta made its AI agent available worldwide. According to Meta, it answers business-specific questions, recommends products from your catalogue, books appointments, qualifies leads and lets you decide when a person steps in. Getting started is free; Meta says access will later move to paid subscription tiers. Meta also claims more than a million businesses already use the agent on WhatsApp and Messenger. Good for a small shop with a simple catalogue.</p>
+<p><b>2. A custom bot on the WhatsApp Business Platform (API).</b> This is the route when the bot must connect to your systems: <a href="/crm/">CRM</a>, booking calendar, stock, payments or Google Sheets, follow your exact scripts and tone, and send managers a summary of each lead. It takes more setup, but you control the logic, the data and the reports.</p>
+<h2>How much the messages cost</h2>
+<p>On the Business Platform, Meta charges per delivered message, and the price depends on the country and the message type: marketing, utility, authentication or service. Key points from Meta’s pricing page:</p>
+<ul>
+<li>a customer’s message opens a <b>24-hour customer service window</b>; each new message resets it;</li>
+<li><b>service replies</b> inside that window are free, and so are utility messages sent in response to the customer;</li>
+<li>outside the window you can only write with approved <b>templates</b> (reminders, order updates, offers), which are paid;</li>
+<li>a chat that starts from a Click-to-WhatsApp ad or a Facebook Page button opens a free <b>72-hour</b> window.</li>
+</ul>
+<p>So a bot that answers incoming questions quickly costs little in messages. Mass mailings are where the bill grows.</p>
+<h2>How to launch a WhatsApp chatbot: a checklist</h2>
+<ol>
+<li><b>Pick 3–5 tasks</b> the bot must solve. Don’t try to automate everything on day one.</li>
+<li><b>Collect the knowledge:</b> prices, FAQ, policies, catalogue. The bot is only as good as this base.</li>
+<li><b>Write the handoff rule:</b> when the bot passes the chat to a person, and who answers, and when.</li>
+<li><b>Get consent</b> before sending templates and mailings, and keep messages useful.</li>
+<li><b>Connect a CRM or a sheet</b> so no lead is lost, and look at missed questions every week to teach the bot.</li>
+<li><b>Test on real people</b> in all your languages before going live.</li>
+</ol>
+<p>Meta’s own numbers show where this is heading: according to CX Today, weekly business-AI conversations on WhatsApp and Messenger reached 10 million in early 2026, up from one million at the start of the year.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We build <a href="/chatbots/">chatbots for WhatsApp and Telegram</a> and <a href="/ai-agents/">AI agents</a> that know your business, speak your clients’ languages, hand off to a manager on time and write every lead into your CRM. We also show the work behind the scenes on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us about your business on the <a href="/start/">project page</a>, and we will suggest the simplest bot that pays off.</p>
+<p><small>Cover photo: Trương Tuyết Ly, <a href="https://unsplash.com/photos/sdMA8qpSdgQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'Чат-бот для WhatsApp с ИИ: как работает и что разрешено в 2026 году', desc: 'Чат-бот для WhatsApp Business с ИИ в 2026 году: что разрешает Meta, встроенный Business Agent или свой бот, сколько стоят сообщения и как запустить.',
+    body: `<p>Клиенты уже пишут вам в WhatsApp. <b>Чат-бот для WhatsApp</b> с искусственным интеллектом отвечает им за секунды, ночью и в выходные, записывает на приём и передаёт горячие заявки менеджеру. Но в 2026 году правила поменялись, и подходит не любой бот. Разбираем простыми словами, как это работает, что разрешает Meta и как запустить бота без сюрпризов.</p>
+<figure><img src="/media/a/whatsapp-ai-chatbot-ru.svg" width="1200" height="480" alt="Четыре шага: клиент пишет в любое время, бот отвечает по вашим ценам и FAQ, передаёт менеджеру, если не может помочь, заявка сохраняется в CRM вместе с перепиской" loading="lazy" decoding="async"><figcaption>Хороший бот отвечает на то, что знает, а остальное передаёт человеку.</figcaption></figure>
+<h2>Что умеет чат-бот для WhatsApp с ИИ</h2>
+<p>Это программа, подключённая к вашему бизнес-номеру. Клиент пишет, бот понимает вопрос и отвечает по <b>вашим</b> данным: цены, часы работы, меню, каталог, условия доставки. Старые боты работали на кнопках и жёстких сценариях. Современные понимают обычный текст на нескольких языках, а это важно, если ваши клиенты пишут по-русски, по-английски и по-арабски.</p>
+<p>Типичные задачи:</p>
+<ul>
+<li>ответы на частые вопросы («сколько стоит», «где вы», «работаете сейчас?»);</li>
+<li>запись на приём, бронь столика или звонка;</li>
+<li>подбор товара из каталога и приём заказа;</li>
+<li>квалификация заявки: бюджет, сроки, что именно нужно;</li>
+<li>передача диалога менеджеру, если вопрос сложный.</li>
+</ul>
+<h2>Что Meta разрешает в 2026 году, а что запретила</h2>
+<p>С <b>15 января 2026 года</b> условия WhatsApp для бизнеса запрещают на платформе универсальных ИИ-ассистентов, писал TechCrunch. Поэтому из WhatsApp ушли боты ChatGPT, Perplexity и Microsoft. Запрет касается сервисов, где сам ИИ и есть продукт.</p>
+<p>Боты компаний под запрет не попали. В Meta приводят пример бота поддержки туристической компании, а цель API называют прямо: помогать бизнесу поддерживать клиентов и присылать им полезные уведомления. Практическое правило: ваш бот говорит о вашем бизнесе (поддержка, запись, заказы, продажи, FAQ) и умеет передать диалог человеку. Бот «поболтать обо всём на свете» — плохая идея.</p>
+<h2>Два пути: встроенный агент Meta или свой бот</h2>
+<p><b>1. Meta Business Agent (встроенный).</b> В июне 2026 года Meta открыла своего ИИ-агента для бизнеса по всему миру. По словам компании, он отвечает на вопросы о бизнесе, советует товары из каталога, записывает на приём, квалифицирует заявки, а момент передачи человеку настраиваете вы. Начать можно бесплатно, позже доступ перейдёт в платные подписки. Meta утверждает, что агентом уже пользуются больше миллиона компаний в WhatsApp и Messenger. Подходит небольшому магазину с простым каталогом.</p>
+<p><b>2. Свой бот на WhatsApp Business Platform (API).</b> Этот путь нужен, когда бот должен работать с вашими системами: <a href="/crm/">CRM</a>, календарём записи, складом, оплатой или Google-таблицей, говорить вашим тоном по вашим сценариям и присылать менеджеру сводку по каждой заявке. Настройка сложнее, зато логика, данные и отчёты под вашим контролем.</p>
+<h2>Сколько стоят сообщения</h2>
+<p>На Business Platform Meta берёт плату за каждое доставленное сообщение, цена зависит от страны и типа сообщения: маркетинговое, сервисное (utility), аутентификация или ответ в поддержке. Главное со страницы цен Meta:</p>
+<ul>
+<li>сообщение клиента открывает <b>24-часовое окно поддержки</b>, каждое новое сообщение его продлевает;</li>
+<li><b>ответы поддержки</b> в этом окне бесплатны, как и сервисные сообщения в ответ клиенту;</li>
+<li>вне окна писать можно только по одобренным <b>шаблонам</b> (напоминания, статус заказа, предложения), они платные;</li>
+<li>диалог из рекламы Click-to-WhatsApp или кнопки на странице Facebook открывает бесплатное окно на <b>72 часа</b>.</li>
+</ul>
+<p>Получается, что бот, который быстро отвечает на входящие, почти ничего не стоит в сообщениях. Счёт растёт на массовых рассылках.</p>
+<h2>Как запустить чат-бота в WhatsApp: чек-лист</h2>
+<ol>
+<li><b>Выберите 3–5 задач</b> для бота. Не пытайтесь автоматизировать всё в первый же день.</li>
+<li><b>Соберите базу знаний:</b> цены, FAQ, правила, каталог. Бот отвечает ровно настолько хорошо, насколько хороша эта база.</li>
+<li><b>Пропишите передачу человеку:</b> когда бот отдаёт диалог, кто отвечает и в какие часы.</li>
+<li><b>Получайте согласие</b> клиентов на шаблоны и рассылки, пишите только по делу.</li>
+<li><b>Подключите CRM или таблицу</b>, чтобы не терять заявки, и раз в неделю смотрите вопросы, на которые бот не ответил.</li>
+<li><b>Проверьте на живых людях</b> на всех ваших языках до запуска.</li>
+</ol>
+<p>Куда всё движется, видно по цифрам самой Meta: по данным CX Today, число еженедельных диалогов с ИИ-агентами бизнеса в WhatsApp и Messenger выросло в начале 2026 года с одного до 10 миллионов.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы делаем <a href="/chatbots/">чат-ботов для WhatsApp и Telegram</a> и <a href="/ai-agents/">ИИ-агентов</a>, которые знают ваш бизнес, говорят на языках ваших клиентов, вовремя зовут менеджера и записывают каждую заявку в CRM. Как мы работаем, показываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите о своём бизнесе на <a href="/start/">странице проекта</a>, и мы предложим самого простого бота, который окупится.</p>
+<p><small>Фото на обложке: Trương Tuyết Ly, <a href="https://unsplash.com/photos/sdMA8qpSdgQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
   slug: 'order-business-website', date: '2026-12-12', img: '/media/a/order-business-website.webp', page: 'websites',
   sources: [
     ['The Turn Group — Did you start a new small business and need a website? (6 May 2026)', 'https://www.theturngroup.com/blog/did-you-start-a-new-small-business-and-need-a-website'],
