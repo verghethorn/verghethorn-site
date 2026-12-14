@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="480" rx="36" fill="#f5f5f7"/>
+<text x="600" y="70" text-anchor="middle" font-size="26" font-weight="600" fill="#6e6e73">How to choose a CRM for a small business</text>
+<line x1="130" y1="200" x2="1070" y2="200" stroke="#d2d2d7" stroke-width="6" stroke-linecap="round"/>
+<g text-anchor="middle">
+<circle cx="130" cy="200" r="34" fill="#1d1d1f"/><text x="130" y="211" font-size="28" font-weight="700" fill="#fff">1</text>
+<text x="130" y="282" font-size="24" font-weight="700" fill="#1d1d1f">Map the path</text>
+<text x="130" y="316" font-size="19" fill="#6e6e73">from first message</text><text x="130" y="342" font-size="19" fill="#6e6e73">to payment</text>
+<circle cx="365" cy="200" r="34" fill="#1d1d1f"/><text x="365" y="211" font-size="28" font-weight="700" fill="#fff">2</text>
+<text x="365" y="282" font-size="24" font-weight="700" fill="#1d1d1f">List must-haves</text>
+<text x="365" y="316" font-size="19" fill="#6e6e73">pipeline, tasks,</text><text x="365" y="342" font-size="19" fill="#6e6e73">WhatsApp, reports</text>
+<circle cx="600" cy="200" r="34" fill="#1d1d1f"/><text x="600" y="211" font-size="28" font-weight="700" fill="#fff">3</text>
+<text x="600" y="282" font-size="24" font-weight="700" fill="#1d1d1f">Shortlist 2–3</text>
+<text x="600" y="316" font-size="19" fill="#6e6e73">compare on</text><text x="600" y="342" font-size="19" fill="#6e6e73">your own process</text>
+<circle cx="835" cy="200" r="34" fill="#1d1d1f"/><text x="835" y="211" font-size="28" font-weight="700" fill="#fff">4</text>
+<text x="835" y="282" font-size="24" font-weight="700" fill="#1d1d1f">Free trial</text>
+<text x="835" y="316" font-size="19" fill="#6e6e73">one real week</text><text x="835" y="342" font-size="19" fill="#6e6e73">with the team</text>
+<circle cx="1070" cy="200" r="34" fill="#0071e3"/><text x="1070" y="211" font-size="28" font-weight="700" fill="#fff">5</text>
+<text x="1070" y="282" font-size="24" font-weight="700" fill="#1d1d1f">Launch small</text>
+<text x="1070" y="316" font-size="19" fill="#6e6e73">import contacts,</text><text x="1070" y="342" font-size="19" fill="#6e6e73">grow step by step</text>
+</g>
+</svg>

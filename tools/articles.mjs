@@ -1,0 +1,694 @@
+// Articles for search engines (EN + RU). Reached only from the small "Articles" link in the footer.
+// Each article: slug, date, img (poster from /media/v or a full path), en / ru: { title, desc, body (HTML) }, cta page.
+
+export const ARTICLES_UI = {
+  en: { h1: 'Articles', sub: 'Notes on commercials, films and AI production from the VERGHÉTHORN studio.', read: 'Read', min: 'min read', more: 'More articles', src: 'Sources', watch: 'Watch the VERGHÉTHORN video', follow: 'Write to VERGHÉTHORN:', cta: { h: 'Have a project in mind?', p: 'Tell us about it — the director replies personally.', a: 'Start a project', b: 'See the service' }, title: 'Articles — commercials, cinematic advertising and AI video | VERGHÉTHORN', desc: 'Articles about brand commercials, cinematic advertising, product videos, fashion campaigns, hotel videos and AI agents — from the VERGHÉTHORN studio.' },
+  ru: { h1: 'Статьи', sub: 'Заметки студии VERGHÉTHORN о рекламе, кино и производстве с AI.', read: 'Читать', min: 'мин чтения', more: 'Другие статьи', src: 'Источники', watch: 'Смотреть видео VERGHÉTHORN', follow: 'Написать VERGHÉTHORN:', cta: { h: 'Есть идея проекта?', p: 'Расскажите о ней — режиссёр ответит лично.', a: 'Начать проект', b: 'Смотреть услугу' }, title: 'Статьи — реклама для брендов, кинематографичная реклама и AI-видео | VERGHÉTHORN', desc: 'Статьи о рекламе для брендов, кинематографичной рекламе, видео о продукте, fashion-кампаниях, видео для отелей и AI-агентах — от студии VERGHÉTHORN.' },
+};
+
+export const ARTICLES = [
+{
+  slug: 'crm-for-small-business', date: '2026-12-14', img: '/media/a/crm-small-business.webp', page: 'crm',
+  sources: [
+    ['Eurostat — E-business integration: CRM use by EU enterprises in 2025 (data extracted May 2026)', 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-business_integration'],
+    ['Salesforce — State of Sales 2026: sellers spend 40% of their time selling (3 Feb 2026)', 'https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/'],
+    ['Gartner — AI saves sellers nearly five hours per week (19 May 2026)', 'https://www.gartner.com/en/newsroom/press-releases/2026-05-19-gartner-survey-finds-ai-saves-sellers-nearly-five-hours-per-week-yet-seventy-two-percent-of-sales-organizations-fail-to-reinvest-time-in-high-value-activities'],
+    ['Pipedrive — The modern salesperson is becoming a data-entry clerk (4 Aug 2026)', 'https://www.pipedrive.com/en/newsroom/the-modern-salesperson-is-becoming-a-data-entry-clerk'],
+  ],
+  en: { title: 'CRM for small business: when you need one and how to choose', desc: 'CRM for small business in plain words: the signs you need one, which features matter, ready-made or custom, and how to choose and launch without wasting money.',
+    body: `<p>Leads arrive in WhatsApp, Instagram, email and phone calls. Someone writes the price in a notebook, someone forgets to call back, and the owner has no idea how many deals are in progress. A <b>CRM for small business</b> fixes exactly this: one place where every customer, every message and every next step is visible. Here is how to tell if you need one and how to choose without overpaying.</p>
+<h2>What a CRM actually is</h2>
+<p>CRM stands for customer relationship management. In practice it is a simple shared database: each customer has a card with contacts, history of messages and calls, open deals and tasks. Deals move through stages on a board (new request, quote sent, waiting for payment, done), so you see at a glance where money is stuck. A good CRM also reminds people what to do next and shows basic reports: how many leads came in, from where, and how many turned into sales.</p>
+<p>It is not only a tool for large companies. According to Eurostat, in 2025 about 28.5% of EU enterprises used CRM software, and among small firms with 10–49 employees the share was about 24.7%. In other words, most small businesses still run on chats and spreadsheets, which is also why those that switch get an edge.</p>
+<h2>Signs your small business needs a CRM</h2>
+<ul>
+<li>Leads get lost: a client wrote two days ago and nobody answered.</li>
+<li>Customer information lives in one person's phone. If they leave or fall ill, the history is gone.</li>
+<li>You can't answer simple questions: how many requests came this month, which channel brings buyers, who on the team closes best.</li>
+<li>Repeat sales depend on memory. Nobody reminds you to contact a client after a month.</li>
+<li>Your team spends hours copying data between chats, tables and invoices.</li>
+</ul>
+<p>The last point is common. In a Pipedrive survey of 1,000 US sales and marketing professionals (August 2026), 42% said tasks that bring no revenue take at least 40% of their day. Salesforce's State of Sales 2026 found the average seller spends only about 40% of their time actually selling. A CRM will not fix that alone, but it removes much of the manual copying.</p>
+<figure><img src="/media/a/crm-small-business-en.svg" width="1200" height="480" alt="Five steps to choose a CRM: map the customer path, list must-have features, shortlist two or three systems, run a one-week trial with the team, launch small and grow" loading="lazy" decoding="async"><figcaption>Five steps to choose a CRM without wasting money.</figcaption></figure>
+<h2>Which CRM features really matter</h2>
+<p>Most small businesses use a fraction of what a CRM can do. Start with what you will use every day:</p>
+<ul>
+<li><b>Pipeline</b> with your own stages, not someone else's template.</li>
+<li><b>Tasks and reminders</b> so every lead has a next step and a date.</li>
+<li><b>Channels</b>: messages from WhatsApp, Instagram, email and your <a href="/websites/">website</a> forms landing in the client card automatically.</li>
+<li><b>Mobile access</b> for the owner and the team on the road.</li>
+<li><b>Simple reports</b>: leads by source, conversion, revenue by month.</li>
+<li><b>Roles and access</b> so a new employee sees only what they need.</li>
+</ul>
+<p>AI features are now everywhere. Salesforce reports that 87% of sales organizations already use some form of AI, and Gartner found in 2026 that AI saves sellers about 4.8 hours a week. The catch from the same Gartner survey: 72% of sales organizations reinvest little of that time in real selling. AI that writes a reply or summarises a call is useful, but only if the basic process is already clear.</p>
+<h2>Ready-made CRM or a custom one</h2>
+<p><b>Ready-made cloud CRM</b> (monthly subscription per user) is the right start for most: quick to launch, nothing to maintain. Its limits show when your process is unusual, when you need several languages for staff and clients, or when the subscription for the whole team grows big over the years.</p>
+<p><b>Custom CRM</b> makes sense when you have a specific workflow (for example, orders with suppliers abroad, tenders, bookings, a mix of sales and logistics), want everything in your own system without per-seat fees, or need it connected with your site, <a href="/chatbots/">chatbot</a> and accounting. It costs more upfront and needs a reliable developer, so it should be built step by step, starting with the core.</p>
+<h2>How to choose a CRM in five steps</h2>
+<ol>
+<li><b>Map the customer path</b> from first message to payment and repeat sale. One page is enough.</li>
+<li><b>List must-haves</b> and nice-to-haves. Be strict.</li>
+<li><b>Shortlist two or three systems</b> and test them on your own process, not on the demo data.</li>
+<li><b>Run a real trial</b> for a week with the people who will use it every day. If they don't like it, they won't fill it in.</li>
+<li><b>Launch small</b>: import contacts, set up the pipeline, connect one channel. Add automation later.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Buying the biggest system "for growth" and using 10% of it.</li>
+<li>Skipping the import of old clients, so the CRM starts empty and nobody trusts it.</li>
+<li>No owner inside the company who keeps the data clean.</li>
+<li>Connecting everything at once instead of one channel at a time.</li>
+</ul>
+<h2>The takeaway</h2>
+<p>If leads get lost and you can't see your sales in one place, it is time for a CRM. Start with a simple pipeline and one channel, check that the team really uses it, and only then add AI and automation. A CRM works best together with the rest: a site that sends requests straight into it and a <a href="/articles/whatsapp-ai-chatbot/">WhatsApp chatbot</a> that answers first.</p>
+<p>VERGHÉTHORN builds CRMs, sites and chatbots as one system, with interfaces in several languages. Tell us how your sales work today on the <a href="/start/">project page</a>, and we will suggest what to start with. Behind-the-scenes and new work are on our <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Cover photo: Gorilla ROI, <a href="https://unsplash.com/photos/XuAZaT0Lh6c" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'CRM для малого бизнеса: когда нужна и как выбрать', desc: 'CRM для малого бизнеса простыми словами: признаки, что пора внедрять, какие функции важны, готовая или своя система и как выбрать CRM, не переплатив.',
+    body: `<p>Заявки приходят в WhatsApp, Instagram, на почту и по телефону. Кто-то записал цену в блокнот, кто-то забыл перезвонить, а владелец не знает, сколько сделок сейчас в работе. <b>CRM для малого бизнеса</b> решает именно это: одно место, где видно каждого клиента, всю переписку и следующий шаг. Разберёмся, как понять, что она вам нужна, и как выбрать CRM без переплаты.</p>
+<h2>Что такое CRM простыми словами</h2>
+<p>CRM — это система управления отношениями с клиентами. На деле это общая база: у каждого клиента карточка с контактами, историей сообщений и звонков, сделками и задачами. Сделки двигаются по этапам на доске («новая заявка», «отправили КП», «ждём оплату», «готово»), и сразу видно, где застряли деньги. Хорошая CRM напоминает, что сделать дальше, и показывает простые отчёты: сколько пришло заявок, откуда и сколько из них купили.</p>
+<p>Это инструмент не только для крупных компаний. По данным Eurostat, в 2025 году CRM пользовались около 28,5% компаний ЕС, а среди небольших фирм на 10–49 сотрудников — около 24,7%. То есть большинство малого бизнеса до сих пор работает в чатах и таблицах, и те, кто переходит на CRM, получают преимущество.</p>
+<h2>Признаки, что вашему бизнесу пора внедрять CRM</h2>
+<ul>
+<li>Заявки теряются: клиент написал два дня назад, и ему никто не ответил.</li>
+<li>Вся база клиентов — в телефоне одного сотрудника. Уволится или заболеет — история пропадёт.</li>
+<li>Нельзя быстро ответить на простые вопросы: сколько заявок за месяц, какой канал приводит покупателей, кто в команде продаёт лучше.</li>
+<li>Повторные продажи держатся на памяти: никто не напомнит связаться с клиентом через месяц.</li>
+<li>Команда часами переносит данные между чатами, таблицами и счетами.</li>
+</ul>
+<p>Последний пункт встречается чаще всего. В опросе Pipedrive (август 2026 года, 1000 специалистов по продажам и маркетингу в США) 42% сказали, что задачи, не приносящие денег, занимают у них не меньше 40% рабочего дня. А по отчёту Salesforce State of Sales 2026 средний продавец тратит на сами продажи лишь около 40% времени. Одна CRM этого не исправит, но снимет большую часть ручного копирования.</p>
+<figure><img src="/media/a/crm-small-business-ru.svg" width="1200" height="480" alt="Пять шагов выбора CRM: описать путь клиента, составить список обязательных функций, выбрать два-три варианта, неделя теста с командой, запуск с малого" loading="lazy" decoding="async"><figcaption>Пять шагов, чтобы выбрать CRM и не выбросить деньги.</figcaption></figure>
+<h2>Какие функции CRM действительно нужны</h2>
+<p>Малый бизнес обычно использует малую часть возможностей CRM. Начните с того, чем будете пользоваться каждый день:</p>
+<ul>
+<li><b>Воронка продаж</b> с вашими этапами, а не чужим шаблоном.</li>
+<li><b>Задачи и напоминания</b>: у каждой заявки есть следующий шаг и дата.</li>
+<li><b>Каналы</b>: сообщения из WhatsApp, Instagram, почты и форм на <a href="/websites/">сайте</a> сами попадают в карточку клиента.</li>
+<li><b>Мобильный доступ</b> для владельца и сотрудников в разъездах.</li>
+<li><b>Простые отчёты</b>: заявки по источникам, конверсия, выручка по месяцам.</li>
+<li><b>Роли и доступы</b>: новый сотрудник видит только то, что ему нужно.</li>
+</ul>
+<p>Функции ИИ сейчас есть почти везде. По данным Salesforce, 87% отделов продаж уже используют ИИ в том или ином виде, а Gartner в 2026 году подсчитал, что ИИ экономит продавцу около 4,8 часа в неделю. Но там же оговорка: 72% компаний почти не направляют сэкономленное время на настоящие продажи. ИИ, который пишет ответ клиенту или кратко пересказывает звонок, полезен, но только когда базовый процесс уже понятен.</p>
+<h2>Готовая CRM или своя</h2>
+<p><b>Готовая облачная CRM</b> с ежемесячной оплатой за пользователя — правильный старт для большинства: быстро запускается, обслуживать ничего не нужно. Ограничения появляются, когда процесс необычный, когда нужны несколько языков для сотрудников и клиентов или когда подписка на всю команду за годы становится заметной суммой.</p>
+<p><b>Своя CRM</b> оправдана, если у вас особый процесс (заказы у поставщиков за рубежом, тендеры, бронирования, продажи вместе с логистикой), если хотите, чтобы всё было в вашей системе без оплаты за каждое место, или нужно связать её с сайтом, <a href="/chatbots/">чат-ботом</a> и учётом. На старте это дороже и требует надёжного разработчика, поэтому строить её стоит по шагам, начиная с главного.</p>
+<h2>Как выбрать CRM за пять шагов</h2>
+<ol>
+<li><b>Опишите путь клиента</b> от первого сообщения до оплаты и повторной покупки. Хватит одной страницы.</li>
+<li><b>Составьте список</b>: что обязательно, а что «было бы неплохо». Будьте строги.</li>
+<li><b>Выберите два-три варианта</b> и проверьте их на своём процессе, а не на демо-данных.</li>
+<li><b>Проведите настоящий тест</b>: неделю с теми, кто будет работать в системе каждый день. Не понравится им — не будут заполнять.</li>
+<li><b>Запускайтесь с малого</b>: перенесите контакты, настройте воронку, подключите один канал. Автоматизацию — потом.</li>
+</ol>
+<h2>Частые ошибки</h2>
+<ul>
+<li>Купить самую большую систему «на вырост» и пользоваться 10% функций.</li>
+<li>Не перенести старых клиентов: CRM стартует пустой, и ей никто не верит.</li>
+<li>Нет ответственного внутри компании, который следит за порядком в данных.</li>
+<li>Подключать всё сразу, а не по одному каналу.</li>
+</ul>
+<h2>Что в итоге</h2>
+<p>Если заявки теряются, а продажи не видно в одном месте, пора внедрять CRM. Начните с простой воронки и одного канала, убедитесь, что команда действительно ею пользуется, и только потом добавляйте ИИ и автоматизацию. Лучше всего CRM работает в связке: сайт отправляет заявки прямо в неё, а <a href="/articles/whatsapp-ai-chatbot/">чат-бот в WhatsApp</a> отвечает первым.</p>
+<p>VERGHÉTHORN делает CRM, сайты и чат-боты как одну систему, с интерфейсом на нескольких языках. Расскажите, как сейчас устроены ваши продажи, на <a href="/start/">странице проекта</a> — подскажем, с чего начать. Закулисье и новые работы — на нашем <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото на обложке: Gorilla ROI, <a href="https://unsplash.com/photos/XuAZaT0Lh6c" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
+  slug: 'whatsapp-ai-chatbot', date: '2026-12-13', img: '/media/a/whatsapp-ai-chatbot.webp', page: 'chatbots',
+  sources: [
+    ['TechCrunch — WhatsApp changes its terms to bar general-purpose chatbots from its platform (18 Oct 2025, updated Jan 2026)', 'https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/'],
+    ['respond.io — WhatsApp general-purpose chatbots ban: what is allowed', 'https://respond.io/blog/whatsapp-chatbot-policy-2026'],
+    ['TechCrunch — Meta’s AI agent for WhatsApp Business is now available globally (3 Jun 2026)', 'https://techcrunch.com/2026/06/03/metas-ai-agent-for-whatsapp-business-is-now-available-globally/'],
+    ['WhatsApp Business blog (Meta) — Introducing Meta Business Agent (3 Jun 2026)', 'https://whatsappbusiness.com/blog/introducing-meta-business-agent-ai/'],
+    ['CX Today — Meta launches AI Business Agent for WhatsApp (8 Jul 2026)', 'https://cxtoday.com/meta-whatsapp-ai-business-agent'],
+    ['WhatsApp Business Platform pricing (Meta)', 'https://whatsappbusiness.com/products/platform-pricing/'],
+  ],
+  en: { title: 'AI chatbot for WhatsApp Business: how it works and what is allowed in 2026', desc: 'How an AI chatbot for WhatsApp Business works in 2026: what Meta allows, built-in Business Agent vs a custom bot, message pricing and how to launch one.',
+    body: `<p>Your customers already write to you on WhatsApp. An <b>AI chatbot for WhatsApp Business</b> answers them in seconds, at night and on weekends, books appointments and passes hot leads to your team. But in 2026 the rules changed, and not every bot is allowed. Here is how it works in plain words, what Meta permits and how to launch one without surprises.</p>
+<figure><img src="/media/a/whatsapp-ai-chatbot-en.svg" width="1200" height="480" alt="Four steps: the customer writes at any time, the bot answers from your prices and FAQ, hands off to a person when it can't help, and the lead is saved in CRM with the full chat" loading="lazy" decoding="async"><figcaption>A good WhatsApp bot answers what it knows and hands the rest to a person.</figcaption></figure>
+<h2>What an AI chatbot for WhatsApp actually does</h2>
+<p>It is a program connected to your business number. A customer sends a message, the bot reads it, understands the question and replies using <b>your</b> information: prices, opening hours, menu, catalogue, delivery rules. Older bots worked with buttons and fixed scripts. Modern ones understand free text and voice-to-text questions in several languages, which matters if your clients speak Arabic, English and Russian.</p>
+<p>Typical jobs:</p>
+<ul>
+<li>answering frequent questions (price, address, “are you open now?”);</li>
+<li>booking a table, a visit or a call;</li>
+<li>recommending a product from the catalogue and taking an order;</li>
+<li>qualifying a lead: budget, dates, what exactly is needed;</li>
+<li>handing the conversation to a manager when the question is complex.</li>
+</ul>
+<h2>What Meta allows in 2026, and what it banned</h2>
+<p>Since <b>15 January 2026</b> WhatsApp’s business terms prohibit general-purpose AI assistants on the Business Platform, TechCrunch reported. That is why ChatGPT, Perplexity and Microsoft’s bots left WhatsApp. The ban targets services where the AI itself is the product.</p>
+<p>Business bots are fine. Meta’s own example is a travel company’s customer-service bot, and the stated purpose of the API is to help businesses “provide customer support and send relevant updates”. Practical rule: your bot should talk about your business (support, bookings, orders, sales, FAQ) and be able to hand over to a human. A bot that chats about anything in the world is the wrong idea.</p>
+<h2>Two ways to get a WhatsApp AI chatbot</h2>
+<p><b>1. Meta Business Agent (built in).</b> In June 2026 Meta made its AI agent available worldwide. According to Meta, it answers business-specific questions, recommends products from your catalogue, books appointments, qualifies leads and lets you decide when a person steps in. Getting started is free; Meta says access will later move to paid subscription tiers. Meta also claims more than a million businesses already use the agent on WhatsApp and Messenger. Good for a small shop with a simple catalogue.</p>
+<p><b>2. A custom bot on the WhatsApp Business Platform (API).</b> This is the route when the bot must connect to your systems: <a href="/crm/">CRM</a>, booking calendar, stock, payments or Google Sheets, follow your exact scripts and tone, and send managers a summary of each lead. It takes more setup, but you control the logic, the data and the reports.</p>
+<h2>How much the messages cost</h2>
+<p>On the Business Platform, Meta charges per delivered message, and the price depends on the country and the message type: marketing, utility, authentication or service. Key points from Meta’s pricing page:</p>
+<ul>
+<li>a customer’s message opens a <b>24-hour customer service window</b>; each new message resets it;</li>
+<li><b>service replies</b> inside that window are free, and so are utility messages sent in response to the customer;</li>
+<li>outside the window you can only write with approved <b>templates</b> (reminders, order updates, offers), which are paid;</li>
+<li>a chat that starts from a Click-to-WhatsApp ad or a Facebook Page button opens a free <b>72-hour</b> window.</li>
+</ul>
+<p>So a bot that answers incoming questions quickly costs little in messages. Mass mailings are where the bill grows.</p>
+<h2>How to launch a WhatsApp chatbot: a checklist</h2>
+<ol>
+<li><b>Pick 3–5 tasks</b> the bot must solve. Don’t try to automate everything on day one.</li>
+<li><b>Collect the knowledge:</b> prices, FAQ, policies, catalogue. The bot is only as good as this base.</li>
+<li><b>Write the handoff rule:</b> when the bot passes the chat to a person, and who answers, and when.</li>
+<li><b>Get consent</b> before sending templates and mailings, and keep messages useful.</li>
+<li><b>Connect a CRM or a sheet</b> so no lead is lost, and look at missed questions every week to teach the bot.</li>
+<li><b>Test on real people</b> in all your languages before going live.</li>
+</ol>
+<p>Meta’s own numbers show where this is heading: according to CX Today, weekly business-AI conversations on WhatsApp and Messenger reached 10 million in early 2026, up from one million at the start of the year.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We build <a href="/chatbots/">chatbots for WhatsApp and Telegram</a> and <a href="/ai-agents/">AI agents</a> that know your business, speak your clients’ languages, hand off to a manager on time and write every lead into your CRM. We also show the work behind the scenes on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us about your business on the <a href="/start/">project page</a>, and we will suggest the simplest bot that pays off.</p>
+<p><small>Cover photo: Trương Tuyết Ly, <a href="https://unsplash.com/photos/sdMA8qpSdgQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'Чат-бот для WhatsApp с ИИ: как работает и что разрешено в 2026 году', desc: 'Чат-бот для WhatsApp Business с ИИ в 2026 году: что разрешает Meta, встроенный Business Agent или свой бот, сколько стоят сообщения и как запустить.',
+    body: `<p>Клиенты уже пишут вам в WhatsApp. <b>Чат-бот для WhatsApp</b> с искусственным интеллектом отвечает им за секунды, ночью и в выходные, записывает на приём и передаёт горячие заявки менеджеру. Но в 2026 году правила поменялись, и подходит не любой бот. Разбираем простыми словами, как это работает, что разрешает Meta и как запустить бота без сюрпризов.</p>
+<figure><img src="/media/a/whatsapp-ai-chatbot-ru.svg" width="1200" height="480" alt="Четыре шага: клиент пишет в любое время, бот отвечает по вашим ценам и FAQ, передаёт менеджеру, если не может помочь, заявка сохраняется в CRM вместе с перепиской" loading="lazy" decoding="async"><figcaption>Хороший бот отвечает на то, что знает, а остальное передаёт человеку.</figcaption></figure>
+<h2>Что умеет чат-бот для WhatsApp с ИИ</h2>
+<p>Это программа, подключённая к вашему бизнес-номеру. Клиент пишет, бот понимает вопрос и отвечает по <b>вашим</b> данным: цены, часы работы, меню, каталог, условия доставки. Старые боты работали на кнопках и жёстких сценариях. Современные понимают обычный текст на нескольких языках, а это важно, если ваши клиенты пишут по-русски, по-английски и по-арабски.</p>
+<p>Типичные задачи:</p>
+<ul>
+<li>ответы на частые вопросы («сколько стоит», «где вы», «работаете сейчас?»);</li>
+<li>запись на приём, бронь столика или звонка;</li>
+<li>подбор товара из каталога и приём заказа;</li>
+<li>квалификация заявки: бюджет, сроки, что именно нужно;</li>
+<li>передача диалога менеджеру, если вопрос сложный.</li>
+</ul>
+<h2>Что Meta разрешает в 2026 году, а что запретила</h2>
+<p>С <b>15 января 2026 года</b> условия WhatsApp для бизнеса запрещают на платформе универсальных ИИ-ассистентов, писал TechCrunch. Поэтому из WhatsApp ушли боты ChatGPT, Perplexity и Microsoft. Запрет касается сервисов, где сам ИИ и есть продукт.</p>
+<p>Боты компаний под запрет не попали. В Meta приводят пример бота поддержки туристической компании, а цель API называют прямо: помогать бизнесу поддерживать клиентов и присылать им полезные уведомления. Практическое правило: ваш бот говорит о вашем бизнесе (поддержка, запись, заказы, продажи, FAQ) и умеет передать диалог человеку. Бот «поболтать обо всём на свете» — плохая идея.</p>
+<h2>Два пути: встроенный агент Meta или свой бот</h2>
+<p><b>1. Meta Business Agent (встроенный).</b> В июне 2026 года Meta открыла своего ИИ-агента для бизнеса по всему миру. По словам компании, он отвечает на вопросы о бизнесе, советует товары из каталога, записывает на приём, квалифицирует заявки, а момент передачи человеку настраиваете вы. Начать можно бесплатно, позже доступ перейдёт в платные подписки. Meta утверждает, что агентом уже пользуются больше миллиона компаний в WhatsApp и Messenger. Подходит небольшому магазину с простым каталогом.</p>
+<p><b>2. Свой бот на WhatsApp Business Platform (API).</b> Этот путь нужен, когда бот должен работать с вашими системами: <a href="/crm/">CRM</a>, календарём записи, складом, оплатой или Google-таблицей, говорить вашим тоном по вашим сценариям и присылать менеджеру сводку по каждой заявке. Настройка сложнее, зато логика, данные и отчёты под вашим контролем.</p>
+<h2>Сколько стоят сообщения</h2>
+<p>На Business Platform Meta берёт плату за каждое доставленное сообщение, цена зависит от страны и типа сообщения: маркетинговое, сервисное (utility), аутентификация или ответ в поддержке. Главное со страницы цен Meta:</p>
+<ul>
+<li>сообщение клиента открывает <b>24-часовое окно поддержки</b>, каждое новое сообщение его продлевает;</li>
+<li><b>ответы поддержки</b> в этом окне бесплатны, как и сервисные сообщения в ответ клиенту;</li>
+<li>вне окна писать можно только по одобренным <b>шаблонам</b> (напоминания, статус заказа, предложения), они платные;</li>
+<li>диалог из рекламы Click-to-WhatsApp или кнопки на странице Facebook открывает бесплатное окно на <b>72 часа</b>.</li>
+</ul>
+<p>Получается, что бот, который быстро отвечает на входящие, почти ничего не стоит в сообщениях. Счёт растёт на массовых рассылках.</p>
+<h2>Как запустить чат-бота в WhatsApp: чек-лист</h2>
+<ol>
+<li><b>Выберите 3–5 задач</b> для бота. Не пытайтесь автоматизировать всё в первый же день.</li>
+<li><b>Соберите базу знаний:</b> цены, FAQ, правила, каталог. Бот отвечает ровно настолько хорошо, насколько хороша эта база.</li>
+<li><b>Пропишите передачу человеку:</b> когда бот отдаёт диалог, кто отвечает и в какие часы.</li>
+<li><b>Получайте согласие</b> клиентов на шаблоны и рассылки, пишите только по делу.</li>
+<li><b>Подключите CRM или таблицу</b>, чтобы не терять заявки, и раз в неделю смотрите вопросы, на которые бот не ответил.</li>
+<li><b>Проверьте на живых людях</b> на всех ваших языках до запуска.</li>
+</ol>
+<p>Куда всё движется, видно по цифрам самой Meta: по данным CX Today, число еженедельных диалогов с ИИ-агентами бизнеса в WhatsApp и Messenger выросло в начале 2026 года с одного до 10 миллионов.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы делаем <a href="/chatbots/">чат-ботов для WhatsApp и Telegram</a> и <a href="/ai-agents/">ИИ-агентов</a>, которые знают ваш бизнес, говорят на языках ваших клиентов, вовремя зовут менеджера и записывают каждую заявку в CRM. Как мы работаем, показываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите о своём бизнесе на <a href="/start/">странице проекта</a>, и мы предложим самого простого бота, который окупится.</p>
+<p><small>Фото на обложке: Trương Tuyết Ly, <a href="https://unsplash.com/photos/sdMA8qpSdgQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
+  slug: 'order-business-website', date: '2026-12-12', img: '/media/a/order-business-website.webp', page: 'websites',
+  sources: [
+    ['The Turn Group — Did you start a new small business and need a website? (6 May 2026)', 'https://www.theturngroup.com/blog/did-you-start-a-new-small-business-and-need-a-website'],
+    ['Fit Small Business — How to make a small business website (July 2026)', 'https://fitsmallbusiness.com/small-business-website/'],
+    ['B12 — How long does it take to build a website? (2019)', 'https://www.b12.io/resource-center/website-design/how-long-does-it-take-to-build-a-website.html'],
+    ['web.dev (Google) — Web Vitals', 'https://web.dev/articles/vitals'],
+    ['Google Search Central — Mobile-first indexing best practices (updated 10 Dec 2025)', 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing'],
+  ],
+  en: { title: 'How to order a business website: steps, timeline and what to prepare', desc: 'How to order a business website without delays: the steps from brief to launch, a realistic timeline, what to prepare in advance and what to check before you pay.',
+    body: `<p>If you want to order a business website, the hardest part is rarely the code. Projects slow down because the goal is vague, the texts are not ready or nobody knows who owns the domain. Here is the whole path in plain words: the steps, a realistic timeline and a short list of what to prepare before you talk to a studio.</p>
+<figure><img src="/media/a/order-business-website-en.svg" width="1200" height="480" alt="Timeline of a small business website in five steps: brief in week 1, content in weeks 1–3, design in weeks 2–4, build in weeks 4–8, testing and launch in weeks 8–10" loading="lazy" decoding="async"><figcaption>Five steps from brief to launch. Content starts on day one, not after design.</figcaption></figure>
+<h2>Start with one sentence: what should the site do?</h2>
+<p>Before pages and colours, write down the single action you want a visitor to take: call, book, send a request, buy, or come to your shop. The Turn Group, a US web studio, puts this first in its 2026 guide, and it is good advice. That one sentence decides which pages you need and what goes on the first screen.</p>
+<p>Then decide what kind of site it is. A <b>landing page</b> sells one offer on one page. A <b>company website</b> has several pages: services, about, cases, contacts. An <b>online store or catalogue</b> needs products, filters and payments. Not sure? A studio can help you choose in the first call.</p>
+<h2>How to order a business website: the five steps</h2>
+<ol>
+<li><b>Brief and scope.</b> Goal, audience, list of pages, languages, examples you like, budget and deadline. The result is a written scope and a contract.</li>
+<li><b>Content.</b> Texts, photos, logo, prices, contacts. This runs in parallel with design, not after it.</li>
+<li><b>Design.</b> Layouts of the key pages, drawn for phones first and then for desktop.</li>
+<li><b>Build.</b> The working site: forms, basic SEO, analytics, speed.</li>
+<li><b>Testing and launch.</b> Every form and button checked on real phones, the sitemap submitted to Google, and the site goes live.</li>
+</ol>
+<h2>How long does a business website take?</h2>
+<p>Honest answer: it depends on scope and on how fast content arrives. Some reference points from 2026 sources:</p>
+<ul>
+<li>Fit Small Business estimates <b>1–4 weeks</b> for a freelancer-built site and <b>a month or more</b> for a custom or agency build.</li>
+<li>The Turn Group calls <b>6–10 weeks</b> normal for a properly built small business site, and warns that “a live site in a week” without a defined scope is usually a template swap.</li>
+<li>Older data from B12 (2019) adds that content creation is one of the main things that slows a launch down.</li>
+</ul>
+<p>A simple landing page can be faster than any of these. A store with hundreds of products will be slower.</p>
+<h2>What to prepare before you contact a studio</h2>
+<ul>
+<li><b>A domain in your own name.</b> Register it yourself or make sure it is registered to you. The Turn Group is blunt: do not let a developer register your domain in their name.</li>
+<li><b>Logo and brand colours</b>, even simple ones.</li>
+<li><b>Texts:</b> what you do, for whom, prices or “from” prices, answers to common questions, contacts and opening hours.</li>
+<li><b>Photos and video</b> of your real work, team or premises. Stock photos work, but your own build more trust.</li>
+<li><b>Three to five sites you like</b>, and one sentence on why.</li>
+<li><b>Legal basics:</b> a privacy policy, and terms or a returns policy if you sell online.</li>
+<li><b>Access list:</b> domain registrar, email, Google Business Profile, social accounts.</li>
+</ul>
+<h2>What to check before you pay</h2>
+<p>Google indexes the mobile version of your site. Its documentation says plainly that it uses the mobile version for indexing and ranking, and recommends responsive design. So ask to see every page on a phone, not only on a big screen.</p>
+<p>Speed matters too. Google’s Core Web Vitals call a page “good” when the main content loads within <b>2.5 seconds</b> (LCP), it reacts to taps within <b>200 milliseconds</b> (INP) and the layout barely jumps (CLS of <b>0.1</b> or less). Ask the studio how they meet these numbers.</p>
+<p>Finally, make sure the contract says who owns the code, the design and the domain, what happens after launch (fixes, hosting, updates) and how you will edit texts yourself.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We build <a href="/websites/">landing pages and company websites</a> that bring requests: brief, texts, design, build and launch in one team, in several languages if you need them. If you also need a promo clip for the first screen, we make <a href="/commercials/">commercials</a> too. Tell us about your business on the <a href="/start/">start page</a> and we will reply with a plan.</p>
+<p><small>Cover photo: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'Как заказать сайт для бизнеса: этапы, сроки и что подготовить', desc: 'Как заказать сайт для бизнеса без затяжек: этапы от брифа до запуска, реальные сроки, что подготовить заранее и что проверить перед оплатой.',
+    body: `<p>Когда хотят заказать сайт для бизнеса, сложнее всего обычно не код. Проект затягивается, потому что цель размыта, тексты не готовы или никто не помнит, на кого оформлен домен. Разбираем весь путь простыми словами: этапы, реальные сроки и короткий список того, что подготовить до разговора со студией.</p>
+<figure><img src="/media/a/order-business-website-ru.svg" width="1200" height="480" alt="Этапы создания сайта для бизнеса: бриф на первой неделе, контент на 1–3 неделях, дизайн на 2–4, разработка на 4–8, тест и запуск на 8–10 неделях" loading="lazy" decoding="async"><figcaption>Пять этапов от брифа до запуска. Контент начинают собирать в первый же день, а не после дизайна.</figcaption></figure>
+<h2>Начните с одной фразы: что должен делать сайт?</h2>
+<p>До страниц и цветов запишите одно действие, которого вы ждёте от посетителя: позвонить, записаться, оставить заявку, купить или прийти в магазин. Американская веб-студия The Turn Group ставит это первым пунктом в своём руководстве 2026 года, и это правильно. Эта фраза определяет, какие страницы нужны и что будет на первом экране.</p>
+<p>Дальше решите, какой сайт нужен. <b>Лендинг</b> продаёт одно предложение на одной странице. <b>Сайт компании</b> — несколько страниц: услуги, о нас, кейсы, контакты. <b>Интернет-магазин или каталог</b> — товары, фильтры, оплата. Не уверены? Студия поможет выбрать на первом созвоне.</p>
+<h2>Как заказать сайт для бизнеса: пять этапов</h2>
+<ol>
+<li><b>Бриф и объём работ.</b> Цель, аудитория, список страниц, языки, примеры, которые нравятся, бюджет и срок. На выходе — письменное ТЗ и договор.</li>
+<li><b>Контент.</b> Тексты, фото, логотип, цены, контакты. Собирается параллельно с дизайном, а не после него.</li>
+<li><b>Дизайн.</b> Макеты главных страниц: сначала для телефона, потом для компьютера.</li>
+<li><b>Разработка.</b> Рабочий сайт: формы заявок, базовое SEO, аналитика, скорость.</li>
+<li><b>Тест и запуск.</b> Каждую форму и кнопку проверяют на настоящих телефонах, карту сайта отправляют в Google и Яндекс, сайт открывают.</li>
+</ol>
+<h2>Сколько делается сайт для бизнеса</h2>
+<p>Честно: зависит от объёма и от того, как быстро приходит контент. Ориентиры из источников 2026 года:</p>
+<ul>
+<li>Fit Small Business оценивает сайт у фрилансера в <b>1–4 недели</b>, а индивидуальный сайт в агентстве — в <b>месяц и больше</b>.</li>
+<li>The Turn Group называет нормой <b>6–10 недель</b> для хорошо сделанного сайта малого бизнеса и предупреждает: «сайт за неделю» без понятного ТЗ — это обычно просто чужой шаблон.</li>
+<li>Более старые данные B12 (2019) добавляют: подготовка контента — одна из главных причин, почему запуск откладывается.</li>
+</ul>
+<p>Простой лендинг можно сделать быстрее. Магазин на сотни товаров займёт больше времени.</p>
+<h2>Что подготовить до обращения в студию</h2>
+<ul>
+<li><b>Домен на ваше имя.</b> Зарегистрируйте сами или убедитесь, что владелец — вы. The Turn Group прямо советует не давать разработчику регистрировать домен на себя.</li>
+<li><b>Логотип и фирменные цвета</b>, пусть даже простые.</li>
+<li><b>Тексты:</b> чем вы занимаетесь, для кого, цены или «цены от», ответы на частые вопросы, контакты и часы работы.</li>
+<li><b>Фото и видео</b> вашей работы, команды, помещения. Стоковые фото подойдут, но свои вызывают больше доверия.</li>
+<li><b>3–5 сайтов, которые нравятся</b>, и одна фраза, чем именно.</li>
+<li><b>Юридический минимум:</b> политика конфиденциальности, а для продаж онлайн — условия и правила возврата.</li>
+<li><b>Доступы:</b> регистратор домена, почта, карточка компании в Google и Яндекс Бизнесе, соцсети.</li>
+</ul>
+<h2>Что проверить перед оплатой</h2>
+<p>Google индексирует мобильную версию сайта: в его документации прямо сказано, что для индексации и ранжирования используется версия для смартфонов, и рекомендуется адаптивный дизайн. Поэтому просите показать каждую страницу на телефоне, а не только на большом экране.</p>
+<p>Важна и скорость. По метрикам Google Core Web Vitals страница считается «хорошей», если главный контент загружается за <b>2,5 секунды</b> (LCP), реакция на нажатие — до <b>200 миллисекунд</b> (INP), а вёрстка почти не прыгает (CLS не больше <b>0,1</b>). Спросите студию, как они этого добиваются.</p>
+<p>И наконец, в договоре должно быть написано, кому принадлежат код, дизайн и домен, что происходит после запуска (правки, хостинг, обновления) и как вы сами будете менять тексты.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы делаем <a href="/websites/">лендинги и сайты компаний</a>, которые приносят заявки: бриф, тексты, дизайн, разработка и запуск в одной команде, при необходимости на нескольких языках. Если для первого экрана нужен ролик, снимем и <a href="/commercials/">рекламное видео</a>. Расскажите о своём бизнесе на <a href="/start/">странице заявки</a>, и мы ответим с планом.</p>
+<p><small>Фото на обложке: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
+  slug: 'vertical-video-for-business', date: '2026-12-11', img: '/media/a/vertical-video-for-business.webp', page: 'commercials',
+  sources: [
+    ['Creator Handbook — Despite a 48% impressions drop, TikTok still beats every rival (Metricool “State of Social Media 2027”, 10 Dec 2026)', 'https://creatorhandbook.net/despite-a-48-impressions-drop-tiktok-still-beats-every-rival'],
+    ['Metricool — Instagram updates and news 2026', 'https://metricool.com/instagram-news/'],
+    ['GainApp — Social media updates, December 2026', 'https://blog.gainapp.com/social-media-updates/'],
+    ['Forbes — Instagram tests longer videos as Netflix expands short-form clips (15 Nov 2026)', 'https://www.forbes.com/sites/maureenkerr/2026/11/15/instagram-and-netflix-converge-on-video-discovery-from-opposite-ends/'],
+  ],
+  en: { title: 'Vertical video for business: Reels, Shorts and TikTok that actually sell in 2026', desc: 'Vertical video for business in 2026: what changed on Reels, YouTube Shorts and TikTok, which formats bring views, and how to plan short videos that sell.',
+    body: `<p>Vertical video for business is no longer an experiment. Reels, YouTube Shorts and TikTok are where most people first meet a brand, and the rules keep shifting. Here is what changed at the end of 2026, in plain words, and how to plan short videos that bring customers rather than just views.</p>
+<figure><img src="/media/a/vertical-video-formats-en.svg" width="1200" height="640" alt="Three video formats compared: vertical 9:16 for Reels, Shorts and TikTok, square 1:1 for the feed, horizontal 16:9 for YouTube and websites" loading="lazy" decoding="async"><figcaption>One shoot, three formats: plan vertical first and crop the rest.</figcaption></figure>
+<h2>What the latest numbers say</h2>
+<p>Metricool’s “State of Social Media 2027” study, reported on 10 December 2026, looked at more than 317 million posts. A few findings matter for any brand:</p>
+<ul>
+<li><b>TikTok still reaches furthest.</b> Impressions fell 48% year on year, yet an average TikTok post still gets more than 24,600 impressions, against about 8,830 on YouTube and 7,362 on Instagram.</li>
+<li><b>Brands crowd in.</b> Companies published 37% more TikTok content in 2026, so the bar for quality is rising.</li>
+<li><b>Reels are catching up.</b> TikTok videos now get about 25% more views than Reels; a year earlier it was more than double.</li>
+<li><b>Short is not always best.</b> On YouTube, long videos drew 32% more views than Shorts, while Shorts earned 17% more interactions.</li>
+</ul>
+<p>The takeaway: short vertical video opens the door, but it works best as part of a system with longer films, a website and a way to contact you.</p>
+<h2>What changed on the platforms</h2>
+<p>Instagram keeps pushing video. It is testing opening the app straight into Reels, and in December added Amazon product tags to Reels, up to 30 products per video. Its free Edits app exports 4K without a watermark. Instagram also warns that AI content without a label can be removed from recommendations, so be open about what is generated.</p>
+<p>YouTube now counts a view from the first frame (since 24 August 2026), which makes view numbers grow faster. TikTok’s Symphony tools now make AI ad clips of up to 30 seconds. More tools, more content, so a clear idea matters more than ever.</p>
+<h2>How long should a business video be?</h2>
+<p>Instagram’s own guidance for Reels is anywhere from 3 seconds to 3 minutes. In practice, think in jobs, not seconds:</p>
+<ul>
+<li><b>7–15 seconds</b> — one idea, one product, one feeling. Good for ads and launches.</li>
+<li><b>20–45 seconds</b> — a short story: problem, solution, result.</li>
+<li><b>60–90 seconds</b> — how it works, behind the scenes, a client case.</li>
+</ul>
+<p>Whatever the length, the first two or three seconds decide whether people stay. Start with the most interesting frame, not with a logo.</p>
+<h2>Five vertical formats that sell</h2>
+<ol>
+<li><b>Product in action</b> — the product solving a real problem, shot close and clean.</li>
+<li><b>Before and after</b> — a space, a service, a result.</li>
+<li><b>Behind the scenes</b> — how you make it; people trust what they can see.</li>
+<li><b>Answer a question</b> — one common customer question per video.</li>
+<li><b>Mini film</b> — a cinematic 20–30 second story that makes the brand memorable. See our guide to <a href="/articles/cinematic-advertising/">cinematic advertising</a>.</li>
+</ol>
+<h2>Plan it as one shoot</h2>
+<p>The cheapest way to get a month of content is to plan it in one production day. Write 8–12 short scripts, shoot vertical first, keep the important action in the centre of the frame, and crop square and horizontal versions for your feed, website and YouTube. Add captions: many people watch without sound. Then post regularly and look at what holds attention, not only at views.</p>
+<h2>How VERGHÉTHORN helps</h2>
+<p>We plan and produce vertical video for brands — from one launch clip to a monthly series — with classic shooting, AI and post-production in one team. See <a href="/commercials/">commercials</a> or how <a href="/articles/brand-commercial-production/">a brand commercial is made</a>.</p>` },
+  ru: { title: 'Вертикальное видео для бизнеса: Reels, Shorts и TikTok, которые продают в 2026', desc: 'Вертикальное видео для бизнеса в 2026: что изменилось в Reels, YouTube Shorts и TikTok, какие форматы дают просмотры и как снимать короткие ролики, которые продают.',
+    body: `<p>Вертикальное видео для бизнеса давно не эксперимент. Reels, YouTube Shorts и TikTok — это место, где люди впервые видят бренд, а правила там всё время меняются. Разбираем простыми словами, что изменилось в конце 2026 года и как снимать короткие ролики, которые приводят клиентов, а не только просмотры.</p>
+<figure><img src="/media/a/vertical-video-formats-ru.svg" width="1200" height="640" alt="Сравнение трёх форматов видео: вертикаль 9:16 для Reels, Shorts и TikTok, квадрат 1:1 для ленты, горизонталь 16:9 для YouTube и сайта" loading="lazy" decoding="async"><figcaption>Одна съёмка — три формата: снимайте вертикаль, остальное кадрируйте.</figcaption></figure>
+<h2>Что говорят свежие цифры</h2>
+<p>Исследование Metricool «State of Social Media 2027» (опубликовано 10 декабря 2026) охватило больше 317 млн публикаций. Для бизнеса важны несколько выводов:</p>
+<ul>
+<li><b>TikTok по-прежнему даёт самый большой охват.</b> Показы упали на 48% за год, но средний пост в TikTok всё равно набирает больше 24 600 показов — против примерно 8 830 в YouTube и 7 362 в Instagram.</li>
+<li><b>Брендов становится больше.</b> Компании выпустили в TikTok на 37% больше контента, поэтому планка качества растёт.</li>
+<li><b>Reels догоняют.</b> Видео в TikTok сейчас получают примерно на 25% больше просмотров, чем Reels, а год назад — больше чем вдвое.</li>
+<li><b>Коротко — не всегда лучше.</b> В YouTube длинные видео набрали на 32% больше просмотров, чем Shorts, зато Shorts получили на 17% больше реакций.</li>
+</ul>
+<p>Вывод: короткое вертикальное видео открывает дверь, но лучше всего работает вместе с длинными роликами, сайтом и понятным способом связаться с вами.</p>
+<h2>Что изменилось на площадках</h2>
+<p>Instagram делает ставку на видео. Он тестирует запуск приложения сразу с Reels, а в декабре добавил в Reels метки товаров Amazon — до 30 товаров в одном ролике. Бесплатное приложение Edits сохраняет видео в 4K без водяного знака. Ещё Instagram предупреждает: ИИ-контент без пометки могут убрать из рекомендаций, поэтому честно отмечайте сгенерированное.</p>
+<p>YouTube с 24 августа 2026 года засчитывает просмотр с первого кадра — цифры растут быстрее. TikTok в инструментах Symphony теперь делает рекламные ИИ-ролики до 30 секунд. Инструментов и контента всё больше, поэтому ясная идея важнее, чем когда-либо.</p>
+<h2>Какой длины делать рилс для бизнеса</h2>
+<p>Сам Instagram для Reels называет диапазон от 3 секунд до 3 минут. На практике лучше думать задачами, а не секундами:</p>
+<ul>
+<li><b>7–15 секунд</b> — одна мысль, один товар, одно чувство. Для рекламы и запусков.</li>
+<li><b>20–45 секунд</b> — короткая история: проблема, решение, результат.</li>
+<li><b>60–90 секунд</b> — как это работает, закулисье, кейс клиента.</li>
+</ul>
+<p>Какой бы ни была длина, первые 2–3 секунды решают, досмотрят ли ролик. Начинайте с самого интересного кадра, а не с логотипа.</p>
+<h2>Пять вертикальных форматов, которые продают</h2>
+<ol>
+<li><b>Товар в деле</b> — продукт решает реальную задачу, крупно и чисто.</li>
+<li><b>До и после</b> — помещение, услуга, результат.</li>
+<li><b>Закулисье</b> — как вы это делаете: люди доверяют тому, что видят.</li>
+<li><b>Ответ на вопрос</b> — один частый вопрос клиента в одном ролике.</li>
+<li><b>Мини-фильм</b> — кинематографичная история на 20–30 секунд, после которой бренд запоминается. Подробнее — в статье о <a href="/articles/cinematic-advertising/">кинематографичной рекламе</a>.</li>
+</ol>
+<h2>Снимайте контент на месяц за один день</h2>
+<p>Самый выгодный способ получить контент на месяц — спланировать его на один съёмочный день. Напишите 8–12 коротких сценариев, снимайте сначала вертикаль, держите главное действие в центре кадра, а квадрат и горизонталь для ленты, сайта и YouTube вырезайте из того же материала. Добавляйте субтитры: многие смотрят без звука. Потом публикуйте регулярно и смотрите, что удерживает внимание, а не только на просмотры.</p>
+<h2>Чем поможет VERGHÉTHORN</h2>
+<p>Мы планируем и производим вертикальное видео для брендов — от одного ролика к запуску до ежемесячной серии: съёмка, ИИ и постпродакшн в одной команде. Смотрите <a href="/commercials/">рекламные ролики</a> или как <a href="/articles/brand-commercial-production/">создаётся рекламный ролик для бренда</a>.</p>` },
+},
+{
+  slug: 'christmas-ads-2026', date: '2026-11-09', img: '/media/a/christmas-ads-2026.webp', page: 'commercials',
+  sources: [
+    ['John Lewis Partnership — Don’t give up on giving: John Lewis unveils its 2026 Christmas advert', 'https://www.johnlewispartnership.co.uk/media-centre/latest-news/2026/23969'],
+    ['OnePulse — Supermarket Christmas Ad Tracker 2026', 'https://www.onepulse.com/christmas-ad-tracker-2026/'],
+    ['Retail Gazette — Shoppers want lower prices, so why are retailers betting big on Christmas storytelling?', 'https://www.retailgazette.co.uk/blog/2026/11/christmas-campaigns-2026-shoppers-want-lower-prices-so-why-are-retailers-betting-big-on-festive-storytelling/'],
+    ['Creative Boom — Christmas adverts 2026: the best festive ads so far', 'https://www.creativeboom.com/news/christmas-adverts-of-2026/'],
+    ['BritBrief — Morrisons Christmas advert 2026: Goldilocks twist', 'https://britbrief.co.uk/entertainment/television/morrisons-christmas-ad-2026-goldilocks-twist-hailed.html'],
+    ['BritBrief — Christmas ads: M and S named viewers’ winner as Morrisons joins', 'https://britbrief.co.uk/business/retail/christmas-ads-ms-crowned-viewers-winner-as-morrisons-joins.html'],
+  ],
+  en: { title: 'Christmas ads 2026: what this year’s holiday commercials teach brands', desc: 'Christmas ads 2026 from John Lewis, M&S, Tesco, Sainsbury’s and Aldi: what audiences rated highest, which craft choices worked and what brands can learn.',
+    body: `<p>The Christmas ads of 2026 have arrived in a single rush. Between 1 and 9 November, almost every major UK retailer released its festive film, and audience panels rated them within hours. Together they form the clearest yearly snapshot of what holiday advertising looks like right now — and what any brand planning a seasonal commercial can learn from it.</p>
+<h2>The season in one week</h2>
+<p>Tesco and Sainsbury’s opened on 1 November. John Lewis followed on 3 November with its 20th Christmas advert, a three-minute film called <b>Gloria and Pickles</b>, made by Saatchi &amp; Saatchi and directed by Lucy Forbes. Dame Kristin Scott Thomas plays a grandmother who stops putting cash in envelopes after her childhood toy dog, voiced by Paul Whitehouse, comes to life. Sam Fender recorded a new cover of “You Can’t Always Get What You Want” for it.</p>
+<p>Aldi launched on 5 November, M&amp;S on 6 November with <b>The Home of Christmas</b> (agency Mother, director Shannon Murphy) starring James Norton as an undercover Santa, and Morrisons on 8 November with a 90-second Goldilocks story that debuts on TV on 9 November.</p>
+<h2>What audiences rated highest</h2>
+<p>OnePulse asks 500 UK adults to score each supermarket ad within hours of release, from 1 (“a total turkey”) to 5 (“an absolute cracker”). At the time of writing the ranking is:</p>
+<ul>
+<li><b>M&amp;S</b> — 4.0, with 74% saying they liked or loved it and 58% saying it made them more likely to shop there;</li>
+<li><b>Aldi</b> — 3.9, with support for bringing back Kevin the Carrot rising from 63% before launch to 73% after viewing;</li>
+<li><b>Sainsbury’s</b> — 3.8, voted the most festive;</li>
+<li><b>Morrisons</b> — 3.7, the funniest, with 45% saying it made them laugh;</li>
+<li><b>Tesco</b> — 3.6, the most emotional, with 28% saying they welled up;</li>
+<li><b>Lidl</b> — 3.5 and <b>Asda</b> — 3.3.</li>
+</ul>
+<p>The spread is narrow. Every film was watchable; the winners were the ones that gave people one clear feeling — warmth, laughter or a lump in the throat — and tied it to the brand.</p>
+<h2>Craft choices that stood out</h2>
+<p>Creative Boom’s round-up shows how varied the production methods are this year. Barbour went to Aardman for stop-motion with Wallace and Gromit. Prada blended hand-drawn animation by John Pomeroy with live action. Sainsbury’s brought back the BFG in a two-minute film with a VFX-built giant world by Electric Theatre Collective. Morrisons cast its Three Bears as animatronic figures, each with its own personality. Retail Gazette notes that Very’s new advert is AI-assisted.</p>
+<p>The lesson is not that one technique wins. It is that the method follows the idea: a tactile, handmade look signals care; a fantasy world needs VFX or AI; a comedy needs timing and faces. The audience judges the story, not the toolset.</p>
+<h2>Story versus price</h2>
+<p>There is a tension in the numbers. According to OnePulse data cited by Retail Gazette, 57% of shoppers would rather retailers spent less on Christmas advertising and cut prices, and 61% say a Christmas ad has never changed where they do their main festive food shop. Asda leaned into that with a direct value message — and scored lowest on likeability, though its own shoppers rated it more warmly than others did.</p>
+<p>Yet the top-rated films also had the strongest effect on intent. M&amp;S had both the highest score and the lowest share of viewers asking for price cuts instead (39%). John Lewis shows the other side: 36% said its advert made them more likely to shop there, but 48% named the dog as the standout element and only 12% mentioned the gifting message unprompted. A memorable film and a memorable reason to buy are not the same thing.</p>
+<h2>Built for every screen</h2>
+<p>None of these campaigns is a single TV spot. John Lewis launched first on social, YouTube, Instagram and its website, then on ITV and Channel 4, and runs across video on demand, connected TV, Meta, TikTok, Reddit, Pinterest and Snapchat. Asda’s campaign is four 30-second spots plus a social edit. Sports Direct and Nike paired a 60-second hero film with five 10-second films. Morrisons posted to Instagram three days before its TV debut and planned highlight clips for Instagram and TikTok.</p>
+<h2>What brands can take from Christmas 2026</h2>
+<ul>
+<li><b>Choose one emotion.</b> The best-rated ads were clearly funny, festive or moving — not all three at once.</li>
+<li><b>Recurring characters build value.</b> Kevin the Carrot and the BFG show that audiences ask for characters to return.</li>
+<li><b>Connect the story to a reason to buy.</b> Charm alone does not move people to the shop.</li>
+<li><b>Let the idea choose the craft</b> — live action, stop-motion, VFX or AI.</li>
+<li><b>Plan the cut-downs from day one:</b> hero film, 30-second spots, vertical 9:16 and 6–10 second clips.</li>
+</ul>
+<p>You do not need a supermarket budget to apply this. A smaller brand can build a seasonal film around one character and one feeling, then cut it for every platform. We wrote about the full process in <a href="/articles/brand-commercial-production/">how a brand commercial is made</a>.</p>
+<p>VERGHÉTHORN creates <a href="/commercials/">cinematic brand commercials</a> with AI — from the seasonal idea to every format your campaign needs.</p>` },
+  ru: { title: 'Рождественская реклама 2026: чему учат брендов праздничные ролики года', desc: 'Рождественская реклама 2026 от John Lewis, M&S, Tesco, Sainsbury’s и Aldi: какие ролики зрители оценили выше всего и что взять брендам для новогодней рекламы.',
+    body: `<p>Рождественская реклама 2026 года вышла почти одновременно. С 1 по 9 ноября крупнейшие британские ритейлеры показали свои праздничные ролики, а зрительские панели оценили их уже в первые часы. Британский рождественский сезон — главный ежегодный срез того, как бренды делают праздничную рекламу. И хороший ориентир для всех, кто готовит новогоднюю рекламу для бренда.</p>
+<h2>Сезон за одну неделю</h2>
+<p>Первыми 1 ноября вышли Tesco и Sainsbury’s. 3 ноября John Lewis показал свой 20-й рождественский ролик — трёхминутный фильм <b>Gloria and Pickles</b> от агентства Saatchi &amp; Saatchi, режиссёр — Люси Форбс. Кристин Скотт Томас играет бабушку, которая перестаёт дарить внукам деньги в конвертах, когда оживает её детская игрушечная собака (её озвучил Пол Уайтхаус). Сэм Фендер записал для ролика новый кавер на «You Can’t Always Get What You Want».</p>
+<p>5 ноября вышел ролик Aldi, 6 ноября — <b>The Home of Christmas</b> от M&amp;S (агентство Mother, режиссёр Шеннон Мерфи) с Джеймсом Нортоном в роли Санты под прикрытием, 8 ноября — 90-секундная история Morrisons по мотивам «Златовласки и трёх медведей», телепремьера которой назначена на 9 ноября.</p>
+<h2>Что зрители оценили выше всего</h2>
+<p>Сервис OnePulse опрашивает 500 взрослых британцев о каждом ролике супермаркетов в первые часы после выхода — по шкале от 1 до 5. На момент публикации рейтинг такой:</p>
+<ul>
+<li><b>M&amp;S</b> — 4,0: 74% ролик понравился, 58% сказали, что теперь скорее пойдут за покупками именно туда;</li>
+<li><b>Aldi</b> — 3,9: желающих снова видеть персонажа Kevin the Carrot стало 73% после просмотра против 63% до него;</li>
+<li><b>Sainsbury’s</b> — 3,8, самый праздничный по ощущениям;</li>
+<li><b>Morrisons</b> — 3,7, самый смешной: 45% зрителей рассмеялись;</li>
+<li><b>Tesco</b> — 3,6, самый трогательный: 28% признались, что прослезились;</li>
+<li><b>Lidl</b> — 3,5 и <b>Asda</b> — 3,3.</li>
+</ul>
+<p>Разрыв небольшой. Плохих роликов почти нет; выигрывают те, что дают зрителю одно ясное чувство — тепло, смех или слёзы — и связывают его с брендом.</p>
+<h2>Как это снято</h2>
+<p>Обзор Creative Boom показывает, насколько разными стали методы производства. Barbour заказал у студии Aardman кукольную анимацию с Уоллесом и Громитом. Prada соединила рисованную вручную анимацию Джона Помероя с живой съёмкой. Sainsbury’s вернул Большого доброго великана в двухминутном фильме, где мир великанов создан с помощью VFX студией Electric Theatre Collective. У Morrisons три медведя — аниматронные фигуры с собственными характерами. Retail Gazette отмечает, что новый ролик ритейлера Very сделан с участием AI.</p>
+<p>Вывод не в том, что побеждает одна технология. Метод следует за идеей: ручная фактура говорит о заботе, сказочный мир требует VFX или AI, комедии нужны тайминг и лица. Зритель оценивает историю, а не инструменты.</p>
+<h2>История или цена</h2>
+<p>В цифрах есть противоречие. По данным OnePulse, которые приводит Retail Gazette, 57% покупателей предпочли бы, чтобы ритейлеры тратили меньше на рождественскую рекламу и снижали цены, а 61% говорят, что такая реклама ни разу не меняла их выбор магазина для праздничных покупок. Asda сделала ставку на прямое сообщение о цене — и получила самую низкую оценку, хотя её собственные покупатели отнеслись к ролику теплее остальных.</p>
+<p>При этом лучшие по оценкам ролики сильнее всего влияют и на намерение купить. У M&amp;S — и самый высокий балл, и самая малая доля зрителей, которые просят вместо рекламы снизить цены (39%). John Lewis показывает обратную сторону: 36% стали охотнее думать о покупках там, но 48% главным в ролике назвали собаку, и лишь 12% сами вспомнили идею о подарках. Запоминающийся фильм и запоминающаяся причина купить — не одно и то же.</p>
+<h2>Ролик для каждого экрана</h2>
+<p>Ни одна из этих кампаний не ограничивается телевизионным роликом. John Lewis сначала запустился в соцсетях, на YouTube, в Instagram и на сайте, потом на ITV и Channel 4, а дальше — в видео по запросу, на Smart TV, в Meta, TikTok, Reddit, Pinterest и Snapchat. У Asda — четыре 30-секундных ролика плюс версия для соцсетей. Sports Direct и Nike выпустили 60-секундный основной фильм и пять 10-секундных. Morrisons опубликовал ролик в Instagram за три дня до телепремьеры и запланировал короткие фрагменты для Instagram и TikTok.</p>
+<h2>Что взять брендам для новогодней рекламы</h2>
+<ul>
+<li><b>Одна эмоция.</b> Лучшие ролики были явно смешными, праздничными или трогательными — а не всем сразу.</li>
+<li><b>Постоянные персонажи работают.</b> Kevin the Carrot и Большой добрый великан показывают, что зрители ждут их возвращения.</li>
+<li><b>Свяжите историю с причиной купить.</b> Одного обаяния мало, чтобы человек пришёл в магазин.</li>
+<li><b>Пусть идея выбирает технику</b> — живая съёмка, кукольная анимация, VFX или AI.</li>
+<li><b>Планируйте версии с самого начала:</b> основной фильм, 30-секундные ролики, вертикальные 9:16 и клипы на 6–10 секунд.</li>
+</ul>
+<p>Для этого не нужен бюджет супермаркета. Небольшой бренд может построить праздничный фильм вокруг одного персонажа и одного чувства и адаптировать его под все площадки. О процессе целиком мы писали в статье <a href="/articles/brand-commercial-production/">как создаётся рекламный ролик для бренда</a>.</p>
+<p>VERGHÉTHORN создаёт <a href="/commercials/">кинематографичную рекламу для брендов</a> с помощью AI — от праздничной идеи до всех форматов кампании.</p>` },
+},
+{
+  slug: 'brand-commercial-production', date: '2026-11-08', img: '/media/a/brand-commercial-production.webp', page: 'commercials',
+  en: { title: 'How a brand commercial is made: from brief to final cut', desc: 'A clear guide to commercial production for brands: brief, concept, storyboard, production, edit, sound and colour — classic and AI-powered.',
+    body: `<p>A brand commercial looks simple on screen: thirty seconds, a few shots, a logo at the end. Behind it is a production process that decides whether people remember the brand or scroll past. Here is how a commercial is made, step by step — and what changes when the footage is created with AI.</p>
+<h2>1. The brief</h2>
+<p>Everything starts with a short, honest brief: what the brand sells, who the audience is, what the commercial must achieve and where it will run — TV, YouTube, Instagram Reels, TikTok or a website. One clear goal is better than five. “Make people want to try our coffee at home” is a brief; “show everything about our company” is not.</p>
+<h2>2. Concept and script</h2>
+<p>The concept is the idea that carries the commercial: a situation, a feeling or a small story. The script turns it into scenes, lines and timing. Good commercials usually have one idea, one emotion and one clear moment for the product.</p>
+<h2>3. Storyboard and style frames</h2>
+<p>A storyboard shows each shot in order. Style frames show the look: light, colour, camera, mood. This is where the client sees the commercial before it exists — and where changes are cheap.</p>
+<h2>4. Production</h2>
+<p>In classic commercial production this is the shoot: locations, crew, cast, equipment, permits and the weather. With AI video production, the footage is generated instead: every shot is created, reviewed and regenerated until it matches the storyboard. The director’s job does not disappear — it moves from managing a set to directing every frame.</p>
+<h2>5. Edit, sound and colour</h2>
+<p>The edit gives the commercial its rhythm. Then come voice-over, music, sound design and colour grading. Sound is half of the impression: the same picture feels cheap or premium depending on what you hear.</p>
+<h2>6. Versions for every screen</h2>
+<p>A modern campaign needs several cuts: horizontal 16:9 for TV and YouTube, vertical 9:16 for Reels and TikTok, square 1:1 for feeds, plus short 6–15 second versions. Planning them from the start saves time later.</p>
+<h2>Classic shoot or AI?</h2>
+<p>A classic shoot is right when you need real people performing or a specific real location. AI production is strong when you need worlds that are hard to film — space, history, extreme landscapes, impossible camera moves — or when the product must look perfect without a studio day. Many projects combine both.</p>
+<p>At VERGHÉTHORN we produce brand commercials and cinematic advertising with AI and direct them like cinema — from the first idea to every format.</p>` },
+  ru: { title: 'Как создаётся рекламный ролик для бренда: от брифа до финального монтажа', desc: 'Понятный разбор производства рекламы для брендов: бриф, концепция, раскадровка, производство, монтаж, звук и цвет — классическая съёмка и AI.',
+    body: `<p>На экране рекламный ролик выглядит просто: тридцать секунд, несколько кадров, логотип в конце. За ним стоит процесс производства, от которого зависит, запомнят бренд или пролистают. Разбираем по шагам, как создаётся реклама для бренда — и что меняется, когда изображение создаётся с помощью AI.</p>
+<h2>1. Бриф</h2>
+<p>Всё начинается с короткого и честного брифа: что продаёт бренд, кто аудитория, какую задачу должен решить ролик и где он будет показан — ТВ, YouTube, Reels, TikTok или сайт. Одна ясная цель лучше пяти. «Сделать так, чтобы захотелось попробовать наш кофе дома» — это бриф. «Показать всё о нашей компании» — нет.</p>
+<h2>2. Концепция и сценарий</h2>
+<p>Концепция — это идея, на которой держится ролик: ситуация, чувство или маленькая история. Сценарий превращает её в сцены, реплики и хронометраж. У хорошей рекламы обычно одна идея, одна эмоция и один ясный момент для продукта.</p>
+<h2>3. Раскадровка и кадры стиля</h2>
+<p>Раскадровка показывает каждый кадр по порядку. Кадры стиля показывают облик: свет, цвет, камеру, настроение. На этом этапе заказчик видит ролик до того, как он создан, — и правки здесь обходятся дешевле всего.</p>
+<h2>4. Производство</h2>
+<p>В классическом видеопродакшне это съёмка: локации, группа, актёры, техника, разрешения и погода. В AI-производстве изображение генерируется: каждый кадр создаётся, проверяется и пересоздаётся, пока не совпадёт с раскадровкой. Работа режиссёра не исчезает — она переходит от управления площадкой к режиссуре каждого кадра.</p>
+<h2>5. Монтаж, звук и цвет</h2>
+<p>Монтаж задаёт ритм. Затем — дикторский текст, музыка, звуковой дизайн и цветокоррекция. Звук — половина впечатления: одна и та же картинка выглядит дёшево или дорого в зависимости от того, что вы слышите.</p>
+<h2>6. Версии для каждого экрана</h2>
+<p>Современной кампании нужно несколько версий: горизонтальная 16:9 для ТВ и YouTube, вертикальная 9:16 для Reels и TikTok, квадратная 1:1 для ленты, плюс короткие версии на 6–15 секунд. Если планировать их с самого начала, это экономит время.</p>
+<h2>Классическая съёмка или AI?</h2>
+<p>Классическая съёмка нужна, когда в кадре должны играть реальные люди или нужна конкретная реальная локация. AI-производство сильно там, где нужны миры, которые сложно снять, — космос, история, экстремальные пейзажи, невозможные движения камеры, — или когда продукт должен выглядеть идеально без студийного дня. Многие проекты сочетают оба подхода.</p>
+<p>В VERGHÉTHORN мы производим рекламу для брендов и кинематографичные ролики с AI и режиссируем их как кино — от первой идеи до всех форматов.</p>` },
+},
+{
+  slug: 'cinematic-advertising', date: '2026-11-08', img: '/media/a/cinematic-advertising.webp', page: 'commercials',
+  en: { title: 'Cinematic advertising: why the best ads feel like films', desc: 'What makes a commercial cinematic — story, light, sound, pacing and restraint — and how brands use cinematic advertising to be remembered.',
+    body: `<p>Most advertising is forgotten within seconds. The commercials people remember often have something in common: they feel like a scene from a film. That is cinematic advertising — and it is less about budget than about decisions.</p>
+<h2>A story, not a list</h2>
+<p>A cinematic commercial tells one small story instead of listing product features. A grandfather teaching his grandson to make coffee says more about a coffee brand than ten seconds of text on screen. The product appears where it belongs in the story.</p>
+<h2>Light and colour with intention</h2>
+<p>Cinema uses light to guide the eye and set the mood: golden hour for warmth, cool blue for calm, hard contrast for tension. A consistent colour grade makes every shot feel like part of one world — and can carry the brand’s own palette.</p>
+<h2>The camera has a point of view</h2>
+<p>Slow push-ins, wide establishing shots, close-ups on hands and details — the camera tells the viewer what matters. Fewer, better shots usually feel more premium than fast cuts of everything.</p>
+<h2>Sound does half the work</h2>
+<p>Quiet sound design — fabric, footsteps, a cup on a table — makes an image feel real. Music sets the emotional arc. Silence, used well, is one of the most powerful tools in advertising.</p>
+<h2>Restraint</h2>
+<p>Premium brands rarely say everything. They leave space: a pause, an empty frame, a single line. Restraint signals confidence.</p>
+<h2>Cinematic, at any budget</h2>
+<p>Cinematic advertising used to require large crews and long shoots. With AI production, locations, light and camera moves are designed rather than found, so smaller brands can reach a film-like look too. What still matters most is direction: a clear idea, taste and care in every frame.</p>
+<p>VERGHÉTHORN creates cinematic commercials and brand films for companies that want to be remembered.</p>` },
+  ru: { title: 'Кинематографичная реклама: почему лучшие ролики похожи на кино', desc: 'Что делает рекламу кинематографичной — история, свет, звук, ритм и сдержанность — и как бренды используют кинорекламу, чтобы их запоминали.',
+    body: `<p>Большую часть рекламы забывают через несколько секунд. У роликов, которые помнят, часто есть общее: они ощущаются как сцена из фильма. Это и есть кинематографичная реклама — и дело в ней не столько в бюджете, сколько в решениях.</p>
+<h2>История, а не список</h2>
+<p>Кинематографичный ролик рассказывает одну маленькую историю вместо перечисления характеристик. Дедушка, который учит внука варить кофе, говорит о кофейном бренде больше, чем десять секунд текста на экране. Продукт появляется там, где ему место в истории.</p>
+<h2>Свет и цвет с намерением</h2>
+<p>Кино использует свет, чтобы вести взгляд и задавать настроение: золотой час — тепло, холодный синий — спокойствие, жёсткий контраст — напряжение. Единая цветокоррекция делает каждый кадр частью одного мира и может нести палитру бренда.</p>
+<h2>У камеры есть точка зрения</h2>
+<p>Медленные наезды, широкие общие планы, крупные планы рук и деталей — камера показывает зрителю, что важно. Меньше кадров, но лучше, обычно выглядит дороже, чем быстрая нарезка всего подряд.</p>
+<h2>Звук делает половину работы</h2>
+<p>Тихий звуковой дизайн — ткань, шаги, чашка на столе — делает изображение настоящим. Музыка задаёт эмоциональную дугу. Тишина, использованная к месту, — один из самых сильных инструментов рекламы.</p>
+<h2>Сдержанность</h2>
+<p>Премиальные бренды редко говорят всё. Они оставляют пространство: паузу, пустой кадр, одну фразу. Сдержанность — это знак уверенности.</p>
+<h2>Кинематографично — при любом бюджете</h2>
+<p>Раньше кинематографичная реклама требовала большой группы и долгих съёмок. С AI-производством локации, свет и движения камеры проектируются, а не ищутся, поэтому кинематографичный облик доступен и небольшим брендам. Главным по-прежнему остаётся режиссура: ясная идея, вкус и внимание к каждому кадру.</p>
+<p>VERGHÉTHORN создаёт кинематографичную рекламу и имиджевые фильмы для брендов, которые хотят, чтобы их запомнили.</p>` },
+},
+{
+  slug: 'ai-video-production', date: '2026-11-08', img: '/media/a/ai-video-production.webp', page: 'films',
+  en: { title: 'AI video production for brands: what it is and how it works', desc: 'AI video production explained for brands: how AI-generated commercials and films are made, what a director still does, and what to prepare.',
+    body: `<p>“AI video” often sounds like pressing a button and getting a commercial. Real AI video production for brands is closer to filmmaking than to magic: a director, a script and many decisions — with AI generating the footage instead of a camera.</p>
+<h2>What AI does — and what it does not</h2>
+<p>AI models can generate shots from descriptions and reference images: landscapes, interiors, products, camera moves, light. They do not decide what the story is, which shot is right, how scenes connect or what the brand should feel like. That is direction, and it is still human work.</p>
+<h2>The process</h2>
+<ul><li><b>Idea and script</b> — the same as in any film or commercial.</li><li><b>Look development</b> — style frames, characters and locations are designed and kept consistent across shots.</li><li><b>Generation</b> — each shot is generated, reviewed and regenerated until it serves the scene.</li><li><b>Post-production</b> — edit, voice, music, sound design and colour grading turn shots into a film.</li></ul>
+<h2>Where AI production is strongest</h2>
+<p>Worlds that are expensive or impossible to film: space, deep history, remote nature, fantasy. Perfect product shots without a studio day. Many versions of the same commercial for different markets and formats.</p>
+<h2>Where to be careful</h2>
+<p>Real people, real locations and exact brand assets need care: references, approvals and, where needed, real footage combined with generated shots. A responsible studio is open about what is generated and respects rights and likeness.</p>
+<h2>What a brand should prepare</h2>
+<p>A short brief, the audience, where the video will run, brand guidelines (logo, colours, fonts) and any product photos or 3D files. One sentence of the idea is enough to start; the rest is shaped together.</p>
+<p>VERGHÉTHORN is an AI video production studio: films and commercials, created with AI and directed like cinema.</p>` },
+  ru: { title: 'AI-видеопродакшн для брендов: что это и как это работает', desc: 'Что такое AI-видеопродакшн для брендов: как создаются AI-реклама и фильмы, что делает режиссёр и что подготовить заказчику.',
+    body: `<p>«AI-видео» часто звучит как нажатие кнопки, после которого появляется реклама. Настоящий AI-видеопродакшн для брендов ближе к кинопроизводству, чем к магии: режиссёр, сценарий и множество решений — только изображение создаёт AI, а не камера.</p>
+<h2>Что делает AI — и чего не делает</h2>
+<p>AI-модели генерируют кадры по описаниям и референсам: пейзажи, интерьеры, продукты, движения камеры, свет. Но они не решают, о чём история, какой кадр верный, как связаны сцены и каким должен ощущаться бренд. Это режиссура, и это по-прежнему работа человека.</p>
+<h2>Процесс</h2>
+<ul><li><b>Идея и сценарий</b> — как в любом фильме или рекламе.</li><li><b>Разработка облика</b> — кадры стиля, персонажи и локации проектируются и остаются едиными от кадра к кадру.</li><li><b>Генерация</b> — каждый кадр создаётся, проверяется и пересоздаётся, пока не начнёт работать на сцену.</li><li><b>Постпродакшн</b> — монтаж, голос, музыка, звук и цветокоррекция превращают кадры в фильм.</li></ul>
+<h2>Где AI-производство сильнее всего</h2>
+<p>Миры, которые дорого или невозможно снять: космос, далёкая история, труднодоступная природа, фантастика. Идеальные кадры продукта без студийного дня. Много версий одного ролика для разных рынков и форматов.</p>
+<h2>Где нужна осторожность</h2>
+<p>Реальные люди, реальные места и точные элементы бренда требуют внимания: референсы, согласования и, где нужно, сочетание настоящей съёмки с генерацией. Ответственная студия открыто говорит, что создано AI, и уважает права и образ людей.</p>
+<h2>Что подготовить бренду</h2>
+<p>Короткий бриф, аудиторию, площадки показа, брендбук (логотип, цвета, шрифты) и фото продукта или 3D-файлы, если они есть. Чтобы начать, достаточно одной фразы с идеей — остальное сформулируем вместе.</p>
+<p>VERGHÉTHORN — студия AI-видеопродакшна: фильмы и реклама, созданные с AI и снятые как кино.</p>` },
+},
+{
+  slug: 'product-video-3d', date: '2026-11-08', img: '/media/a/product-video-3d.webp', page: 'design',
+  en: { title: 'Product video and 3D visualisation: show a product before it exists', desc: 'How product videos, 3D renders and launch films help brands present a new product — for pre-orders, investors, marketplaces and social media.',
+    body: `<p>A new product often needs to be shown before it can be photographed: for pre-orders, investors, a marketplace listing or a launch campaign. Product video and 3D visualisation make that possible.</p>
+<h2>3D model and renders</h2>
+<p>A 3D model is a digital version of the product. From it come photoreal renders: the product from every angle, in every colour and material, on any background. Renders are ideal for websites, catalogues and presentations — and they can be updated when the design changes.</p>
+<h2>Product video</h2>
+<p>A product video shows how the product moves, opens, pours or shines. Macro shots, slow motion and perfect light make details feel tangible. Short loops work well on product pages; 15–30 second cuts work in social ads.</p>
+<h2>Launch film</h2>
+<p>A launch film puts the product into a story: who uses it, where and why. It is the bridge between design and advertising — the first time the world sees the product as part of life.</p>
+<h2>Why design and video belong together</h2>
+<p>When the same team designs a product and creates its video, the visual language stays consistent: materials, colours and details are shown the way they were intended. It also saves time — the 3D model created for design becomes the base for the video.</p>
+<h2>What to prepare</h2>
+<p>Sketches or photos of a prototype, dimensions, materials and colours, and the places where the video will be used. Even an idea on paper is enough to begin.</p>
+<p>VERGHÉTHORN designs products and creates product videos and launch films — from the first sketch to the camera.</p>` },
+  ru: { title: 'Видео о продукте и 3D-визуализация: как показать продукт до его выпуска', desc: 'Как видео о продукте, 3D-рендеры и фильмы к запуску помогают показать новый продукт — для предзаказов, инвесторов, маркетплейсов и соцсетей.',
+    body: `<p>Новый продукт часто нужно показать раньше, чем его можно сфотографировать: для предзаказа, инвесторов, карточки на маркетплейсе или кампании к запуску. Видео о продукте и 3D-визуализация делают это возможным.</p>
+<h2>3D-модель и рендеры</h2>
+<p>3D-модель — это цифровая копия продукта. Из неё получаются фотореалистичные рендеры: продукт со всех сторон, в любом цвете и материале, на любом фоне. Рендеры идеальны для сайта, каталога и презентаций, и их легко обновить, если дизайн изменится.</p>
+<h2>Видео о продукте</h2>
+<p>Видео о продукте показывает, как он двигается, открывается, наливается или блестит. Макросъёмка, замедление и идеальный свет делают детали осязаемыми. Короткие зацикленные видео хорошо работают в карточках товара, версии на 15–30 секунд — в рекламе в соцсетях.</p>
+<h2>Фильм к запуску</h2>
+<p>Фильм к запуску помещает продукт в историю: кто им пользуется, где и зачем. Это мост между дизайном и рекламой — первый раз, когда мир видит продукт как часть жизни.</p>
+<h2>Почему дизайн и видео лучше делать вместе</h2>
+<p>Когда одна команда проектирует продукт и создаёт его видео, визуальный язык остаётся единым: материалы, цвета и детали показаны так, как задумывались. Это экономит и время — 3D-модель из дизайна становится основой для видео.</p>
+<h2>Что подготовить</h2>
+<p>Эскизы или фото прототипа, размеры, материалы и цвета, а также площадки, где будет использоваться видео. Чтобы начать, достаточно даже идеи на бумаге.</p>
+<p>VERGHÉTHORN проектирует продукты и создаёт видео о продукте и фильмы к запуску — от первого эскиза до камеры.</p>` },
+},
+{
+  slug: 'ai-agent-for-business', date: '2026-11-08', img: '/media/a/ai-agent-for-business.webp', page: 'agents',
+  en: { title: 'AI agents for business: a website assistant that talks like a person', desc: 'What an AI agent for business is, how it differs from a chatbot, where it works — website, voice, messengers — and how to set clear rules.',
+    body: `<p>Clients ask questions at any hour: what you offer, how to start, whether you can help. An AI agent answers them immediately — in chat, by voice or on video — and hands over to you when a person is needed.</p>
+<h2>AI agent vs. chatbot</h2>
+<p>A classic chatbot follows a menu of buttons and fixed answers. An AI agent understands free questions, keeps the context of the conversation and replies naturally. It can switch to the client’s language and speak with a real-sounding voice.</p>
+<h2>Where an AI agent works</h2>
+<ul><li><b>Website</b> — a chat or voice assistant on your pages.</li><li><b>Messengers</b> — depending on the project and the platform.</li><li><b>Phone</b> — a voice agent that answers calls.</li></ul>
+<h2>Clear rules matter most</h2>
+<p>A good agent knows what it may say and what it must not. For example: it never discusses prices and sends those questions to your email; it does not promise deadlines; it invites the client to contact a person when the question is complex. These rules protect your brand.</p>
+<h2>Character and voice</h2>
+<p>An agent is part of your brand experience, so its manner matters: calm or energetic, formal or friendly. A designed character — a look, a voice, a name — turns a support tool into something people remember.</p>
+<h2>How to start</h2>
+<p>Write down what clients ask most often, what the agent should always say, and what it should never say. That is enough for a first version; real conversations then show what to improve.</p>
+<p>VERGHÉTHORN builds AI agents for brands — you can talk to ours on the home page.</p>` },
+  ru: { title: 'AI-агент для бизнеса: ассистент на сайте, который говорит как человек', desc: 'Что такое AI-агент для бизнеса, чем он отличается от чат-бота, где работает — сайт, голос, мессенджеры — и как задать понятные правила.',
+    body: `<p>Клиенты задают вопросы в любое время: что вы предлагаете, как начать, сможете ли помочь. AI-агент отвечает сразу — в чате, голосом или по видео — и передаёт разговор вам, когда нужен человек.</p>
+<h2>AI-агент и чат-бот</h2>
+<p>Классический чат-бот работает по меню кнопок и готовым ответам. AI-агент понимает свободные вопросы, помнит контекст разговора и отвечает естественно. Он может перейти на язык клиента и говорить голосом, похожим на живой.</p>
+<h2>Где работает AI-агент</h2>
+<ul><li><b>Сайт</b> — чат или голосовой ассистент на ваших страницах.</li><li><b>Мессенджеры</b> — в зависимости от проекта и платформы.</li><li><b>Телефон</b> — голосовой агент, который отвечает на звонки.</li></ul>
+<h2>Главное — понятные правила</h2>
+<p>Хороший агент знает, что ему можно говорить, а что нельзя. Например: никогда не обсуждает цены и направляет такие вопросы на вашу почту; не обещает сроки; предлагает связаться с человеком, если вопрос сложный. Эти правила защищают ваш бренд.</p>
+<h2>Характер и голос</h2>
+<p>Агент — часть впечатления от бренда, поэтому важна его манера: спокойная или энергичная, официальная или дружелюбная. Продуманный персонаж — облик, голос, имя — превращает инструмент поддержки в то, что запоминают.</p>
+<h2>С чего начать</h2>
+<p>Запишите, о чём клиенты спрашивают чаще всего, что агент должен говорить всегда и чего не должен говорить никогда. Этого достаточно для первой версии, а реальные разговоры покажут, что улучшить.</p>
+<p>VERGHÉTHORN создаёт AI-агентов для брендов — с нашим можно поговорить на главной странице.</p>` },
+},
+{
+  slug: 'fashion-beauty-campaigns', date: '2026-11-08', img: '/media/a/fashion-beauty-campaigns.webp', page: 'commercials',
+  en: { title: 'Fashion and beauty campaigns: films, lookbooks and social content with AI', desc: 'How fashion and beauty brands create campaign films, lookbooks and social content — mood, colour, texture and formats — with classic shoots and AI.',
+    body: `<p>Fashion and beauty live on images. A season, a collection or a new fragrance needs a campaign film, stills for a lookbook and a stream of content for social media — all in one recognisable mood.</p>
+<h2>Start with the mood, not the product</h2>
+<p>Strong fashion campaigns sell a world first: a place, a light, a feeling. The collection or the product then belongs to that world. A mood board and style frames fix this world before production begins.</p>
+<h2>Texture and colour</h2>
+<p>Fabric, skin, liquid, glass — texture is everything in fashion and beauty. Macro shots, slow motion and careful colour grading make materials feel tangible. A consistent palette ties the film, the lookbook and social posts together.</p>
+<h2>The formats a campaign needs</h2>
+<ul><li>A campaign film — 30 to 90 seconds.</li><li>Short vertical cuts for Reels and TikTok.</li><li>Stills for the lookbook, website and marketplaces.</li><li>Loops for product pages and screens in stores.</li></ul>
+<h2>Where AI helps</h2>
+<p>AI production is useful for worlds and atmospheres that are hard to shoot — surreal sets, impossible locations, abstract visuals of colour and liquid — and for producing many versions quickly. Campaigns built around real people and real garments usually combine a classic shoot with generated environments, with clear consent and rights for everyone shown.</p>
+<h2>Consistency is the luxury</h2>
+<p>What makes a campaign feel premium is not one spectacular shot but consistency: the same light, rhythm and restraint across every format.</p>
+<p>VERGHÉTHORN creates campaign films and visual content for brands — directed like cinema.</p>` },
+  ru: { title: 'Реклама для fashion и beauty брендов: фильмы, лукбуки и контент с AI', desc: 'Как fashion- и beauty-бренды создают имиджевые фильмы, лукбуки и контент для соцсетей — настроение, цвет, фактура и форматы — со съёмкой и AI.',
+    body: `<p>Fashion и beauty живут изображениями. Сезону, коллекции или новому аромату нужен имиджевый фильм, кадры для лукбука и поток контента для соцсетей — всё в одном узнаваемом настроении.</p>
+<h2>Начинайте с настроения, а не с продукта</h2>
+<p>Сильные fashion-кампании сначала продают мир: место, свет, ощущение. Коллекция или продукт становятся частью этого мира. Мудборд и кадры стиля фиксируют его ещё до начала производства.</p>
+<h2>Фактура и цвет</h2>
+<p>Ткань, кожа, жидкость, стекло — в fashion и beauty фактура решает всё. Макросъёмка, замедление и аккуратная цветокоррекция делают материалы осязаемыми. Единая палитра связывает фильм, лукбук и публикации в соцсетях.</p>
+<h2>Какие форматы нужны кампании</h2>
+<ul><li>Имиджевый фильм — от 30 до 90 секунд.</li><li>Короткие вертикальные версии для Reels и TikTok.</li><li>Кадры для лукбука, сайта и маркетплейсов.</li><li>Зацикленные видео для карточек товара и экранов в магазинах.</li></ul>
+<h2>Где помогает AI</h2>
+<p>AI-производство полезно для миров и атмосфер, которые сложно снять, — сюрреалистичных декораций, невозможных локаций, абстрактных образов из цвета и жидкости — и для быстрого создания множества версий. Кампании с реальными людьми и реальной одеждой обычно сочетают классическую съёмку с созданными окружениями — с ясным согласием и правами всех, кто в кадре.</p>
+<h2>Роскошь — это цельность</h2>
+<p>Премиальной кампанию делает не один эффектный кадр, а цельность: один свет, ритм и сдержанность во всех форматах.</p>
+<p>VERGHÉTHORN создаёт имиджевые фильмы и визуальный контент для брендов — с режиссурой как в кино.</p>` },
+},
+{
+  slug: 'hotel-travel-video', date: '2026-11-08', img: '/media/a/hotel-travel-video.webp', page: 'nature',
+  en: { title: 'Video for hotels and travel brands: how to sell a place', desc: 'How hotels, resorts, tourism brands and regions use video to sell a place — atmosphere, story, aerial shots and the right formats.',
+    body: `<p>People do not book a room; they book a feeling — the view in the morning, the silence, the light at sunset. Video is the closest thing to being there, which is why hotels, resorts and tourism brands rely on it.</p>
+<h2>Show the experience, not the inventory</h2>
+<p>A list of rooms and amenities informs. A short story — arriving, the first look at the sea, dinner under the stars — makes people want to come. Plan the video around moments of a stay.</p>
+<h2>Atmosphere sells</h2>
+<p>Light and weather carry the mood: mist over the mountains, golden hour on the terrace, a quiet night sky. Choosing the right hour is as important as choosing the location.</p>
+<h2>Aerial and wide shots</h2>
+<p>Wide landscapes and aerial views explain where the place is and why it is special. They used to need drones, permits and the right weather; with AI production they are designed around the real character of the place.</p>
+<h2>Formats for every channel</h2>
+<ul><li>A 60–90 second destination film for the website and YouTube.</li><li>Vertical 15–30 second cuts for Reels and TikTok.</li><li>Silent loops for the website header and booking pages.</li></ul>
+<h2>Be honest about the place</h2>
+<p>Travel video must not mislead guests. Generated shots should stay true to the real location — its landscape, architecture and atmosphere — based on photos and references, and combined with real footage where accuracy matters.</p>
+<p>VERGHÉTHORN creates destination films and travel videos for hotels, resorts, tourism brands and regions.</p>` },
+  ru: { title: 'Видео для отелей и туризма: как продать место', desc: 'Как отели, курорты, туристические бренды и регионы используют видео, чтобы продать место: атмосфера, история, съёмки с высоты и нужные форматы.',
+    body: `<p>Люди бронируют не номер, а ощущение — утренний вид, тишину, свет на закате. Видео ближе всего к тому, чтобы оказаться там, поэтому отели, курорты и туристические бренды делают на него ставку.</p>
+<h2>Показывайте впечатления, а не перечень</h2>
+<p>Список номеров и удобств информирует. Короткая история — приезд, первый взгляд на море, ужин под звёздами — вызывает желание приехать. Стройте видео вокруг моментов отдыха.</p>
+<h2>Продаёт атмосфера</h2>
+<p>Настроение передают свет и погода: туман над горами, золотой час на террасе, тихое ночное небо. Выбрать правильный час так же важно, как выбрать локацию.</p>
+<h2>Общие планы и съёмка с высоты</h2>
+<p>Широкие пейзажи и виды с высоты объясняют, где находится место и чем оно особенное. Раньше для этого нужны были дроны, разрешения и подходящая погода; в AI-производстве такие кадры создаются вокруг настоящего характера места.</p>
+<h2>Форматы для каждого канала</h2>
+<ul><li>Фильм о направлении на 60–90 секунд для сайта и YouTube.</li><li>Вертикальные версии на 15–30 секунд для Reels и TikTok.</li><li>Беззвучные циклы для шапки сайта и страниц бронирования.</li></ul>
+<h2>Будьте честны в отношении места</h2>
+<p>Туристическое видео не должно вводить гостей в заблуждение. Созданные кадры должны оставаться верными реальному месту — его пейзажу, архитектуре и атмосфере — на основе фото и референсов, а там, где важна точность, сочетаться с настоящей съёмкой.</p>
+<p>VERGHÉTHORN создаёт фильмы о направлениях и видео для отелей, курортов, туристических брендов и регионов.</p>` },
+},
+{
+  slug: 'brand-collaboration-product-placement', date: '2026-11-08', img: '/media/a/brand-collaboration-product-placement.webp', page: 'collab',
+  en: { title: 'Brand collaborations and product placement: when the ad is the story', desc: 'How brand collaborations and product placement work in films and online content — natural integration, story first, approvals and distribution.',
+    body: `<p>Viewers skip ads but watch stories. Brand collaborations put a brand inside content people actually want to see — a short film, a series or a creator’s video — instead of interrupting it.</p>
+<h2>Product placement vs. collaboration</h2>
+<p>Classic product placement puts a product on screen. A collaboration goes further: the brand’s values, product or place become part of the plot, and the content is created together with the brand from the start.</p>
+<h2>Story first</h2>
+<p>The most effective branded content works even without the brand — and becomes better with it. If the story only exists to show the product, viewers feel it. A natural role for the brand is the goal.</p>
+<h2>How it works</h2>
+<ul><li>The brand shares its values, audience and boundaries.</li><li>The studio proposes a story with a natural role for the brand.</li><li>The brand approves the story and the look before production.</li><li>The premiere is planned together on both sides’ channels.</li></ul>
+<h2>Why it pays off</h2>
+<p>People share stories that move them. A brand inside such a story travels with that feeling — further than a banner and with more trust than a pre-roll ad.</p>
+<p>VERGHÉTHORN creates original AI films with natural brand integration — collaborations created together.</p>` },
+  ru: { title: 'Коллаборации брендов и продакт-плейсмент: когда реклама становится историей', desc: 'Как работают коллаборации брендов и продакт-плейсмент в фильмах и онлайн-контенте: естественная интеграция, история прежде всего, согласования и дистрибуция.',
+    body: `<p>Рекламу пропускают, а истории смотрят. Коллаборации брендов помещают бренд внутрь контента, который люди действительно хотят видеть, — короткометражки, сериала или видео автора, — вместо того чтобы его прерывать.</p>
+<h2>Продакт-плейсмент и коллаборация</h2>
+<p>Классический продакт-плейсмент показывает продукт в кадре. Коллаборация идёт дальше: ценности, продукт или место бренда становятся частью сюжета, а контент создаётся вместе с брендом с самого начала.</p>
+<h2>Сначала история</h2>
+<p>Самый сильный брендированный контент работает даже без бренда — и становится лучше вместе с ним. Если история существует только ради продукта, зритель это чувствует. Цель — естественная роль бренда.</p>
+<h2>Как это устроено</h2>
+<ul><li>Бренд рассказывает о своих ценностях, аудитории и границах.</li><li>Студия предлагает историю с естественной ролью для бренда.</li><li>Бренд утверждает историю и облик до начала производства.</li><li>Премьера планируется вместе — на каналах обеих сторон.</li></ul>
+<h2>Почему это окупается</h2>
+<p>Люди делятся историями, которые их тронули. Бренд внутри такой истории путешествует вместе с этим чувством — дальше, чем баннер, и с большим доверием, чем реклама перед видео.</p>
+<p>VERGHÉTHORN создаёт оригинальные AI-фильмы с естественной интеграцией брендов — коллаборации, созданные вместе.</p>` },
+},
+];

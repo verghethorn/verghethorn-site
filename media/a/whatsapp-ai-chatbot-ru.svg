@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="480" rx="36" fill="#f5f5f7"/>
+<text x="600" y="70" text-anchor="middle" font-size="26" font-weight="600" fill="#6e6e73">Как AI-бот в WhatsApp обрабатывает заявку</text>
+<line x1="150" y1="200" x2="1050" y2="200" stroke="#d2d2d7" stroke-width="6" stroke-linecap="round"/>
+<g text-anchor="middle">
+<circle cx="150" cy="200" r="34" fill="#1d1d1f"/><text x="150" y="211" font-size="28" font-weight="700" fill="#fff">1</text>
+<text x="150" y="282" font-size="26" font-weight="700" fill="#1d1d1f">Клиент пишет</text>
+<text x="150" y="316" font-size="20" fill="#6e6e73">вопрос в любое</text><text x="150" y="344" font-size="20" fill="#6e6e73">время суток</text>
+<circle cx="450" cy="200" r="34" fill="#1d1d1f"/><text x="450" y="211" font-size="28" font-weight="700" fill="#fff">2</text>
+<text x="450" y="282" font-size="26" font-weight="700" fill="#1d1d1f">Бот отвечает</text>
+<text x="450" y="316" font-size="20" fill="#6e6e73">по вашим ценам,</text><text x="450" y="344" font-size="20" fill="#6e6e73">FAQ и каталогу</text>
+<circle cx="750" cy="200" r="34" fill="#0071e3"/><text x="750" y="211" font-size="28" font-weight="700" fill="#fff">3</text>
+<text x="750" y="282" font-size="26" font-weight="700" fill="#1d1d1f">Передаёт</text>
+<text x="750" y="316" font-size="20" fill="#6e6e73">менеджеру, если</text><text x="750" y="344" font-size="20" fill="#6e6e73">не может помочь</text>
+<circle cx="1050" cy="200" r="34" fill="#1d1d1f"/><text x="1050" y="211" font-size="28" font-weight="700" fill="#fff">4</text>
+<text x="1050" y="282" font-size="26" font-weight="700" fill="#1d1d1f">Заявка в CRM</text>
+<text x="1050" y="316" font-size="20" fill="#6e6e73">вместе со всей</text><text x="1050" y="344" font-size="20" fill="#6e6e73">перепиской</text>
+</g>
+<text x="600" y="420" text-anchor="middle" font-size="20" fill="#86868b">Свободные ответы — только в 24-часовом окне после сообщения клиента</text>
+</svg>
