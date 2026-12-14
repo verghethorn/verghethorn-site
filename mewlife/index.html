@@ -308,7 +308,7 @@ h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
 <div class="sheet" id="feedS" role="dialog" aria-label="Покормить">
   <div class="grab"></div>
   <h2 id="feedT"></h2><p class="sub" style="margin:0">Корм и вода — всегда бесплатно</p>
-  <div class="g3"><button data-f="food"><i>🍽</i><b>Корм</b><small>бесплатно</small></button><button data-f="water"><i>💧</i><b>Вода</b><small>бесплатно</small></button><button data-f="treat"><i>🐟</i><b>Лакомство</b><small id="trSub"></small></button></div>
+  <div class="g3"><button data-f="food"><i>🍽</i><b>Корм</b><small id="foodSub">бесплатно</small></button><button data-f="water"><i>💧</i><b>Вода</b><small>бесплатно</small></button><button data-f="treat"><i>🐟</i><b>Лакомство</b><small id="trSub"></small></button></div>
   <button class="btn sec" data-close>Закрыть</button>
 </div>
 <div class="sheet" id="menuS" role="dialog" aria-label="Меню">
@@ -503,7 +503,10 @@ const CLIPS={
  come:{f:'v/k5.mp4',social:10,pt:[[3,10]],hit:[[0,.55,.65,.45,.35],[1.5,.5,.6,.55,.4],[3.5,.5,.55,.55,.5],[10,.5,.55,.55,.5]]},
  come2:{f:'v/k6.mp4',social:8,energy:-4,pt:[[0,1.8],[6.5,10]],hit:[[0,.5,.55,.5,.4],[1.5,.5,.55,.5,.4],[2.5,.55,.6,.5,.4],[3.5,.5,.55,.3,.25],[4.5,.45,.5,.25,.2],[5.5,.35,.55,.3,.25],[6.5,.45,.55,.4,.35],[10,.55,.55,.5,.45]]},
  // слоты под будущие ролики: включаются, когда появится файл
- pet:{f:null},sleep:{f:null},empty:{f:null},water:{f:null}};
+ // гладят: сидя (k7, в середине переворачивается на спину) и лёжа на спине (k8)
+ pet:{f:'v/k7.mp4',mood:6,social:6,pt:1,hit:[[0,.47,.68,.42,.36],[1.5,.5,.66,.42,.36],[2.2,.5,.7,.72,.3],[4.2,.5,.7,.72,.3],[5,.47,.65,.45,.36],[9.3,.5,.65,.45,.36]]},
+ petLie:{f:'v/k8.mp4',mood:6,social:6,pt:1,hit:[[0,.42,.72,.5,.35],[.85,.55,.72,.75,.3],[1.85,.55,.7,.8,.3],[2.85,.5,.68,.6,.35],[4.85,.45,.7,.55,.33],[6.85,.45,.7,.6,.3],[7.85,.6,.72,.75,.3],[9,.6,.72,.75,.3]]},
+ sleep:{f:null},empty:{f:null},water:{f:null}};
 const SLEEP_HIT=[.5,.68,.8,.3]; // где котёнок на фото belly.jpg
 const FR=[{id:'masha',n:'Маша',g:'Маши',d:'Маше',c:'#c46b8a',cat:'Луна'},{id:'anya',n:'Аня',g:'Ани',d:'Ане',c:'#4b7fc4',cat:'Персик'},{id:'dima',n:'Дима',g:'Димы',d:'Диме',c:'#3f8f6e',cat:'Макс'}];
 const DAY=864e5;
@@ -554,7 +557,8 @@ $('homeGo').onclick=()=>{if(!S.born){S.born=Date.now()-61*DAY;S.created=Date.now
 // ---------- life ----------
 function tick(){const m=(Date.now()-S.t)/60000;S.t=Date.now();if(m<=0)return;const n=S.needs;n.food=clamp(n.food-m*.25);n.energy=clamp(n.energy+m*.1*(isNight()?3:1));n.mood=clamp(n.mood-m*.15);n.social=clamp(n.social-m*.2);if(n.food<15)n.food=15/* автокорм: базовые потребности защищены */;save()}
 function age(){const d=Math.floor((Date.now()-S.born)/DAY);const mo=Math.floor(d/30.44),dd=Math.round(d-mo*30.44);return {mo,dd,txt:`${mo} ${mo<5?'месяца':'месяцев'}${dd?' '+dd+' '+(dd===1?'день':dd<5?'дня':'дней'):''}`}}
-function feel(){if(S.away&&!guest)return 'в гостях у '+S.away.g;if(sleeping())return '🌙 спит';const n=S.needs;return n.food<40?G('🍽 голоден','🍽 голодна'):n.energy<25?'😴 хочет спать':n.mood<40?'🎾 скучает':n.food>=70&&n.mood>65?G('😋 сыт и весел','😋 сыта и весела'):n.mood>65?G('🎾 готов играть','🎾 готова играть'):G('💛 спокоен','💛 спокойна')}
+const FULL=75; // с этой сытости котёнок «сыт» и корм не просит
+function feel(){if(S.away&&!guest)return 'в гостях у '+S.away.g;if(sleeping())return '🌙 спит';const n=S.needs;return n.food<40?G('🍽 голоден','🍽 голодна'):n.energy<25?'😴 хочет спать':n.mood<40?'🎾 скучает':n.food>=FULL&&n.mood>65?G('😋 сыт и весел','😋 сыта и весела'):n.mood>65?G('🎾 готов играть','🎾 готова играть'):G('💛 спокоен','💛 спокойна')}
 
 
 // ---------- video player (two layers, crossfade at clip end) ----------
@@ -624,6 +628,8 @@ function zone(){
   return {x:dx+b[0]*nw*s-w/2,y:dy+b[1]*nh*s-h/2,w,h};
 }
 const inZone=(x,y)=>{const z=zone();return !!z&&x>z.x-z.w*.1&&x<z.x+z.w*1.1&&y>z.y-z.h*.1&&y<z.y+z.h*1.1};
+// лежит ли котёнок сейчас (тогда гладим лёжа)
+function lying(){const t=front.currentTime||0;return cur==='roll'||(cur==='slide'&&((t>=3&&t<=4.2)||t>=8))}
 function petable(){if(sleeping())return true;const c=CLIPS[cur];if(!c)return false;if(c.pt===1)return true;const t=front.currentTime;return (c.pt||[]).some(([a,b])=>t>=a&&t<=b)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pd=null,lastPet=0,lastHeart=0,emptyTaps=0,runMsg=0;
@@ -634,7 +640,7 @@ function petAt(x,y){
   if(now-lastHeart>(RM?1500:110)){lastHeart=now;heart(x-19,y-44)}
   if(now-lastPet>1500){lastPet=now;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}S.needs.mood=clamp(S.needs.mood+5);S.needs.social=clamp(S.needs.social+5);
     status(sleeping()?'Мурлычет во сне 💤':['Мрррр… 💛','Мур-мур-мур',`${S.name} мурлычет`][Math.floor(Math.random()*3)]);save();homeTop();
-    if(CLIPS.pet.f&&!sleeping()&&cur!=='pet'){queue=[];play('pet')}}
+    if(!sleeping()&&cur!=='pet'&&cur!=='petLie'){queue=[];play(lying()?'petLie':'pet')}}
 }
 const pos=e=>{const r=$('home').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const T=$('tap');
@@ -656,12 +662,13 @@ function wake(fn){confirmBuy(`Разбудить ${acc()}?`,`${S.name} слад�
 function doCall(){showUI();if(notHome())return;if(sleeping()){wake(doCall);return}callFirst=false;status(`${S.name}, иди сюда! 🐾`);queue=[];play(Math.random()<.5?'come':'come2')}
 function doPlay(){showUI();if(notHome())return;if(sleeping()){wake(doPlay);return}if(S.needs.energy<20){status(`${S.name} ${G('устал','устала')}. Пусть отдохнёт`);return}status(S.ball?'Играем с мячиком! 🧶':'Играем на горке! 🎾');queue=['roll'];play('slide')}
 function openSheet(id){closeSheets();$(id).classList.add('on');$('scrim').classList.add('on');clearTimeout(hideT)}
-function openFeed(){showUI();if(notHome())return;if(sleeping()){wake(openFeed);return}$('feedT').textContent='Покормить '+acc();$('trSub').textContent=S.treat?`в запасе: ${S.treat}`:'купить за 10 🐾';openSheet('feedS')}
+function openFeed(){showUI();if(notHome())return;if(sleeping()){wake(openFeed);return}$('feedT').textContent='Покормить '+acc();$('foodSub').textContent=S.needs.food>=FULL?G('сыт, пока не надо','сыта, пока не надо'):'бесплатно';$('trSub').textContent=S.treat?`в запасе: ${S.treat}`:'купить за 10 🐾';openSheet('feedS')}
 function eat(p,msg){pend=p;status(msg);queue=[];play('bowls');save()}
 function giveTreat(){const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} в восторге! Осталось ${S.paws} 🐾`:`Вкуснятина! ${S.name} в восторге 😻`},'Лакомство! Мяу! 🐟');homeTop()}
 $('callBtn').onclick=doCall;$('cPlay').onclick=doPlay;$('cFeed').onclick=openFeed;
 $('cMenu').onclick=()=>{homeTop();openSheet('menuS')};
 $('feedS').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;closeSheets();showUI();
+  if(f==='food'&&S.needs.food>=FULL){status(`${S.name} ${G('сыт','сыта')} — кушать пока не надо 😋`);return}
   if(f==='food')eat({food:45,msg:`Ням! ${S.name} ${G('поел','поела')} 😋`},'«Мяу! Дай покушать!» 🍽');
   if(f==='water')eat({mood:2,msg:`${S.name} ${G('попил','попила')} водички 💧`},'Пьёт водичку 💧');
   if(f==='treat'){if(S.treat){S.treat--;giveTreat()}else if(S.paws<10)confirmBuy('Не хватает лапок',`Лакомство стоит 10 🐾, у тебя ${S.paws}. Ходи пешком: 500 шагов = 5 🐾.`,()=>go('steps'),'К шагам','Позже');else confirmBuy('Купить лакомство за 10 🐾?',`После покупки останется ${S.paws-10} 🐾.`,()=>{S.paws-=10;giveTreat();save()},'Купить')}
