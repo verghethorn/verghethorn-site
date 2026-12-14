@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#121a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MewLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MewLife</title>
 <meta name="claude:search" content="Прототип мобильного приложения MewLife: живой видео-котёнок в светлой гостиной на весь экран. Заводишь британского котёнка, даёшь имя, зовёшь, кормишь, гладишь, играешь, делаешь фото; утром он может уйти в гости к другу. Вкладки Дом, Друзья с чатом, Шаги с наградами-лапками, Магазин и Ещё. Виртуальный питомец, как Tamagotchi.">
@@ -301,6 +309,7 @@ h2{font-size:22px;margin:0 0 4px}
       <button class="li" data-open="passport"><span><b>Профиль и питомец</b><small id="moreSub"></small></span><span class="chev">›</span></button>
       <button class="li" data-open="album"><span><b>Альбом</b><small id="albSub"></small></span><span class="chev">›</span></button>
       <button class="li" data-open="firsthome-view"><span><b>Мой дом и инвентарь</b><small id="invSub"></small></span><span class="chev">›</span></button>
+      <button class="li" id="dInstall"><span><b>Установить на телефон</b><small id="instSub">иконка MewLife на главном экране</small></span><span class="chev">›</span></button>
     </div>
     <div class="list">
       <div class="li"><span><b>Звук питомца</b><small>мяуканье и шаги</small></span><button class="tog" role="switch" id="tSound" aria-label="Звук питомца"></button></div>
@@ -513,7 +522,8 @@ $('care').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=
   save()};
 
 // confirm sheet
-let cfFn=null;function confirmBuy(t,s,fn){$('cfT').textContent=t;$('cfS').textContent=s;cfFn=fn;$('confirm').classList.add('on');$('scrim').classList.add('on')}
+let cfFn=null;function info(t,s){confirmBuy(t,s,()=>{});$('cfOk').textContent='Понятно';$('cfNo').hidden=true}
+function confirmBuy(t,s,fn){$('cfOk').textContent='Подтвердить';$('cfNo').hidden=false;$('cfT').textContent=t;$('cfS').textContent=s;cfFn=fn;$('confirm').classList.add('on');$('scrim').classList.add('on')}
 $('cfOk').onclick=()=>{closeSheets();cfFn&&cfFn()};$('cfNo').onclick=closeSheets;
 
 // ---------- visits ----------
@@ -585,7 +595,19 @@ R.pick=drawSw;
 
 setInterval(()=>{if(S.born){tick();if(!$('home').hidden)homeTop()}},30000);
 if(S.born&&S.scr==='home')go('home',false);else go(S.scr==='home'?'welcome':S.scr,false);
+// --- install as app ---
+let instEv=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+if(standalone){$('instSub').textContent='уже установлено';}
+$('dInstall').onclick=async()=>{
+  if(standalone){info('MewLife уже на экране','Приложение открыто с иконки на главном экране.'); return}
+  if(instEv){instEv.prompt();const r=await instEv.userChoice;instEv=null;if(r.outcome==='accepted')$('instSub').textContent='установлено';return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  info('Установить MewLife',ios?'В Safari нажми «Поделиться» (квадрат со стрелкой) → «На экран „Домой“» → «Добавить».':'В меню браузера (⋮) выбери «Установить приложение» или «Добавить на главный экран».');
+};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
+
 </script>
 </body>
 </html>
