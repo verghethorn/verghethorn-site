@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MewLife</title>
+<meta name="claude:search" content="Прототип мобильного приложения MewLife: живой видео-котёнок в светлой гостиной на весь экран. Заводишь британского котёнка, даёшь имя, зовёшь, кормишь, гладишь, играешь, делаешь фото; утром он может уйти в гости к другу. Вкладки Дом, Друзья с чатом, Шаги с наградами-лапками, Магазин и Ещё. Виртуальный питомец, как Tamagotchi.">
+<style>
+:root{--bg:#F7F6F2;--card:#fff;--ink:#1E2927;--acc:#315C50;--soft:#E3ECE5;--coin:#A7752D;--mute:#6b7774;--line:#e6e4dd;--glass:rgba(24,34,32,.72)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#121a18;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #8fc3b2;outline-offset:2px}
+input{font:inherit;font-size:16px}
+.phone{position:relative;width:min(100vw,430px);height:min(100dvh,932px);overflow:hidden;background:var(--bg)}
+@media(min-width:500px) and (min-height:700px){.phone{border-radius:44px;box-shadow:0 30px 80px #000a;height:min(94dvh,900px)}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.scr[hidden],[hidden]{display:none!important}
+.pad{padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;overflow-y:auto;flex:1}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.btn{display:block;width:100%;min-height:52px;border-radius:26px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;padding:12px 20px;text-align:center}
+.btn.sec{background:var(--soft);color:var(--acc)}
+.btn.ghost{background:none;color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.media{border-radius:22px;overflow:hidden;background:#ddd;position:relative}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.back{display:flex;align-items:center;gap:6px;margin:0 0 2px -6px;font-size:28px;font-weight:700;line-height:1.1}
+.back svg{width:28px;height:28px;flex:none}
+.row{display:flex;gap:10px;align-items:center}
+.list{background:var(--card);border-radius:18px;margin:12px 0}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;min-height:56px}
+.li:last-child{border-bottom:0}
+.li b{display:block;font-weight:600}
+.li small{color:var(--mute);font-size:13px}
+.li .chev{margin-left:auto;color:var(--mute)}
+.tile{background:var(--soft);border-radius:16px;padding:14px 16px;margin:8px 0;width:100%;text-align:left;display:block}
+.tile.row{display:flex}.tile b{display:block;font-weight:600}.tile small{color:var(--mute);font-size:13px}
+.seg{display:flex;gap:8px;margin:0 0 12px}.seg button{flex:1;min-height:40px;border-radius:20px;background:#eceae4;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--soft);color:var(--acc)}
+.field{width:100%;min-height:48px;border-radius:24px;border:0;background:#eceae4;padding:12px 18px;color:var(--ink)}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--bg);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);min-width:56px;min-height:48px;justify-content:center}
+.nav button[aria-current=page]{color:var(--acc);font-weight:700}
+.nav svg,.ctl svg{width:24px;height:24px}
+/* home */
+#home{background:#000}
+#home video.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+#home .bgimgx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.95);transform:scale(1.04)}
+.ui{transition:opacity .25s}
+.hidden-ui .ui{opacity:0;pointer-events:none}
+.topc{position:absolute;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 14px);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:20px;padding:10px 8px 10px 16px;display:flex;align-items:center;z-index:5}
+.topc b{font-size:19px;display:block}.topc small{opacity:.8;font-size:13px}
+.topc .dots{margin-left:auto;min-width:44px;min-height:44px;font-size:22px;letter-spacing:1px;color:#fff}
+.dock{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:8px 6px 4px;z-index:5;color:#fff}
+.ctl{display:flex;justify-content:space-around}
+.ctl button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-width:64px;min-height:52px;justify-content:center}
+.dock .nav{background:none;border-top:1px solid #ffffff22;padding:4px 0 2px}
+.dock .nav button{color:#ffffffb0}.dock .nav button[aria-current=page]{color:#fff}
+.status{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 244px);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:18px;padding:10px 16px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;white-space:nowrap;max-width:90%;z-index:6;opacity:0;transition:opacity .25s;pointer-events:none}
+.status.on{opacity:1}
+.hidden-ui .status{bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.tap{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .45s;animation:kb 26s ease-in-out infinite alternate}
+.still.on{opacity:1}
+@keyframes kb{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-2%)}}
+.vind{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 196px);display:flex;align-items:center;gap:2px;color:#fff;font-weight:600;font-size:14px;z-index:5;text-shadow:0 1px 6px #0008}
+.vind button{min-width:40px;min-height:40px;font-size:22px;color:#fff}
+.fwd{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 144px);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:20px;min-height:40px;padding:8px 22px;font-weight:600;font-size:15px;z-index:5}
+.heart{position:absolute;z-index:7;pointer-events:none;width:34px;height:34px;animation:up 1.3s ease-out forwards}
+@keyframes up{to{transform:translateY(-110px) scale(1.2);opacity:0}}
+.banner{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 86px);background:#fff;color:var(--ink);border-radius:16px;padding:8px 14px;font-size:14px;font-weight:600;z-index:6;box-shadow:0 6px 20px #0003}
+.awayc{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 170px);background:#fffffff2;border-radius:22px;padding:18px;z-index:6;box-shadow:0 10px 30px #0004}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);z-index:20;box-shadow:0 -10px 40px #0005;transform:translateY(105%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:#cfccc4;margin:0 auto 12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.g2 button{background:var(--card);border-radius:16px;min-height:64px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;font-weight:600;font-size:15px}
+.g2 button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.g2 svg{width:24px;height:24px;flex:none;color:var(--acc)}
+.scrim{position:absolute;inset:0;background:#0005;z-index:19;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}
+.toast{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 90px);background:#fff;border-radius:18px;padding:10px;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:0 10px 30px #0004;transform:translateY(-20px);opacity:0;transition:.25s;pointer-events:none}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.hint{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 100px);background:#fff;border-radius:22px;padding:18px;z-index:25;box-shadow:0 10px 30px #0004}
+.hint ol{margin:8px 0 14px;padding-left:20px}.hint li{margin:4px 0}
+/* onboarding */
+.sw{display:flex;justify-content:space-between;margin:14px 0 18px}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute);min-width:64px}
+.sw i{width:40px;height:40px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px #0002}
+.sw button[aria-pressed=true]{color:var(--ink);font-weight:700}.sw button[aria-pressed=true] i{border-color:var(--bg);box-shadow:0 0 0 2px var(--acc)}
+/* pages */
+.big{font-size:52px;font-weight:300;line-height:1;margin:14px 0 4px;letter-spacing:-.02em}
+.prog{height:10px;border-radius:5px;background:#e3e1da;overflow:hidden;margin:14px 0 18px}.prog b{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .4s}
+.coin{color:var(--coin)}
+.shopc{background:var(--card);border-radius:20px;overflow:hidden;margin:12px 0}
+.shopc img{width:100%;height:170px;object-fit:cover;display:block}
+.shopc div{padding:12px 16px 16px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.chat{flex:1;overflow-y:auto;padding:8px 18px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;background:#eceae4;font-size:15px}
+.msg.me{align-self:flex-end;background:var(--soft)}
+.msg img{width:100%;border-radius:12px;display:block;margin-top:6px}
+.msg.sys{align-self:stretch;max-width:none;background:#fff;border:1px solid var(--line)}
+.msg.sys small{color:var(--acc);display:block}
+.composer{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line)}
+.composer button{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;flex:none;display:grid;place-items:center}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px}
+.album figure{margin:0;position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden}
+.album img{width:100%;height:100%;object-fit:cover}
+.album figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#0008);color:#fff;font-size:11px;padding:10px 6px 4px}
+.tog{margin-left:auto;width:52px;height:32px;border-radius:16px;background:#d6d3cb;position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.tog[aria-checked=true]{background:var(--acc)}.tog[aria-checked=true]::after{left:23px}
+.note{font-size:12px;color:var(--mute);margin:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<!-- 1. welcome -->
+<section class="scr" id="welcome">
+  <div class="pad" style="display:flex;flex-direction:column">
+    <h1>Добро пожаловать</h1>
+    <div class="media" style="flex:1;margin:16px 0 18px;min-height:240px"><video src="v/k5.mp4" muted loop playsinline autoplay preload="auto" poster="img/walk.jpg"></video></div>
+    <h2 style="font-size:20px">Твой котёнок. Твой мир.</h2>
+    <p class="sub">Растёт вместе с тобой.</p>
+    <button class="btn" id="wStart">Завести котёнка</button>
+    <button class="btn ghost" id="wHave">У меня уже есть аккаунт</button>
+  </div>
+</section>
+
+<!-- 2. pick colour -->
+<section class="scr" id="pick" hidden>
+  <div class="pad" style="display:flex;flex-direction:column">
+    <button class="back" data-go="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Выбери котёнка</button>
+    <p class="sub">Шаг 1 из 3</p>
+    <div class="media" style="flex:1;min-height:220px"><video src="v/k1.mp4" muted loop playsinline preload="auto" poster="img/sit.jpg" id="pickV"></video></div>
+    <b style="margin-top:14px;font-size:17px" id="pickT">Британский • золотистый</b>
+    <small class="sub" style="margin:2px 0 0" id="pickS">Возраст: 2 месяца</small>
+    <div class="sw" id="sw"></div>
+    <button class="btn" id="pickGo">Выбрать</button>
+  </div>
+</section>
+
+<!-- 3. name -->
+<section class="scr" id="naming" hidden>
+  <div class="pad" style="display:flex;flex-direction:column">
+    <button class="back" data-go="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Как его зовут?</button>
+    <p class="sub">Шаг 2 из 3</p>
+    <div class="media" style="height:260px"><img src="img/sit.jpg" alt="Золотистый британский котёнок сидит на ковре"></div>
+    <label for="nm" style="margin:18px 0 6px;font-weight:600">Имя</label>
+    <input id="nm" class="field" maxlength="14" value="Тедди" autocomplete="off">
+    <p style="margin:18px 0 6px;font-weight:600">Пол</p>
+    <div class="seg" id="sex"><button data-s="m" aria-pressed="true">Мальчик</button><button data-s="f" aria-pressed="false">Девочка</button></div>
+    <div style="flex:1"></div>
+    <button class="btn" id="nameGo">Продолжить</button>
+  </div>
+</section>
+
+<!-- 4. first home -->
+<section class="scr" id="firsthome" hidden>
+  <div class="pad" style="display:flex;flex-direction:column">
+    <button class="back" data-go="naming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Первый дом</button>
+    <p class="sub">Шаг 3 из 3</p>
+    <div class="media" style="flex:1;min-height:260px"><img src="img/room.jpg" alt="Светлая гостиная с домиком для кошки"></div>
+    <b style="margin-top:14px;font-size:17px">Светлая гостиная</b>
+    <small class="sub" style="margin:2px 0 18px">Бесплатно. Две миски, лежанка, домик с горкой и мячик.</small>
+    <button class="btn" id="homeGo">Зайти домой</button>
+  </div>
+</section>
+
+<!-- 5. home -->
+<section class="scr" id="home" hidden>
+  <img class="still" id="still" alt="">
+  <video class="v" id="vA" playsinline preload="auto" muted></video>
+  <video class="v" id="vB" playsinline preload="auto" muted style="opacity:0"></video>
+  <div class="tap" id="tap"></div>
+  <button class="topc ui" id="topc"><span style="text-align:left"><b id="hName"></b><small id="hSub"></small></span><span class="dots" aria-label="Паспорт питомца">···</span></button>
+  <div class="banner" id="guestBanner" hidden></div>
+  <div class="awayc ui" id="awayc" hidden>
+    <h2 id="awT"></h2><p class="sub" style="margin-bottom:12px">Возможно, ушёл в гости.</p>
+    <button class="btn" id="whereBtn">Где котёнок?</button>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="vind ui"><button id="vPrev" aria-label="Предыдущий ракурс">‹</button><span id="vTxt"></span><button id="vNext" aria-label="Следующий ракурс">›</button></div>
+  <button class="fwd ui" id="fwd">Вперёд</button>
+  <div class="dock ui" id="dock">
+    <div class="ctl">
+      <button id="cCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Позвать</button>
+      <button id="cCare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10h18l-2 7a3 3 0 01-3 2H8a3 3 0 01-3-2z"/></svg>Уход</button>
+      <button id="cPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Фото</button>
+      <button id="cHide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Скрыть</button>
+    </div>
+    <nav class="nav" data-nav></nav>
+  </div>
+</section>
+
+<!-- care sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="care" role="dialog" aria-label="Уход">
+  <div class="grab"></div>
+  <h2 id="careT"></h2><p class="sub" style="margin:0">Выбери действие</p>
+  <div class="g2">
+    <button data-c="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10h18l-2 7a3 3 0 01-3 2H8a3 3 0 01-3-2z"/></svg><span>Кормить<small>обычный корм бесплатно</small></span></button>
+    <button data-c="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg><span>Вода<small>всегда бесплатно</small></span></button>
+    <button data-c="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><span>Погладить<small>или коснись котёнка</small></span></button>
+    <button data-c="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M4.5 9.5c5 2 10 2 15 0M4.5 14.5c5-2 10-2 15 0"/></svg><span>Играть<small id="playSub">горка и мячик</small></span></button>
+    <button data-c="treat" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0zM20 12l2-2v4z"/></svg><span>Лакомство<small id="treatSub"></small></span></button>
+  </div>
+  <button class="btn sec" id="careClose">Закрыть</button>
+</div>
+
+<!-- confirm sheet -->
+<div class="sheet" id="confirm" role="dialog">
+  <div class="grab"></div>
+  <h2 id="cfT"></h2><p class="sub" id="cfS"></p>
+  <button class="btn" id="cfOk">Подтвердить</button>
+  <button class="btn ghost" id="cfNo">Отмена</button>
+</div>
+
+<!-- tabs -->
+<section class="scr" id="friends" hidden>
+  <div class="pad">
+    <h1>Друзья</h1><p class="sub">Твой круг общения</p>
+    <div class="seg" id="frSeg"><button data-v="list" aria-pressed="true">Друзья</button><button data-v="chats" aria-pressed="false">Чаты</button></div>
+    <div id="frList">
+      <button class="btn" id="invite">Пригласить друга</button>
+      <input class="field" id="frSearch" placeholder="Поиск по имени или коду" style="margin:12px 0 4px" autocomplete="off">
+      <div id="frItems"></div>
+      <div class="list"><button class="li" id="reqBtn"><span><b>Входящие запросы</b><small id="reqSub"></small></span><span class="chev">›</span></button><div id="reqBox" hidden></div></div>
+    </div>
+    <div id="frChats" hidden></div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</section>
+
+<section class="scr" id="chat" hidden>
+  <div class="pad" style="flex:none;padding-bottom:6px"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span id="chatName"></span></button><p class="sub" style="margin:0">Чат с другом</p></div>
+  <div class="chat" id="msgs"></div>
+  <form class="composer" id="composer"><input class="field" id="msgIn" placeholder="Сообщение…" autocomplete="off"><button aria-label="Отправить"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</section>
+
+<section class="scr" id="visit" hidden>
+  <div class="pad" style="display:flex;flex-direction:column">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span id="viT"></span></button>
+    <p class="sub" id="viS"></p>
+    <div class="media" style="height:300px"><img src="img/belly.jpg" alt="Котёнок играет на ковре в гостях"></div>
+    <h2 style="margin-top:16px" id="viH"></h2><p class="sub" id="viTime"></p>
+    <button class="btn" id="viLook">Посмотреть дом</button>
+    <button class="btn sec" id="viHome" style="margin-top:10px">Позвать домой</button>
+    <button class="btn sec" id="viMsg" style="margin-top:10px;background:#eceae4;color:var(--ink)"></button>
+  </div>
+</section>
+
+<section class="scr" id="steps" hidden>
+  <div class="pad">
+    <h1>Шаги</h1><p class="sub">Сегодня · лапки: <b id="pawBal"></b></p>
+    <div class="big" id="stN"></div><small class="sub">из 3 000 шагов</small>
+    <div class="prog"><b id="stP"></b></div>
+    <div id="tiers"></div>
+    <button class="btn" id="claim" style="margin-top:12px"></button>
+    <button class="btn ghost" data-tab="shop">На что потратить лапки</button>
+    <p class="note">В приложении шаги придут из Apple Health или Google Fit. Здесь — демо-кнопка:</p>
+    <button class="btn sec" id="addSteps">+ 500 шагов (демо)</button>
+  </div>
+  <nav class="nav" data-nav></nav>
+</section>
+
+<section class="scr" id="shop" hidden>
+  <div class="pad">
+    <h1>Магазин</h1><p class="sub">Лапки: <b id="shPaw"></b> • MewCoins: <b class="coin" id="shCoin"></b></p>
+    <div class="seg" id="shSeg"><button data-v="col" aria-pressed="true">Коллекции</button><button data-v="coins" aria-pressed="false">Монеты</button></div>
+    <div id="shCol"></div>
+    <div id="shCoins" hidden></div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</section>
+
+<section class="scr" id="premium" hidden>
+  <div class="pad" style="display:flex;flex-direction:column">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>MewLife Premium</button>
+    <p class="sub">Больше возможностей</p>
+    <div class="media" style="height:180px"><img src="img/room.jpg" alt=""></div>
+    <b style="margin-top:14px">500 MewCoins каждый месяц</b><small class="sub">Коллекции, комнаты, расширенный альбом</small>
+    <button class="tile" data-plan><b>Месяц • $4,99</b><small>Автопродление</small></button>
+    <button class="tile" data-plan><b>Год • $39,99</b><small>Экономия около 33%</small></button>
+    <button class="btn" data-plan style="margin-top:8px">Оформить подписку</button>
+    <button class="btn ghost" data-plan>Восстановить покупки</button>
+    <button class="btn ghost" style="color:var(--mute)" data-back>Продолжить бесплатно</button>
+  </div>
+</section>
+
+<section class="scr" id="more" hidden>
+  <div class="pad">
+    <h1>Ещё</h1><p class="sub">Аккаунт и настройки</p>
+    <div class="list">
+      <button class="li" data-open="passport"><span><b>Профиль и питомец</b><small id="moreSub"></small></span><span class="chev">›</span></button>
+      <button class="li" data-open="album"><span><b>Альбом</b><small id="albSub"></small></span><span class="chev">›</span></button>
+      <button class="li" data-open="firsthome-view"><span><b>Мой дом и инвентарь</b><small id="invSub"></small></span><span class="chev">›</span></button>
+    </div>
+    <div class="list">
+      <div class="li"><span><b>Звук питомца</b><small>мяуканье и шаги</small></span><button class="tog" role="switch" id="tSound" aria-label="Звук питомца"></button></div>
+      <div class="li"><span><b>Автоскрытие кнопок</b><small>через 5 секунд в доме</small></span><button class="tog" role="switch" id="tHide" aria-label="Автоскрытие"></button></div>
+    </div>
+    <p class="note">Демо-управление прототипа</p>
+    <div class="list">
+      <button class="li" id="dNight"><span><b>Прошла ночь: котёнок ушёл в гости</b><small>посмотреть сценарий «утром котёнка нет»</small></span></button>
+      <button class="li" id="dHungry"><span><b>Котёнок проголодался</b><small>сытость падает, он идёт к мискам</small></span></button>
+      <button class="li" id="dReset"><span><b style="color:#b3261e">Начать заново</b><small>удалить питомца в этом браузере</small></span></button>
+    </div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</section>
+
+<section class="scr" id="passport" hidden>
+  <div class="pad">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span id="ppName"></span></button>
+    <p class="sub">Паспорт питомца</p>
+    <div class="media" style="height:260px"><img src="img/look.jpg" alt="Портрет котёнка"></div>
+    <h2 style="margin-top:16px" id="ppAge"></h2><p class="sub" id="ppBreed"></p>
+    <div class="list">
+      <div class="li"><span><b>Самочувствие</b><small id="ppFeel"></small></span></div>
+      <div class="li"><span><b>Характер</b><small>Любопытный и игривый</small></span></div>
+      <div class="li"><span><b>День рождения</b><small id="ppBorn"></small></span></div>
+      <button class="li" data-open="album"><span><b>История взросления</b><small>Фото и памятные события</small></span><span class="chev">›</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="album" hidden>
+  <div class="pad">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Альбом</button>
+    <p class="sub">Фотографии и события</p>
+    <div class="album" id="albGrid"></div>
+  </div>
+</section>
+
+<section class="scr" id="firsthome-view" hidden>
+  <div class="pad">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Мой дом</button>
+    <p class="sub">Выбранная комната</p>
+    <div class="media" style="height:240px"><img src="img/room.jpg" alt=""></div>
+    <b style="display:block;margin-top:14px;font-size:17px">Светлая гостиная</b><small style="color:var(--acc)">Установлена</small>
+    <div class="list">
+      <div class="li"><span><b>Домики и мебель</b><small>Домик с горкой, лежанка</small></span></div>
+      <div class="li"><span><b>Игрушки и миски</b><small id="invList"></small></span></div>
+    </div>
+    <button class="btn" data-tab="shop">Другие комнаты</button>
+    <button class="btn ghost" data-tab="home">Вернуться домой</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"><img id="toastImg" alt=""><div><b id="toastT"></b><br><small style="color:var(--mute)" id="toastS"></small></div><button class="btn sec" style="width:auto;min-height:40px;margin-left:auto;padding:6px 14px;font-size:14px" data-open="album">В альбом</button></div>
+<div class="hint" id="hint" hidden><b style="font-size:18px">Это дом <span id="hintName"></span></b><ol><li>Коснись котёнка, чтобы погладить.</li><li>«Уход» — покормить, напоить, поиграть.</li><li>Свайп влево-вправо — другой ракурс комнаты.</li><li>«Скрыть» — просто смотреть. Тап по экрану вернёт кнопки.</li></ol><button class="btn" id="hintOk">Понятно</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=v=>Math.max(0,Math.min(100,v));
+const ICON={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>',
+ friends:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14c3 0 6 1.5 6 4"/></svg>',
+ steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="8" rx="3" ry="5"/><ellipse cx="16" cy="14" rx="3" ry="5"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
+const TABS=[['home','Дом'],['friends','Друзья'],['steps','Шаги'],['shop','Магазин'],['more','Ещё']];
+document.querySelectorAll('[data-nav]').forEach(n=>n.innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}">${ICON[k]}${l}</button>`).join(''));
+
+const COLORS=[{id:'grey',n:'Серый',c:'#8b8f96'},{id:'white',n:'Белый',c:'#f1efe9'},{id:'gold',n:'Золотой',c:'#d7a25e',ok:1},{id:'choc',n:'Шоколад',c:'#6e4a37'}];
+// video library: id -> file, what the kitten does
+const CLIPS={
+ tree:{f:'v/k1.mp4',d:'идёт к домику и забирается наверх',mood:4,energy:-6},
+ slide:{f:'v/k2.mp4',d:'играет на горке и на ковре',mood:8,energy:-10},
+ bowls:{f:'v/k3.mp4',d:'сидит у мисок и просит еду'},
+ roll:{f:'v/k4.mp4',d:'валяется на спине',mood:8,energy:-6},
+ come:{f:'v/k5.mp4',d:'подходит к тебе и машет лапкой',social:10},
+ come2:{f:'v/k6.mp4',d:'убегает и возвращается к тебе',social:8,energy:-4}};
+const FR=[{id:'masha',n:'Маша',g:'Маши',d:'Маше',c:'#c46b8a',cat:'Луна'},{id:'anya',n:'Аня',g:'Ани',d:'Ане',c:'#4b7fc4',cat:'Персик'},{id:'dima',n:'Дима',g:'Димы',d:'Диме',c:'#3f8f6e',cat:'Макс'}];
+const DAY=864e5;
+const KEY='mewlife-proto-v1';
+const fresh=()=>({scr:'welcome',color:'gold',name:'Тедди',sex:'m',born:null,needs:{food:80,energy:80,mood:75,social:70},t:Date.now(),paws:35,coins:550,steps:1840,claimed:0,treat:2,ball:1,bed:0,away:null,album:[],sound:false,autohide:true,hinted:false,chats:{masha:[{me:0,t:'Привет! Как твой котёнок?'}]},req:true,friends:['masha','anya','dima']});
+let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.album=S.album.filter(a=>!a.data);localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}};
+
+// ---------- navigation ----------
+let hist=[];const R={};
+function go(id,push=true){
+  const cur=document.querySelector('.scr:not([hidden])');
+  if(cur&&cur.id===id)return;
+  if(push&&cur)hist.push(cur.id);
+  $('toast').classList.remove('on');
+  document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('.nav [data-tab]').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(['welcome','pick','naming','firsthome','home'].includes(id)){S.scr=id;save()}
+  const vids=[...document.querySelectorAll('#welcome video,#pick video')];vids.forEach(v=>v.closest('.scr').hidden?v.pause():v.play().catch(()=>{}));
+  if(id==='home')enterHome();else{front.pause();clearTimeout(hideT)}
+  R[id]&&R[id]();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-go],[data-open],[data-back]');if(!t)return;
+  if(t.dataset.tab){hist=[];closeSheets();if(t.dataset.tab==='home'&&guest){guest=false;$('home').hidden=true}go(t.dataset.tab,false)}
+  else if(t.dataset.go)go(t.dataset.go,false);
+  else if(t.dataset.open){$('toast').classList.remove('on');go(t.dataset.open)}
+  else if(t.hasAttribute('data-back')){go(hist.pop()||'home',false)}
+});
+
+// ---------- onboarding ----------
+$('wStart').onclick=()=>go('pick');
+$('wHave').onclick=()=>S.born?go('home'):go('pick');
+function drawSw(){$('sw').innerHTML=COLORS.map(c=>`<button data-c="${c.id}" aria-pressed="${S.color===c.id}"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}
+$('sw').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=COLORS.find(x=>x.id===b.dataset.c);if(!c.ok){$('pickT').textContent='Британский • '+c.n.toLowerCase();$('pickS').textContent='Этот окрас ещё снимается: видео появятся позже';$('pickGo').disabled=true;S.color=c.id;drawSw();return}S.color='gold';$('pickT').textContent='Британский • золотистый';$('pickS').textContent='Возраст: 2 месяца';$('pickGo').disabled=false;drawSw()};
+$('pickGo').onclick=()=>go('naming');
+$('sex').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sex=b.dataset.s;[...$('sex').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('nameGo').onclick=()=>{S.name=$('nm').value.trim()||'Тедди';go('firsthome')};
+$('homeGo').onclick=()=>{if(!S.born){S.born=Date.now()-61*DAY;S.created=Date.now();S.album.unshift({src:'img/look.jpg',label:'Первый день'})}S.t=Date.now();go('home')};
+
+// ---------- life ----------
+function tick(){const m=(Date.now()-S.t)/60000;S.t=Date.now();if(m<=0)return;const n=S.needs;n.food=clamp(n.food-m*.25);n.energy=clamp(n.energy+m*.1);n.mood=clamp(n.mood-m*.15);n.social=clamp(n.social-m*.2);if(n.food<15)n.food=15/* автокорм: базовые потребности защищены */;save()}
+function age(){const d=Math.floor((Date.now()-S.born)/DAY);const mo=Math.floor(d/30.44),dd=Math.round(d-mo*30.44);return {mo,dd,txt:`${mo} ${mo<5?'месяца':'месяцев'}${dd?' '+dd+' '+(dd===1?'день':dd<5?'дня':'дней'):''}`}}
+function feel(){const n=S.needs;return n.food<40?'Голоден':n.energy<25?'Хочет отдохнуть':n.mood>65?'Готов играть':'Сыт и спокоен'}
+const he=()=>S.sex==='f'?'она':'он';
+
+// ---------- video player (two layers, crossfade at clip end) ----------
+let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT;
+function play(id){
+  const c=CLIPS[id];cur=id;last=id;
+  back.src=c.f;back.muted=!S.sound;back.currentTime=0;
+  const go=()=>{const p=back.play();p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{})});back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
+  if(back.readyState>=2)go();else back.addEventListener('loadeddata',go,{once:true});
+}
+function choose(){
+  const n=S.needs,w={tree:3,slide:n.energy>35?3:.5,roll:n.energy>25?3:1,come:n.social<50?3:1,come2:1,bowls:n.food<40?12:0};
+  if(last)w[last]*=.15;
+  let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return 'tree';
+}
+function next(){
+  if(S.away&&!guest)return;
+  const c=CLIPS[cur];if(c){const n=S.needs;n.mood=clamp(n.mood+(c.mood||0));n.energy=clamp(n.energy+(c.energy||0));n.social=clamp(n.social+(c.social||0))}
+  if(pendingFed){pendingFed=false;S.needs.food=clamp(S.needs.food+45);status(`${S.name} поел. Сытость в порядке`);homeTop()}
+  play(queue.shift()||choose());save();
+}
+['vA','vB'].forEach(id=>$(id).addEventListener('ended',e=>{if(e.target===front)next()}));
+
+// ---------- home ----------
+let guest=false,pendingFed=false;
+function homeTop(){
+  const a=age();$('hName').textContent=S.name;
+  $('hSub').textContent=guest?`В гостях у ${S.away.g}`:S.away?`${a.mo} месяца • Не дома`:`${a.mo} месяца • Дома • ${feel()}`;
+}
+function enterHome(){
+  tick();homeTop();
+  $('guestBanner').hidden=!guest;if(guest)$('guestBanner').textContent=`Дом ${S.away.g} · ${S.name} в гостях`;
+  const away=S.away&&!guest;
+  $('awayc').hidden=!away;front.hidden=back.hidden=away;if(away&&view===2)view=1;setView(view,true);
+  if(away){$('status').classList.remove('on');$('awT').textContent=`${S.name} не дома`;front.pause();back.pause()}
+  else{if(!cur)play(S.needs.food<40?'bowls':'tree');else front.play().catch(()=>{})}
+  showUI();
+  if(!S.hinted&&!away){$('hintName').textContent=S.name;$('hint').hidden=false}
+}
+$('hintOk').onclick=()=>{S.hinted=true;save();$('hint').hidden=true;showUI()};
+function showUI(){$('home').classList.remove('hidden-ui');clearTimeout(hideT);if(S.autohide)hideT=setTimeout(()=>{if(!$('care').classList.contains('on')&&$('hint').hidden&&!S.away)$('home').classList.add('hidden-ui')},5000)}
+let stT;function status(t){const s=$('status');s.textContent=t;s.classList.add('on');clearTimeout(stT);stT=setTimeout(()=>s.classList.remove('on'),3200)}
+function heart(x,y){const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.classList.add('heart');h.innerHTML='<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#ff6b8b"/>';h.style.left=x+'px';h.style.top=y+'px';$('home').appendChild(h);setTimeout(()=>h.remove(),1300)}
+function pet(x,y){if(S.away&&!guest)return;const r=$('home').getBoundingClientRect();x=x??r.width/2;y=y??r.height*.62;for(let i=0;i<4;i++)setTimeout(()=>heart(x-17+Math.random()*30,y-30),i*150);S.needs.mood=clamp(S.needs.mood+5);S.needs.social=clamp(S.needs.social+5);status(['Мрррр…','Мур-мур-мур',`${S.name} мурлычет`][Math.floor(Math.random()*3)]);save()}
+let sx=null,sy=0;
+$('tap').onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+$('tap').onpointerup=e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){setView(view+(dx<0?1:-1));showUI();return}
+  const h=$('home').classList.contains('hidden-ui');if(h){showUI();return}
+  if(VIEWS[view].img){status(S.away&&!guest?`${S.name} не дома`:`${S.name} в другой части комнаты`);showUI();return}
+  const r=$('home').getBoundingClientRect();pet(e.clientX-r.left,e.clientY-r.top);showUI()};
+// --- camera views (ракурсы) ---
+const VIEWS=[{n:'у окна',img:'img/v_window.jpg'},{n:'у дивана',img:'img/v_sofa.jpg'},{n:'рядом с питомцем'}];
+let view=2;
+function setView(i,force){
+  const away=S.away&&!guest,max=away?1:2;i=Math.max(0,Math.min(max,i));if(i===view&&!force)return;view=i;
+  const v=VIEWS[i],st=$('still');
+  if(v.img){if(st.getAttribute('src')!==v.img)st.src=v.img;st.classList.add('on')}else st.classList.remove('on');
+  $('vTxt').textContent=`${i+1} / ${max+1}`;$('vPrev').disabled=i===0;$('vNext').disabled=i===max;
+  $('vPrev').style.opacity=i===0?.35:1;$('vNext').style.opacity=i===max?.35:1;
+  $('fwd').hidden=away||i===2;
+  if(!force)status(v.img?`Ракурс ${v.n}`:`Ракурс рядом с ${S.name}`);
+}
+$('vPrev').onclick=()=>{setView(view-1);showUI()};$('vNext').onclick=()=>{setView(view+1);showUI()};
+$('fwd').onclick=()=>{setView(2);showUI()};
+const toPet=()=>{if(view!==2)setView(2,true)};
+$('topc').onclick=()=>go('passport');
+$('cHide').onclick=()=>{clearTimeout(hideT);$('home').classList.add('hidden-ui')};
+$('cCall').onclick=()=>{showUI();if(S.away&&!guest){status(`${S.name} в гостях у ${S.away.g}`);return}toPet();status(`🎙 ${S.name}, иди сюда!`);queue=[];play(Math.random()<.5?'come':'come2')};
+$('cPhoto').onclick=()=>{
+  if(S.away&&!guest){status('Котёнка нет в кадре');return}
+  const v=VIEWS[view].img?$('still'):front,c=document.createElement('canvas');const w=360,h=Math.round(w*(v.videoHeight||v.naturalHeight)/(v.videoWidth||v.naturalWidth))||640;c.width=w;c.height=h;
+  try{c.getContext('2d').drawImage(v,0,0,w,h);const data=c.toDataURL('image/jpeg',.72);S.album.unshift({data,label:`${age().mo} мес. · ${new Date().toLocaleDateString('ru')}`});S.album=S.album.slice(0,12);save();toast(data,'Фото сохранено','Кадр без кнопок')}catch(e){toast('img/sit.jpg','Не удалось сохранить кадр','Попробуй ещё раз')}
+};
+function toast(src,t,s){$('toastImg').src=src;$('toastT').textContent=t;$('toastS').textContent=s;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),3500)}
+
+// care
+function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('scrim').classList.remove('on')}
+$('scrim').onclick=closeSheets;$('careClose').onclick=closeSheets;
+$('cCare').onclick=()=>{if(S.away&&!guest){status(`${S.name} сейчас не дома`);return}$('careT').textContent='Уход за '+S.name;$('treatSub').textContent=S.treat?`из запаса: ${S.treat} шт.`:'нет в запасе · 10 лапок в магазине';$('playSub').textContent=S.ball?'горка и мячик':'горка';$('care').classList.add('on');$('scrim').classList.add('on');clearTimeout(hideT)};
+$('care').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;closeSheets();showUI();toPet();
+  if(a==='feed'){if(cur==='bowls'&&pendingFed){status('Уже кормим');return}pendingFed=true;status(`${S.name} подходит к миске`);queue=[];play('bowls')}
+  if(a==='treat'){if(!S.treat){go('shop');return}S.treat--;S.needs.mood=clamp(S.needs.mood+15);pendingFed=true;status('Лакомство! Мяу!');queue=[];play('bowls')}
+  if(a==='water'){status(`${S.name} попил воды`);S.needs.mood=clamp(S.needs.mood+2)}
+  if(a==='pet'){pet()}
+  if(a==='play'){if(S.needs.energy<20){status(`${S.name} устал. Подойдёт позже`);return}status('Играем!');queue=['roll'];play('slide')}
+  save()};
+
+// confirm sheet
+let cfFn=null;function confirmBuy(t,s,fn){$('cfT').textContent=t;$('cfS').textContent=s;cfFn=fn;$('confirm').classList.add('on');$('scrim').classList.add('on')}
+$('cfOk').onclick=()=>{closeSheets();cfFn&&cfFn()};$('cfNo').onclick=closeSheets;
+
+// ---------- visits ----------
+$('dNight').onclick=()=>{const f=FR[0];S.away={friend:f.n,g:f.g,d:f.d,fid:f.id,since:Date.now()-4*36e5};guest=false;
+  S.chats.masha=(S.chats.masha||[]).concat([{sys:1,t:`${S.name} пришёл в гости`,s:'04:10 · открыть карточку визита'},{me:0,t:'Да, он у меня! Смотри, какой милый.',img:'img/belly.jpg'}]);save();hist=[];go('home',false);enterHome()};
+$('whereBtn').onclick=()=>go('visit');
+R.visit=()=>{const a=S.away;if(!a){go('home',false);return}$('viT').textContent=`${S.name} в гостях`;$('viS').textContent=`Дом ${a.g}`;$('viH').textContent=`${S.name} у ${a.g}`;$('viTime').textContent='Пришёл сегодня в 04:10';$('viMsg').textContent='Написать '+a.d};
+$('viLook').onclick=()=>{guest=true;view=2;hist=['visit'];go('home',false);status(`Ты смотришь дом ${S.away.g}`)};
+$('viHome').onclick=()=>{S.away=null;guest=false;view=2;S.needs.social=clamp(S.needs.social+20);save();hist=[];go('home',false);queue=[];play('come');status(`${S.name} вернулся домой`)};
+$('viMsg').onclick=()=>openChat(S.away.fid);
+
+// ---------- friends & chat ----------
+let chatWith=null;
+R.friends=()=>{
+  const q=$('frSearch').value.trim().toLowerCase();
+  $('frItems').innerHTML=FR.filter(f=>S.friends.includes(f.id)&&f.n.toLowerCase().includes(q)).map(f=>`<button class="tile row" data-chat="${f.id}"><span class="av" style="background:${f.c}">${f.n[0]}</span><span><b>${f.n}</b><small>${S.away&&S.away.fid===f.id?`${esc(S.name)} у ${f.id==='masha'?'неё':'него'} в гостях`:'Котёнок: '+f.cat}</small></span></button>`).join('');
+  $('reqSub').textContent=S.req?'1 новый':'нет новых';
+  $('frChats').innerHTML=FR.filter(f=>S.chats[f.id]&&S.chats[f.id].length).map(f=>{const l=S.chats[f.id].at(-1);return `<button class="tile row" data-chat="${f.id}"><span class="av" style="background:${f.c}">${f.n[0]}</span><span><b>${f.n}</b><small>${esc(l.t)}</small></span></button>`}).join('')||'<p class="sub">Пока нет переписок.</p>';
+};
+$('frSearch').oninput=R.friends;
+$('frSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;[...$('frSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('frList').hidden=b.dataset.v!=='list';$('frChats').hidden=b.dataset.v==='list'};
+$('friends').addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b)openChat(b.dataset.chat)});
+$('invite').onclick=async()=>{const t=`Заведи котёнка в MewLife и добавь меня в друзья! Мой код: MEW-${(S.born||0)%9000+1000}`;try{await navigator.clipboard.writeText(t);$('invite').textContent='Приглашение скопировано'}catch(e){$('invite').textContent='Код: MEW-'+((S.born||0)%9000+1000)}setTimeout(()=>$('invite').textContent='Пригласить друга',2500)};
+$('reqBtn').onclick=()=>{const b=$('reqBox');b.hidden=!b.hidden;b.innerHTML=S.req?`<div class="li"><span class="av" style="background:#9b6bd6">Л</span><span><b>Лейла</b><small>Котёнок: Сим</small></span></div><div class="row" style="padding:0 16px 14px"><button class="btn" id="rqA" style="min-height:44px">Принять</button><button class="btn sec" id="rqD" style="min-height:44px">Отклонить</button></div>`:'<p class="sub" style="padding:0 16px 14px;margin:0">Новых запросов нет.</p>';
+  if(S.req){$('rqA').onclick=()=>{FR.push({id:'leyla',n:'Лейла',g:'Лейлы',d:'Лейле',c:'#9b6bd6',cat:'Сим'});S.friends.push('leyla');S.req=false;save();b.hidden=true;R.friends()};$('rqD').onclick=()=>{S.req=false;save();b.hidden=true;R.friends()}}};
+function openChat(id){chatWith=FR.find(f=>f.id===id);S.chats[id]=S.chats[id]||[];go('chat')}
+R.chat=()=>{$('chatName').textContent=chatWith.n;const m=S.chats[chatWith.id];$('msgs').innerHTML=m.map(x=>x.sys?`<div class="msg sys"><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></div>`:`<div class="msg ${x.me?'me':''}">${esc(x.t)}${x.img?`<img src="${esc(x.img)}" alt="">`:''}</div>`).join('');$('msgs').scrollTop=1e6};
+$('composer').onsubmit=e=>{e.preventDefault();const t=$('msgIn').value.trim();if(!t)return;S.chats[chatWith.id].push({me:1,t});$('msgIn').value='';save();R.chat();const w=chatWith;setTimeout(()=>{S.chats[w.id].push({me:0,t:['Ахаха, милота!','Он у тебя такой пушистый 😻','Пусть приходит ещё в гости!'][Math.floor(Math.random()*3)]});save();if(chatWith===w&&!$('chat').hidden)R.chat()},1400)};
+
+// ---------- steps ----------
+const TIERS=[[500,5],[1000,10],[3000,30]];
+R.steps=()=>{
+  $('pawBal').textContent=S.paws;$('stN').textContent=S.steps.toLocaleString('ru');$('stP').style.width=Math.min(100,S.steps/30)+'%';
+  const avail=TIERS.filter(t=>S.steps>=t[0]).reduce((a,t)=>Math.max(a,t[1]),0);
+  $('tiers').innerHTML=TIERS.map(([s,p])=>`<div class="tile"><b>${s.toLocaleString('ru')} шагов • ${p} лапок</b><small>${S.claimed>=p?'Получено':S.steps>=s?'Доступно':'Осталось '+(s-S.steps).toLocaleString('ru')+' шагов'}</small></div>`).join('');
+  const give=avail-S.claimed;$('claim').disabled=give<=0;$('claim').textContent=give>0?`Получить ${give} лапок`:'Пока нечего получать';
+};
+$('claim').onclick=()=>{const avail=TIERS.filter(t=>S.steps>=t[0]).reduce((a,t)=>Math.max(a,t[1]),0);S.paws+=avail-S.claimed;S.claimed=avail;save();R.steps()};
+$('addSteps').onclick=()=>{S.steps+=500;save();R.steps()};
+
+// ---------- shop ----------
+const ITEMS=[
+ {id:'room',n:'Светлый дом',img:'img/room.jpg',price:'1 200 MewCoins',own:()=>true},
+ {id:'treat',n:'Лакомство',img:'img/bowls.jpg',paws:10,sub:'10 лапок • награда',buy:()=>S.treat++,cnt:()=>`в запасе: ${S.treat}`},
+ {id:'ball',n:'Плетёный мячик',img:'img/belly.jpg',paws:20,sub:'20 лапок • игрушка',buy:()=>S.ball=1,own:()=>S.ball},
+ {id:'bed',n:'Лежанка-облако',img:'img/tree.jpg',coins:300,sub:'300 MewCoins • в Светлый дом',buy:()=>S.bed=1,own:()=>S.bed}];
+R.shop=()=>{
+  $('shPaw').textContent=S.paws;$('shCoin').textContent=S.coins;
+  $('shCol').innerHTML=ITEMS.map(i=>{const own=i.own&&i.own();const cost=i.paws?`${i.paws} лапок`:i.coins?`${i.coins} MewCoins`:i.price;return `<div class="shopc"><img src="${i.img}" alt=""><div><b style="font-size:17px">${i.n}</b><br><small class="${i.coins||i.price?'coin':''}">${own?(i.id==='room'?'Установлен':'Куплено'):(i.sub||cost)}${i.cnt?' · '+i.cnt():''}</small>${own?'':`<button class="btn" data-buy="${i.id}" style="margin-top:10px">Купить</button>`}</div></div>`}).join('')+`<button class="tile" data-open="premium"><b>MewLife Premium</b><small>500 MewCoins каждый месяц, коллекции и комнаты</small></button>`;
+  $('shCoins').innerHTML=[[100,'0,99'],[550,'4,99'],[1200,'9,99']].map(([c,p])=>`<button class="tile" data-plan><b class="coin">${c} MewCoins</b><small>$${p} · примерная цена</small></button>`).join('')+'<p class="note">В приложении цены будут из App Store и Google Play в местной валюте.</p>';
+};
+$('shSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;[...$('shSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('shCol').hidden=b.dataset.v!=='col';$('shCoins').hidden=b.dataset.v==='col'};
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const i=ITEMS.find(x=>x.id===b.dataset.buy);const have=i.paws?S.paws:S.coins,cost=i.paws||i.coins,cur=i.paws?'лапок':'MewCoins';
+  if(have<cost){confirmBuy(`Не хватает ${cur}`,`Нужно ${cost}, у тебя ${have}. ${i.paws?'Пройдись и получи лапки во вкладке «Шаги».':''}`,null);return}
+  confirmBuy(`${i.n} за ${cost} ${cur}?`,`После покупки останется ${have-cost} ${cur}.`,()=>{if(i.paws)S.paws-=cost;else S.coins-=cost;i.buy();save();R.shop()})});
+document.addEventListener('click',e=>{if(e.target.closest('[data-plan]'))confirmBuy('Оплата не подключена','Это прототип: системное окно покупки App Store / Google Play появится в приложении.',null)});
+
+// ---------- more / passport / album ----------
+function setTog(el,v){el.setAttribute('aria-checked',v)}
+R.more=()=>{$('moreSub').textContent=`${S.name} • ${age().mo} месяца`;$('albSub').textContent=`${S.album.length} фото`;$('invSub').textContent='Светлая гостиная';setTog($('tSound'),S.sound);setTog($('tHide'),S.autohide)};
+$('tSound').onclick=()=>{S.sound=!S.sound;front.muted=!S.sound;save();R.more()};
+$('tHide').onclick=()=>{S.autohide=!S.autohide;save();R.more()};
+$('dHungry').onclick=()=>{S.needs.food=25;save();hist=[];go('home',false);queue=[];play('bowls');status(`${S.name} проголодался`)};
+$('dReset').onclick=()=>confirmBuy('Начать заново?','Питомец, альбом и переписки в этом браузере удалятся.',()=>{S=fresh();save();cur=null;hist=[];go('welcome',false)});
+R.passport=()=>{const a=age();$('ppName').textContent=S.name;$('ppAge').textContent=a.txt;$('ppBreed').textContent=`Золотистый • британский • ${S.sex==='f'?'девочка':'мальчик'}`;$('ppFeel').textContent=feel()+(S.away?` · сейчас в гостях у ${S.away.g}`:'');$('ppBorn').textContent=new Date(S.born).toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})};
+R.album=()=>{$('albGrid').innerHTML=S.album.map(a=>`<figure><img src="${a.data||esc(a.src)}" alt=""><figcaption>${esc(a.label)}</figcaption></figure>`).join('')||'<p class="sub">Сделай первое фото в доме.</p>'};
+R['firsthome-view']=()=>{$('invList').textContent=`Две миски${S.ball?', мячик':''}${S.bed?', лежанка-облако':''}${S.treat?`, лакомства: ${S.treat}`:''}`};
+R.pick=drawSw;
+
+setInterval(()=>{if(S.born){tick();if(!$('home').hidden)homeTop()}},30000);
+if(S.born&&S.scr==='home')go('home',false);else go(S.scr==='home'?'welcome':S.scr,false);
+}
+</script>
+</body>
+</html>
