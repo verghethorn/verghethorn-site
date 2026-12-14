@@ -1,5 +1,5 @@
 // MewLife: offline shell. Scope is /mewlife/ only. Videos are left to the browser (range requests).
-const C='mewlife-v1';
+const C='mewlife-v2';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png',
  'img/room.jpg','img/sit.jpg','img/walk.jpg','img/look.jpg','img/belly.jpg','img/bowls.jpg','img/tree.jpg','img/v_window.jpg','img/v_sofa.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
