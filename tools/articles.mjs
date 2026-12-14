@@ -8,6 +8,111 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'crm-for-small-business', date: '2026-12-14', img: '/media/a/crm-small-business.webp', page: 'crm',
+  sources: [
+    ['Eurostat — E-business integration: CRM use by EU enterprises in 2025 (data extracted May 2026)', 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-business_integration'],
+    ['Salesforce — State of Sales 2026: sellers spend 40% of their time selling (3 Feb 2026)', 'https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/'],
+    ['Gartner — AI saves sellers nearly five hours per week (19 May 2026)', 'https://www.gartner.com/en/newsroom/press-releases/2026-05-19-gartner-survey-finds-ai-saves-sellers-nearly-five-hours-per-week-yet-seventy-two-percent-of-sales-organizations-fail-to-reinvest-time-in-high-value-activities'],
+    ['Pipedrive — The modern salesperson is becoming a data-entry clerk (4 Aug 2026)', 'https://www.pipedrive.com/en/newsroom/the-modern-salesperson-is-becoming-a-data-entry-clerk'],
+  ],
+  en: { title: 'CRM for small business: when you need one and how to choose', desc: 'CRM for small business in plain words: the signs you need one, which features matter, ready-made or custom, and how to choose and launch without wasting money.',
+    body: `<p>Leads arrive in WhatsApp, Instagram, email and phone calls. Someone writes the price in a notebook, someone forgets to call back, and the owner has no idea how many deals are in progress. A <b>CRM for small business</b> fixes exactly this: one place where every customer, every message and every next step is visible. Here is how to tell if you need one and how to choose without overpaying.</p>
+<h2>What a CRM actually is</h2>
+<p>CRM stands for customer relationship management. In practice it is a simple shared database: each customer has a card with contacts, history of messages and calls, open deals and tasks. Deals move through stages on a board (new request, quote sent, waiting for payment, done), so you see at a glance where money is stuck. A good CRM also reminds people what to do next and shows basic reports: how many leads came in, from where, and how many turned into sales.</p>
+<p>It is not only a tool for large companies. According to Eurostat, in 2025 about 28.5% of EU enterprises used CRM software, and among small firms with 10–49 employees the share was about 24.7%. In other words, most small businesses still run on chats and spreadsheets, which is also why those that switch get an edge.</p>
+<h2>Signs your small business needs a CRM</h2>
+<ul>
+<li>Leads get lost: a client wrote two days ago and nobody answered.</li>
+<li>Customer information lives in one person's phone. If they leave or fall ill, the history is gone.</li>
+<li>You can't answer simple questions: how many requests came this month, which channel brings buyers, who on the team closes best.</li>
+<li>Repeat sales depend on memory. Nobody reminds you to contact a client after a month.</li>
+<li>Your team spends hours copying data between chats, tables and invoices.</li>
+</ul>
+<p>The last point is common. In a Pipedrive survey of 1,000 US sales and marketing professionals (August 2026), 42% said tasks that bring no revenue take at least 40% of their day. Salesforce's State of Sales 2026 found the average seller spends only about 40% of their time actually selling. A CRM will not fix that alone, but it removes much of the manual copying.</p>
+<figure><img src="/media/a/crm-small-business-en.svg" width="1200" height="480" alt="Five steps to choose a CRM: map the customer path, list must-have features, shortlist two or three systems, run a one-week trial with the team, launch small and grow" loading="lazy" decoding="async"><figcaption>Five steps to choose a CRM without wasting money.</figcaption></figure>
+<h2>Which CRM features really matter</h2>
+<p>Most small businesses use a fraction of what a CRM can do. Start with what you will use every day:</p>
+<ul>
+<li><b>Pipeline</b> with your own stages, not someone else's template.</li>
+<li><b>Tasks and reminders</b> so every lead has a next step and a date.</li>
+<li><b>Channels</b>: messages from WhatsApp, Instagram, email and your <a href="/websites/">website</a> forms landing in the client card automatically.</li>
+<li><b>Mobile access</b> for the owner and the team on the road.</li>
+<li><b>Simple reports</b>: leads by source, conversion, revenue by month.</li>
+<li><b>Roles and access</b> so a new employee sees only what they need.</li>
+</ul>
+<p>AI features are now everywhere. Salesforce reports that 87% of sales organizations already use some form of AI, and Gartner found in 2026 that AI saves sellers about 4.8 hours a week. The catch from the same Gartner survey: 72% of sales organizations reinvest little of that time in real selling. AI that writes a reply or summarises a call is useful, but only if the basic process is already clear.</p>
+<h2>Ready-made CRM or a custom one</h2>
+<p><b>Ready-made cloud CRM</b> (monthly subscription per user) is the right start for most: quick to launch, nothing to maintain. Its limits show when your process is unusual, when you need several languages for staff and clients, or when the subscription for the whole team grows big over the years.</p>
+<p><b>Custom CRM</b> makes sense when you have a specific workflow (for example, orders with suppliers abroad, tenders, bookings, a mix of sales and logistics), want everything in your own system without per-seat fees, or need it connected with your site, <a href="/chatbots/">chatbot</a> and accounting. It costs more upfront and needs a reliable developer, so it should be built step by step, starting with the core.</p>
+<h2>How to choose a CRM in five steps</h2>
+<ol>
+<li><b>Map the customer path</b> from first message to payment and repeat sale. One page is enough.</li>
+<li><b>List must-haves</b> and nice-to-haves. Be strict.</li>
+<li><b>Shortlist two or three systems</b> and test them on your own process, not on the demo data.</li>
+<li><b>Run a real trial</b> for a week with the people who will use it every day. If they don't like it, they won't fill it in.</li>
+<li><b>Launch small</b>: import contacts, set up the pipeline, connect one channel. Add automation later.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Buying the biggest system "for growth" and using 10% of it.</li>
+<li>Skipping the import of old clients, so the CRM starts empty and nobody trusts it.</li>
+<li>No owner inside the company who keeps the data clean.</li>
+<li>Connecting everything at once instead of one channel at a time.</li>
+</ul>
+<h2>The takeaway</h2>
+<p>If leads get lost and you can't see your sales in one place, it is time for a CRM. Start with a simple pipeline and one channel, check that the team really uses it, and only then add AI and automation. A CRM works best together with the rest: a site that sends requests straight into it and a <a href="/articles/whatsapp-ai-chatbot/">WhatsApp chatbot</a> that answers first.</p>
+<p>VERGHÉTHORN builds CRMs, sites and chatbots as one system, with interfaces in several languages. Tell us how your sales work today on the <a href="/start/">project page</a>, and we will suggest what to start with. Behind-the-scenes and new work are on our <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Cover photo: Gorilla ROI, <a href="https://unsplash.com/photos/XuAZaT0Lh6c" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'CRM для малого бизнеса: когда нужна и как выбрать', desc: 'CRM для малого бизнеса простыми словами: признаки, что пора внедрять, какие функции важны, готовая или своя система и как выбрать CRM, не переплатив.',
+    body: `<p>Заявки приходят в WhatsApp, Instagram, на почту и по телефону. Кто-то записал цену в блокнот, кто-то забыл перезвонить, а владелец не знает, сколько сделок сейчас в работе. <b>CRM для малого бизнеса</b> решает именно это: одно место, где видно каждого клиента, всю переписку и следующий шаг. Разберёмся, как понять, что она вам нужна, и как выбрать CRM без переплаты.</p>
+<h2>Что такое CRM простыми словами</h2>
+<p>CRM — это система управления отношениями с клиентами. На деле это общая база: у каждого клиента карточка с контактами, историей сообщений и звонков, сделками и задачами. Сделки двигаются по этапам на доске («новая заявка», «отправили КП», «ждём оплату», «готово»), и сразу видно, где застряли деньги. Хорошая CRM напоминает, что сделать дальше, и показывает простые отчёты: сколько пришло заявок, откуда и сколько из них купили.</p>
+<p>Это инструмент не только для крупных компаний. По данным Eurostat, в 2025 году CRM пользовались около 28,5% компаний ЕС, а среди небольших фирм на 10–49 сотрудников — около 24,7%. То есть большинство малого бизнеса до сих пор работает в чатах и таблицах, и те, кто переходит на CRM, получают преимущество.</p>
+<h2>Признаки, что вашему бизнесу пора внедрять CRM</h2>
+<ul>
+<li>Заявки теряются: клиент написал два дня назад, и ему никто не ответил.</li>
+<li>Вся база клиентов — в телефоне одного сотрудника. Уволится или заболеет — история пропадёт.</li>
+<li>Нельзя быстро ответить на простые вопросы: сколько заявок за месяц, какой канал приводит покупателей, кто в команде продаёт лучше.</li>
+<li>Повторные продажи держатся на памяти: никто не напомнит связаться с клиентом через месяц.</li>
+<li>Команда часами переносит данные между чатами, таблицами и счетами.</li>
+</ul>
+<p>Последний пункт встречается чаще всего. В опросе Pipedrive (август 2026 года, 1000 специалистов по продажам и маркетингу в США) 42% сказали, что задачи, не приносящие денег, занимают у них не меньше 40% рабочего дня. А по отчёту Salesforce State of Sales 2026 средний продавец тратит на сами продажи лишь около 40% времени. Одна CRM этого не исправит, но снимет большую часть ручного копирования.</p>
+<figure><img src="/media/a/crm-small-business-ru.svg" width="1200" height="480" alt="Пять шагов выбора CRM: описать путь клиента, составить список обязательных функций, выбрать два-три варианта, неделя теста с командой, запуск с малого" loading="lazy" decoding="async"><figcaption>Пять шагов, чтобы выбрать CRM и не выбросить деньги.</figcaption></figure>
+<h2>Какие функции CRM действительно нужны</h2>
+<p>Малый бизнес обычно использует малую часть возможностей CRM. Начните с того, чем будете пользоваться каждый день:</p>
+<ul>
+<li><b>Воронка продаж</b> с вашими этапами, а не чужим шаблоном.</li>
+<li><b>Задачи и напоминания</b>: у каждой заявки есть следующий шаг и дата.</li>
+<li><b>Каналы</b>: сообщения из WhatsApp, Instagram, почты и форм на <a href="/websites/">сайте</a> сами попадают в карточку клиента.</li>
+<li><b>Мобильный доступ</b> для владельца и сотрудников в разъездах.</li>
+<li><b>Простые отчёты</b>: заявки по источникам, конверсия, выручка по месяцам.</li>
+<li><b>Роли и доступы</b>: новый сотрудник видит только то, что ему нужно.</li>
+</ul>
+<p>Функции ИИ сейчас есть почти везде. По данным Salesforce, 87% отделов продаж уже используют ИИ в том или ином виде, а Gartner в 2026 году подсчитал, что ИИ экономит продавцу около 4,8 часа в неделю. Но там же оговорка: 72% компаний почти не направляют сэкономленное время на настоящие продажи. ИИ, который пишет ответ клиенту или кратко пересказывает звонок, полезен, но только когда базовый процесс уже понятен.</p>
+<h2>Готовая CRM или своя</h2>
+<p><b>Готовая облачная CRM</b> с ежемесячной оплатой за пользователя — правильный старт для большинства: быстро запускается, обслуживать ничего не нужно. Ограничения появляются, когда процесс необычный, когда нужны несколько языков для сотрудников и клиентов или когда подписка на всю команду за годы становится заметной суммой.</p>
+<p><b>Своя CRM</b> оправдана, если у вас особый процесс (заказы у поставщиков за рубежом, тендеры, бронирования, продажи вместе с логистикой), если хотите, чтобы всё было в вашей системе без оплаты за каждое место, или нужно связать её с сайтом, <a href="/chatbots/">чат-ботом</a> и учётом. На старте это дороже и требует надёжного разработчика, поэтому строить её стоит по шагам, начиная с главного.</p>
+<h2>Как выбрать CRM за пять шагов</h2>
+<ol>
+<li><b>Опишите путь клиента</b> от первого сообщения до оплаты и повторной покупки. Хватит одной страницы.</li>
+<li><b>Составьте список</b>: что обязательно, а что «было бы неплохо». Будьте строги.</li>
+<li><b>Выберите два-три варианта</b> и проверьте их на своём процессе, а не на демо-данных.</li>
+<li><b>Проведите настоящий тест</b>: неделю с теми, кто будет работать в системе каждый день. Не понравится им — не будут заполнять.</li>
+<li><b>Запускайтесь с малого</b>: перенесите контакты, настройте воронку, подключите один канал. Автоматизацию — потом.</li>
+</ol>
+<h2>Частые ошибки</h2>
+<ul>
+<li>Купить самую большую систему «на вырост» и пользоваться 10% функций.</li>
+<li>Не перенести старых клиентов: CRM стартует пустой, и ей никто не верит.</li>
+<li>Нет ответственного внутри компании, который следит за порядком в данных.</li>
+<li>Подключать всё сразу, а не по одному каналу.</li>
+</ul>
+<h2>Что в итоге</h2>
+<p>Если заявки теряются, а продажи не видно в одном месте, пора внедрять CRM. Начните с простой воронки и одного канала, убедитесь, что команда действительно ею пользуется, и только потом добавляйте ИИ и автоматизацию. Лучше всего CRM работает в связке: сайт отправляет заявки прямо в неё, а <a href="/articles/whatsapp-ai-chatbot/">чат-бот в WhatsApp</a> отвечает первым.</p>
+<p>VERGHÉTHORN делает CRM, сайты и чат-боты как одну систему, с интерфейсом на нескольких языках. Расскажите, как сейчас устроены ваши продажи, на <a href="/start/">странице проекта</a> — подскажем, с чего начать. Закулисье и новые работы — на нашем <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото на обложке: Gorilla ROI, <a href="https://unsplash.com/photos/XuAZaT0Lh6c" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
   slug: 'whatsapp-ai-chatbot', date: '2026-12-13', img: '/media/a/whatsapp-ai-chatbot.webp', page: 'chatbots',
   sources: [
     ['TechCrunch — WhatsApp changes its terms to bar general-purpose chatbots from its platform (18 Oct 2025, updated Jan 2026)', 'https://techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform/'],
