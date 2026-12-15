@@ -141,12 +141,13 @@ h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
 /* ===== v3: стиль Apple — жидкое стекло, SF, системные цвета ===== */
 :root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,"Noto Sans",sans-serif;--acc:#FF9F0A;--acc2:#FF8A00;--lg:rgba(30,22,16,.34);--lgb:rgba(255,255,255,.28)}
 .lg,.topc,.dock,.status,#whereBtn,.snd,.roomb,.nightc{background:var(--lg);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--lgb);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 30px rgba(0,0,0,.18);color:#fff}
-.btn{background:var(--acc2);box-shadow:0 8px 22px rgba(255,138,0,.3);font-weight:700;letter-spacing:-.01em}
+.btn{background:#C8460F;box-shadow:0 8px 22px rgba(200,70,15,.28);font-weight:700;letter-spacing:-.01em}
 .btn.sec{background:rgba(120,120,128,.14);color:#1d1d1f}
+.g3 [data-f=water] i,.g3 [data-f=treat] i{background:#FF9F0A}
 h1,h2{letter-spacing:-.03em}
 #home{background:#1b1410}
 #home video.v{transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1),transform-origin 1s ease}
-#home.zoom video.v,#home.zoom .still{transform:scale(var(--z,1.6))}
+#home.zoom video.v,#home.zoom .still{transform:scale(var(--z,1.35))}
 .still{transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .still.on{z-index:1}
 /* верх */
@@ -250,6 +251,9 @@ h1,h2{letter-spacing:-.03em}
 .msg.sys small{color:var(--acc2);display:block}
 .composer{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px)}
 .composer button{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;flex:none;display:grid;place-items:center}
+.dy{background:#fff;border-radius:22px;margin:0 0 14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(60,30,10,.08)}
+.dy img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--peach)}
+.dy div{padding:14px 16px 16px}.dy small{color:var(--mute);font-size:13px;font-weight:600}.dy b{display:block;font-size:18px;font-weight:700;margin:2px 0 4px;letter-spacing:-.02em}.dy p{margin:0;font-size:15px;line-height:1.45;color:#3c3c43}
 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:14px;padding:4px}
 .album button{display:block;padding:0}
 .album img{width:100%;display:block;border-radius:3px;box-shadow:0 8px 20px rgba(60,30,10,.18)}
@@ -294,7 +298,7 @@ h1,h2{letter-spacing:-.03em}
 <section class="scr" id="pick" hidden>
   <div class="pad" style="display:flex;flex-direction:column">
     <button class="back" data-go="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Выбери котёнка</button>
-    <div class="steps3"><b class="on"></b><b></b><b></b><b></b></div>
+    <div class="steps3"><b class="on"></b><b></b><b></b></div>
     <div class="media" style="flex:1;min-height:220px"><img src="img/sit.jpg" id="pickImg" alt="Британский котёнок сидит на ковре"><span class="badge" id="pickBadge">Британский</span></div>
     <b style="margin-top:16px;font-size:19px;font-weight:800" id="pickT">Британский • золотистый</b>
     <small class="sub" style="margin:2px 0 0" id="pickS">Возраст: 2 месяца</small>
@@ -307,7 +311,7 @@ h1,h2{letter-spacing:-.03em}
 <section class="scr" id="naming" hidden>
   <div class="pad" style="display:flex;flex-direction:column">
     <button class="back" data-go="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Как его зовут?</button>
-    <div class="steps3"><b class="on"></b><b class="on"></b><b></b><b></b></div>
+    <div class="steps3"><b class="on"></b><b class="on"></b><b></b></div>
     <div class="media" style="height:260px"><img src="img/sit.jpg" alt="Золотистый британский котёнок сидит на ковре"></div>
     <label for="nm" style="margin:18px 0 8px;font-weight:800">Имя</label>
     <input id="nm" class="field" maxlength="14" value="Тедди" autocomplete="off">
@@ -333,8 +337,8 @@ h1,h2{letter-spacing:-.03em}
 <!-- 4b. paws -->
 <section class="scr" id="paws" hidden>
   <div class="pad" style="display:flex;flex-direction:column">
-    <button class="back" data-go="firsthome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Лапки</button>
-    <div class="steps3"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+    <button class="back" data-go="naming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Лапки</button>
+    <div class="steps3"><b class="on"></b><b class="on"></b><b class="on"></b></div>
     <div class="pbig" aria-hidden="true">🐾</div>
     <h1 style="text-align:center;margin-bottom:6px">Это лапки</h1>
     <div class="list">
@@ -394,7 +398,7 @@ h1,h2{letter-spacing:-.03em}
 <div class="sheet" id="menuS" role="dialog" aria-label="Меню">
   <div class="grab"></div>
   <h2>Меню</h2>
-  <div class="g2"><button data-tab="friends"><i>👫</i><span>Друзья<small>чаты и гости</small></span><em class="bdg" id="mbF" hidden></em></button><button data-tab="steps"><i>👣</i><span>Шаги<small>получить 🐾</small></span></button><button data-tab="shop"><i>🛍</i><span>Магазин<small>лакомства, игрушки</small></span></button><button data-tab="more"><i>⚙️</i><span>Ещё<small>альбом, настройки</small></span></button></div>
+  <div class="g2"><button data-tab="diary"><i>📖</i><span>Дневник<small id="dyMs">история вместе</small></span><em class="bdg" id="mbD" hidden>1</em></button><button data-tab="album"><i>📷</i><span>Альбом<small>полароиды</small></span></button><button data-tab="friends"><i>👫</i><span>Друзья<small>чаты и гости</small></span><em class="bdg" id="mbF" hidden></em></button><button data-tab="steps"><i>👣</i><span>Шаги<small>получить 🐾</small></span></button><button data-tab="shop"><i>🛍</i><span>Магазин<small>лакомства, игрушки</small></span></button><button data-tab="more"><i>⚙️</i><span>Ещё<small>настройки</small></span></button></div>
   <button class="btn sec" data-close>Закрыть</button>
 </div>
 <div class="sheet" id="gate" role="dialog" aria-label="Попроси взрослого">
@@ -499,12 +503,14 @@ h1,h2{letter-spacing:-.03em}
       <div class="li"><span><b>Звук питомца</b><small>мяуканье и шаги</small></span><button class="tog" role="switch" id="tSound" aria-label="Звук питомца"></button></div>
       <div class="li"><span><b>Режим наблюдения</b><small>прятать кнопки через 6 секунд</small></span><button class="tog" role="switch" id="tHide" aria-label="Автоскрытие"></button></div>
     </div>
-    <p class="note">Демо-управление прототипа</p>
+    <div id="demoBox" hidden><p class="note">Демо-управление прототипа</p>
     <div class="list">
       <button class="li" id="dNight"><span><b>Прошла ночь: котёнок ушёл в гости</b><small>посмотреть сценарий «утром котёнка нет»</small></span></button>
       <button class="li" id="dNightT"><span><b>Включить ночь</b><small>Тедди засыпает (до перезапуска)</small></span></button>
       <button class="li" id="dDayT"><span><b>Включить день</b><small>вернуть дневной режим</small></span></button>
       <button class="li" id="dHungry"><span><b>Котёнок проголодался</b><small>появится пузырь с миской</small></span></button>
+    </div></div>
+    <div class="list">
       <button class="li" id="dReset"><span><b style="color:#b3261e">Начать заново</b><small>удалить питомца в этом браузере</small></span></button>
     </div>
   </div>
@@ -526,6 +532,13 @@ h1,h2{letter-spacing:-.03em}
   </div>
 </section>
 
+<section class="scr" id="diary" hidden>
+  <div class="pad">
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Дневник</button>
+    <p class="sub" id="dySub"></p>
+    <div id="dyList"></div>
+  </div>
+</section>
 <section class="scr" id="album" hidden>
   <div class="pad">
     <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Альбом</button>
@@ -599,9 +612,20 @@ const KEY='mewlife-proto-v1';
 const fresh=()=>({scr:'welcome',color:'gold',name:'Тедди',sex:'m',born:null,needs:{food:80,energy:80,mood:75,social:70},t:Date.now(),paws:20,coins:550,steps:1840,claimed:0,treat:0,ball:1,bed:0,away:null,album:[],sound:true,autohide:false,firstTreat:false,coached:false,pawTip:0,seen:{},lastDay:'',hinted:false,chats:{masha:[{me:0,t:'Привет! Как твой котёнок?'}]},req:true,friends:['masha','anya','dima']});
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
 if(!S.snd2){S.sound=true;S.snd2=1}
+if(/[?&]demo=1/.test(location.search))S.demo=1;if(/[?&]demo=0/.test(location.search))S.demo=0;
+if(S.born&&!S.created){S.created=Date.now();S.oldUser=1}
 if(!S.v2ui){S.v2ui=1;S.autohide=false;S.coached=!!S.hinted}
 const G=(m,f)=>S.sex==='f'?f:m;
 const acc=()=>S.name.replace(/а$/,'у').replace(/я$/,'ю'),dat=()=>S.name.replace(/[ая]$/,'е');
+// фото храним в IndexedDB: места больше, лимита в 12 снимков нет
+const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((ok,no)=>{try{const r=indexedDB.open('mewlife',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=(m,f)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction('photos',m),st=t.objectStore('photos'),r=f(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
+  return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))}})();
+const PH={};
+setTimeout(()=>{(S.album||[]).filter(a=>a.data).forEach(a=>putPhoto(a.data).then(id=>{if(id){a.id=id;delete a.data;save()}}))},1500);
+function putPhoto(data){const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);PH[id]=data;return IDB.put(id,data).then(()=>id).catch(()=>null)}
+function photoSrc(a){return a.src||a.data||PH[a.id]||null}
+function loadPhotos(list){return Promise.all(list.filter(a=>a.id&&!PH[a.id]).map(a=>IDB.get(a.id).then(d=>{if(d)PH[a.id]=d}).catch(()=>{})))}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.album=S.album.filter(a=>!a.data);localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}};
 
 // ---------- navigation ----------
@@ -634,7 +658,7 @@ $('sw').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=CO
   $('pickT').textContent='Британский • золотистый';$('pickS').textContent='Возраст: 2 месяца';$('pickBadge').textContent='Британский';$('pickBadge').className='badge';$('pickGo').disabled=false};
 $('pickGo').onclick=()=>go('naming');
 $('sex').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sex=b.dataset.s;[...$('sex').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('nameGo').onclick=()=>{S.name=$('nm').value.trim()||'Тедди';go('firsthome')};
+$('nameGo').onclick=()=>{S.name=$('nm').value.trim()||'Тедди';go('paws')};
 $('fhNext').onclick=()=>go('paws');
 R.paws=()=>{$('pwFree').textContent=`${S.name} никогда не останется ${G('голодным','голодной')}`;const to=S.paws,el=$('pwN');let k=0;const st=setInterval(()=>{k++;el.textContent=Math.round(to*k/20);if(k>=20)clearInterval(st)},45)};
 $('homeGo').onclick=()=>{if(!S.born){S.born=Date.now()-61*DAY;S.created=Date.now();0}S.t=Date.now();go('home')};
@@ -647,12 +671,12 @@ function feel(){if(S.away&&!guest)return 'в гостях у '+S.away.g;if(sleep
 
 
 // ---------- video player (two layers, crossfade at clip end) ----------
-let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT,unlocked=false,pend=null,callFirst=false,nightOv=null,wokeUntil=0,wasNight=null,wasSl=null,playTok=0,zoomT=null,zoomOn=false,zo=[0,0];const ZM=1.6;
+let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT,unlocked=false,pend=null,callFirst=false,nightOv=null,wokeUntil=0,wasNight=null,wasSl=null,playTok=0,zoomT=null,zoomOn=false,zo=[0,0];const ZM=1.35;
 const isNight=()=>{if(nightOv!==null)return nightOv;const h=new Date().getHours();return h>=22||h<7};
 const sleeping=()=>isNight()&&Date.now()>wokeUntil&&!S.away&&!guest;
 function setMute(){[front,back].forEach(v=>v.muted=!S.sound)}
 function play(id){
-  const c=CLIPS[id];if(!c||!c.f)return;cur=id;last=id;
+  const c=CLIPS[id];if(!c||!c.f)return;cur=id;last=id;if(hold){hold=null;front.playbackRate=1}
   back.src=c.f;back.muted=!S.sound;try{back.currentTime=0}catch(e){}
   const tok=++playTok,go=()=>{if(tok!==playTok)return;const p=back.play();p&&p.then(()=>{if(tok===playTok&&!(S.away&&!guest))$('still').classList.remove('on')}).catch(()=>{});p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{});if(S.sound){unlocked=false;status('Коснись экрана, чтобы включить звук')}});back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
   if(back.readyState>=2)go();else back.addEventListener('loadeddata',go,{once:true});
@@ -674,7 +698,7 @@ function next(){
   flushPend();
   play(queue.shift()||choose());homeTop();save();
 }
-['vA','vB'].forEach(id=>$(id).addEventListener('ended',e=>{if(e.target===front)next()}));
+['vA','vB'].forEach(id=>$(id).addEventListener('ended',e=>{if(e.target!==front)return;if(hold&&Date.now()<hold.until){try{front.currentTime=Math.max(hold.a,front.duration-1.6)}catch(_){}front.play().catch(()=>{});return}next()}));
 
 // ---------- home ----------
 let guest=false;
@@ -682,10 +706,30 @@ function unread(){return FR.filter(f=>{const m=S.chats[f.id];return m&&m.length>
 const PAWSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.3" ry="3"/><ellipse cx="10" cy="5.5" rx="2.3" ry="3"/><ellipse cx="14.5" cy="5.5" rx="2.3" ry="3"/><ellipse cx="18.5" cy="10" rx="2.3" ry="3"/><path d="M12 11c3.5 0 6 3.6 6 6.3 0 2-1.6 3.2-3.4 3.2-1.2 0-1.8-.6-2.6-.6s-1.4.6-2.6.6C7.6 20.5 6 19.3 6 17.3 6 14.6 8.5 11 12 11z"/></svg>';
 // кольца потребностей: еда, настроение, энергия
 function rings(){const n=S.needs;[['rgF',119.4,n.food],['rgM',84.8,n.mood],['rgE',50.3,n.energy]].forEach(([id,L,v])=>{const e=$(id);if(e)e.style.strokeDashoffset=(L*(1-Math.max(.04,v/100))).toFixed(1)})}
+// дневник: записи появляются сами, с кадром из жизни котёнка
+const DY={
+  born:()=>['Первый день',`${S.name} впервые ${G('пришёл','пришла')} домой. Осматривает комнату и немного стесняется.`],
+  pet1:()=>['Первое поглаживание',`${S.name} ${G('разрешил','разрешила')} себя погладить и тихо замурлыкал${G('','а')}.`],
+  eat1:()=>['Первый обед',`${S.name} ${G('поел','поела')} с аппетитом. Миска чистая!`],
+  play1:()=>['Первая игра',`Оказывается, ${S.name} очень любит горку.`],
+  treat1:()=>['Первое лакомство',`Рыбка понравилась! ${S.name} облизывается и просит ещё.`],
+  photo1:()=>['Первый снимок',`Сделали первый полароид. Он уже лежит в альбоме.`],
+  night1:()=>['Первая ночь дома',`${S.name} ${G('нашёл','нашла')} домик и сладко ${G('уснул','уснула')}.`],
+  visit1:()=>['В гостях',`${S.name} ночью ${G('ходил','ходила')} в гости к другу и ${G('вернулся','вернулась')} довольн${G('ым','ой')}.`],
+  morning1:()=>['Доброе утро',`${S.name} ${G('встретил','встретила')} тебя утром и ${G('прибежал','прибежала')} к экрану.`],
+  d3:()=>['Три дня вместе',`Уже три дня вместе. ${S.name} привыкает к дому.`],
+  d7:()=>['Неделя вместе!',`Целая неделя! ${S.name} уже ${G('знает','знает')} свой дом и любимую горку.`],
+  d30:()=>['Месяц вместе',`Месяц вместе. Посмотри, как ${S.name} ${G('вырос','выросла')}, — в альбоме много снимков.`]};
+function snap(){try{const v=front;if(!v||v.readyState<2||!v.videoWidth||(S.away&&!guest))return null;const W=480,H=360,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),vw=v.videoWidth,vh=v.videoHeight,sh=vw*H/W;x.drawImage(v,0,Math.max(0,(vh-sh)*.55),vw,Math.min(sh,vh),0,0,W,H);return c.toDataURL('image/jpeg',.8)}catch(e){return null}}
+function diary(k,delay){S.diary=S.diary||[];if(!DY[k]||S.diary.some(e=>e.k===k))return;const [title,text]=DY[k]();const e={k,title,text,t:Date.now()};S.diary.unshift(e);S.dyNew=(+S.dyNew||0)+1;save();homeTop();
+  setTimeout(()=>{const d=snap();if(d)putPhoto(d).then(id=>{if(id){e.id=id;save()}})},delay??1400)}
+R.diary=()=>{S.dyNew=0;save();const L=S.diary||[];$('dySub').textContent=L.length?`${S.name} и ты: ${L.length} ${L.length%10===1&&L.length%100!==11?'запись':L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?'записи':'записей'}`:'Здесь появятся ваши общие моменты.';
+  const draw=()=>{$('dyList').innerHTML=L.map(e=>`<article class="dy">${PH[e.id]?`<img src="${PH[e.id]}" alt="">`:''}<div><small>${new Date(e.t).toLocaleDateString('ru',{day:'numeric',month:'long'})}</small><b>${esc(e.title)}</b><p>${esc(e.text)}</p></div></article>`).join('')};
+  draw();loadPhotos(L).then(()=>{if(!$('diary').hidden)draw()})};
 function homeTop(){
   $('hName').textContent=S.name;$('hSub').textContent=feel();
   $('pawChip').innerHTML=PAWSVG+S.paws;rings();$('pawChip').setAttribute('aria-label',`Лапки: ${S.paws}`);
-  const u=unread();$('mDot').hidden=!u;$('mbF').hidden=!u;$('mbF').textContent=u;
+  const u=unread();$('mDot').hidden=!(u||S.dyNew);$('mbD').hidden=!S.dyNew;$('mbD').textContent=S.dyNew>9?'9+':S.dyNew||'';$('mbF').hidden=!u;$('mbF').textContent=u;
   bubble();
 }
 function enterHome(){
@@ -696,9 +740,10 @@ function enterHome(){
   if(away){$('noteT').textContent=`${G('Ушёл','Ушла')} в гости к ${S.away.d} 🐾`;$('whereBtn').textContent=`Где ${S.name}?`;$('status').classList.remove('on')}
   const st=$('still');
   // в гостях — кадр комнаты без кота (на room.jpg на домике сидит другой кот)
-  const POST={tree:'img/p_k1.jpg',bowls:'img/p_k3.jpg',bed:'img/p_k9.jpg',sleep:'img/p_k10.jpg'};
+  const today0=new Date().toDateString(),hh=new Date().getHours(),morning=!away&&!sl&&S.born&&S.lastDay!==today0&&hh>=7&&hh<12;
+  const POST={tree:'img/p_k1.jpg',bowls:'img/p_k3.jpg',bed:'img/p_k9.jpg',sleep:'img/p_k10.jpg',come:'img/p_k5.jpg'};
   if(away){st.src='img/v_sofa.jpg';st.className='still on'}
-  else if(!cur){const first=sl?'bed':S.needs.food<40?'bowls':'tree';st.src=POST[first];st.className='still on'}
+  else if(!cur){const first=sl?'bed':morning?'come':S.needs.food<40?'bowls':'tree';st.src=POST[first];st.className='still on'}
   else st.className='still';
   if(away||sl)setZoom(false);
   front.hidden=back.hidden=!!away;
@@ -706,8 +751,9 @@ function enterHome(){
   if(away){front.pause();back.pause();$('zzz').hidden=true}
   // ночь: если котёнок не спал у нас на глазах — идёт в домик, иначе сразу спит
   else if(sl){if(!cur){play('bed')}else if(!night){pend=null;queue=[];play('bed')}else{front.muted=!S.sound;front.play().catch(()=>{})}}
-  else{if(!cur||night)play(S.needs.food<40?'bowls':!cur?'tree':'come');else{front.muted=!S.sound;front.play().catch(()=>{})}}
+  else{if(morning){play('come');setTimeout(()=>status(`Доброе утро! ${S.name} бежит к тебе ☀️`),600);diary('morning1',3500)}else if(!cur||night)play(S.needs.food<40?'bowls':!cur?'tree':'come');else{front.muted=!S.sound;front.play().catch(()=>{})}}
   const today=new Date().toDateString();
+  if(S.born&&!away){const dd=(Date.now()-(S.created||Date.now()))/864e5;if(dd<2&&!S.oldUser)diary('born',2000);if(sl)diary('night1',9500);if(dd>=3)diary('d3');if(dd>=7)diary('d7');if(dd>=30)diary('d30')}
   if(!away&&!sl&&S.born&&S.lastDay!==today){S.lastDay=today;callFirst=true;setTimeout(()=>{callFirst=false;callPill()},25000);save()}
   homeTop();showUI();callPill();nightUI();$('sndPill').hidden=!(S.sound&&!unlocked)||!!away;$('sndT').textContent=`Коснись, чтобы услышать ${acc()}`;
   if(!away&&!sl&&!S.zoomed&&S.coached)$('zHint').hidden=false,setTimeout(()=>$('zHint').hidden=true,6000);
@@ -727,7 +773,7 @@ $('ncWake').onclick=()=>wake(()=>{});
 function zoneRaw(){const z=zoomOn;zoomOn=false;const r=zone();zoomOn=z;return r}
 function aimZoom(){const r=zoneRaw(),H=$('home').getBoundingClientRect();if(!r)return;const cx=Math.min(Math.max(r.x+r.w/2,H.width*.2),H.width*.8),cy=Math.min(Math.max(r.y+r.h/2,H.height*.25),H.height*.75);zo=[cx,cy];[front,back,$('still')].forEach(v=>v.style.transformOrigin=`${cx}px ${cy}px`)}
 function setZoom(on){if(on&&(sleeping()||(S.away&&!guest)))on=false;zoomOn=on;$('home').classList.toggle('zoom',on);$('roomBtn').hidden=!on;clearInterval(zoomT);if(on){aimZoom();zoomT=setInterval(aimZoom,900);$('zHint').hidden=true;if(!S.zoomed){S.zoomed=1;save()}}}
-$('roomBtn').onclick=()=>setZoom(false);window.mewZone=()=>zone(); // для автотестов
+$('roomBtn').onclick=()=>setZoom(false);window.mewZone=()=>zone();window.mewPlay=id=>play(id); // для автотестов
 function callPill(){const b=$('callBtn');b.classList.toggle('hot',!(S.away&&!guest)&&!sleeping()&&(callFirst||cur==='tree'||cur==='slide'));b.setAttribute('aria-label',`Позвать ${acc()}`)}
 const notHome=()=>{if(S.away&&!guest){status(`${S.name} у ${S.away.g}`);return true}};
 // --- где котёнок на экране: размеченные точки ролика + пересчёт object-fit: cover
@@ -742,17 +788,30 @@ function zone(){
 const inZone=(x,y)=>{const z=zone();return !!z&&x>z.x-z.w*.1&&x<z.x+z.w*1.1&&y>z.y-z.h*.1&&y<z.y+z.h*1.1};
 // лежит ли котёнок сейчас (тогда гладим лёжа)
 function lying(){const t=front.currentTime||0;return cur==='roll'||(cur==='slide'&&((t>=3&&t<=4.2)||t>=8))}
+// кусок ролика, где котёнок сейчас лежит/сидит (из разметки pt)
+function curSeg(){const c=CLIPS[cur];if(!c||!Array.isArray(c.pt))return null;const t=front.currentTime||0;return c.pt.find(([a,b])=>t>=a&&t<=b)||null}
+let hold=null;
+setInterval(()=>{if(!hold)return;const v=front;if(Date.now()>hold.until||$('home').hidden){hold=null;v.playbackRate=1;return}
+  const end=Math.min(hold.b,(v.duration||hold.b)-.05);if(v.currentTime>=end-.2){try{v.currentTime=Math.max(hold.a,end-1.6)}catch(e){}if(v.paused)v.play().catch(()=>{})}},90);
 function petable(){if(sleeping())return true;const c=CLIPS[cur];if(!c)return false;if(c.pt===1)return true;const t=front.currentTime;return (c.pt||[]).some(([a,b])=>t>=a&&t<=b)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastTapT=0,pd=null,lastPet=0,lastHeart=0,emptyTaps=0,runMsg=0;
 function petAt(x,y){
   const now=Date.now();if(pd)pd.touched=true;
-  if(!petable()){if(now-runMsg>3000){runMsg=now;status(cur==='eat'||cur==='drink'?`${S.name} ${cur==='eat'?'кушает':'пьёт'} — погладишь, когда закончит`:`${S.name} бегает — погладишь, когда остановится`)}return}
   if(pd)pd.petted=true;
-  if(now-lastHeart>(RM?1500:110)){lastHeart=now;heart(x-19,y-44)}
+  if(now-lastHeart>(RM?1500:380)){lastHeart=now;heart(x-19,y-44)}
+  // котёнок бегает или ест: не отказываем — сердечко, а погладится, когда остановится
+  if(!petable()){if(now-runMsg>2500){runMsg=now;S.needs.mood=clamp(S.needs.mood+2);
+      if(cur==='eat'||cur==='drink')status(`${S.name} мурчит, не отрываясь от миски 💛`);
+      else{status(`${S.name} ${G('заметил','заметила')} тебя 💛`);if(cur!=='slide'&&cur!=='tree'&&!queue.includes('pet'))queue=['pet']}save();homeTop()}return}
+  diary('pet1');
   if(now-lastPet>1500){lastPet=now;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}S.needs.mood=clamp(S.needs.mood+5);S.needs.social=clamp(S.needs.social+5);if(!sleeping())flushPend();
     status(sleeping()?'Мурлычет во сне 💤':['Мрррр… 💛','Мур-мур-мур',`${S.name} мурлычет`][Math.floor(Math.random()*3)]);save();homeTop();
-    if(!sleeping()&&cur!=='pet'&&cur!=='petLie'){queue=[];play(lying()?'petLie':'pet')}}
+    if(!sleeping()&&cur!=='pet'&&cur!=='petLie'){
+      // на горке и когтеточке гладим там, где лежит: держим этот кусок ролика, а не переключаем сцену
+      const seg=curSeg();if(seg&&(cur==='slide'||cur==='tree')){hold={a:seg[0],b:seg[1],until:now+2600};front.playbackRate=.75}
+      else{queue=[];play(lying()?'petLie':'pet')}}}
+  if(hold)hold.until=now+2600;
 }
 const pos=e=>{const r=$('home').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const T=$('tap');
@@ -773,11 +832,11 @@ $('bub').onclick=()=>{const k=$('bub').dataset.k;if(k==='food')openFeed();else i
 // --- действия: одно действие = одна реакция, очередь не длиннее одного ролика
 function wake(fn){confirmBuy(`Разбудить ${acc()}?`,`${S.name} сладко спит. Можно разбудить ненадолго.`,()=>{wokeUntil=Date.now()+15*60000;enterHome();fn()},'Да, разбудить','Пусть спит')}
 function doCall(){showUI();if(notHome())return;if(sleeping()){wake(doCall);return}callFirst=false;status(`${S.name}, иди сюда! 🐾`);queue=[];play(Math.random()<.5?'come':'come2')}
-function doPlay(){showUI();if(notHome())return;if(sleeping()){wake(doPlay);return}if(S.needs.energy<20){status(`${S.name} ${G('устал','устала')}. Пусть отдохнёт`);return}status(S.ball?'Играем с мячиком! 🧶':'Играем на горке! 🎾');queue=['roll'];play('slide')}
+function doPlay(){showUI();if(notHome())return;if(!sleeping()&&S.needs.energy>=20)diary('play1',2500);if(sleeping()){wake(doPlay);return}if(S.needs.energy<20){status(`${S.name} ${G('устал','устала')}. Пусть отдохнёт`);return}status(S.ball?'Играем с мячиком! 🧶':'Играем на горке! 🎾');queue=['roll'];play('slide')}
 function openSheet(id){closeSheets();$(id).classList.add('on');$('scrim').classList.add('on');clearTimeout(hideT)}
 function openFeed(){showUI();if(notHome())return;if(sleeping()){wake(openFeed);return}$('feedT').textContent='Покормить '+acc();const fd=Math.round(S.needs.food),full=fd>=FULL;$('foodSub').textContent=full?G('сыт, пока не надо','сыта, пока не надо'):'бесплатно';document.querySelector('[data-f=food]').classList.toggle('full',full);$('fbI').style.width=fd+'%';$('fbI').style.background=fd<40?'#FF9F0A':'#30D158';$('fbT').textContent=fd+'% · '+(full?G('сыт','сыта'):fd<40?G('голоден','голодна'):'можно покормить');$('fbT').className=fd<40?'lo':'';$('trSub').textContent=S.treat?`в запасе: ${S.treat}`:'купить за 10 🐾';openSheet('feedS')}
-function eat(p,msg,clip){pend=p;status(msg);queue=[];play(clip||'eat');save()}
-function giveTreat(){const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} в восторге! Осталось ${S.paws} 🐾`:`Вкуснятина! ${S.name} в восторге 😻`},'Лакомство! Мяу! 🐟');homeTop()}
+function eat(p,msg,clip){if(p.food)diary('eat1',2500);pend=p;status(msg);queue=[];play(clip||'eat');save()}
+function giveTreat(){diary('treat1',2500);const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} в восторге! Осталось ${S.paws} 🐾`:`Вкуснятина! ${S.name} в восторге 😻`},'Лакомство! Мяу! 🐟');homeTop()}
 $('callBtn').onclick=doCall;$('cPlay').onclick=doPlay;$('cFeed').onclick=openFeed;
 $('cMenu').onclick=()=>{homeTop();openSheet('menuS')};
 $('feedS').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;closeSheets();showUI();
@@ -792,7 +851,7 @@ $('pawMore').onclick=()=>{$('pawPop').hidden=true;go('steps')};
 $('noteBtn').onclick=()=>go('visit');
 document.querySelectorAll('#home .nh').forEach(b=>b.addEventListener('click',e=>{if(S.away&&!guest){e.stopImmediatePropagation();status(`${S.name} у ${S.away.g}`)}},true));
 // --- первое лакомство
-function treatTip(){$('ttip').hidden=!(S.coached&&!S.firstTreat&&!(S.away&&!guest)&&!sleeping()&&S.born);$('ttipT').textContent=`Угости ${acc()} лакомством за 10 🐾`}
+function treatTip(){const show=S.coached&&!S.firstTreat&&!S.ttipSeen&&!(S.away&&!guest)&&!sleeping()&&S.born;$('ttip').hidden=!show;if(show){clearTimeout(treatTip.t);treatTip.t=setTimeout(()=>{$('ttip').hidden=true;S.ttipSeen=1;save()},9000)}$('ttipT').textContent=`Угости ${acc()} лакомством за 10 🐾`}
 $('ttipX').onclick=()=>{S.firstTreat=true;save();$('ttip').hidden=true};
 // --- подсказки при первом входе (3 шага)
 const COACH=[[()=>`Проведи пальцем по ${dat()}, чтобы погладить`,()=>{const z=zone();if(z)return z;const r=$('home').getBoundingClientRect();return {x:r.width*.2,y:r.height*.4,w:r.width*.6,h:r.height*.3}}],
@@ -829,7 +888,7 @@ function showPola(data,fresh){polaFile=toFile(data);const im=$('polaImg');im.sty
 $('cPhoto').onclick=()=>{
   if(notHome())return;const sl=sleeping();
   shutter();const f=$('flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go');
-  try{const data=polaroid(front,sl&&cur!=='sleep'&&cur!=='bed');S.album.unshift({data,label:new Date().toLocaleDateString('ru')});S.album=S.album.slice(0,12);save();setTimeout(()=>showPola(data,true),250)}
+  try{const data=polaroid(front,sl&&cur!=='sleep'&&cur!=='bed'),label=new Date().toLocaleDateString('ru');const e={label,t:Date.now()};S.album.unshift(e);putPhoto(data).then(id=>{if(id)e.id=id;else e.data=data;save()});diary('photo1');setTimeout(()=>showPola(data,true),250)}
   catch(e){status('Не получилось снять. Попробуй ещё раз')}
 };
 $('polaSave').onclick=async()=>{
@@ -853,7 +912,7 @@ $('dNight').onclick=()=>{const f=FR[0];S.away={friend:f.n,g:f.g,d:f.d,fid:f.id,s
 $('whereBtn').onclick=()=>go('visit');
 R.visit=()=>{const a=S.away;if(!a){go('home',false);return}$('viT').textContent=`${S.name} в гостях`;$('viS').textContent=`Дом ${a.g}`;$('viH').textContent=`${S.name} у ${a.g}`;$('viTime').textContent=`${G('Пришёл','Пришла')} сегодня в 04:10`;$('viMsg').textContent='Написать '+a.d};
 $('viLook').onclick=()=>{guest=true;hist=['visit'];go('home',false);status(`Ты смотришь дом ${S.away.g}`)};
-$('viHome').onclick=()=>{S.away=null;guest=false;S.needs.social=clamp(S.needs.social+20);save();hist=[];go('home',false);queue=[];play('come');status(`${S.name} ${G('вернулся','вернулась')} домой!`)};
+$('viHome').onclick=()=>{diary('visit1',2500);S.away=null;guest=false;S.needs.social=clamp(S.needs.social+20);save();hist=[];go('home',false);queue=[];play('come');status(`${S.name} ${G('вернулся','вернулась')} домой!`)};
 $('viMsg').onclick=()=>openChat(S.away.fid);
 
 // ---------- friends & chat ----------
@@ -906,7 +965,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-plan]'))gate(()
 
 // ---------- more / passport / album ----------
 function setTog(el,v){el.setAttribute('aria-checked',v)}
-R.more=()=>{$('moreSub').textContent=`${S.name} • ${age().mo} мес.`;$('albSub').textContent=`${S.album.length} фото`;$('invSub').textContent='Светлая гостиная';setTog($('tSound'),S.sound);setTog($('tHide'),S.autohide)};
+R.more=()=>{$('demoBox').hidden=!S.demo;$('moreSub').textContent=`${S.name} • ${age().mo} мес.`;$('albSub').textContent=`${S.album.filter(a=>!a.src).length} фото`;$('invSub').textContent='Светлая гостиная';setTog($('tSound'),S.sound);setTog($('tHide'),S.autohide)};
 $('tSound').onclick=()=>{S.sound=!S.sound;unlocked=false;setMute();save();R.more()};
 $('tHide').onclick=()=>{S.autohide=!S.autohide;save();R.more()};
 $('dHungry').onclick=()=>{S.needs.food=25;save();hist=[];go('home',false);status(`${S.name} ${G('проголодался','проголодалась')}`)};
@@ -914,8 +973,10 @@ $('dNightT').onclick=()=>{nightOv=true;wokeUntil=0;hist=[];go('home',false);ente
 $('dDayT').onclick=()=>{nightOv=false;hist=[];go('home',false);enterHome();if(!cur||front.paused)play('come')};
 $('dReset').onclick=()=>confirmBuy('Начать заново?','Питомец, альбом и переписки в этом браузере удалятся.',()=>{S=fresh();save();cur=null;hist=[];go('welcome',false)});
 R.passport=()=>{const a=age();$('ppName').textContent=S.name;$('ppAge').textContent=a.txt;$('ppBreed').textContent=`Золотистый • британский • ${S.sex==='f'?'девочка':'мальчик'}`;$('ppFeel').textContent=feel();$('ppBorn').textContent=new Date(S.born).toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})};
-R.album=()=>{$('albGrid').innerHTML=S.album.filter(a=>a.data).map((a,i)=>`<button data-pola="${i}" aria-label="Фото ${esc(a.label)}"><img src="${a.data}" alt=""></button>`).join('')||'<p class="sub" style="grid-column:1/-1">Пока пусто. Нажми «Фото» дома — получится полароид.</p>'};
-$('albGrid').onclick=e=>{const b=e.target.closest('[data-pola]');if(!b)return;showPola(S.album.filter(a=>a.data)[+b.dataset.pola].data,false)};
+const albList=()=>S.album.filter(a=>!a.src&&photoSrc(a));
+R.album=()=>{loadPhotos(S.album).then(()=>{if(!$('album').hidden)drawAlb()});drawAlb()};
+function drawAlb(){$('albGrid').innerHTML=albList().map((a,i)=>`<button data-pola="${i}" aria-label="Фото ${esc(a.label)}"><img src="${photoSrc(a)}" alt=""></button>`).join('')||'<p class="sub" style="grid-column:1/-1">Пока пусто. Нажми «Фото» дома — получится полароид.</p>'};
+$('albGrid').onclick=e=>{const b=e.target.closest('[data-pola]');if(!b)return;showPola(photoSrc(albList()[+b.dataset.pola]),false)};
 R['firsthome-view']=()=>{$('invIc').innerHTML=(S.ball?`<span title="Клубок">${SV.ball}</span>`:'')+(S.bed?`<span title="Лежанка">${SV.bed}</span>`:'')+(S.treat?`<span title="Лакомства">${SV.treat}</span>`:'');$('invList').textContent=`Две миски${S.ball?', мячик':''}${S.bed?', лежанка-облако':''}${S.treat?`, лакомства: ${S.treat}`:''}`};
 R.pick=drawSw;
 
