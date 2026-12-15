@@ -8,6 +8,87 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'video-production-brief', date: '2026-12-15', img: '/media/a/video-production-brief.webp', page: 'commercials',
+  sources: [
+    ['Boords — Creative brief template: fields, budget, approvers, review rounds (updated 9 Nov 2026)', 'https://boords.com/creative-brief-template'],
+    ['Celtx — How to write a creative brief for video (updated 29 May 2026)', 'https://blog.celtx.com/how-to-write-a-creative-brief-video/'],
+    ['Storyblocks — How to write a video brief, free template (updated 3 Feb 2026)', 'https://www.storyblocks.com/resources/blog/how-to-write-a-video-brief-free-template'],
+    ['Marketing Week — How AI is helping SMEs break into TV advertising (IAB data on generative AI in video ads)', 'https://www.marketingweek.com/ai-smes-tv-advertising/'],
+  ],
+  en: { title: 'How to write a video production brief: a one-page template', desc: 'How to write a video production brief a studio can quote on: goal, audience, one message, formats, budget, timeline and approvals, plus the mistakes that cost re-shoots.',
+    body: `<p>Most video projects that go over budget were in trouble before the camera was switched on. The studio guessed what the client meant, the client saw the first cut and realised it was not what they had pictured. A good <b>video production brief</b> prevents this. It is a short document that tells the studio what the video must achieve, for whom, in which formats, for how much and by when.</p>
+<p>Here is how to write one in an hour, on one page, so that you get accurate quotes and fewer rounds of changes.</p>
+<h2>Why a brief matters more in 2026</h2>
+<p>Video is now made in more ways than ever: a classic shoot, animation, a mix with AI, or fully AI-generated scenes. According to IAB data cited by Marketing Week, about 30% of ads and online videos in 2025 were built or enhanced with generative AI, up from 22% a year earlier, with 39% expected in 2026. More options means more room for misunderstanding. If your brief does not say what you expect, two studios can quote for completely different films.</p>
+<p>Guides from Boords and Celtx agree on the length: one or two pages. Longer briefs are rarely read in full; shorter ones leave gaps the studio fills with guesses.</p>
+<figure><img src="/media/a/video-production-brief-en.svg" width="1200" height="520" alt="Six blocks of a one-page video brief: goal, audience, one message, deliverables, budget and timeline, approvals" loading="lazy" decoding="async"><figcaption>The six blocks that matter most. Everything else is a bonus.</figcaption></figure>
+<h2>How to write a video production brief: the six blocks</h2>
+<ol>
+<li><b>Goal.</b> One business result with a number and a date: "200 bookings from the launch campaign by March", not "raise awareness". Storyblocks suggests measurable targets like views or sign-ups so you can judge the result later.</li>
+<li><b>Audience.</b> Who will watch, what they already believe and what stops them from buying. "Families planning a first trip, worried about hidden costs" is far more useful than "25–45, middle income".</li>
+<li><b>One message.</b> The single sentence viewers should remember, plus the proof behind it. Celtx advises keeping it to one or two takeaways; every extra message weakens the first.</li>
+<li><b>Deliverables.</b> Each asset with its length, aspect ratio and channel: a 30-second 16:9 film for the website, 9:16 cutdowns of 15 and 6 seconds for Reels and Shorts, a still frame for the thumbnail. If you need <a href="/articles/vertical-video-for-business/">vertical video</a>, say so now, not after the shoot.</li>
+<li><b>Budget and timeline.</b> A figure or at least a range, and what it should cover: production, editing, music, usage rights. Boords puts it bluntly: a blank budget field is one the agency will guess. Add the launch date and the dates you need to approve the script, storyboard and edit.</li>
+<li><b>Approvals.</b> One named person who signs off each stage and the number of review rounds. Boords suggests two rounds per stage (script, storyboard, edit) as a common starting point, with one round on the final cut.</li>
+</ol>
+<h2>What else helps the studio</h2>
+<ul>
+<li><b>Tone</b> in three words, and what it must never feel like ("calm, premium, warm; never loud or salesy").</li>
+<li><b>References</b>: two or three videos you like and one you don't, with a line on why. Storyblocks calls mood boards "an absolute must".</li>
+<li><b>Mandatories</b>: logo and end card, legal lines, claims you can or cannot make, music restrictions.</li>
+<li><b>Assets you already have</b>: brand guidelines, product samples, locations, footage.</li>
+<li><b>Your position on AI</b>: allowed for backgrounds and effects, allowed for whole scenes, or not at all. This one line changes the method, the timeline and the price.</li>
+</ul>
+<h2>Common brief mistakes that cost re-shoots</h2>
+<ul>
+<li><b>Several goals in one video.</b> Sales, hiring and brand story at once usually ends as a film that does none of them well.</li>
+<li><b>"We'll know it when we see it."</b> Without references the first draft becomes the brief, and you pay for it twice.</li>
+<li><b>Formats added late.</b> A vertical version planned before the shoot is cheap; reframing a finished horizontal film often is not.</li>
+<li><b>Too many approvers.</b> Feedback from five people who disagree turns two rounds into six.</li>
+<li><b>Treating the brief as a formality.</b> Celtx lists this as a classic mistake: the brief is the shared vision, not paperwork.</li>
+</ul>
+<h2>The takeaway</h2>
+<p>Write one page with six blocks: goal, audience, one message, deliverables, budget and timeline, approvals. Add tone, references, mandatories and your view on AI. Send the same brief to every studio you talk to, and you will be able to compare quotes honestly.</p>
+<p>VERGHÉTHORN makes <a href="/commercials/">commercials</a> and brand films, from classic shoots to AI-assisted production. Send your brief, or just the goal and the deadline, on the <a href="/start/">project page</a>, and we will help you turn it into a clear plan. Behind-the-scenes and new work are on our <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Cover photo: Grace Brauteseth, <a href="https://unsplash.com/photos/JkHT9lhBfNw" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+  ru: { title: 'Как составить бриф на видео: шаблон на одну страницу', desc: 'Как составить бриф на видео, по которому студия даст точную оценку: цель, аудитория, главная мысль, форматы, бюджет, сроки и согласование. Плюс частые ошибки.',
+    body: `<p>Большинство видеопроектов, вышедших за бюджет, пошли не так ещё до съёмки. Студия додумала, что имел в виду заказчик, а заказчик увидел первый монтаж и понял, что представлял совсем другое. Хороший <b>бриф на видео</b> это предотвращает. Это короткий документ: какой результат должен дать ролик, для кого, в каких форматах, за какие деньги и к какому сроку.</p>
+<p>Рассказываем, как составить его за час на одной странице, чтобы получить точные оценки от студий и меньше кругов правок.</p>
+<h2>Почему бриф в 2026 году важнее, чем раньше</h2>
+<p>Сегодня ролик можно снять классически, сделать анимацию, смешать съёмку с ИИ или собрать сцены целиком нейросетью. По данным IAB, которые приводит Marketing Week, в 2025 году около 30% рекламных и онлайн-видео были сделаны или доработаны с генеративным ИИ (годом раньше — 22%), а в 2026-м ожидают 39%. Чем больше способов, тем больше места для недопонимания. Если в брифе не сказано, чего вы ждёте, две студии посчитают вам два совершенно разных фильма.</p>
+<p>Гайды Boords и Celtx сходятся в объёме: одна-две страницы. Длинный бриф редко читают целиком, а в коротком остаются дыры, которые студия заполнит догадками.</p>
+<figure><img src="/media/a/video-production-brief-ru.svg" width="1200" height="520" alt="Шесть блоков брифа на видео на одной странице: цель, аудитория, одна мысль, форматы, бюджет и сроки, согласование" loading="lazy" decoding="async"><figcaption>Шесть блоков, без которых не обойтись. Остальное — бонус.</figcaption></figure>
+<h2>Как составить бриф на видеоролик: шесть блоков</h2>
+<ol>
+<li><b>Цель.</b> Один бизнес-результат с цифрой и сроком: «200 записей с рекламной кампании до марта», а не «повысить узнаваемость». Storyblocks советует ставить измеримые цели — просмотры, заявки, регистрации, — чтобы потом было с чем сравнить.</li>
+<li><b>Аудитория.</b> Кто будет смотреть, во что они уже верят и что мешает им купить. «Семьи, которые впервые планируют поездку и боятся скрытых платежей» полезнее, чем «25–45 лет, средний доход».</li>
+<li><b>Одна мысль.</b> Одно предложение, которое зритель должен запомнить, и доказательство к нему. Celtx советует ограничиться одной-двумя мыслями: каждая лишняя ослабляет первую.</li>
+<li><b>Форматы.</b> Каждый ролик с длиной, соотношением сторон и площадкой: 30 секунд 16:9 для сайта, нарезки 9:16 по 15 и 6 секунд для Reels и Shorts, кадр для обложки. Нужно <a href="/articles/vertical-video-for-business/">вертикальное видео</a> — скажите сразу, а не после съёмки.</li>
+<li><b>Бюджет и сроки.</b> Сумма или хотя бы вилка и что в неё входит: производство, монтаж, музыка, права на использование. В Boords говорят прямо: пустое поле бюджета агентство заполнит наугад. Добавьте дату запуска и даты согласования сценария, раскадровки и монтажа.</li>
+<li><b>Согласование.</b> Один человек, который утверждает каждый этап, и число кругов правок. Boords предлагает начинать с двух кругов на этап (сценарий, раскадровка, монтаж) и одного — на финальную версию.</li>
+</ol>
+<h2>Что ещё поможет студии</h2>
+<ul>
+<li><b>Тон</b> в трёх словах и чем ролик точно не должен быть («спокойно, дорого, тепло; не крикливо и не „впаривающе“»).</li>
+<li><b>Референсы</b>: два-три ролика, которые нравятся, и один, который нет, с пояснением почему. Мудборд в Storyblocks называют обязательным.</li>
+<li><b>Обязательные элементы</b>: логотип и финальная плашка, юридические строки, что можно и нельзя обещать, ограничения по музыке.</li>
+<li><b>Что у вас уже есть</b>: брендбук, образцы продукта, локации, отснятые материалы.</li>
+<li><b>Позиция по ИИ</b>: можно для фонов и эффектов, можно для целых сцен или нельзя совсем. Одна эта строка меняет метод, сроки и цену.</li>
+</ul>
+<h2>Ошибки в брифе, из-за которых переснимают</h2>
+<ul>
+<li><b>Несколько целей в одном ролике.</b> Продажи, найм и история бренда сразу обычно дают фильм, который не справляется ни с чем.</li>
+<li><b>«Увидим — поймём».</b> Без референсов брифом становится первый черновик, и платите вы за него дважды.</li>
+<li><b>Форматы в последний момент.</b> Вертикальная версия, запланированная до съёмки, стоит недорого; перекадрировать готовый горизонтальный ролик часто нельзя без потерь.</li>
+<li><b>Слишком много согласующих.</b> Пять человек с разными мнениями превращают два круга правок в шесть.</li>
+<li><b>Бриф «для галочки».</b> Celtx называет это классической ошибкой: бриф — общее видение проекта, а не бумажка.</li>
+</ul>
+<h2>Итог</h2>
+<p>Одна страница, шесть блоков: цель, аудитория, одна мысль, форматы, бюджет и сроки, согласование. Плюс тон, референсы, обязательные элементы и позиция по ИИ. Отправьте один и тот же бриф всем студиям, с которыми говорите, — и сможете честно сравнить предложения.</p>
+<p>VERGHÉTHORN делает <a href="/commercials/">рекламные ролики</a> и фильмы для брендов: от классической съёмки до производства с ИИ. Пришлите бриф или хотя бы цель и срок на <a href="/start/">странице проекта</a> — поможем превратить это в понятный план. Закулисье и новые работы — на нашем <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото на обложке: Grace Brauteseth, <a href="https://unsplash.com/photos/JkHT9lhBfNw" rel="nofollow noopener">Unsplash</a>.</small></p>` },
+},
+{
   slug: 'crm-for-small-business', date: '2026-12-14', img: '/media/a/crm-small-business.webp', page: 'crm',
   sources: [
     ['Eurostat — E-business integration: CRM use by EU enterprises in 2025 (data extracted May 2026)', 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-business_integration'],

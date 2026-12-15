@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="520" rx="36" fill="#f5f5f7"/>
+<text x="600" y="70" text-anchor="middle" font-size="26" font-weight="600" fill="#6e6e73">A one-page video brief: six blocks</text>
+<g text-anchor="middle">
+<rect x="80" y="110" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="240" cy="150" r="22" fill="#1d1d1f"/><text x="240" y="158" font-size="22" font-weight="700" fill="#fff">1</text>
+<text x="240" y="208" font-size="24" font-weight="700" fill="#1d1d1f">Goal</text>
+<text x="240" y="238" font-size="19" fill="#6e6e73">one result,</text><text x="240" y="262" font-size="19" fill="#6e6e73">a number and a date</text>
+<rect x="440" y="110" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="600" cy="150" r="22" fill="#1d1d1f"/><text x="600" y="158" font-size="22" font-weight="700" fill="#fff">2</text>
+<text x="600" y="208" font-size="24" font-weight="700" fill="#1d1d1f">Audience</text>
+<text x="600" y="238" font-size="19" fill="#6e6e73">who they are,</text><text x="600" y="262" font-size="19" fill="#6e6e73">what stops them</text>
+<rect x="800" y="110" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="960" cy="150" r="22" fill="#0071e3"/><text x="960" y="158" font-size="22" font-weight="700" fill="#fff">3</text>
+<text x="960" y="208" font-size="24" font-weight="700" fill="#1d1d1f">One message</text>
+<text x="960" y="238" font-size="19" fill="#6e6e73">a single sentence</text><text x="960" y="262" font-size="19" fill="#6e6e73">plus proof</text>
+<rect x="80" y="305" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="240" cy="345" r="22" fill="#1d1d1f"/><text x="240" y="353" font-size="22" font-weight="700" fill="#fff">4</text>
+<text x="240" y="403" font-size="24" font-weight="700" fill="#1d1d1f">Deliverables</text>
+<text x="240" y="433" font-size="19" fill="#6e6e73">length, format,</text><text x="240" y="457" font-size="19" fill="#6e6e73">channels, cutdowns</text>
+<rect x="440" y="305" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="600" cy="345" r="22" fill="#1d1d1f"/><text x="600" y="353" font-size="22" font-weight="700" fill="#fff">5</text>
+<text x="600" y="403" font-size="24" font-weight="700" fill="#1d1d1f">Budget &amp; time</text>
+<text x="600" y="433" font-size="19" fill="#6e6e73">a range and</text><text x="600" y="457" font-size="19" fill="#6e6e73">decision dates</text>
+<rect x="800" y="305" width="320" height="170" rx="24" fill="#fff"/>
+<circle cx="960" cy="345" r="22" fill="#1d1d1f"/><text x="960" y="353" font-size="22" font-weight="700" fill="#fff">6</text>
+<text x="960" y="403" font-size="24" font-weight="700" fill="#1d1d1f">Approvals</text>
+<text x="960" y="433" font-size="19" fill="#6e6e73">one approver,</text><text x="960" y="457" font-size="19" fill="#6e6e73">two rounds per stage</text>
+</g></svg>

@@ -10,7 +10,7 @@ Take the first line marked `○`, research fresh sources, write, publish, then m
 | 2 | 12.12 | How to order a business website: steps, timeline, what to prepare / заказать сайт для бизнеса | websites | ✓ 12.12 `order-business-website` |
 | 3 | 13.12 | AI chatbot for WhatsApp Business: how it works / чат-бот для WhatsApp | chatbots | ✓ 13.12 `whatsapp-ai-chatbot` |
 | 4 | 14.12 | CRM for small business: when you need one and how to choose / CRM для малого бизнеса | crm | ✓ 14.12 `crm-for-small-business` |
-| 5 | 15.12 | How to brief a video production studio / как составить бриф на видео | commercials | ○ |
+| 5 | 15.12 | How to brief a video production studio / как составить бриф на видео | commercials | ✓ 15.12 `video-production-brief` |
 | 6 | 16.12 | Landing page or company website: which one you need / лендинг или сайт | websites | ○ |
 | 7 | 17.12 | AI voice agent that answers phone calls / голосовой ИИ-агент для звонков | agents | ○ |
 | 8 | 18.12 | Explainer video for a product or app / объясняющее видео для продукта | design | ○ |
