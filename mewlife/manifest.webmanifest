@@ -1,7 +1,7 @@
 {
   "name": "MewLife",
   "short_name": "MewLife",
-  "description": "Живой котёнок у тебя дома",
+  "description": "A living kitten in your home",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "background_color": "#121a18",
   "theme_color": "#121a18",
-  "lang": "ru",
+  "lang": "en",
   "icons": [
     {"src": "icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
