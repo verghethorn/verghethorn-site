@@ -191,19 +191,8 @@ h1,h2{letter-spacing:-.03em}
 .nclock small{display:block;font-size:15px;font-weight:600;opacity:.85}
 .nclock b{display:block;font-size:80px;font-weight:300;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
 .sl .topc{opacity:0;pointer-events:none}
-.nightc{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 136px);z-index:5;border-radius:26px;padding:16px;background:rgba(14,16,34,.42);border-color:rgba(255,255,255,.2)}
-.nightc .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.nightc b{font-size:17px;font-weight:700}.nightc em{font-style:normal;font-size:13px;font-weight:600;color:#D7A6FF;white-space:nowrap}
-.nightc p{margin:4px 0 12px;font-size:13px;font-weight:500;opacity:.78;line-height:1.35}
-.nightc .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}.nightc .bar i{display:block;height:100%;border-radius:3px;background:#BF5AF2;transition:width .6s}
-.nightc .r2{display:flex;gap:10px;margin-top:14px}
-.nightc .r2 button{flex:1;height:48px;border-radius:24px;background:#fff;color:#1d1d1f;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}
-.nightc .r2 button.sun{flex:none;width:48px;background:rgba(255,255,255,.16);color:#fff}
-.nightc svg{width:19px;height:19px}
 .sl .zzz{display:none}
-.sl .status{top:auto;bottom:calc(env(safe-area-inset-bottom) + 136px)}
-.nightc{top:calc(env(safe-area-inset-top) + 166px);bottom:auto}
-.nightc .sun span{display:none}#ncPeek[hidden]+.sun{flex:1;width:auto}#ncPeek[hidden]+.sun span{display:inline}
+.sl .status{top:auto}
 /* шторки как в iOS */
 .sheet{left:8px;right:8px;bottom:8px;border-radius:38px;background:rgba(242,240,236,.9);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:10px 18px calc(env(safe-area-inset-bottom) + 20px)}
 .sheet:not(.on){transform:translateY(calc(100% + 20px))}
@@ -280,6 +269,25 @@ h1,h2{letter-spacing:-.03em}
 .pwrap .acts2{width:100%;max-width:360px;display:grid;gap:10px}
 .pwrap .btn.ghost{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* night: compact pill under the clock, nothing over the kitten */
+.nightc{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 150px);bottom:auto;right:auto;z-index:5;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:24px;background:rgba(14,16,34,.42);border-color:rgba(255,255,255,.2);white-space:nowrap;max-width:94%}
+.nightc .nt{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.nightc .nt b{font-weight:700}.nightc em{font-style:normal;font-size:12px;font-weight:600;color:#D7A6FF;margin-left:7px}
+.nightc button{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}.nightc svg{width:18px;height:18px}
+.hidden-ui .nightc{transform:translateX(-50%) translateY(-6px)}
+/* pet-cam overlay: camera label + switch noise */
+.cam{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom) + 132px);z-index:4;display:flex;align-items:center;gap:7px;color:#fff;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;opacity:.85;transition:bottom .35s,opacity .35s}
+.cam i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:rec 1.6s steps(1) infinite}.cam b{font-weight:700}
+@keyframes rec{50%{opacity:.15}}
+.hidden-ui .cam{bottom:calc(env(safe-area-inset-bottom) + 18px);opacity:.7}
+.camsw{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:#222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
+.camsw.on{animation:camsw .55s ease-out}
+@keyframes camsw{0%{opacity:0}12%{opacity:.85;background-position:0 0}30%{opacity:.7;background-position:40px 70px}50%{opacity:.8;background-position:90px 20px}100%{opacity:0;background-position:10px 120px}}
+.sl .status{bottom:calc(env(safe-area-inset-bottom) + 176px)}
+/* need bubble: small, to the side, not over the kitten */
+.bub{left:auto;right:16px;top:calc(env(safe-area-inset-top) + 96px);margin-left:0;width:52px;height:52px;font-size:25px}
+.bub::before{width:12px;height:12px;bottom:-9px;left:8px}.bub::after{width:7px;height:7px;bottom:-18px;left:2px}
+.status{font-size:14px;padding:8px 16px}
 </style>
 <!-- PostHog: анонимная аналитика только для MewLife (без cookie, без записи экрана; на localhost выключена) -->
 <script>
@@ -341,8 +349,9 @@ posthog.init('phc_y9HJ9VF6MLoMxoaVnwXkEUeXj9ERVQP7u3yuVwAtDqZD',{api_host:'https
   <button class="roomb" id="roomBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Room</button>
   <div class="zhint lg" id="zHint" hidden>Double-tap the kitten to get closer</div>
   <div class="nclock" id="nClock" hidden><small id="nDate"></small><b id="nTime"></b></div>
-  <div class="nightc ui" id="nightCard" hidden><div class="r1"><b id="ncT"></b><em>until 7 AM</em></div><p id="ncP"></p><div class="bar"><i id="ncBar"></i></div>
-    <div class="r2"><button id="ncPeek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Peek into the house</button><button class="sun" id="ncWake" aria-label="Wake up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Wake up</span></button></div></div>
+  <div class="nightc ui" id="nightCard" hidden><span class="nt">🌙 <b id="ncT"></b><em>until 7 AM</em></span><button id="ncPeek" aria-label="Peek into the house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg></button><button class="sun" id="ncWake" aria-label="Wake up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+  <div class="cam" id="cam" hidden aria-hidden="true"><i></i><span>REC</span><b id="camN"></b><span id="camT"></span></div>
+  <div class="camsw" id="camSw" aria-hidden="true"></div>
   <div class="pop" id="pawPop" hidden><b>Paws 🐾</b><p>You earn paws by walking. 500 steps = 5 🐾. Spend them on treats and toys.</p><button class="btn" id="pawMore">How to earn more</button></div>
   <div class="banner" id="guestBanner" hidden></div>
   <div class="status" id="status" role="status"></div>
@@ -581,7 +590,7 @@ const CLIPS={
 const FR=[{id:'masha',n:'Mia',g:'Mia',d:'Mia',c:'#c46b8a',cat:'Luna',f:1},{id:'anya',n:'Leo',g:'Leo',d:'Leo',c:'#4b7fc4',cat:'Peach'},{id:'dima',n:'Sam',g:'Sam',d:'Sam',c:'#3f8f6e',cat:'Max'}];
 const DAY=864e5;
 const KEY='mewlife-proto-v1';
-const fresh=()=>({scr:'welcome',color:'gold',name:'Teddy',sex:'m',born:null,needs:{food:80,energy:80,mood:75,social:70},t:Date.now(),paws:20,coins:550,steps:1840,claimed:0,treat:0,ball:0,bed:0,away:null,album:[],sound:true,autohide:false,firstTreat:false,coached:false,pawTip:0,seen:{},lastDay:'',hinted:false,chats:{},req:false,friends:['masha','anya','dima'],trait:['playful','cuddly','sleepy','curious'][Math.floor(Math.random()*4)],hab:{}});
+const fresh=()=>({scr:'welcome',color:'gold',name:'Teddy',sex:'m',born:null,needs:{food:80,energy:80,mood:75,social:70},t:Date.now(),paws:20,coins:550,steps:1840,claimed:0,treat:0,ball:0,bed:0,away:null,album:[],sound:true,autohide:true,firstTreat:false,coached:false,pawTip:0,seen:{},lastDay:'',hinted:false,chats:{},req:false,friends:['masha','anya','dima'],trait:['playful','cuddly','sleepy','curious'][Math.floor(Math.random()*4)],hab:{}});
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
 if(!S.snd2){S.sound=true;S.snd2=1}
 if(/[?&]demo=1/.test(location.search))S.demo=1;if(/[?&]demo=0/.test(location.search))S.demo=0;
@@ -596,6 +605,7 @@ if(!S.en){if(S.name==='Тедди')S.name='Teddy';S.en=1}
 if(!S.v3){S.req=false;S.seen=S.seen||{};Object.keys(S.chats||{}).forEach(k=>S.seen[k]=S.chats[k].length);S.v3=1}
 if(S.born&&!S.created){S.created=Date.now();S.oldUser=1}
 if(!S.v2ui){S.v2ui=1;S.autohide=false;S.coached=!!S.hinted}
+if(!S.cam1){S.cam1=1;S.autohide=true}
 const G=(m,f)=>S.sex==='f'?f:m;
 const acc=()=>S.name,dat=()=>S.name,he=()=>G('he','she'),him=()=>G('him','her'),his=()=>G('his','her');
 // фото храним в IndexedDB: места больше, лимита в 12 снимков нет
@@ -661,10 +671,15 @@ let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT,unlocked=false,
 const isNight=()=>{if(nightOv!==null)return nightOv;const h=new Date().getHours();return h>=22||h<7};
 const sleeping=()=>isNight()&&Date.now()>wokeUntil&&!S.away&&!guest;
 function setMute(){[front,back].forEach(v=>v.muted=!S.sound)}
+// камеры наблюдения: каждая точка комнаты — своя камера; смена камеры = короткая рябь
+const CAM={tree:1,slide:1,roll:1,bowls:2,eat:2,drink:2,bed:3,sleep:3,come:4,come2:4,pet:4,petLie:4},CAMN={1:'Cat tree',2:'Bowls',3:'Bed',4:'Close-up'};let camNow=0;
+function camLabel(){const el=$('cam'),off=(S.away&&!guest)||$('home').hidden||!camNow;el.hidden=off;if(off)return;$('camN').textContent=`CAM ${camNow} · ${CAMN[camNow]}`;$('camT').textContent=new Date().toLocaleTimeString('en',{hour:'numeric',minute:'2-digit',second:'2-digit'})}
+setInterval(()=>{if(!$('home').hidden)camLabel()},1000);
+function camSwitch(id){const n=CAM[id]||camNow;if(n===camNow)return false;const first=!camNow;camNow=n;camLabel();if(first)return false;const w=$('camSw');w.classList.remove('on');void w.offsetWidth;w.classList.add('on');return true}
 function play(id){
   const c=CLIPS[id];if(!c||!c.f)return;cur=id;last=id;if(hold){hold=null;front.playbackRate=1}
   back.src=c.f;back.muted=!S.sound;try{back.currentTime=0}catch(e){}
-  const tok=++playTok,go=()=>{if(tok!==playTok)return;const p=back.play();p&&p.then(()=>{if(tok===playTok&&!(S.away&&!guest))$('still').classList.remove('on')}).catch(()=>{});p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{});if(S.sound){unlocked=false;if(!(S.away&&!guest))$('sndPill').hidden=false}});back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
+  const tok=++playTok,go=()=>{if(tok!==playTok)return;const p=back.play();p&&p.then(()=>{if(tok===playTok&&!(S.away&&!guest))$('still').classList.remove('on')}).catch(()=>{});p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{});if(S.sound){unlocked=false;if(!(S.away&&!guest))$('sndPill').hidden=false}});if(camSwitch(id)){back.style.transition=front.style.transition='none';setTimeout(()=>{back.style.transition=front.style.transition=''},120)}back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
   if(back.readyState>=2)go();else back.addEventListener('loadeddata',go,{once:true});
   $('zzz').hidden=id!=='sleep';callPill();nightUI();if(S.born)homeTop();
 }
@@ -762,7 +777,7 @@ function enterHome(){
   const today=new Date().toDateString();
   if(S.born&&!away){const dd=(Date.now()-(S.created||Date.now()))/864e5;if(dd<2&&!S.oldUser)diary('born',2000);if(sl)diary('night1',9500);if(dd>=3)diary('d3');if(dd>=7)diary('d7');if(dd>=30)diary('d30')}
   if(!away&&!sl&&S.born&&S.lastDay!==today){S.lastDay=today;callFirst=true;setTimeout(()=>{callFirst=false;callPill()},25000);save()}
-  homeTop();showUI();callPill();nightUI();$('sndPill').hidden=!(S.sound&&!unlocked)||!!away;$('sndT').textContent=`Tap to hear ${acc()}`;
+  homeTop();showUI();callPill();nightUI();camLabel();$('sndPill').hidden=!(S.sound&&!unlocked)||!!away;$('sndT').textContent=`Tap to hear ${acc()}`;
   clearTimeout(enterHome.zt);if(!away&&!sl&&!S.zoomed&&S.coached)enterHome.zt=setTimeout(()=>{if($('home').hidden||$('status').classList.contains('on')||zoomOn||sleeping())return;$('zHint').hidden=false;setTimeout(()=>$('zHint').hidden=true,6000)},4500);
   if(!S.coached&&!away)setTimeout(()=>{if(!$('home').hidden&&!S.coached)coach(0)},900);
 }
@@ -772,8 +787,7 @@ function heart(x,y){const h=document.createElementNS('http://www.w3.org/2000/svg
 // ночь: часы как на экране блокировки + карточка сна
 function nightUI(){const on=sleeping()&&!(S.away&&!guest);$('nClock').hidden=$('nightCard').hidden=!on;if(!on)return;
   const d=new Date();$('nTime').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');const ds=d.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});$('nDate').textContent=ds[0].toUpperCase()+ds.slice(1);
-  $('ncT').textContent=`Good night, ${S.name}`;$('ncP').textContent=cur==='bed'?`${S.name} is heading to bed. While ${he()} sleeps, energy comes back.`:`${S.name} is fast asleep. In the morning ${he()} may visit a friend.`;
-  const h=d.getHours()+d.getMinutes()/60,el=h>=22?h-22:h+2;$('ncBar').style.width=Math.min(100,Math.max(4,el/9*100))+'%';$('ncPeek').hidden=cur!=='bed'}
+  $('ncT').textContent=cur==='bed'?`${S.name} is going to bed`:`${S.name} is asleep`;$('ncPeek').hidden=cur!=='bed'}
 $('ncPeek').onclick=()=>{if(cur==='bed'){play('sleep')}};
 $('ncWake').onclick=()=>wake(()=>{});
 // приближение: двойной тап по котёнку — ближе, «‹ Комната» — назад
@@ -823,7 +837,7 @@ function petAt(x,y){
 }
 const pos=e=>{const r=$('home').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const T=$('tap');
-T.onpointerdown=e=>{const [x,y]=pos(e);$('pawPop').hidden=true;pd={x,y,d:0,hid:$('home').classList.contains('hidden-ui')&&!sleeping(),inz:inZone(x,y)};
+T.onpointerdown=e=>{const [x,y]=pos(e);$('pawPop').hidden=true;{const iz=inZone(x,y);pd={x,y,d:0,hid:$('home').classList.contains('hidden-ui')&&!sleeping()&&!iz,inz:iz}};
   if(pd.hid||(S.away&&!guest)||!pd.inz)return;
   pd.ht=setTimeout(()=>{if(pd&&pd.d<10)petAt(pd.x,pd.y)},600)};
 T.onpointermove=e=>{if(!pd||pd.hid||(S.away&&!guest))return;const [x,y]=pos(e);pd.d+=Math.hypot(x-pd.x,y-pd.y);pd.x=x;pd.y=y;if(pd.d>=24&&inZone(x,y))petAt(x,y)};
