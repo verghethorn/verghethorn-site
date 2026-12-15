@@ -97,11 +97,11 @@ h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
 .bub{position:absolute;left:50%;top:24%;margin-left:-34px;z-index:4;width:68px;height:68px;border-radius:50%;background:#fff;font-size:34px;display:grid;place-items:center;box-shadow:0 8px 24px #0004;animation:sway 3s ease-in-out infinite}
 .bub::before,.bub::after{content:"";position:absolute;border-radius:50%;background:#fff}.bub::before{width:16px;height:16px;bottom:-14px;left:18px}.bub::after{width:9px;height:9px;bottom:-26px;left:12px}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
-.night video.v{filter:brightness(.55) saturate(.8)}
+.night video.v{filter:brightness(.55) saturate(.8)}.night.sl video.v{filter:none}.sl .nightg{opacity:.35!important}
 .nightg{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,22,64,.75),rgba(14,22,64,.15) 55%,rgba(10,14,40,.4));opacity:0;transition:opacity .6s}.night .nightg{opacity:1}
 .still.breathe{filter:brightness(.55) saturate(.8);animation:br 4s ease-in-out infinite alternate}
 @keyframes br{to{transform:scale(1.01)}}
-.zzz{position:absolute;left:58%;top:47%;z-index:3;color:#fff;font-weight:900;font-size:28px;pointer-events:none;text-shadow:0 2px 10px #0008}
+.zzz{position:absolute;left:30%;top:36%;z-index:3;color:#fff;font-weight:900;font-size:28px;pointer-events:none;text-shadow:0 2px 10px #0008}
 .zzz b{display:inline-block;animation:zz 3s ease-in-out infinite;opacity:0}.zzz b:nth-child(2){animation-delay:1s;font-size:.8em}.zzz b:nth-child(3){animation-delay:2s;font-size:.65em}
 @keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-34px)}}
 .awayx{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -506,8 +506,13 @@ const CLIPS={
  // гладят: сидя (k7, в середине переворачивается на спину) и лёжа на спине (k8)
  pet:{f:'v/k7.mp4',mood:6,social:6,pt:1,hit:[[0,.47,.68,.42,.36],[1.5,.5,.66,.42,.36],[2.2,.5,.7,.72,.3],[4.2,.5,.7,.72,.3],[5,.47,.65,.45,.36],[9.3,.5,.65,.45,.36]]},
  petLie:{f:'v/k8.mp4',mood:6,social:6,pt:1,hit:[[0,.42,.72,.5,.35],[.85,.55,.72,.75,.3],[1.85,.55,.7,.8,.3],[2.85,.5,.68,.6,.35],[4.85,.45,.7,.55,.33],[6.85,.45,.7,.6,.3],[7.85,.6,.72,.75,.3],[9,.6,.72,.75,.3]]},
- sleep:{f:null},empty:{f:null},water:{f:null}};
-const SLEEP_HIT=[.5,.68,.8,.3]; // где котёнок на фото belly.jpg
+ // ночь: идёт в домик и ложится (k9), спит (k10, по кругу)
+ bed:{f:'v/k9.mp4',pt:1,hit:[[0,.33,.65,.35,.3],[1.5,.5,.6,.35,.3],[3.5,.6,.6,.4,.3],[4.5,.45,.65,.45,.3],[6,.5,.65,.5,.3],[7,.55,.6,.65,.28],[8.6,.55,.6,.65,.28]]},
+ sleep:{f:'v/k10.mp4',pt:1,hit:[[0,.52,.54,.85,.28],[11,.52,.54,.85,.28]]},
+ // ест корм (k11) и пьёт воду (k12); гладить можно, когда доел и сел
+ eat:{f:'v/k11.mp4',pt:[[13,16]],hit:[[0,.55,.52,.4,.33],[2,.47,.46,.7,.32],[12.5,.47,.46,.7,.32],[13.5,.55,.45,.5,.4],[16,.55,.45,.5,.4]]},
+ drink:{f:'v/k12.mp4',pt:[[13,14.6]],hit:[[0,.5,.5,.4,.33],[2,.48,.41,.75,.35],[12.5,.48,.41,.75,.35],[13.5,.48,.45,.5,.4],[14.6,.48,.45,.5,.4]]},
+ empty:{f:null}};
 const FR=[{id:'masha',n:'Маша',g:'Маши',d:'Маше',c:'#c46b8a',cat:'Луна'},{id:'anya',n:'Аня',g:'Ани',d:'Ане',c:'#4b7fc4',cat:'Персик'},{id:'dima',n:'Дима',g:'Димы',d:'Диме',c:'#3f8f6e',cat:'Макс'}];
 const DAY=864e5;
 const KEY='mewlife-proto-v1';
@@ -562,29 +567,31 @@ function feel(){if(S.away&&!guest)return 'в гостях у '+S.away.g;if(sleep
 
 
 // ---------- video player (two layers, crossfade at clip end) ----------
-let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT,unlocked=false,pend=null,callFirst=false,nightOv=null,wokeUntil=0,wasNight=null;
+let front=$('vA'),back=$('vB'),cur=null,last=null,queue=[],hideT,unlocked=false,pend=null,callFirst=false,nightOv=null,wokeUntil=0,wasNight=null,wasSl=null,playTok=0;
 const isNight=()=>{if(nightOv!==null)return nightOv;const h=new Date().getHours();return h>=22||h<7};
 const sleeping=()=>isNight()&&Date.now()>wokeUntil&&!S.away&&!guest;
 function setMute(){[front,back].forEach(v=>v.muted=!S.sound)}
 function play(id){
   const c=CLIPS[id];if(!c||!c.f)return;cur=id;last=id;
   back.src=c.f;back.muted=!S.sound;try{back.currentTime=0}catch(e){}
-  const go=()=>{const p=back.play();p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{});if(S.sound){unlocked=false;status('Коснись экрана, чтобы включить звук')}});back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
+  const tok=++playTok,go=()=>{if(tok!==playTok)return;const p=back.play();p&&p.catch(()=>{back.muted=true;back.play().catch(()=>{});if(S.sound){unlocked=false;status('Коснись экрана, чтобы включить звук')}});back.style.opacity=1;front.style.opacity=0;const f=front;setTimeout(()=>f.pause(),400);[front,back]=[back,front]};
   if(back.readyState>=2)go();else back.addEventListener('loadeddata',go,{once:true});
-  callPill();
+  $('zzz').hidden=id!=='sleep';callPill();
 }
 // звук: браузер разрешает его только после касания, поэтому «будим» оба видео при первом касании
-function unlock(){if(unlocked||!S.sound)return;unlocked=true;[$('vA'),$('vB')].forEach(v=>{if(!v.getAttribute('src'))v.src='v/k5.mp4';v.muted=false;const p=v.play();p&&p.then(()=>{if(v!==front||$('home').hidden||(S.away&&!guest)||sleeping())v.pause()}).catch(()=>{unlocked=false})})}
+function unlock(){if(unlocked||!S.sound)return;unlocked=true;[$('vA'),$('vB')].forEach(v=>{if(!v.getAttribute('src'))v.src='v/k5.mp4';v.muted=false;const p=v.play();p&&p.then(()=>{if(v!==front||$('home').hidden||(S.away&&!guest))v.pause()}).catch(()=>{unlocked=false})})}
 ['touchend','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 function choose(){
   const n=S.needs,w={tree:3,slide:n.energy>35?3:.5,roll:n.energy>25?3:1,come:n.social<50?3:1.5,come2:1.5,bowls:n.food<40?12:.6};
   if(last)w[last]*=.15;
   let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return 'tree';
 }
+function flushPend(){if(!pend)return;const p=pend,n=S.needs;pend=null;n.food=clamp(n.food+(p.food||0));n.mood=clamp(n.mood+(p.mood||0));status(p.msg)}
 function next(){
-  if((S.away&&!guest)||sleeping())return;
+  if(S.away&&!guest)return;
+  if(sleeping()){if(cur==='sleep'){front.currentTime=0;front.play().catch(()=>{})}else play(cur==='bed'?'sleep':'bed');return}
   const c=CLIPS[cur],n=S.needs;if(c){n.mood=clamp(n.mood+(c.mood||0));n.energy=clamp(n.energy+(c.energy||0));n.social=clamp(n.social+(c.social||0))}
-  if(pend){const p=pend;pend=null;n.food=clamp(n.food+(p.food||0));n.mood=clamp(n.mood+(p.mood||0));status(p.msg)}
+  flushPend();
   play(queue.shift()||choose());homeTop();save();
 }
 ['vA','vB'].forEach(id=>$(id).addEventListener('ended',e=>{if(e.target===front)next()}));
@@ -599,16 +606,20 @@ function homeTop(){
   bubble();
 }
 function enterHome(){
-  tick();const away=S.away&&!guest,sl=sleeping();wasNight=isNight();
+  tick();const away=S.away&&!guest,sl=sleeping();wasNight=isNight();wasSl=sl;$('home').classList.toggle('sl',sl&&!away);
   $('home').classList.toggle('away',!!away);$('home').classList.toggle('night',wasNight&&!away&&!guest);
   $('guestBanner').hidden=!guest;if(guest)$('guestBanner').textContent=`Дом ${S.away.g} · ${S.name} в гостях`;
   $('awayScene').hidden=!away;$('whereBtn').hidden=!away;
   if(away){$('noteT').textContent=`${G('Ушёл','Ушла')} в гости к ${S.away.d} 🐾`;$('whereBtn').textContent=`Где ${S.name}?`;$('status').classList.remove('on')}
   const st=$('still');
-  if(away){st.src='img/v_sofa.jpg';st.className='still on'} // кадр комнаты без кота (на room.jpg на домике сидит другой кот)else if(sl){st.src='img/belly.jpg';st.className='still on breathe'}else st.className='still';
-  front.hidden=back.hidden=!!(away||sl);$('zzz').hidden=!sl;
-  if(away||sl){front.pause();back.pause()}
-  else{if(!cur)play(S.needs.food<40?'bowls':'come');else{front.muted=!S.sound;front.play().catch(()=>{})}}
+  // в гостях — кадр комнаты без кота (на room.jpg на домике сидит другой кот)
+  if(away){st.src='img/v_sofa.jpg';st.className='still on'}else st.className='still';
+  front.hidden=back.hidden=!!away;
+  const night=cur==='sleep'||cur==='bed';
+  if(away){front.pause();back.pause();$('zzz').hidden=true}
+  // ночь: если котёнок не спал у нас на глазах — идёт в домик, иначе сразу спит
+  else if(sl){if(!cur){play('sleep')}else if(!night){pend=null;queue=[];play('bed')}else{front.muted=!S.sound;front.play().catch(()=>{})}}
+  else{if(!cur||night)play(S.needs.food<40?'bowls':'come');else{front.muted=!S.sound;front.play().catch(()=>{})}}
   const today=new Date().toDateString();
   if(!away&&!sl&&S.born&&S.lastDay!==today){S.lastDay=today;callFirst=true;setTimeout(()=>{callFirst=false;callPill()},25000);save()}
   homeTop();showUI();callPill();
@@ -622,8 +633,7 @@ const notHome=()=>{if(S.away&&!guest){status(`${S.name} у ${S.away.g}`);return 
 // --- где котёнок на экране: размеченные точки ролика + пересчёт object-fit: cover
 function zone(){
   const H=$('home').getBoundingClientRect();let el,b,nw,nh;
-  if(sleeping()){el=$('still');b=SLEEP_HIT;nw=el.naturalWidth;nh=el.naturalHeight}
-  else{el=front;const c=CLIPS[cur];if(!c||!c.hit)return null;const t=el.currentTime||0,h=c.hit;let i=0;while(i<h.length-2&&h[i+1][0]<t)i++;const a=h[i],z=h[i+1]||a,k=z[0]>a[0]?Math.min(1,Math.max(0,(t-a[0])/(z[0]-a[0]))):0;b=[1,2,3,4].map(j=>a[j]+(z[j]-a[j])*k);nw=el.videoWidth;nh=el.videoHeight}
+  {el=front;const c=CLIPS[cur];if(!c||!c.hit)return null;const t=el.currentTime||0,h=c.hit;let i=0;while(i<h.length-2&&h[i+1][0]<t)i++;const a=h[i],z=h[i+1]||a,k=z[0]>a[0]?Math.min(1,Math.max(0,(t-a[0])/(z[0]-a[0]))):0;b=[1,2,3,4].map(j=>a[j]+(z[j]-a[j])*k);nw=el.videoWidth;nh=el.videoHeight}
   if(!nw)return null;const s=Math.max(H.width/nw,H.height/nh),dx=(H.width-nw*s)/2,dy=(H.height-nh*s)/2,w=b[2]*nw*s,h=b[3]*nh*s;
   return {x:dx+b[0]*nw*s-w/2,y:dy+b[1]*nh*s-h/2,w,h};
 }
@@ -635,10 +645,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pd=null,lastPet=0,lastHeart=0,emptyTaps=0,runMsg=0;
 function petAt(x,y){
   const now=Date.now();if(pd)pd.touched=true;
-  if(!petable()){if(now-runMsg>3000){runMsg=now;status(`${S.name} бегает — погладишь, когда остановится`)}return}
+  if(!petable()){if(now-runMsg>3000){runMsg=now;status(cur==='eat'||cur==='drink'?`${S.name} ${cur==='eat'?'кушает':'пьёт'} — погладишь, когда закончит`:`${S.name} бегает — погладишь, когда остановится`)}return}
   if(pd)pd.petted=true;
   if(now-lastHeart>(RM?1500:110)){lastHeart=now;heart(x-19,y-44)}
-  if(now-lastPet>1500){lastPet=now;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}S.needs.mood=clamp(S.needs.mood+5);S.needs.social=clamp(S.needs.social+5);
+  if(now-lastPet>1500){lastPet=now;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}S.needs.mood=clamp(S.needs.mood+5);S.needs.social=clamp(S.needs.social+5);if(!sleeping())flushPend();
     status(sleeping()?'Мурлычет во сне 💤':['Мрррр… 💛','Мур-мур-мур',`${S.name} мурлычет`][Math.floor(Math.random()*3)]);save();homeTop();
     if(!sleeping()&&cur!=='pet'&&cur!=='petLie'){queue=[];play(lying()?'petLie':'pet')}}
 }
@@ -663,14 +673,14 @@ function doCall(){showUI();if(notHome())return;if(sleeping()){wake(doCall);retur
 function doPlay(){showUI();if(notHome())return;if(sleeping()){wake(doPlay);return}if(S.needs.energy<20){status(`${S.name} ${G('устал','устала')}. Пусть отдохнёт`);return}status(S.ball?'Играем с мячиком! 🧶':'Играем на горке! 🎾');queue=['roll'];play('slide')}
 function openSheet(id){closeSheets();$(id).classList.add('on');$('scrim').classList.add('on');clearTimeout(hideT)}
 function openFeed(){showUI();if(notHome())return;if(sleeping()){wake(openFeed);return}$('feedT').textContent='Покормить '+acc();$('foodSub').textContent=S.needs.food>=FULL?G('сыт, пока не надо','сыта, пока не надо'):'бесплатно';$('trSub').textContent=S.treat?`в запасе: ${S.treat}`:'купить за 10 🐾';openSheet('feedS')}
-function eat(p,msg){pend=p;status(msg);queue=[];play('bowls');save()}
+function eat(p,msg,clip){pend=p;status(msg);queue=[];play(clip||'eat');save()}
 function giveTreat(){const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} в восторге! Осталось ${S.paws} 🐾`:`Вкуснятина! ${S.name} в восторге 😻`},'Лакомство! Мяу! 🐟');homeTop()}
 $('callBtn').onclick=doCall;$('cPlay').onclick=doPlay;$('cFeed').onclick=openFeed;
 $('cMenu').onclick=()=>{homeTop();openSheet('menuS')};
 $('feedS').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;closeSheets();showUI();
   if(f==='food'&&S.needs.food>=FULL){status(`${S.name} ${G('сыт','сыта')} — кушать пока не надо 😋`);return}
-  if(f==='food')eat({food:45,msg:`Ням! ${S.name} ${G('поел','поела')} 😋`},'«Мяу! Дай покушать!» 🍽');
-  if(f==='water')eat({mood:2,msg:`${S.name} ${G('попил','попила')} водички 💧`},'Пьёт водичку 💧');
+  if(f==='food')eat({food:45,msg:`Ням! ${S.name} ${G('поел','поела')} 😋`},`${S.name} кушает… 🍽`);
+  if(f==='water')eat({mood:2,msg:`${S.name} ${G('попил','попила')} водички 💧`},'Пьёт водичку 💧','drink');
   if(f==='treat'){if(S.treat){S.treat--;giveTreat()}else if(S.paws<10)confirmBuy('Не хватает лапок',`Лакомство стоит 10 🐾, у тебя ${S.paws}. Ходи пешком: 500 шагов = 5 🐾.`,()=>go('steps'),'К шагам','Позже');else confirmBuy('Купить лакомство за 10 🐾?',`После покупки останется ${S.paws-10} 🐾.`,()=>{S.paws-=10;giveTreat();save()},'Купить')}
   save()};
 $('whoBtn').onclick=()=>go('passport');
@@ -716,7 +726,7 @@ function showPola(data,fresh){polaFile=toFile(data);const im=$('polaImg');im.sty
 $('cPhoto').onclick=()=>{
   if(notHome())return;const sl=sleeping();
   shutter();const f=$('flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go');
-  try{const data=polaroid(sl?$('still'):front,sl);S.album.unshift({data,label:new Date().toLocaleDateString('ru')});S.album=S.album.slice(0,12);save();setTimeout(()=>showPola(data,true),250)}
+  try{const data=polaroid(front,sl&&cur!=='sleep'&&cur!=='bed');S.album.unshift({data,label:new Date().toLocaleDateString('ru')});S.album=S.album.slice(0,12);save();setTimeout(()=>showPola(data,true),250)}
   catch(e){status('Не получилось снять. Попробуй ещё раз')}
 };
 $('polaSave').onclick=async()=>{
@@ -728,7 +738,7 @@ $('polaClose').onclick=()=>{$('pola').hidden=true;if(!$('home').hidden)showUI()}
 let cfFn=null;function info(t,s){confirmBuy(t,s,()=>{});$('cfOk').textContent='Понятно';$('cfNo').hidden=true}
 function confirmBuy(t,s,fn,ok,no){$('cfOk').textContent=ok||'Подтвердить';$('cfNo').textContent=no||'Отмена';$('cfNo').hidden=false;$('cfT').textContent=t;$('cfS').textContent=s;cfFn=fn;$('confirm').classList.add('on');$('scrim').classList.add('on')}
 $('cfOk').onclick=()=>{closeSheets();cfFn&&cfFn()};$('cfNo').onclick=closeSheets;
-function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('scrim').classList.remove('on')}
+function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('scrim').classList.remove('on');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.querySelectorAll('.phone').forEach(e=>e.scrollTop=0)}
 $('scrim').onclick=closeSheets;document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheets()});
 // --- родительский замок перед покупками за деньги
 let gAns=0,gFn=null;function gate(fn){const a=4+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*6);gAns=a+b;gFn=fn;$('gQ').textContent=`${a} + ${b}`;$('gA').value='';$('gErr').hidden=true;openSheet('gate');setTimeout(()=>$('gA').focus(),300)}
@@ -806,7 +816,7 @@ $('albGrid').onclick=e=>{const b=e.target.closest('[data-pola]');if(!b)return;sh
 R['firsthome-view']=()=>{$('invIc').innerHTML=(S.ball?`<span title="Клубок">${SV.ball}</span>`:'')+(S.bed?`<span title="Лежанка">${SV.bed}</span>`:'')+(S.treat?`<span title="Лакомства">${SV.treat}</span>`:'');$('invList').textContent=`Две миски${S.ball?', мячик':''}${S.bed?', лежанка-облако':''}${S.treat?`, лакомства: ${S.treat}`:''}`};
 R.pick=drawSw;
 
-setInterval(()=>{if(S.born){tick();if(!$('home').hidden){if(isNight()!==wasNight&&!S.away)enterHome();else{homeTop();callPill()}}}},30000);
+setInterval(()=>{if(S.born){tick();if(!$('home').hidden){if((isNight()!==wasNight||sleeping()!==wasSl)&&!S.away)enterHome();else{homeTop();callPill()}}}},30000);
 if(S.born&&S.scr==='home')go('home',false);else go(S.scr==='home'?'welcome':S.scr,false);
 // --- install as app ---
 let instEv=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
