@@ -586,6 +586,12 @@ const CLIPS={
  // ест корм (k11) и пьёт воду (k12); гладить можно, когда доел и сел
  eat:{f:'v/k11.mp4',pt:[[13,16]],hit:[[0,.55,.52,.4,.33],[2,.47,.46,.7,.32],[12.5,.47,.46,.7,.32],[13.5,.55,.45,.5,.4],[16,.55,.45,.5,.4]]},
  drink:{f:'v/k12.mp4',pt:[[13,14.6]],hit:[[0,.5,.5,.4,.33],[2,.48,.41,.75,.35],[12.5,.48,.41,.75,.35],[13.5,.48,.45,.5,.4],[14.6,.48,.45,.5,.4]]},
+ // CAM 5 · Living room (общий план): отдыхает, умывается, смотрит в окно; romp — бегает и машет лапками в камеру
+ rest:{f:'v/k13.mp4',energy:8,pt:1,hit:[[0,.52,.68,.6,.3],[8.1,.52,.68,.6,.3]]},
+ // groom/window: ждут перегенерации (в первой версии на когтеточке был второй кот); f:null — ролик выключен
+ groom:{f:null,mood:2,pt:[[0,1.2],[7.5,10]],hit:[[0,.52,.64,.38,.34],[10.1,.52,.64,.38,.34]]},
+ window:{f:null,mood:3,pt:1,hit:[[0,.4,.67,.45,.28],[10.1,.4,.67,.45,.28]]},
+ romp:{f:'v/k16.mp4',mood:8,social:4,energy:-8,pt:[[0,1.6],[8,9]],hit:[[0,.5,.65,.6,.5],[1.8,.5,.66,.55,.5],[2.5,.45,.7,.4,.35],[3,.55,.6,.3,.25],[3.5,.5,.55,.25,.25],[4.5,.5,.4,.4,.3],[6.5,.52,.32,.4,.3],[7.2,.42,.55,.3,.3],[8,.55,.65,.5,.45],[9,.55,.65,.5,.45]]},
  empty:{f:null}};
 const FR=[{id:'masha',n:'Mia',g:'Mia',d:'Mia',c:'#c46b8a',cat:'Luna',f:1},{id:'anya',n:'Leo',g:'Leo',d:'Leo',c:'#4b7fc4',cat:'Peach'},{id:'dima',n:'Sam',g:'Sam',d:'Sam',c:'#3f8f6e',cat:'Max'}];
 const DAY=864e5;
@@ -663,7 +669,7 @@ $('mGo').onclick=()=>{S.name=$('nm').value.trim()||'Teddy';track('adopted',{sex:
 function tick(){const m=(Date.now()-S.t)/60000;S.t=Date.now();if(m<=0)return;const n=S.needs;n.food=clamp(n.food-m*.25);n.energy=clamp(n.energy+m*.1*(isNight()?3:1));n.mood=clamp(n.mood-m*.15);n.social=clamp(n.social-m*.2);if(n.food<15)n.food=15/* автокорм: базовые потребности защищены */;save()}
 function age(){const d=Math.floor((Date.now()-S.born)/DAY);const mo=Math.floor(d/30.44),dd=Math.round(d-mo*30.44);return {mo,dd,txt:`${mo} month${mo===1?'':'s'}${dd?' '+dd+' day'+(dd===1?'':'s'):''}`}}
 const FULL=75; // с этой сытости котёнок «сыт» и корм не просит
-function feel(){if(S.away&&!guest)return 'visiting '+S.away.g;if(sleeping())return '🌙 asleep';if(cur==='eat')return '🍽 eating';if(cur==='drink')return '💧 drinking';if(cur==='pet'||cur==='petLie'||hold)return '💛 purring';const n=S.needs;return n.food<40?'🍽 hungry':n.energy<25?'😴 sleepy':n.mood<40?'🎾 bored':n.food>=FULL&&n.mood>65?'😋 full and happy':n.mood>65?'🎾 ready to play':'💛 calm'}
+function feel(){if(S.away&&!guest)return 'visiting '+S.away.g;if(sleeping())return '🌙 asleep';if(cur==='eat')return '🍽 eating';if(cur==='drink')return '💧 drinking';if(cur==='pet'||cur==='petLie'||hold)return '💛 purring';if(cur==='rest')return '🛋 resting';if(cur==='groom')return '🧼 grooming';if(cur==='window')return '🐦 watching birds';const n=S.needs;return n.food<40?'🍽 hungry':n.energy<25?'😴 sleepy':n.mood<40?'🎾 bored':n.food>=FULL&&n.mood>65?'😋 full and happy':n.mood>65?'🎾 ready to play':'💛 calm'}
 
 
 // ---------- video player (two layers, crossfade at clip end) ----------
@@ -672,7 +678,7 @@ const isNight=()=>{if(nightOv!==null)return nightOv;const h=new Date().getHours(
 const sleeping=()=>isNight()&&Date.now()>wokeUntil&&!S.away&&!guest;
 function setMute(){[front,back].forEach(v=>v.muted=!S.sound)}
 // камеры наблюдения: каждая точка комнаты — своя камера; смена камеры = короткая рябь
-const CAM={tree:1,slide:1,roll:1,bowls:2,eat:2,drink:2,bed:3,sleep:3,come:4,come2:4,pet:4,petLie:4},CAMN={1:'Cat tree',2:'Bowls',3:'Bed',4:'Close-up'};let camNow=0;
+const CAM={tree:1,slide:1,roll:1,bowls:2,eat:2,drink:2,bed:3,sleep:3,come:4,come2:4,pet:4,petLie:4,romp:4,rest:5,groom:5,window:5},CAMN={1:'Cat tree',2:'Bowls',3:'Bed',4:'Close-up',5:'Living room'};let camNow=0;
 function camLabel(){const el=$('cam'),off=(S.away&&!guest)||$('home').hidden||!camNow;el.hidden=off;if(off)return;$('camN').textContent=`CAM ${camNow} · ${CAMN[camNow]}`;$('camT').textContent=new Date().toLocaleTimeString('en',{hour:'numeric',minute:'2-digit',second:'2-digit'})}
 setInterval(()=>{if(!$('home').hidden)camLabel()},1000);
 function camSwitch(id){const n=CAM[id]||camNow;if(n===camNow)return false;const first=!camNow;camNow=n;camLabel();if(first)return false;const w=$('camSw');w.classList.remove('on');void w.offsetWidth;w.classList.add('on');return true}
@@ -695,11 +701,12 @@ function purr(){if(!S.sound)return;purrInit();const A=PURR.ctx;if(!A)return;if(A
 function unlock(){purrInit();if(unlocked||!S.sound)return;unlocked=true;$('sndPill').hidden=true;[$('vA'),$('vB')].forEach(v=>{if(!v.getAttribute('src'))v.src='v/k5.mp4';v.muted=false;const p=v.play();p&&p.then(()=>{if(v!==front||$('home').hidden||(S.away&&!guest))v.pause()}).catch(()=>{unlocked=false})})}
 ['touchend','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 function choose(){
-  const n=S.needs,w={tree:3,slide:n.energy>35?3:.5,roll:n.energy>25?3:1,come:n.social<50?3:1.5,come2:1.5,bowls:n.food<40?12:.6};
+  const n=S.needs,w={tree:3,slide:n.energy>35?3:.5,roll:n.energy>25?3:1,come:n.social<50?3:1.5,come2:1.5,bowls:n.food<40?12:.6,rest:n.energy<50?4:2,groom:2,window:2,romp:n.energy>45?1.5:.3};
   // характер и привычки: котёнок чаще делает то, что ему свойственно и что ты с ним делаешь
-  const T={playful:{slide:1.7,roll:1.3},cuddly:{come:1.7,come2:1.5},sleepy:{roll:1.8,slide:.7},curious:{tree:1.8}}[S.trait]||{};for(const k in T)w[k]*=T[k];
+  const T={playful:{slide:1.7,roll:1.3,romp:1.8},cuddly:{come:1.7,come2:1.5,romp:1.2},sleepy:{roll:1.8,slide:.7,rest:1.8},curious:{tree:1.8,window:2}}[S.trait]||{};for(const k in T)w[k]*=T[k];
   const f=favorite();if(f==='play')w.slide*=1.3;if(f==='pet'||f==='call'){w.come*=1.3;w.come2*=1.3}
-  if(last)w[last]*=.15;
+  for(const k in w)if(!CLIPS[k]||!CLIPS[k].f)delete w[k];
+  if(last&&w[last])w[last]*=.15;
   let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){r-=w[k];if(r<=0)return k}return 'tree';
 }
 function flushPend(){if(!pend)return;const p=pend,n=S.needs;pend=null;n.food=clamp(n.food+(p.food||0));n.mood=clamp(n.mood+(p.mood||0));status(p.msg)}
@@ -708,6 +715,7 @@ function next(){
   if(sleeping()){if(cur==='sleep'){front.currentTime=0;front.play().catch(()=>{})}else play(cur==='bed'?'sleep':'bed');return}
   const c=CLIPS[cur],n=S.needs;if(c){n.mood=clamp(n.mood+(c.mood||0));n.energy=clamp(n.energy+(c.energy||0));n.social=clamp(n.social+(c.social||0))}
   flushPend();
+  if(!queue.length&&(cur==='rest'||cur==='window')&&Math.random()<.45){front.currentTime=0;front.play().catch(()=>{});homeTop();save();return}
   play(queue.shift()||choose());homeTop();save();
 }
 ['vA','vB'].forEach(id=>$(id).addEventListener('ended',e=>{if(e.target!==front)return;if(hold&&Date.now()<hold.until){try{front.currentTime=Math.max(hold.a,front.duration-1.6)}catch(_){}front.play().catch(()=>{});return}next()}));
@@ -739,7 +747,7 @@ const DY={
   back1:()=>['Missed you',`You were away for a while. ${S.name} ran to greet you the moment you came back.`],
   d30:()=>['One month together',`A month together. Look how much ${S.name} has grown — the album is full of photos.`]};
 function snap(){try{const v=front;if(!v||v.readyState<2||!v.videoWidth||(S.away&&!guest))return null;const W=480,H=360,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),vw=v.videoWidth,vh=v.videoHeight,sh=vw*H/W;x.drawImage(v,0,Math.max(0,(vh-sh)*.55),vw,Math.min(sh,vh),0,0,W,H);return c.toDataURL('image/jpeg',.8)}catch(e){return null}}
-const DYC={eat1:[['eat'],'img/p_k3.jpg'],treat1:[['eat'],'img/p_k3.jpg'],play1:[['slide','roll'],'img/p_k2.jpg'],morning1:[['come'],'img/p_k5.jpg'],night1:[['bed','sleep'],'img/p_k10.jpg'],pet1:[['pet','petLie','slide','tree','come','come2','roll','sleep','bed','eat','drink'],'img/p_k5.jpg']};
+const DYC={eat1:[['eat'],'img/p_k3.jpg'],treat1:[['eat'],'img/p_k3.jpg'],play1:[['slide','roll'],'img/p_k2.jpg'],morning1:[['come'],'img/p_k5.jpg'],night1:[['bed','sleep'],'img/p_k10.jpg'],pet1:[['pet','petLie','rest','groom','window','slide','tree','come','come2','roll','sleep','bed','eat','drink'],'img/p_k5.jpg']};
 function diary(k,delay){S.diary=S.diary||[];if(!DY[k]||S.diary.some(e=>e.k===k))return;const [title,text]=DY[k]();const e={k,title,text,t:Date.now()};S.diary.unshift(e);track('moment',{moment:k});if(k!=='born')S.dyNew=(+S.dyNew||0)+1;save();homeTop();
   const want=DYC[k];setTimeout(()=>{if(want&&!want[0].includes(cur)){e.img=want[1];save();return}const d=snap();if(d)putPhoto(d).then(id=>{if(id){e.id=id;save()}});else if(want){e.img=want[1];save()}},delay??1400)}
 R.diary=()=>{track('diary_open',{entries:(S.diary||[]).length});S.dyNew=0;save();const L=S.diary||[];$('dySub').textContent=L.length?`${S.name} & you: ${L.length} entr${L.length===1?'y':'ies'}`:'Your moments together will appear here.';
@@ -795,7 +803,7 @@ function zoneRaw(){const z=zoomOn;zoomOn=false;const r=zone();zoomOn=z;return r}
 function aimZoom(){const r=zoneRaw(),H=$('home').getBoundingClientRect();if(!r)return;const cx=Math.min(Math.max(r.x+r.w/2,H.width*.2),H.width*.8),cy=Math.min(Math.max(r.y+r.h/2,H.height*.25),H.height*.75);zo=[cx,cy];[front,back,$('still')].forEach(v=>v.style.transformOrigin=`${cx}px ${cy}px`)}
 function setZoom(on){if(on&&(sleeping()||(S.away&&!guest)))on=false;if(on&&!zoomOn)track('zoom');zoomOn=on;$('home').classList.toggle('zoom',on);$('roomBtn').hidden=!on;clearInterval(zoomT);if(on){aimZoom();zoomT=setInterval(aimZoom,900);$('zHint').hidden=true;if(!S.zoomed){S.zoomed=1;save()}}}
 $('roomBtn').onclick=()=>setZoom(false);window.mewZone=()=>zone();window.mewPlay=id=>play(id); // для автотестов
-function callPill(){const b=$('callBtn');b.classList.toggle('hot',!(S.away&&!guest)&&!sleeping()&&(callFirst||cur==='tree'||cur==='slide'));b.setAttribute('aria-label',`Call ${acc()}`)}
+function callPill(){const b=$('callBtn');b.classList.toggle('hot',!(S.away&&!guest)&&!sleeping()&&(callFirst||['tree','slide','rest','groom','window'].includes(cur)));b.setAttribute('aria-label',`Call ${acc()}`)}
 const notHome=()=>{if(S.away&&!guest){status(`${S.name} is at ${S.away.g}’s`);return true}};
 // --- где котёнок на экране: размеченные точки ролика + пересчёт object-fit: cover
 function zone(){
@@ -808,7 +816,7 @@ function zone(){
 }
 const inZone=(x,y)=>{const z=zone();return !!z&&x>z.x-z.w*.1&&x<z.x+z.w*1.1&&y>z.y-z.h*.1&&y<z.y+z.h*1.1};
 // лежит ли котёнок сейчас (тогда гладим лёжа)
-function lying(){const t=front.currentTime||0;return cur==='roll'||(cur==='slide'&&((t>=3&&t<=4.2)||t>=8))}
+function lying(){const t=front.currentTime||0;return cur==='roll'||cur==='rest'||(cur==='slide'&&((t>=3&&t<=4.2)||t>=8))}
 // кусок ролика, где котёнок сейчас лежит/сидит (из разметки pt)
 function curSeg(){const c=CLIPS[cur];if(!c||!Array.isArray(c.pt))return null;const t=front.currentTime||0;return c.pt.find(([a,b])=>t>=a&&t<=b)||null}
 let hold=null;
