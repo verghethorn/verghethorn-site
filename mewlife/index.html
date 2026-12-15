@@ -281,6 +281,13 @@ h1,h2{letter-spacing:-.03em}
 .pwrap .btn.ghost{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<!-- PostHog: анонимная аналитика только для MewLife (без cookie, без записи экрана; на localhost выключена) -->
+<script>
+if(location.hostname==='verghethorn.com'||location.hostname==='www.verghethorn.com'){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias set_config get_distinct_id get_property".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_y9HJ9VF6MLoMxoaVnwXkEUeXj9ERVQP7u3yuVwAtDqZD',{api_host:'https://eu.i.posthog.com',person_profiles:'always',persistence:'localStorage',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true});
+}
+</script>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -581,7 +588,8 @@ if(/[?&]demo=1/.test(location.search))S.demo=1;if(/[?&]demo=0/.test(location.sea
 const TRAITS={playful:['Playful','loves the slide and running around'],cuddly:['Cuddly','always comes to be petted'],sleepy:['Sleepy','loves naps and lazy rolls'],curious:['Curious','climbs the cat tree to look around']};
 if(!S.trait)S.trait=Object.keys(TRAITS)[Math.floor(Math.random()*4)];
 S.hab=Object.assign({pet:0,play:0,feed:0,call:0,photo:0,morning:0,day:0,evening:0},S.hab||{});
-const habit=k=>{S.hab=S.hab||{};S.hab[k]=(S.hab[k]||0)+1;const f=favorite();if(f&&S.hab[f]>=15)diary('fav_'+f,1200)};
+const track=(e,p)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({trait:S.trait,days:S.created?Math.floor((Date.now()-S.created)/DAY):0,demo:!!S.demo},p||{}))}catch(_){}};
+const habit=k=>{S.hab=S.hab||{};S.hab[k]=(S.hab[k]||0)+1;track(k==='feed'?'fed':k==='pet'?'petted':k==='play'?'played':k==='call'?'called':k==='photo'?'photo_taken':k);const f=favorite();if(f&&S.hab[f]>=15)diary('fav_'+f,1200)};
 const FAV={pet:'being petted',play:'playing on the slide',feed:'mealtime',call:'running to you when called',photo:'posing for photos'};
 function favorite(){let b=null,v=4;for(const k in FAV)if(S.hab[k]>v){v=S.hab[k];b=k}return b}
 if(!S.en){if(S.name==='Тедди')S.name='Teddy';S.en=1}
@@ -623,23 +631,23 @@ document.addEventListener('click',e=>{
 });
 
 // ---------- onboarding ----------
-$('wStart').onclick=()=>go('meet');
+$('wStart').onclick=()=>{track('onboarding_start');go('meet')};
 $('wHave').onclick=()=>S.born?go('home'):go('meet');
 $('sex').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sex=b.dataset.s;[...$('sex').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
 // знакомство: котёнок смотрит → зовёшь → подбегает → гладишь → даёшь имя
 let mStage=0,mPd=null;
 R.meet=()=>{mStage=0;const v=$('mV');v.classList.remove('on');$('mStill').classList.add('on');$('mT').textContent='Looks like someone’s here…';$('mT').style.opacity=1;$('mCall').parentNode.hidden=false;$('mCard').classList.remove('on');$('meet').classList.remove('card')};
 function mPlay(f,cb){const v=$('mV');v.src=f;v.muted=!S.sound;try{v.currentTime=0}catch(e){}const go=()=>{v.classList.add('on');setTimeout(()=>$('mStill').classList.remove('on'),300)};const p=v.play();p&&p.then(go).catch(()=>{v.muted=true;v.play().then(go).catch(()=>{})});v.onended=cb||null}
-$('mCall').onclick=()=>{mStage=1;$('mCall').parentNode.hidden=true;$('mT').textContent='Here, kitty kitty… 🐾';mPlay('v/k5.mp4',()=>{$('mV').currentTime=5;$('mV').play().catch(()=>{})});
+$('mCall').onclick=()=>{track('onboarding_call');mStage=1;$('mCall').parentNode.hidden=true;$('mT').textContent='Here, kitty kitty… 🐾';mPlay('v/k5.mp4',()=>{$('mV').currentTime=5;$('mV').play().catch(()=>{})});
   setTimeout(()=>{if(mStage===1){mStage=2;$('mT').textContent='Pet the kitten: stroke with your finger'}},3200)};
 const mPos=e=>{const r=$('meet').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 function mPet(x,y){const now=Date.now();if(now-(mPet.t||0)<380)return;mPet.t=now;const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.classList.add('heart');h.innerHTML='<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#ff6b8b"/>';h.style.left=x-19+'px';h.style.top=y-44+'px';$('meet').appendChild(h);setTimeout(()=>h.remove(),1300);
   try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
-  if(mStage===2){mStage=3;$('mT').textContent='Purrr… 💛';mPlay('v/k7.mp4',()=>{$('mV').currentTime=1.5;$('mV').play().catch(()=>{})});setTimeout(()=>{mStage=4;$('mT').style.opacity=0;$('meet').classList.add('card');$('mCard').classList.add('on')},3600)}}
+  if(mStage===2){track('onboarding_pet');mStage=3;$('mT').textContent='Purrr… 💛';mPlay('v/k7.mp4',()=>{$('mV').currentTime=1.5;$('mV').play().catch(()=>{})});setTimeout(()=>{mStage=4;$('mT').style.opacity=0;$('meet').classList.add('card');$('mCard').classList.add('on')},3600)}}
 $('mTap').onpointerdown=e=>{const [x,y]=mPos(e);mPd={x,y,d:0}};
 $('mTap').onpointermove=e=>{if(!mPd)return;const [x,y]=mPos(e);mPd.d+=Math.hypot(x-mPd.x,y-mPd.y);mPd.x=x;mPd.y=y;if(mPd.d>=24&&mStage>=2)mPet(x,y)};
 $('mTap').onpointerup=$('mTap').onpointercancel=()=>{if(mPd&&mPd.d<10&&mStage===2)$('mT').textContent='Swipe slowly across the kitten 👆';mPd=null};
-$('mGo').onclick=()=>{S.name=$('nm').value.trim()||'Teddy';if(!S.born){S.born=Date.now()-61*DAY;S.created=Date.now()}S.coached=true;S.ttipSeen=1;S.t=Date.now();$('mV').pause();$('mCard').classList.remove('on');save();go('home')};
+$('mGo').onclick=()=>{S.name=$('nm').value.trim()||'Teddy';track('adopted',{sex:S.sex,custom_name:S.name!=='Teddy'});if(!S.born){S.born=Date.now()-61*DAY;S.created=Date.now()}S.coached=true;S.ttipSeen=1;S.t=Date.now();$('mV').pause();$('mCard').classList.remove('on');save();go('home')};
 
 // ---------- life ----------
 function tick(){const m=(Date.now()-S.t)/60000;S.t=Date.now();if(m<=0)return;const n=S.needs;n.food=clamp(n.food-m*.25);n.energy=clamp(n.energy+m*.1*(isNight()?3:1));n.mood=clamp(n.mood-m*.15);n.social=clamp(n.social-m*.2);if(n.food<15)n.food=15/* автокорм: базовые потребности защищены */;save()}
@@ -717,9 +725,9 @@ const DY={
   d30:()=>['One month together',`A month together. Look how much ${S.name} has grown — the album is full of photos.`]};
 function snap(){try{const v=front;if(!v||v.readyState<2||!v.videoWidth||(S.away&&!guest))return null;const W=480,H=360,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),vw=v.videoWidth,vh=v.videoHeight,sh=vw*H/W;x.drawImage(v,0,Math.max(0,(vh-sh)*.55),vw,Math.min(sh,vh),0,0,W,H);return c.toDataURL('image/jpeg',.8)}catch(e){return null}}
 const DYC={eat1:[['eat'],'img/p_k3.jpg'],treat1:[['eat'],'img/p_k3.jpg'],play1:[['slide','roll'],'img/p_k2.jpg'],morning1:[['come'],'img/p_k5.jpg'],night1:[['bed','sleep'],'img/p_k10.jpg'],pet1:[['pet','petLie','slide','tree','come','come2','roll','sleep','bed','eat','drink'],'img/p_k5.jpg']};
-function diary(k,delay){S.diary=S.diary||[];if(!DY[k]||S.diary.some(e=>e.k===k))return;const [title,text]=DY[k]();const e={k,title,text,t:Date.now()};S.diary.unshift(e);if(k!=='born')S.dyNew=(+S.dyNew||0)+1;save();homeTop();
+function diary(k,delay){S.diary=S.diary||[];if(!DY[k]||S.diary.some(e=>e.k===k))return;const [title,text]=DY[k]();const e={k,title,text,t:Date.now()};S.diary.unshift(e);track('moment',{moment:k});if(k!=='born')S.dyNew=(+S.dyNew||0)+1;save();homeTop();
   const want=DYC[k];setTimeout(()=>{if(want&&!want[0].includes(cur)){e.img=want[1];save();return}const d=snap();if(d)putPhoto(d).then(id=>{if(id){e.id=id;save()}});else if(want){e.img=want[1];save()}},delay??1400)}
-R.diary=()=>{S.dyNew=0;save();const L=S.diary||[];$('dySub').textContent=L.length?`${S.name} & you: ${L.length} entr${L.length===1?'y':'ies'}`:'Your moments together will appear here.';
+R.diary=()=>{track('diary_open',{entries:(S.diary||[]).length});S.dyNew=0;save();const L=S.diary||[];$('dySub').textContent=L.length?`${S.name} & you: ${L.length} entr${L.length===1?'y':'ies'}`:'Your moments together will appear here.';
   const draw=()=>{$('dyList').innerHTML=L.map(e=>`<article class="dy">${PH[e.id]||e.img?`<img src="${PH[e.id]||e.img}" alt="">`:''}<div><small>${new Date(e.t).toLocaleDateString('en',{day:'numeric',month:'long'})}</small><b>${esc(DY[e.k]?DY[e.k]()[0]:e.title)}</b><p>${esc(DY[e.k]?DY[e.k]()[1]:e.text)}</p></div></article>`).join('')};
   draw();loadPhotos(L).then(()=>{if(!$('diary').hidden)draw()})};
 function homeTop(){
@@ -735,6 +743,7 @@ function enterHome(){
   $('guestBanner').hidden=!guest;if(guest)$('guestBanner').textContent=`${S.away.g}’s home · ${S.name} is visiting`;
   $('awayScene').hidden=!away;$('whereBtn').hidden=!away;
   const missed=!away&&!sleeping()&&S.born&&gap>2*DAY;
+  if(S.born&&gap>20*60000||!enterHome.once){enterHome.once=1;track('home_open',{night:sl,away:!!away,missed,gap_h:Math.round(gap/36e5)})}
   if(away){$('noteT').textContent=`Went to visit ${S.away.d} 🐾`;$('whereBtn').textContent=`Where is ${S.name}?`;$('status').classList.remove('on')}
   const st=$('still');
   // в гостях — кадр комнаты без кота (на room.jpg на домике сидит другой кот)
@@ -770,7 +779,7 @@ $('ncWake').onclick=()=>wake(()=>{});
 // приближение: двойной тап по котёнку — ближе, «‹ Комната» — назад
 function zoneRaw(){const z=zoomOn;zoomOn=false;const r=zone();zoomOn=z;return r}
 function aimZoom(){const r=zoneRaw(),H=$('home').getBoundingClientRect();if(!r)return;const cx=Math.min(Math.max(r.x+r.w/2,H.width*.2),H.width*.8),cy=Math.min(Math.max(r.y+r.h/2,H.height*.25),H.height*.75);zo=[cx,cy];[front,back,$('still')].forEach(v=>v.style.transformOrigin=`${cx}px ${cy}px`)}
-function setZoom(on){if(on&&(sleeping()||(S.away&&!guest)))on=false;zoomOn=on;$('home').classList.toggle('zoom',on);$('roomBtn').hidden=!on;clearInterval(zoomT);if(on){aimZoom();zoomT=setInterval(aimZoom,900);$('zHint').hidden=true;if(!S.zoomed){S.zoomed=1;save()}}}
+function setZoom(on){if(on&&(sleeping()||(S.away&&!guest)))on=false;if(on&&!zoomOn)track('zoom');zoomOn=on;$('home').classList.toggle('zoom',on);$('roomBtn').hidden=!on;clearInterval(zoomT);if(on){aimZoom();zoomT=setInterval(aimZoom,900);$('zHint').hidden=true;if(!S.zoomed){S.zoomed=1;save()}}}
 $('roomBtn').onclick=()=>setZoom(false);window.mewZone=()=>zone();window.mewPlay=id=>play(id); // для автотестов
 function callPill(){const b=$('callBtn');b.classList.toggle('hot',!(S.away&&!guest)&&!sleeping()&&(callFirst||cur==='tree'||cur==='slide'));b.setAttribute('aria-label',`Call ${acc()}`)}
 const notHome=()=>{if(S.away&&!guest){status(`${S.name} is at ${S.away.g}’s`);return true}};
@@ -829,19 +838,19 @@ const NEEDS=[['food',40,'🍽','Feed'],['energy',25,'😴','Let them rest'],['mo
 function bubble(){const b=$('bub');if((S.away&&!guest)||sleeping()||!$('coach').hidden||pend||hold||['eat','drink','pet','petLie'].includes(cur)){b.hidden=true;return}let best=null,bd=0;for(const k of NEEDS){const d=(k[1]-S.needs[k[0]])/k[1];if(d>bd){bd=d;best=k}}b.hidden=!best;if(best){b.textContent=best[2];b.dataset.k=best[0];b.setAttribute('aria-label',best[3])}}
 $('bub').onclick=()=>{const k=$('bub').dataset.k;if(k==='food')openFeed();else if(k==='mood')doPlay();else if(k==='social')doCall();else{status(`${S.name} lay down for a rest 😴`);S.needs.energy=clamp(S.needs.energy+25);queue=[];play('roll');homeTop();save()}};
 // --- действия: одно действие = одна реакция, очередь не длиннее одного ролика
-function wake(fn){confirmBuy(`Wake ${acc()} up?`,`${S.name} is sound asleep. You can wake ${him()} for a little while.`,()=>{wokeUntil=Date.now()+15*60000;enterHome();fn()},'Yes, wake up','Let them sleep')}
+function wake(fn){confirmBuy(`Wake ${acc()} up?`,`${S.name} is sound asleep. You can wake ${him()} for a little while.`,()=>{track('woke_up');wokeUntil=Date.now()+15*60000;enterHome();fn()},'Yes, wake up','Let them sleep')}
 function doCall(){showUI();if(notHome())return;if(sleeping()){wake(doCall);return}callFirst=false;habit('call');status(`${S.name}, come here! 🐾`);queue=[];play(Math.random()<.5?'come':'come2')}
 function doPlay(){showUI();if(notHome())return;if(!sleeping()&&S.needs.energy>=20)diary('play1',2500);if(sleeping()){wake(doPlay);return}if(S.needs.energy<20){status(`${S.name} is tired. Let ${him()} rest`);return}habit('play');status('Slide time! 🎾');queue=['roll'];play('slide')}
 function openSheet(id){closeSheets();$(id).classList.add('on');$('scrim').classList.add('on');clearTimeout(hideT)}
 function openFeed(){showUI();if(notHome())return;if(sleeping()){wake(openFeed);return}$('feedT').textContent='Feed '+acc();const fd=Math.round(S.needs.food),full=fd>=FULL;$('foodSub').textContent=full?'full, not now':'free';document.querySelector('[data-f=food]').classList.toggle('full',full);$('fbI').style.width=fd+'%';$('fbI').style.background=fd<40?'#FF9F0A':'#30D158';$('fbT').textContent=fd+'% · '+(full?'full':fd<40?'hungry':'can eat');$('fbT').className=fd<40?'lo':'';$('trSub').textContent=S.treat?`in stock: ${S.treat}`:'buy for 10 🐾';openSheet('feedS')}
 function eat(p,msg,clip){if(p.food)habit('feed');if(p.food)diary('eat1',2500);pend=p;status(msg);queue=[];play(clip||'eat');save()}
-function giveTreat(){diary('treat1',2500);const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} loves it! ${S.paws} 🐾 left`:`Yum! ${S.name} loves it 😻`},'A treat! Meow! 🐟');homeTop()}
+function giveTreat(){track('treat');diary('treat1',2500);const first=!S.firstTreat;S.firstTreat=true;$('ttip').hidden=true;eat({food:45,mood:15,msg:first?`${S.name} loves it! ${S.paws} 🐾 left`:`Yum! ${S.name} loves it 😻`},'A treat! Meow! 🐟');homeTop()}
 $('callBtn').onclick=doCall;$('cPlay').onclick=doPlay;$('cFeed').onclick=openFeed;
 $('cMenu').onclick=()=>{homeTop();openSheet('menuS')};
 $('feedS').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;closeSheets();showUI();
   if(f==='food'&&S.needs.food>=FULL){status(`${S.name} is full — no need to eat right now 😋`);return}
   if(f==='food')eat({food:45,msg:`Yum! ${S.name} has eaten 😋`},`${S.name} is eating… 🍽`);
-  if(f==='water')eat({mood:2,msg:`${S.name} had some water 💧`},'Drinking water 💧','drink');
+  if(f==='water')track('water'),eat({mood:2,msg:`${S.name} had some water 💧`},'Drinking water 💧','drink');
   if(f==='treat'){if(S.treat){S.treat--;giveTreat()}else if(S.paws<10)confirmBuy('Not enough paws',`A treat costs 10 🐾, you have ${S.paws}. Walk to earn: 500 steps = 5 🐾.`,()=>go('steps'),'To steps','Later');else confirmBuy('Buy a treat for 10 🐾?',`You’ll have ${S.paws-10} 🐾 left.`,()=>{S.paws-=10;giveTreat();save()},'Buy')}
   save()};
 $('whoBtn').onclick=()=>go('passport');
@@ -941,7 +950,7 @@ R.steps=()=>{
   $('tiers').innerHTML=TIERS.map(([s,p])=>`<div class="tile"><b>${s.toLocaleString('en')} steps — ${p} 🐾 total</b><small>${S.claimed>=p?'Claimed':S.steps>=s?'Available':(s-S.steps).toLocaleString('en')+' steps to go'}</small></div>`).join('');
   const give=avail-S.claimed;$('claim').disabled=give<=0;$('claim').textContent=give>0?`Claim ${give} 🐾`:'Nothing to claim yet';$('stNote').textContent=(S.claimed?`Already claimed: ${S.claimed} 🐾. `:'')+'Rewards don’t stack: you get paws for the highest step goal reached.';
 };
-$('claim').onclick=()=>{const avail=TIERS.filter(t=>S.steps>=t[0]).reduce((a,t)=>Math.max(a,t[1]),0),g=avail-S.claimed;S.paws+=g;S.claimed=avail;save();R.steps();info(`+${g} 🐾`,`For ${S.steps.toLocaleString('en')} steps. You now have ${S.paws} 🐾.`)};
+$('claim').onclick=()=>{const avail=TIERS.filter(t=>S.steps>=t[0]).reduce((a,t)=>Math.max(a,t[1]),0),g=avail-S.claimed;track('steps_claim',{paws:g});S.paws+=g;S.claimed=avail;save();R.steps();info(`+${g} 🐾`,`For ${S.steps.toLocaleString('en')} steps. You now have ${S.paws} 🐾.`)};
 $('addSteps').onclick=()=>{S.steps+=500;save();R.steps()};
 
 // ---------- shop ----------
@@ -958,7 +967,7 @@ R.shop=()=>{
 $('shSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;[...$('shSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('shCol').hidden=b.dataset.v!=='col';$('shCoins').hidden=b.dataset.v==='col'};
 $('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const i=ITEMS.find(x=>x.id===b.dataset.buy);const have=i.paws?S.paws:S.coins,cost=i.paws||i.coins,cur=i.paws?'🐾':'MewCoins';
   if(have<cost){confirmBuy(`Not enough ${cur}`,`You need ${cost}, you have ${have}. ${i.paws?'Walk to earn: 500 steps = 5 🐾.':''}`,null);return}
-  confirmBuy(`${i.n} for ${cost} ${cur}?`,`You’ll have ${have-cost} ${cur} left.`,()=>{if(i.paws)S.paws-=cost;else S.coins-=cost;i.buy();save();R.shop()})});
+  confirmBuy(`${i.n} for ${cost} ${cur}?`,`You’ll have ${have-cost} ${cur} left.`,()=>{track('shop_buy',{item:i.id,cost,currency:i.paws?'paws':'coins'});if(i.paws)S.paws-=cost;else S.coins-=cost;i.buy();save();R.shop()})});
 document.addEventListener('click',e=>{if(e.target.closest('[data-plan]'))gate(()=>confirmBuy('Payments not connected','This is a prototype: the App Store / Google Play purchase sheet will appear in the app.',null))});
 
 // ---------- more / passport / album ----------
@@ -972,7 +981,7 @@ $('dDayT').onclick=()=>{nightOv=false;hist=[];go('home',false);enterHome();if(!c
 $('dReset').onclick=()=>confirmBuy('Start over?','Your pet, album and chats in this browser will be deleted.',()=>{S=fresh();save();cur=null;hist=[];go('welcome',false)});
 R.passport=()=>{const a=age();$('ppName').textContent=S.name;$('ppAge').textContent=a.txt;$('ppBreed').textContent=`Golden • British Shorthair • ${S.sex==='f'?'girl':'boy'}`;$('ppFeel').textContent=feel();const tr=TRAITS[S.trait],fv=favorite(),hk=['morning','day','evening'].sort((a,b)=>S.hab[b]-S.hab[a])[0];$('ppChar').textContent=`${tr[0]}: ${tr[1]}`;$('ppFav').textContent=fv?`Loves ${FAV[fv]}`:'Still getting to know you';$('ppWhen').textContent=S.hab[hk]>2?`You usually visit in the ${hk==='day'?'afternoon':hk}`:'';[['ppF','food'],['ppM','mood'],['ppE','energy']].forEach(([id,k])=>{const v=Math.round(S.needs[k]);$(id).style.width=v+'%';$(id).style.background=v<35?'#FF9F0A':'#30D158'});$('ppBorn').textContent=new Date(S.born).toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'})};
 const albList=()=>S.album.filter(a=>!a.src&&photoSrc(a));
-R.album=()=>{loadPhotos(S.album).then(()=>{if(!$('album').hidden)drawAlb()});drawAlb()};
+R.album=()=>{track('album_open');loadPhotos(S.album).then(()=>{if(!$('album').hidden)drawAlb()});drawAlb()};
 function drawAlb(){$('albGrid').innerHTML=albList().map((a,i)=>`<button data-pola="${i}" aria-label="Photo ${esc(a.label)}"><img src="${photoSrc(a)}" alt=""></button>`).join('')||'<p class="sub" style="grid-column:1/-1">Nothing here yet. Tap “Photo” at home to make a polaroid.</p>'};
 $('albGrid').onclick=e=>{const b=e.target.closest('[data-pola]');if(!b)return;showPola(photoSrc(albList()[+b.dataset.pola]),false)};
 R['firsthome-view']=()=>{$('invIc').innerHTML=(S.ball?`<span title="Ball">${SV.ball}</span>`:'')+(S.bed?`<span title="Bed">${SV.bed}</span>`:'')+(S.treat?`<span title="Treats">${SV.treat}</span>`:'');$('invList').textContent=`Two bowls${S.ball?', a ball':''}${S.bed?', a cloud bed':''}${S.treat?`, treats: ${S.treat}`:''}`};
