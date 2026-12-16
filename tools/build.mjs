@@ -10,13 +10,13 @@ import * as AR from './content.ar.mjs';
 import { tr } from './i18n.ar.mjs';
 import { ARTICLES, ARTICLES_UI } from './articles.mjs';
 import { PORTFOLIO, PORTFOLIO_UI } from './portfolio.mjs';
-import { BIZ, BIZ_UI, CASE, CONTACT } from './biz.mjs';
+import { BIZ, BIZ_UI, CONTACT } from './biz.mjs';
 import { NAV, HOME, SLIDES } from './imm.mjs';
 // Arabic: made from the English copy through the table in i18n.ar.mjs
 NAV.ar = tr(NAV.en); HOME.ar = tr(HOME.en); SLIDES.ar = tr(SLIDES.en);
 // two-line slide titles read better rebuilt in Arabic word order
 { const T2 = { studio: ['استوديو', 'رقمي'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
-BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ_UI.ar = tr(BIZ_UI.en); CASE.ar = tr(CASE.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
+BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
 const LANGS = [['en', 'English', EN], ['ru', 'Русский', RU], ['ar', 'العربية', AR]];
@@ -388,12 +388,12 @@ document.addEventListener('click', e => {
 }
 
 
-// Development services: /development/ hub, /crm/, /crm-china/, /websites/, /chatbots/, /cases/hermes-crm/ (tools/biz.mjs)
+// Development services: /development/ hub, /crm/, /crm-china/, /websites/, /chatbots/ (tools/biz.mjs)
 const fmtRub = n => n.toLocaleString(LANG === 'ru' ? 'ru-RU' : 'en-US').replace(/,/g, LANG === 'ru' ? ' ' : ',');
 const bzImg = id => (id.startsWith('/') ? id : `/media/pf/${id}-${IMGL()}.jpg`) + `?v=${MV}`;
 const bzSections = secs => secs.map(x => `<h2>${x.h}</h2>${(x.p || []).map(t => `<p>${t}</p>`).join('')}${x.list ? `<ul>${x.list.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`).join('');
 const bzFacts = (U, f) => `<dl class="bz-facts" aria-label="${U.facts}">${f.filter(([, v]) => !/\$\d/.test(v)).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${SHOWN().filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}<li><a href="/${CASE.slug}/">${U.case}: Hermes CRM</a></li><li><a href="/portfolio/">${PORTFOLIO_UI[LANG].nav}</a></li></ul></nav>`;
+const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${SHOWN().filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}<li><a href="/portfolio/">${PORTFOLIO_UI[LANG].nav}</a></li></ul></nav>`;
 const bzContact = (U, svc) => { const C = U.c, wa = `${CONTACT.wa}?text=${encodeURIComponent(C.waText + (svc ? ': ' + svc : ''))}`;
   return `<section class="bz-c" id="contact" aria-labelledby="bzc-h"><h2 id="bzc-h">${C.h}</h2><p>${C.p}</p>
   <p class="bz-msg"><a class="pill bz-tg" href="${CONTACT.tg}" target="_blank" rel="noopener">${C.tg}</a><a class="pill ol bz-wa" href="${wa}" target="_blank" rel="noopener">${C.wa}</a></p>
@@ -441,7 +441,7 @@ ${gnav(true)}
     <h1>${T.h1}</h1>
     <p class="art-lead">${T.lead}</p>
     ${bzFacts(U, T.facts)}
-    <p class="ctas"><a class="pill" href="#contact">${U.start}</a>${T.caseLink ? `<a class="pill ol" href="/${CASE.slug}/">${U.see}</a>` : ''}</p>
+    <p class="ctas"><a class="pill" href="#contact">${U.start}</a></p>
     <figure class="art-img"><img src="${bzImg(B.img)}" alt="${esc(T.name)}" width="1600" height="900" decoding="async" fetchpriority="high"></figure>
     <div class="art-body">${bzSections(T.sections)}
       <h2>${U.steps}</h2><ol>${T.steps.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ol>
@@ -449,36 +449,6 @@ ${gnav(true)}
     <section class="bz-faq" aria-labelledby="faq-h"><h2 id="faq-h">${U.faq}</h2><div class="faq">${T.faq.map(([q, a]) => `<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></section>
     ${bzContact(U, T.name)}
     ${bzOthers(U, B.slug)}
-  </article>
-</main>
-${footer(true)}
-${BZ_JS}
-<script type="module" src="/static/js/sub.js?v=${V}"></script>
-</body>
-</html>
-`;
-}
-function casePage() {
-  const U = BIZ_UI[LANG], T = CASE[LANG], path = `/${CASE.slug}/`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: T.desc, inLanguage: LANG, datePublished: '2026-11-29', dateModified: BUILD_DATE, image: `${SITE.url}/media/pf/${CASE.img[0]}-${IMGL()}.jpg`, url: `${SITE.url}${path}`, mainEntityOfPage: `${SITE.url}${path}`, author: ORG(), publisher: ORG(), about: { '@type': 'SoftwareApplication', name: 'Hermes CRM', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: ['ru', 'zh'] } }, crumbs([L.ui.home, '/'], [U.hub, '/development/'], [U.case + ': Hermes CRM', path])];
-  return `${head({ title: T.title, desc: T.desc, path, og: '/media/og/cases/hermes-crm.jpg', ld })}
-<body class="sub arts bz">
-<a class="skip" href="#main">${L.skip}</a>
-${gnav(true)}
-<main id="main">
-  <article class="art wrap">
-    <p class="art-k"><a href="/development/">${U.hub}</a> · ${U.case}</p>
-    <h1>${T.h1}</h1>
-    <p class="art-lead">${T.lead}</p>
-    ${bzFacts(U, T.facts)}
-    <figure class="art-img"><img src="${bzImg(CASE.img[0])}" alt="Hermes CRM" width="1600" height="900" decoding="async" fetchpriority="high"></figure>
-    <div class="art-body">${bzSections(T.sections.slice(0, 2))}
-      <figure class="art-img"><img src="${bzImg(CASE.img[1])}" alt="Hermes CRM" width="1600" height="900" loading="lazy" decoding="async"></figure>
-      ${bzSections(T.sections.slice(2))}
-      <figure class="art-img"><img src="${bzImg(CASE.img[2])}" alt="Hermes CRM" width="1600" height="900" loading="lazy" decoding="async"></figure>
-    </div>
-    ${bzContact(U, BIZ.find(b => b.slug === 'crm-china')[LANG].name)}
-    ${bzOthers(U, '')}
   </article>
 </main>
 ${footer(true)}
@@ -620,8 +590,7 @@ function bizHub() {
 ${gnav(true)}
 <main id="main">
   <header class="st-h wrap"><h1>${H.h1}</h1><p class="sub">${H.lead}</p></header>
-  <div class="ac-grid wrap">${SHOWN().map(b => `<a class="ac rv" href="/${b.slug}/"><span class="ac-img"><img src="${bzImg(b.img)}" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>${b[LANG].name}</b><small>${b[LANG].desc}</small><em>${BIZ_UI[LANG].more || ''} ${ARROW}</em></span></a>`).join('')}
-    <a class="ac rv" href="/${CASE.slug}/"><span class="ac-img"><img src="${bzImg(CASE.img[2])}" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>${U.case}: Hermes CRM</b><small>${CASE[LANG].desc}</small><em>${U.see} ${ARROW}</em></span></a></div>
+  <div class="ac-grid wrap">${SHOWN().map(b => `<a class="ac rv" href="/${b.slug}/"><span class="ac-img"><img src="${bzImg(b.img)}" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>${b[LANG].name}</b><small>${b[LANG].desc}</small><em>${BIZ_UI[LANG].more || ''} ${ARROW}</em></span></a>`).join('')}</div>
   <div class="art wrap">${bzContact(U, '')}</div>
 </main>
 ${footer(true)}
@@ -674,9 +643,8 @@ for (const [code, , C] of LANGS) {
   out('/contact/', contactPage());
   out('/about/', studioPage());
   for (const B of SHOWN()) out(`/${B.slug}/`, bizPage(B));
-  out(`/${CASE.slug}/`, casePage());
   if (code !== 'ar') { out('/articles/', articlesIndex()); for (const a of ARTICLES) out(`/articles/${a.slug}/`, articlePage(a)); }
-  for (const p of ['/', ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), `/${CASE.slug}/`, '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)].filter(p => !(code === 'ar' && NOAR(p)))) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
+  for (const p of ['/', ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)].filter(p => !(code === 'ar' && NOAR(p)))) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
 }
 useLang('en', EN);
 old.forEach(([a, b]) => { redirect(a, b); redirect('/ru' + a, '/ru' + b); });
