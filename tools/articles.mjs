@@ -8,6 +8,113 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'landing-page-vs-website', date: '2026-12-16', img: '/media/a/landing-page-vs-website.webp', page: 'websites',
+  sources: [
+    ['Sostav (KLEVER LAB blog) — Лендинг или корпоративный сайт: выбор определяет канал трафика, а не бюджет (14 Sep 2026)', 'https://www.sostav.ru/blogs/287235/108461'],
+    ['Bitrix24 Journal — Что выбрать бизнесу: лендинг или сайт (21 Sep 2026)', 'https://www.bitrix24.ru/journal/landing-page-vs-website/'],
+    ['Leadpages — Landing page conversion benchmarks 2026, citing Unbounce data (updated 14 Oct 2026)', 'https://www.leadpages.com/blog/landing-page-conversion-benchmarks-2026'],
+    ['Whitehat SEO — What is a landing page? Landing page vs homepage (3 Feb 2026)', 'https://whitehat-seo.co.uk/blog/what-is-a-landing-page'],
+    ['Hostinger — Landing page statistics for 2026 (updated 9 Nov 2026)', 'https://www.hostinger.com/my/tutorials/landing-page-statistics/'],
+  ],
+  en: { title: 'Landing page or company website: which one does your business need?', desc: 'Landing page or company website? A plain comparison: what each one does, where your traffic comes from, timelines, SEO and when a business needs both.',
+    body: `<p>“Do we need a landing page or a full website?” is one of the first questions we hear when someone wants to go online. The honest answer is not about budget. It depends on what you sell, how many offers you have and, above all, where your visitors will come from. Here is a plain comparison of a <b>landing page vs a company website</b>, so you can choose before you pay anyone.</p>
+<figure><img src="/media/a/landing-page-vs-website-en.svg" width="1200" height="560" alt="Comparison: a landing page is one page with one offer and one action, live in days, best for ads and launches; a company website has several pages such as services, cases and blog, live in weeks, best for search traffic and trust" loading="lazy" decoding="async"><figcaption>Two tools for two jobs. Many businesses end up using both.</figcaption></figure>
+<h2>What is the difference?</h2>
+<p>A <b>landing page</b> is a single page built for one marketing goal: book a call, order a product, sign up for an event. It has one offer, one main button and usually little or no navigation, so nothing distracts the visitor.</p>
+<p>A <b>company website</b> is a set of pages under one domain: home, services, cases, about, contacts, often a blog. Its job is broader. It explains who you are, earns trust and gives search engines many pages to show for many different questions.</p>
+<h2>Start with your traffic, not your budget</h2>
+<p>A useful rule from a September 2026 column on Sostav: the format follows the traffic channel. We agree, and in practice it looks like this:</p>
+<ul>
+<li><b>Paid ads</b> (Google, Meta, TikTok): a landing page almost always wins. The ad promises one thing, the page delivers exactly that.</li>
+<li><b>Search</b> (people find you on Google): you need many pages, one for each group of questions. A single page can only rank for a few narrow phrases.</li>
+<li><b>Social and content:</b> sections, articles and cases give people something to share and come back to.</li>
+<li><b>Direct visits and referrals:</b> people who already heard of you type your name and expect a proper company website.</li>
+</ul>
+<p>If all your traffic will be paid, a landing page can serve you for a long time. If you plan to grow from search, a one-pager hits a ceiling within months.</p>
+<h2>When a landing page is the right choice</h2>
+<ul>
+<li>You sell one to three products or one service.</li>
+<li>You are launching something and want to test demand fast.</li>
+<li>You run an ad campaign, an event, a seasonal offer or a pre-order.</li>
+<li>You need leads now, and a full site can wait.</li>
+</ul>
+<p>For context, the Unbounce benchmark that Leadpages and other 2026 guides cite puts the median landing page conversion rate at about 6.6% across industries. Treat it as a reference point, not a promise: results vary widely by niche, offer and traffic source.</p>
+<h2>When you need a company website</h2>
+<ul>
+<li>You have many services or products, or several audiences.</li>
+<li>Clients compare you with competitors and need cases, team and reviews before they trust you. This is typical for B2B, clinics, real estate, education and hotels.</li>
+<li>You want steady traffic from Google and Yandex, not only from ads.</li>
+<li>You plan to publish news, articles or a portfolio regularly.</li>
+</ul>
+<p>A website takes longer: weeks rather than days, because there is more content to write and more pages to design and test. We described the full path in <a href="/articles/order-business-website/">how to order a business website</a>.</p>
+<h2>The common answer: both</h2>
+<p>For most growing businesses the best setup is a hybrid. The company website lives on your main domain and works for search and trust. Separate landing pages are built for each campaign, product launch or season, and each one matches its ad exactly. Guides from Sostav and Whitehat SEO recommend the same thing: do not send paid traffic to your homepage, and do not expect one landing page to carry your SEO.</p>
+<h2>Quick checklist before you decide</h2>
+<ol>
+<li>Where will most visitors come from in the next six months?</li>
+<li>How many offers do you need to explain?</li>
+<li>Do clients need proof (cases, reviews, team) before they buy?</li>
+<li>How soon do you need to start getting requests?</li>
+<li>Who will add new pages and texts later?</li>
+</ol>
+<p>Four answers pointing to “ads, one offer, now” mean a landing page. Answers pointing to “search, many services, trust” mean a website. Mixed answers usually mean both, in that order: a landing page first for quick results, then the website around it.</p>
+<p>VERGHÉTHORN designs and builds landing pages and company websites, with our own video and photography when the page needs it. Show us your idea on the <a href="/websites/">websites page</a> or <a href="/start/">start a project</a>, and we will tell you honestly which format fits. Behind-the-scenes and new work go out on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Cover photo: Hal Gatewood, <a href="https://unsplash.com/photos/tZc3vjPCk-Q" rel="nofollow noopener" target="_blank">Unsplash</a>.</small></p>` },
+  ru: { title: 'Лендинг или сайт компании: что выбрать бизнесу', desc: 'Лендинг или многостраничный сайт? Простое сравнение: что делает каждый формат, откуда придёт трафик, сроки запуска, SEO и когда бизнесу нужно и то и другое.',
+    body: `<p>«Нам нужен лендинг или полноценный сайт?» — один из первых вопросов, который задают, когда бизнес выходит в интернет. Честный ответ зависит не от бюджета. Он зависит от того, что вы продаёте, сколько у вас предложений и, главное, откуда к вам придут люди. Разбираем простыми словами, <b>что выбрать: лендинг или сайт компании</b>, чтобы решить до того, как платить подрядчику.</p>
+<figure><img src="/media/a/landing-page-vs-website-ru.svg" width="1200" height="560" alt="Сравнение: лендинг — одна страница, одно предложение, одно действие, запуск за дни, подходит для рекламы и запуска; сайт компании — много страниц: услуги, кейсы, блог, запуск за недели, подходит для поиска и доверия" loading="lazy" decoding="async"><figcaption>Два инструмента для двух задач. Многим бизнесам в итоге нужны оба.</figcaption></figure>
+<h2>Чем отличается лендинг от сайта</h2>
+<p><b>Лендинг</b> — одна страница под одну маркетинговую цель: записаться, купить, оставить заявку. На ней одно предложение, одна главная кнопка и почти нет меню, чтобы человек не отвлекался.</p>
+<p><b>Сайт компании</b> (многостраничный, корпоративный) — набор страниц на одном домене: главная, услуги, кейсы, о компании, контакты, часто блог. Его задача шире: объяснить, кто вы, вызвать доверие и дать поисковикам много страниц под разные запросы.</p>
+<h2>Сначала трафик, потом бюджет</h2>
+<p>В колонке на Sostav (сентябрь 2026) хорошо сформулировано: формат определяет канал трафика. На практике это выглядит так:</p>
+<ul>
+<li><b>Контекстная и таргетированная реклама</b> (Яндекс Директ, Google, соцсети): лендинг почти всегда выигрывает. Объявление обещает одно, страница даёт ровно это.</li>
+<li><b>Поиск</b> (вас находят в Яндексе и Google): нужно много страниц, по одной на группу запросов. Одна страница выйдет в топ разве что по узким низкочастотным фразам.</li>
+<li><b>Соцсети и контент:</b> разделы, статьи и кейсы дают повод поделиться и вернуться.</li>
+<li><b>Прямые заходы и рекомендации:</b> человек уже слышал о вас, вбивает название и ждёт нормальный сайт компании.</li>
+</ul>
+<p>Если весь трафик будет платным, лендинга может хватить надолго. Если планируете расти из поиска, одностраничник упрётся в потолок через несколько месяцев.</p>
+<h2>Когда лучше лендинг</h2>
+<ul>
+<li>Вы продаёте один–три товара или одну услугу.</li>
+<li>Запускаете новый продукт и хотите быстро проверить спрос.</li>
+<li>Ведёте рекламную кампанию, продаёте билеты на мероприятие, сезонное предложение или предзаказ.</li>
+<li>Заявки нужны сейчас, а полноценный сайт может подождать.</li>
+</ul>
+<p>Для ориентира: по данным Unbounce, на которые ссылаются Leadpages и другие обзоры 2026 года, медианная конверсия лендингов по всем отраслям — около 6,6%. Это точка отсчёта, а не обещание: цифры сильно зависят от ниши, оффера и источника трафика. В журнале Битрикс24 называют обычный разброс 2–15%.</p>
+<h2>Когда нужен сайт компании</h2>
+<ul>
+<li>У вас много услуг или товаров либо несколько разных аудиторий.</li>
+<li>Клиенты сравнивают вас с конкурентами и до покупки хотят видеть кейсы, команду и отзывы. Так обычно в B2B, медицине, недвижимости, образовании и отелях.</li>
+<li>Нужен стабильный поток из Яндекса и Google, а не только из рекламы.</li>
+<li>Вы собираетесь регулярно публиковать новости, статьи или портфолио.</li>
+</ul>
+<p>Сайт делается дольше — неделями, а не днями: больше текстов, страниц и проверок. Весь путь мы разобрали в статье <a href="/articles/order-business-website/">«Как заказать сайт для бизнеса»</a>.</p>
+<h2>Частый ответ: и то и другое</h2>
+<p>Для растущего бизнеса обычно лучше гибрид. Сайт компании живёт на основном домене и работает на поиск и доверие. Под каждую кампанию, запуск или сезон делают отдельный лендинг, который точно совпадает с рекламой. Это же советуют и Sostav, и британское агентство Whitehat SEO: не вести платный трафик на главную и не ждать, что один лендинг вытянет SEO.</p>
+<h2>Что важно в любом формате</h2>
+<p>Лендинг или сайт — правила хорошей страницы общие. Большинство людей откроют её с телефона: в обзоре Leadpages со ссылкой на Unbounce доля мобильных посетителей лендингов — около 83%. Поэтому страницу проектируют сначала под смартфон, а уже потом под компьютер.</p>
+<ul>
+<li><b>Скорость.</b> Страница должна открываться за секунды даже на мобильном интернете: тяжёлые картинки и лишние скрипты съедают заявки.</li>
+<li><b>Одна понятная кнопка</b> на первом экране: позвонить, написать в WhatsApp, оставить заявку.</li>
+<li><b>Настоящие фото и видео</b> вашей работы вызывают больше доверия, чем стоковые.</li>
+<li><b>Домен и доступы — на вас</b>, а не на подрядчика.</li>
+<li><b>Аналитика</b> с первого дня, чтобы видеть, откуда приходят люди и где уходят.</li>
+</ul>
+<h2>Короткий чек-лист перед выбором</h2>
+<ol>
+<li>Откуда придёт большинство посетителей в ближайшие полгода?</li>
+<li>Сколько предложений нужно объяснить?</li>
+<li>Нужны ли клиентам доказательства — кейсы, отзывы, команда — до покупки?</li>
+<li>Как быстро нужны первые заявки?</li>
+<li>Кто будет добавлять новые страницы и тексты потом?</li>
+</ol>
+<p>Если ответы складываются в «реклама, одно предложение, срочно» — берите лендинг. Если в «поиск, много услуг, доверие» — сайт. Смешанные ответы обычно означают оба формата по очереди: сначала лендинг для быстрых заявок, потом сайт вокруг него.</p>
+<p>VERGHÉTHORN проектирует и делает лендинги и сайты компаний — со своей видеосъёмкой и фото, если странице это нужно. Расскажите об идее на <a href="/websites/">странице про сайты</a> или <a href="/start/">начните проект</a>, и мы честно скажем, какой формат вам подходит. Новые работы и закулисье — на нашем <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото на обложке: Hal Gatewood, <a href="https://unsplash.com/photos/tZc3vjPCk-Q" rel="nofollow noopener" target="_blank">Unsplash</a>.</small></p>` },
+},
+{
   slug: 'video-production-brief', date: '2026-12-15', img: '/media/a/video-production-brief.webp', page: 'commercials',
   sources: [
     ['Boords — Creative brief template: fields, budget, approvers, review rounds (updated 9 Nov 2026)', 'https://boords.com/creative-brief-template'],
