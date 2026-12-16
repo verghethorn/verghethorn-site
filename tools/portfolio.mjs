@@ -15,16 +15,6 @@ export const PORTFOLIO_UI = {
 };
 const T = (en, ru) => ({ en, ru });
 export const PORTFOLIO = [
-  { id: 'expo', name: 'HermesExpo International', href: { en: '/hermesexpo/b/', ru: '/hermesexpo/b/ru/' },
-    cat: T('Corporate website · B2B · 6 languages', 'Корпоративный сайт · B2B · 6 языков'),
-    lead: T('A cinematic website for a Foshan-based supplier of turnkey hotels, factories, machinery and urban spaces.', 'Кинематографичный сайт поставщика из Фошаня: гостиницы, заводы, спецтехника и городская среда под ключ.'),
-    points: T(['Six languages, including Chinese, Kazakh, Kyrgyz and Uzbek', 'Full-screen scenes with a particle transition', 'Interactive 3D globe of delivery routes', 'An assistant that sends requests straight into the CRM'], ['Шесть языков, включая китайский, казахский, кыргызский и узбекский', 'Полноэкранные сцены с переходом через частицы', 'Интерактивный 3D-глобус маршрутов поставок', 'Помощник, который передаёт заявку прямо в CRM']),
-    status: T('Live website', 'Действующий сайт') },
-  { id: 'crm', name: 'Hermes CRM', href: { en: '/hermes/', ru: '/hermes/' },
-    cat: T('Custom CRM · Russian / Chinese', 'Индивидуальная CRM · русский / китайский'),
-    lead: T('A bilingual CRM for China–Russia trade: requests, costings, deals, money, loans and the team in one system.', 'Двуязычная CRM для торговли Китай — Россия: заявки, расчёты, сделки, деньги, займы и команда в одной системе.'),
-    points: T(['Role-based access for five roles', 'Live deal map with arcs from Foshan', 'Money, loans with contracts, reconciliation', 'Central-bank rates every morning'], ['Права доступа для пяти ролей', 'Живая карта сделок с дугами из Фошаня', 'Деньги, займы с договорами, акт сверки', 'Курсы ЦБ каждое утро']),
-    status: T('Working system · sign-in for staff, demo on request', 'Рабочая система · вход для сотрудников, демо по запросу') },
   { id: 'site', name: 'VERGHÉTHORN', href: { en: '/', ru: '/' },
     cat: T('Studio website · cinematic web', 'Сайт студии · кинематографичный веб'),
     lead: T('This website: a full-screen slider in 4K where each card opens into the whole screen, our name standing on a mountain, service pages, prices in dollars and a live AI agent.', 'Этот сайт: полноэкранный слайдер в 4K, где каждая карточка раскрывается на весь экран, наше имя на склоне горы, страницы услуг, цены в долларах и живой AI-агент.'),

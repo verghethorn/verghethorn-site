@@ -1,4 +1,4 @@
-// Development services (CRM, websites, chatbots) + Hermes CRM case. Pages: /development/, /crm/, /crm-china/, /websites/, /chatbots/, /cases/hermes-crm/
+// Development services (CRM, websites, chatbots) Pages: /development/, /crm/, /crm-china/, /websites/, /chatbots/
 // Facts only from real projects (VERGHETHORN-DIGITAL-PORTFOLIO). Prices "from" = the same as on Avito.
 const T = (en, ru) => ({ en, ru });
 
@@ -29,7 +29,6 @@ export const BIZ = [
       steps: [['Call, 30 minutes', 'We go through how your work flows today and where it breaks.'], ['Scheme and prototype', 'You see the screens before development starts.'], ['Development in stages', 'Every week you see a working result.'], ['Launch', 'Training for the team and support after launch.']],
       prices: [['CRM development from scratch', 600], ['Analysis of processes and choice of CRM', 60], ['Data migration from Excel or another CRM', 60], ['Integration with email, messengers and services', 120], ['Automation scenarios', 120], ['Team training', 40]],
       faq: [['How much does a custom CRM cost?', 'From $600 for a CRM with one or two key processes. Larger systems with money, partners and several roles are priced after a call — we give a fixed estimate per stage.'], ['How long does it take?', 'The first clickable prototype is ready in 1–2 weeks. A typical working version takes 3–8 weeks, delivered in stages.'], ['Can you move our data from Excel?', 'Yes. We import clients, deals and history from Excel, Google Sheets or another CRM.'], ['Do you work with companies outside Russia?', 'Yes. We work remotely and build interfaces in several languages — for example Russian and Chinese.'], ['Who owns the system?', 'You do. The system and data belong to your company; we can also support it monthly.']],
-      caseLink: true,
     },
     ru: {
       title: 'Разработка CRM под ваш бизнес — от $600 | VERGHÉTHORN',
@@ -46,7 +45,6 @@ export const BIZ = [
       steps: [['Созвон 30 минут', 'Разбираем, как устроена ваша работа сейчас и где она ломается.'], ['Схема и прототип', 'Вы видите экраны до начала разработки.'], ['Разработка по этапам', 'Каждую неделю показываем работающий результат.'], ['Запуск', 'Обучение команды и поддержка после запуска.']],
       prices: [['Разработка CRM с нуля', 600], ['Анализ процессов и подбор CRM', 60], ['Перенос данных из Excel и других CRM', 60], ['Интеграция с почтой, мессенджерами и сервисами', 120], ['Настройка автоматизаций и сценариев', 120], ['Обучение сотрудников', 40]],
       faq: [['Сколько стоит разработка CRM?', 'От $600 за CRM с одним-двумя ключевыми процессами. Большие системы с деньгами, партнёрами и несколькими ролями оцениваем после созвона — даём фиксированную цену на каждый этап.'], ['Сколько времени занимает разработка?', 'Кликабельный прототип — за 1–2 недели. Рабочая версия обычно 3–8 недель, сдаём по этапам.'], ['Перенесёте наши данные из Excel?', 'Да. Переносим клиентов, сделки и историю из Excel, Google Таблиц или другой CRM.'], ['Работаете с компаниями не из России?', 'Да. Работаем удалённо и делаем интерфейс на нескольких языках — например, на русском и китайском.'], ['Кому принадлежит система?', 'Вам. Система и данные принадлежат вашей компании; при желании берём на ежемесячную поддержку.']],
-      caseLink: true,
     },
   },
   {
@@ -56,8 +54,8 @@ export const BIZ = [
       desc: 'A bilingual CRM for importers and suppliers working between China and Russia: requests, costings, exchange rates, deals, money with partners, loans and reconciliation.',
       name: 'CRM for China–Russia trade',
       h1: 'CRM for trade between China and Russia — in Russian and Chinese',
-      lead: 'One system where the Chinese and Russian sides see the same path of money and goods — each in its own language. Built from a real project, Hermes CRM.',
-      facts: [['Interface', 'Russian + Chinese'], ['Currencies', 'RUB, CNY, USD and others'], ['Exchange rates', 'Central Bank rates every morning'], ['Based on', 'real project Hermes CRM'], ['Price', 'from $600']],
+      lead: 'One system where the Chinese and Russian sides see the same path of money and goods — each in its own language.',
+      facts: [['Interface', 'Russian + Chinese'], ['Currencies', 'RUB, CNY, USD and others'], ['Exchange rates', 'Central Bank rates every morning'], ['Price', 'from $600']],
       sections: [
         { h: 'The problems it solves', list: ['Requests and costings scattered across WeChat, WhatsApp and spreadsheets', 'Who calculates the request, at which rate, and who approved it', 'How much of the supplier’s money the Russian partner is holding', 'Logistics, customs and certification costs that eat the margin', 'Loans between companies and their repayment schedule', 'A reconciliation statement that takes days to assemble'] },
         { h: 'What is inside', list: ['Requests with a questionnaire per product direction', 'Costing → director’s check → partner’s costing → quote to the client', 'Deals with stages, balance and a live map of shipments', 'Money: currencies, money held by the partner, loans with contracts, reconciliation statement', 'Purchase rate entered by the partner and compared with the Central Bank rate', 'Team page with tasks and workload', 'Roles: director, assistant, managers, accountant, partner in Russia'] },
@@ -65,16 +63,15 @@ export const BIZ = [
       ],
       steps: [['Call', 'We map your chain: supplier, partner, client, money and documents.'], ['Prototype', 'Screens in both languages before development.'], ['Development in stages', 'Requests and costings first, then deals, then money.'], ['Launch', 'Training for both sides and support.']],
       prices: [['Bilingual CRM for import / export', 600], ['Data migration from spreadsheets', 60], ['Exchange-rate and reconciliation module', 120]],
-      faq: [['Can the interface be in Chinese?', 'Yes. Every screen, notification and term exists in Russian and Chinese; each user chooses their language.'], ['Does it handle several currencies?', 'Yes: roubles, yuan, dollars and others, with daily Central Bank rates and the partner’s purchase rate.'], ['Is this a real product or a concept?', 'It is based on Hermes CRM — a working CRM we built for a Chinese supplier and its partner in Russia. Your version is built for your own chain.'], ['Do you sign a contract?', 'Yes, we work under contract with staged payment.']],
-      caseLink: true,
+      faq: [['Can the interface be in Chinese?', 'Yes. Every screen, notification and term exists in Russian and Chinese; each user chooses their language.'], ['Does it handle several currencies?', 'Yes: roubles, yuan, dollars and others, with daily Central Bank rates and the partner’s purchase rate.'], ['Do you sign a contract?', 'Yes, we work under contract with staged payment.']],
     },
     ru: {
       title: 'CRM для торговли с Китаем и импорта — на русском и китайском | VERGHÉTHORN',
       desc: 'Двуязычная CRM для импортёров и поставщиков, работающих между Китаем и Россией: заявки, расчёты, курсы валют, сделки, деньги у партнёра, займы и акт сверки.',
       name: 'CRM для торговли с Китаем',
       h1: 'CRM для торговли между Китаем и Россией — на русском и китайском',
-      lead: 'Одна система, в которой китайская и российская стороны видят один и тот же путь денег и товара — каждая на своём языке. Сделана на основе реального проекта Hermes CRM.',
-      facts: [['Интерфейс', 'русский + китайский'], ['Валюты', 'рубль, юань, доллар и другие'], ['Курсы', 'курс ЦБ каждое утро'], ['Основа', 'реальный проект Hermes CRM'], ['Цена', 'от $600']],
+      lead: 'Одна система, в которой китайская и российская стороны видят один и тот же путь денег и товара — каждая на своём языке.',
+      facts: [['Интерфейс', 'русский + китайский'], ['Валюты', 'рубль, юань, доллар и другие'], ['Курсы', 'курс ЦБ каждое утро'], ['Цена', 'от $600']],
       sections: [
         { h: 'Какие проблемы решает', list: ['Заявки и расчёты разбросаны по WeChat, WhatsApp и таблицам', 'Непонятно, кто считает заявку, по какому курсу и кто её утвердил', 'Сколько денег поставщика сейчас у российского партнёра', 'Логистика, таможня и сертификация съедают маржу незаметно', 'Займы между компаниями и график их возврата', 'Акт сверки собирается днями'] },
         { h: 'Что внутри', list: ['Заявки с анкетой под каждое направление товара', 'Расчёт → проверка директора → расчёт партнёра → коммерческое предложение клиенту', 'Сделки с этапами, балансом и живой картой поставок', 'Деньги: валюты, деньги у партнёра, займы с договорами, акт сверки', 'Курс покупки вводит партнёр, система сравнивает его с курсом ЦБ', 'Команда: задачи и нагрузка сотрудников', 'Роли: директор, помощник, менеджеры, бухгалтер, партнёр в России'] },
@@ -82,8 +79,7 @@ export const BIZ = [
       ],
       steps: [['Созвон', 'Рисуем вашу цепочку: поставщик, партнёр, клиент, деньги и документы.'], ['Прототип', 'Экраны на двух языках до начала разработки.'], ['Разработка по этапам', 'Сначала заявки и расчёты, потом сделки, потом деньги.'], ['Запуск', 'Обучение обеих сторон и поддержка.']],
       prices: [['Двуязычная CRM для импорта и экспорта', 600], ['Перенос данных из таблиц', 60], ['Модуль курсов валют и акта сверки', 120]],
-      faq: [['Интерфейс может быть на китайском?', 'Да. Все экраны, уведомления и термины есть на русском и китайском; каждый пользователь выбирает свой язык.'], ['Работает с несколькими валютами?', 'Да: рубль, юань, доллар и другие, с ежедневным курсом ЦБ и курсом покупки партнёра.'], ['Это реальный продукт или концепт?', 'В основе — Hermes CRM, рабочая CRM, которую мы сделали для китайского поставщика и его партнёра в России. Вашу версию делаем под вашу цепочку.'], ['Работаете по договору?', 'Да, по договору с поэтапной оплатой.']],
-      caseLink: true,
+      faq: [['Интерфейс может быть на китайском?', 'Да. Все экраны, уведомления и термины есть на русском и китайском; каждый пользователь выбирает свой язык.'], ['Работает с несколькими валютами?', 'Да: рубль, юань, доллар и другие, с ежедневным курсом ЦБ и курсом покупки партнёра.'], ['Работаете по договору?', 'Да, по договору с поэтапной оплатой.']],
     },
   },
   {
@@ -94,10 +90,10 @@ export const BIZ = [
       name: 'Websites',
       h1: 'A website that brings requests, not just “exists”',
       lead: 'Clear, fast, comfortable on a phone — with a request form and an assistant that answers visitors and passes the request to you.',
-      facts: [['Landing page', 'from $250'], ['Company website', 'from $550'], ['Multilingual', 'from $750'], ['Requests', 'to email, messenger or CRM'], ['Examples', 'HermesExpo, VERGHÉTHORN']],
+      facts: [['Landing page', 'from $250'], ['Company website', 'from $550'], ['Multilingual', 'from $750'], ['Requests', 'to email, messenger or CRM'], ['Example', 'VERGHÉTHORN']],
       sections: [
         { h: 'What we make', list: ['Landing pages and business-card websites', 'Company websites with services and projects', 'Websites in several languages (Russian, English, Chinese and others)', 'Request forms that send leads to email, a messenger or a CRM', 'AI assistant on the website that answers and collects requests', 'Mobile version, domain, hosting, launch'] },
-        { h: 'Examples', list: ['HermesExpo — corporate website of a supplier from China in six languages, with a 3D globe of projects and an assistant that sends requests straight to the CRM', 'VERGHÉTHORN — the studio website with portfolio and articles in two languages'] },
+        { h: 'Example', list: ['VERGHÉTHORN — the studio website with portfolio and articles in two languages'] },
       ],
       steps: [['Brief', 'Goals, audience and examples you like.'], ['Structure and design', 'You see the website before development.'], ['Development and content', 'Texts, images, forms.'], ['Launch', 'Domain, hosting, request delivery, edits.']],
       prices: [['Landing page', 250], ['Company website', 550], ['Multilingual website', 750], ['AI assistant for a website', 190], ['Website improvements', 60]],
@@ -109,10 +105,10 @@ export const BIZ = [
       name: 'Сайты под ключ',
       h1: 'Сайт, который приводит заявки, а не просто «есть»',
       lead: 'Понятный, быстрый, удобный с телефона — с формой заявки и помощником, который отвечает посетителям и передаёт заявку вам.',
-      facts: [['Лендинг', 'от $250'], ['Сайт компании', 'от $550'], ['Несколько языков', 'от $750'], ['Заявки', 'на почту, в мессенджер или CRM'], ['Примеры', 'HermesExpo, VERGHÉTHORN']],
+      facts: [['Лендинг', 'от $250'], ['Сайт компании', 'от $550'], ['Несколько языков', 'от $750'], ['Заявки', 'на почту, в мессенджер или CRM'], ['Пример', 'VERGHÉTHORN']],
       sections: [
         { h: 'Что делаем', list: ['Лендинги и сайты-визитки', 'Сайты компаний с каталогом услуг и проектов', 'Сайты на нескольких языках (русский, английский, китайский и другие)', 'Формы заявок — заявки приходят на почту, в мессенджер или CRM', 'ИИ-помощника на сайте, который отвечает и собирает заявки', 'Мобильную версию, домен, хостинг, запуск'] },
-        { h: 'Примеры работ', list: ['HermesExpo — корпоративный сайт поставщика из Китая на шести языках, с 3D-глобусом проектов и помощником, который передаёт заявку прямо в CRM', 'VERGHÉTHORN — сайт студии с портфолио и статьями на двух языках'] },
+        { h: 'Пример работы', list: ['VERGHÉTHORN — сайт студии с портфолио и статьями на двух языках'] },
       ],
       steps: [['Бриф', 'Цели, аудитория и примеры, которые нравятся.'], ['Структура и дизайн', 'Вы видите сайт до разработки.'], ['Разработка и наполнение', 'Тексты, изображения, формы.'], ['Запуск', 'Домен, хостинг, подключение заявок, правки.']],
       prices: [['Лендинг', 250], ['Сайт компании', 550], ['Сайт на нескольких языках', 750], ['ИИ-помощник на сайт', 190], ['Доработка сайта', 60]],
@@ -155,33 +151,3 @@ export const BIZ = [
     },
   },
 ];
-
-export const CASE = {
-  slug: 'cases/hermes-crm', img: ['crm-1', 'crm-2', 'crm-3'],
-  en: {
-    title: 'Case: Hermes CRM — a bilingual CRM for China–Russia trade | VERGHÉTHORN',
-    desc: 'How we built a Russian–Chinese CRM for a supplier from Foshan and its partner in Russia: requests, costings, deals, money, loans, reconciliation and five roles.',
-    h1: 'Hermes CRM: a CRM for trade between China and Russia',
-    lead: 'A Chinese supplier and its partner in Russia used to run requests, costings and money through chats and spreadsheets. We replaced that with one system in two languages.',
-    facts: [['Client', 'supplier from Foshan (China) and partner in Russia'], ['Type', 'custom CRM, web application'], ['Languages', 'Russian and Chinese'], ['Roles', 'director, assistant, managers, accountant, partner'], ['Status', 'working version, rollout with the client']],
-    sections: [
-      { h: 'Task', p: ['Replace chats and spreadsheets: who calculates a request, at which rate, how much money the partner holds, when the goods arrive and who is responsible for what.'] },
-      { h: 'Solution', list: ['Requests: new / in progress / done, a task to a colleague in one click, a form with questions per direction', 'Costing → director’s check → partner’s costing → quote to the client', 'Deals with stages and balance; a live deal map with arcs from Foshan', 'Money: currencies, money held by the partner, loans with schedules and contracts, reconciliation statement', 'Central Bank rates loaded every morning and compared with the partner’s purchase rate', 'Office: the team with photos, workload and tasks', 'Russian and Chinese interface, a separate mobile layout'] },
-      { h: 'How it is built', p: ['React and TypeScript on a Supabase database. Row-level security; every change goes through server functions that check the role; daily rate loading; contract storage. Financial records are never deleted — only cancelled with a reason.'] },
-      { h: 'Result', p: ['The director sees all requests, deals and money in one place; the Russian partner and the Chinese team work in their own languages with the same numbers; rates and costings stop living in chat messages.'] },
-    ],
-  },
-  ru: {
-    title: 'Кейс: Hermes CRM — двуязычная CRM для торговли Китай — Россия | VERGHÉTHORN',
-    desc: 'Как мы сделали русско-китайскую CRM для поставщика из Фошаня и его партнёра в России: заявки, расчёты, сделки, деньги, займы, акт сверки и пять ролей.',
-    h1: 'Hermes CRM: CRM для торговли между Китаем и Россией',
-    lead: 'Китайский поставщик и его партнёр в России вели заявки, расчёты и деньги в чатах и таблицах. Мы заменили это одной системой на двух языках.',
-    facts: [['Заказчик', 'поставщик из Фошаня (Китай) и партнёр в России'], ['Тип', 'индивидуальная CRM, веб-приложение'], ['Языки', 'русский и китайский'], ['Роли', 'директор, помощник, менеджеры, бухгалтер, партнёр'], ['Статус', 'рабочая версия, внедрение у заказчика']],
-    sections: [
-      { h: 'Задача', p: ['Заменить переписку и таблицы: кто считает заявку, по какому курсу, сколько денег у партнёра, когда что придёт и кто за что отвечает.'] },
-      { h: 'Решение', list: ['Заявки: новые / в работе / отработанные, поручение коллеге в один клик, форма с вопросами по направлению', 'Расчёт → проверка директора → расчёт партнёра → КП клиенту', 'Сделки с этапами и балансом; живая карта сделок с дугами из Фошаня', 'Деньги: валюты, деньги у партнёра, займы с графиком и договорами, акт сверки', 'Курсы ЦБ загружаются каждое утро и сравниваются с курсом покупки партнёра', 'Офис: команда с фото, нагрузкой и поручениями', 'Русский и китайский интерфейс, отдельная мобильная раскладка'] },
-      { h: 'Как устроено', p: ['React и TypeScript на базе Supabase. Права доступа на уровне строк; любое изменение — через серверные функции с проверкой роли; ежедневная загрузка курсов; хранилище договоров. Финансовые записи не удаляются — только отменяются с причиной.'] },
-      { h: 'Результат', p: ['Директор видит все заявки, сделки и деньги в одном месте; партнёр в России и китайская команда работают каждый на своём языке с одними и теми же цифрами; курсы и расчёты больше не живут в сообщениях чатов.'] },
-    ],
-  },
-};
