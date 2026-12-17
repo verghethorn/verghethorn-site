@@ -8,6 +8,84 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'ai-voice-agent-phone-calls', date: '2026-12-17', img: '/media/a/ai-voice-agent-phone-calls.webp', page: 'agents',
+  sources: [
+    ['Invoca (PR Newswire via Yahoo Finance) — AI agent calls to businesses jump 158% (16 Dec 2026, paid press release)', 'https://finance.yahoo.com/technology/ai/articles/ai-agent-calls-businesses-jump-140000717.html'],
+    ['Forbes — OpenAI tests ChatGPT Dots feature that can make phone calls for you (11 Dec 2026)', 'https://www.forbes.com/sites/anishasircar/2026/12/11/openai-tests-new-feature-that-can-make-phone-calls-for-you/'],
+    ['TechCrunch — AgentPhone raises $4.5M to give AI agents their own phone numbers (9 Dec 2026)', 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/'],
+    ['Bland — AI phone agent laws, December 2026: FCC ruling on AI voices, EU AI Act Article 50 (4 Dec 2026, vendor overview)', 'https://www.bland.ai/resources/ai-phone-agent-laws-2026'],
+    ['МТС Редспот — AI Voice-агенты для бизнеса: какие задачи им можно передать (17 Sep 2026)', 'https://media.mts.ru/business/214863-ai-voice-agenty-dlya-biznesa'],
+  ],
+  en: { title: 'AI voice agent for phone calls: what it can handle for your business', desc: 'An AI voice agent that answers phone calls: what it handles well, when a human must take over, disclosure rules and how to launch a pilot without losing clients.',
+    body: `<p>Missed calls are lost clients. A receptionist cannot answer at 11 pm, during lunch or when three people ring at once. An <b>AI voice agent for phone calls</b> picks up every time, understands normal speech, books, answers and qualifies, and passes the call to a person when it should. Here is what it can really do today, where it still needs a human, and how to start without risking your reputation.</p>
+<figure><img src="/media/a/ai-voice-agent-phone-calls-en.svg" width="1200" height="520" alt="Diagram: a call comes in at any hour, the AI voice agent understands speech and intent, acts in the CRM, calendar or order system, and resolves the request with an answer, booking or lead; complaints and tricky cases go to a human with full context" loading="lazy" decoding="async"><figcaption>One call, four steps. The handover to a human is part of the design, not a failure.</figcaption></figure>
+<h2>What changed in December 2026</h2>
+<p>Phone calls are becoming a channel where AI sits on both ends. On 11 December Forbes reported that OpenAI is testing a feature that lets ChatGPT's Dots agent place calls for users; the team says a Dot "will always disclose itself as an AI assistant". Two days earlier TechCrunch covered AgentPhone, a startup that gives AI agents their own phone numbers and says it already handles over a million calls and texts a day.</p>
+<p>And businesses are already getting calls from bots. In a December study Invoca, which sells call software, reported that calls from personal AI agents to its customers grew 158% between January and November 2026. The share is still tiny, about 1.3 calls in 10,000, but it is growing fast. Invoca's advice is simple: answer agents like customers.</p>
+<h2>What an AI phone agent handles well</h2>
+<p>A modern voice agent is not the old “press 1 for sales” menu. It keeps the context of the conversation, asks clarifying questions and picks out names, dates, order numbers and amounts. Tasks that work best are repeatable and have a clear result:</p>
+<ul>
+<li><b>Questions</b> about hours, addresses, services, delivery and documents.</li>
+<li><b>Bookings</b>: new appointments, confirmations and reschedules for clinics, salons, schools, hotels and service companies.</li>
+<li><b>Order status</b> checks, pulled live from your system.</li>
+<li><b>Lead qualification</b>: budget, location, timing, with a ready card in your CRM.</li>
+<li><b>After-hours calls</b>, so nobody hears silence at night or on weekends.</li>
+<li><b>Reminders and short surveys</b>, where the rules allow outbound calls.</li>
+</ul>
+<h2>When a person must take over</h2>
+<p>A good agent knows its limits. Complaints and conflicts, refunds and contract changes, calls with strong emotions, unusual B2B negotiations and cases where the data does not add up belong to a human. Design the handover from day one: which trigger words send the call to a person, which department gets it, what the agent passes along so the client does not repeat everything, and what happens if nobody is free.</p>
+<h2>Rules: tell people they are talking to AI</h2>
+<p>Laws are catching up with voice AI. According to a December 2026 legal overview by Bland, in the US the FCC ruled in 2024 that AI-generated voices count as “artificial” voices under the TCPA, so automated outbound calls need proper consent. In the EU, Article 50 of the AI Act applies from 2 August 2026: people must be informed that they are interacting with an AI system. Several US states add their own disclosure rules. This is not legal advice, so check the rules in your country, but the practical answer is the same everywhere: the agent introduces itself as an AI assistant, asks for consent where needed and respects “stop calling me”.</p>
+<h2>How to launch without losing clients</h2>
+<ol>
+<li><b>Pick one scenario</b> with enough calls and a low cost of error, such as bookings or after-hours questions.</li>
+<li><b>Collect the facts</b>: prices, hours, FAQs, policies. The agent answers only from what you give it.</li>
+<li><b>Connect your tools</b>: telephony, CRM, calendar or booking system.</li>
+<li><b>Test real life</b>: noise, accents, interruptions, long pauses, people who change their mind.</li>
+<li><b>Run a pilot</b> on part of the traffic or only after hours, then read the transcripts and improve.</li>
+</ol>
+<p>Measure completed requests, the share of calls passed to people and why, repeat calls and client satisfaction. If you already use a WhatsApp bot, the same knowledge base can power the voice agent; we explained that side in <a href="/articles/whatsapp-ai-chatbot/">AI chatbot for WhatsApp Business</a>.</p>
+<h2>Takeaway</h2>
+<p>Start small, be honest that it is AI, and keep a fast path to a human. Done this way, a voice agent answers every call and frees your team for the conversations that need a person.</p>
+<p>VERGHÉTHORN designs <a href="/ai-agents/">AI agents</a> with a voice and character that fit your brand; you can talk to ours on the home page, and we show new work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Photo: Julian Hochgesang, <a href="https://unsplash.com/photos/Dkn8-zPIbwo" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес', desc: 'Голосовой ИИ-агент для входящих звонков: какие задачи берёт на себя, когда нужен человек, что с законом и согласием, как запустить пилот без потери клиентов.',
+    body: `<p>Пропущенный звонок — это потерянный клиент. Администратор не ответит в 23:00, в обед или когда звонят трое сразу. <b>Голосовой ИИ-агент для звонков</b> берёт трубку всегда: понимает обычную речь, записывает, отвечает, квалифицирует заявку и переводит звонок на человека, когда это нужно. Разбираем, что он реально умеет сегодня, где без сотрудника не обойтись и как запустить его без риска для репутации.</p>
+<figure><img src="/media/a/ai-voice-agent-phone-calls-ru.svg" width="1200" height="520" alt="Схема: звонок в любое время, голосовой ИИ-агент понимает речь и запрос, работает с CRM, календарём или заказами и решает задачу — ответ, запись или заявка; жалобы и сложные случаи уходят человеку вместе с контекстом" loading="lazy" decoding="async"><figcaption>Один звонок — четыре шага. Перевод на человека — часть сценария, а не сбой.</figcaption></figure>
+<h2>Что изменилось в декабре 2026</h2>
+<p>Телефон становится каналом, где ИИ стоит на обоих концах линии. 11 декабря Forbes написал, что OpenAI тестирует функцию, с которой агент ChatGPT Dots сам звонит по поручению пользователя; в команде обещают, что агент всегда представляется ИИ-ассистентом. За два дня до этого TechCrunch рассказал о стартапе AgentPhone, который выдаёт ИИ-агентам собственные номера и, по его словам, обрабатывает больше миллиона звонков и сообщений в день.</p>
+<p>Бизнесу уже звонят боты. В декабрьском исследовании Invoca (компания продаёт софт для звонков) сообщила, что звонков от личных ИИ-агентов её клиентам с января по ноябрь 2026 года стало на 158% больше. Доля пока мала — около 1,3 звонка на 10 000, — но растёт быстро. Совет Invoca простой: отвечать таким агентам так же внимательно, как живым клиентам, ведь за ботом стоит реальный покупатель.</p>
+<h2>Какие задачи голосовой агент закрывает хорошо</h2>
+<p>Современный голосовой агент — это не «нажмите 1, чтобы связаться с отделом продаж». Он помнит контекст разговора, задаёт уточняющие вопросы и вытаскивает из речи имена, даты, номера заказов и суммы. Лучше всего работают повторяющиеся задачи с понятным результатом:</p>
+<ul>
+<li><b>Ответы на вопросы</b>: график, адреса, услуги, доставка, документы.</li>
+<li><b>Запись</b>: новые визиты, подтверждение и перенос — клиники, салоны, школы, отели, сервисы.</li>
+<li><b>Статус заказа</b> — данные берутся из вашей системы в реальном времени.</li>
+<li><b>Квалификация заявок</b>: бюджет, район, сроки и готовая карточка в CRM.</li>
+<li><b>Звонки в нерабочее время</b> — ночью и в выходные клиент не слышит тишину.</li>
+<li><b>Напоминания и короткие опросы</b> — там, где закон разрешает исходящие звонки.</li>
+</ul>
+<h2>Когда нужен живой сотрудник</h2>
+<p>Хороший агент знает свои границы. Жалобы и конфликты, возвраты и изменения договора, эмоционально тяжёлые разговоры, нестандартные B2B-переговоры и случаи, когда данные не сходятся, — это работа человека. Правила перевода продумывают с первого дня: какие слова сразу переводят звонок на сотрудника, в какой отдел, что агент передаёт вместе со звонком, чтобы клиент не повторял всё заново, и что делать, если все заняты.</p>
+<h2>Закон и честность: говорите, что это ИИ</h2>
+<p>Регулирование догоняет голосовой ИИ. В ЕС с 2 августа 2026 года действует статья 50 AI Act: человек должен знать, что разговаривает с ИИ. В США регулятор FCC ещё в 2024 году отнёс голоса, созданные ИИ, к «искусственным» голосам по закону TCPA, поэтому для автоматических исходящих звонков нужно согласие. В России, как напоминает обзор МТС, важны 152-ФЗ о персональных данных (хранение на серверах в России) и статья 18 закона о рекламе: для рекламных звонков нужно согласие абонента. Это не юридическая консультация, но практический вывод один: агент представляется ИИ-помощником, спрашивает согласие, где это нужно, и выполняет просьбу «больше не звонить».</p>
+<h2>Как запустить и не потерять клиентов</h2>
+<ol>
+<li><b>Выберите один сценарий</b> с достаточным потоком звонков и низкой ценой ошибки: запись или вопросы в нерабочее время.</li>
+<li><b>Соберите факты</b>: цены, график, частые вопросы, правила. Агент отвечает только по тому, что вы дали.</li>
+<li><b>Подключите системы</b>: телефонию (АТС), CRM, календарь или систему записи.</li>
+<li><b>Проверьте в реальных условиях</b>: шум, акценты, перебивания, паузы, люди, которые передумали.</li>
+<li><b>Запустите пилот</b> на части звонков или только в нерабочее время, читайте расшифровки и улучшайте.</li>
+</ol>
+<h2>Голос и характер — тоже часть бренда</h2>
+<p>Клиент слышит агента раньше, чем видит ваш сайт или офис. Поэтому важно не только, что он говорит, но и как: спокойно или бодро, официально или по-дружески, на «вы» или на «ты». Голос, темп речи и короткое приветствие стоит подобрать под аудиторию, а агенту дать понятные запреты: не обещать сроки, не называть цены, которых нет в базе, не спорить с клиентом.</p>
+<p>Смотрите на долю решённых обращений, долю переводов на людей и их причины, повторные звонки и оценки клиентов. Если у вас уже есть бот в WhatsApp, та же база знаний подойдёт и голосовому агенту — об этом мы писали в статье <a href="/articles/whatsapp-ai-chatbot/">чат-бот с ИИ для WhatsApp</a>.</p>
+<h2>Итог</h2>
+<p>Начните с малого, честно говорите, что это ИИ, и оставьте быстрый путь к человеку. Тогда голосовой агент отвечает на каждый звонок, а команда занимается разговорами, где действительно нужен человек.</p>
+<p>VERGHÉTHORN создаёт <a href="/ai-agents/">ИИ-агентов</a> с голосом и характером под ваш бренд — с нашим можно поговорить на главной странице, а новые работы мы показываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото: Julian Hochgesang, <a href="https://unsplash.com/photos/Dkn8-zPIbwo" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'landing-page-vs-website', date: '2026-12-16', img: '/media/a/landing-page-vs-website.webp', page: 'websites',
   sources: [
     ['Sostav (KLEVER LAB blog) — Лендинг или корпоративный сайт: выбор определяет канал трафика, а не бюджет (14 Sep 2026)', 'https://www.sostav.ru/blogs/287235/108461'],

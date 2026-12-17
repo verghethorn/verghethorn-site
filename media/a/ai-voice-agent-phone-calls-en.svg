@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="520" rx="36" fill="#f5f5f7"/>
+<text x="600" y="66" text-anchor="middle" font-size="28" font-weight="600" fill="#6e6e73">How an AI voice agent handles a call</text>
+<g text-anchor="middle">
+<rect x="60" y="120" width="240" height="230" rx="28" fill="#fff"/>
+<path d="M150 170 q0 -12 12 -12 h16 l10 26 -14 10 q10 22 32 32 l10 -14 26 10 v16 q0 12 -12 12 q-80 -6 -80 -80z" fill="#1d1d1f" transform="translate(-4,6)"/>
+<text x="180" y="290" font-size="25" font-weight="700" fill="#1d1d1f">Call</text>
+<text x="180" y="322" font-size="18" fill="#6e6e73">any hour, any day</text>
+<rect x="340" y="120" width="240" height="230" rx="28" fill="#fff"/>
+<g fill="#0071e3"><rect x="420" y="190" width="10" height="30" rx="5"/><rect x="438" y="175" width="10" height="60" rx="5"/><rect x="456" y="160" width="10" height="90" rx="5"/><rect x="474" y="178" width="10" height="54" rx="5"/><rect x="492" y="192" width="10" height="26" rx="5"/></g>
+<text x="460" y="290" font-size="25" font-weight="700" fill="#1d1d1f">Understands</text>
+<text x="460" y="322" font-size="18" fill="#6e6e73">speech, intent, details</text>
+<rect x="620" y="120" width="240" height="230" rx="28" fill="#fff"/>
+<rect x="700" y="165" width="80" height="80" rx="12" fill="none" stroke="#1d1d1f" stroke-width="4"/><path d="M700 190 h80 M725 165 v80" stroke="#1d1d1f" stroke-width="4"/><circle cx="752" cy="218" r="9" fill="#0071e3"/>
+<text x="740" y="290" font-size="25" font-weight="700" fill="#1d1d1f">Acts</text>
+<text x="740" y="322" font-size="18" fill="#6e6e73">CRM, calendar, orders</text>
+<rect x="900" y="120" width="240" height="230" rx="28" fill="#fff"/>
+<circle cx="1020" cy="200" r="34" fill="none" stroke="#1d1d1f" stroke-width="4"/><path d="M1004 200 l11 11 21 -22" fill="none" stroke="#0071e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1020" y="290" font-size="25" font-weight="700" fill="#1d1d1f">Resolves</text>
+<text x="1020" y="322" font-size="18" fill="#6e6e73">answer, booking, lead</text>
+<g fill="#86868b"><path d="M308 235 l20 0 m-8 -8 l8 8 -8 8" stroke="#86868b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M588 235 l20 0 m-8 -8 l8 8 -8 8" stroke="#86868b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M868 235 l20 0 m-8 -8 l8 8 -8 8" stroke="#86868b" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<rect x="240" y="390" width="720" height="70" rx="35" fill="#fff"/>
+<text x="600" y="434" font-size="21" font-weight="600" fill="#1d1d1f">Complaint or tricky case → a human, with full context</text>
+</g>
+</svg>
