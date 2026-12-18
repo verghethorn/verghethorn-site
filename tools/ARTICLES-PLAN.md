@@ -13,7 +13,7 @@ Take the first line marked `○`, research fresh sources, write, publish, then m
 | 5 | 15.12 | How to brief a video production studio / как составить бриф на видео | commercials | ✓ 15.12 `video-production-brief` |
 | 6 | 16.12 | Landing page or company website: which one you need / лендинг или сайт | websites | ✓ 16.12 `landing-page-vs-website` |
 | 7 | 17.12 | AI voice agent that answers phone calls / голосовой ИИ-агент для звонков | agents | ✓ 17.12 `ai-voice-agent-phone-calls` |
-| 8 | 18.12 | Explainer video for a product or app / объясняющее видео для продукта | design | ○ |
+| 8 | 18.12 | Explainer video for a product or app / объясняющее видео для продукта | design | ✓ 18.12 `explainer-video-product-app` |
 | 9 | 19.12 | Mobile app, website or PWA for a small business / приложение или сайт | development | ○ |
 | 10 | 20.12 | Automating business reports with AI: from spreadsheets to dashboards / автоматизация отчётов ИИ | development | ○ |
 | 11 | 21.12 | Telegram bot for business: what it can do / Telegram-бот для бизнеса | chatbots | ○ |

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="520" rx="36" fill="#f5f5f7"/>
+<text x="600" y="70" text-anchor="middle" font-size="28" font-weight="600" fill="#6e6e73">A 60–90 second explainer, beat by beat</text>
+<g text-anchor="middle">
+<rect x="80" y="130" width="156" height="22" rx="11" fill="#1d1d1f" opacity="0.85"/>
+<rect x="80" y="180" width="156" height="230" rx="24" fill="#fff"/>
+<text x="158.0" y="250" font-size="26" font-weight="700" fill="#1d1d1f">Hook</text>
+<text x="158.0" y="292" font-size="20" font-weight="600" fill="#0071e3">0–5 s</text>
+<text x="158.0" y="340" font-size="18" fill="#6e6e73">a question or</text>
+<text x="158.0" y="366" font-size="18" fill="#6e6e73">the pain</text>
+<rect x="250" y="130" width="176" height="22" rx="11" fill="#1d1d1f" opacity="0.85"/>
+<rect x="250" y="180" width="176" height="230" rx="24" fill="#fff"/>
+<text x="338.0" y="250" font-size="26" font-weight="700" fill="#1d1d1f">Problem</text>
+<text x="338.0" y="292" font-size="20" font-weight="600" fill="#0071e3">5–20 s</text>
+<text x="338.0" y="340" font-size="18" fill="#6e6e73">show the</text>
+<text x="338.0" y="366" font-size="18" fill="#6e6e73">viewer’s day</text>
+<rect x="440" y="130" width="276" height="22" rx="11" fill="#0071e3" opacity="1"/>
+<rect x="440" y="180" width="276" height="230" rx="24" fill="#fff"/>
+<text x="578.0" y="250" font-size="26" font-weight="700" fill="#1d1d1f">Solution</text>
+<text x="578.0" y="292" font-size="20" font-weight="600" fill="#0071e3">20–60 s</text>
+<text x="578.0" y="340" font-size="18" fill="#6e6e73">the product in action</text>
+<rect x="730" y="130" width="186" height="22" rx="11" fill="#1d1d1f" opacity="0.85"/>
+<rect x="730" y="180" width="186" height="230" rx="24" fill="#fff"/>
+<text x="823.0" y="250" font-size="26" font-weight="700" fill="#1d1d1f">Proof</text>
+<text x="823.0" y="292" font-size="20" font-weight="600" fill="#0071e3">60–75 s</text>
+<text x="823.0" y="340" font-size="18" fill="#6e6e73">a result,</text>
+<text x="823.0" y="366" font-size="18" fill="#6e6e73">a number</text>
+<rect x="930" y="130" width="176" height="22" rx="11" fill="#0071e3" opacity="1"/>
+<rect x="930" y="180" width="176" height="230" rx="24" fill="#fff"/>
+<text x="1018.0" y="250" font-size="26" font-weight="700" fill="#1d1d1f">Action</text>
+<text x="1018.0" y="292" font-size="18" font-weight="600" fill="#0071e3">last 5–10 s</text>
+<text x="1018.0" y="340" font-size="18" fill="#6e6e73">one clear</text>
+<text x="1018.0" y="366" font-size="18" fill="#6e6e73">next step</text>
+<text x="600" y="470" font-size="20" fill="#1d1d1f">Script at ~135 words a minute · say “you” more than “we” · one call to action</text></g></svg>

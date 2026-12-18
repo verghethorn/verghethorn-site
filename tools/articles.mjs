@@ -8,6 +8,79 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'explainer-video-product-app', date: '2026-12-18', img: '/media/a/explainer-video-product-app.webp', page: 'design',
+  sources: [
+    ['Motion The Agency — Product demo video best practices: lessons from 1,750 B2B demos (4 Nov 2026, updated 30 Nov 2026; agency study of YouTube engagement)', 'https://www.motiontheagency.com/blog/product-demo-video-best-practices'],
+    ['Wyzowl — Video Marketing Statistics 2026 (survey of marketers and consumers, late 2025; video production company)', 'https://wyzowl.com/video-marketing-statistics/'],
+    ['Wistia — State of Video Report 2026 (22 Apr 2026; 900+ professionals, 13M+ videos)', 'https://wistia.com/blog/video-marketing-statistics'],
+    ['Wistia — How to choose the right marketing video length for any goal (1 Jul 2025)', 'https://wistia.com/blog/optimal-video-length'],
+  ],
+  en: { title: 'Explainer video for a product or app: length, script and what works in 2026', desc: 'How to make an explainer video for a product or app: the right length, a 5-step script, animation vs live action vs screen recording, and the mistakes that kill results.',
+    body: `<p>People rarely read a feature list. They press play. An <b>explainer video for a product or app</b> shows in about a minute what the thing does, who it is for and why it is worth trying. Done well, it works on the homepage, in the app store, in ads and in sales emails. Here is what fresh 2026 data says about length, structure and format, and how to brief one.</p>
+<h2>Why an explainer video still pays off</h2>
+<p>In Wyzowl's 2026 survey, 96% of consumers said they had watched an explainer video to learn about a product or service, and 80% said a video had convinced them to buy or download software or an app. Asked how they prefer to learn about a product, 63% chose a short video; reading an article came a distant second at 12%. Wyzowl makes videos itself, so treat the numbers as a strong signal rather than a law of nature.</p>
+<p>There is still room to stand out. A November 2026 study by Motion The Agency looked at 1,019 SaaS homepages and found that 78.3% had no video at all.</p>
+<h2>How long should an explainer video be?</h2>
+<p>For a first impression, 60 to 90 seconds is the sweet spot. In Wyzowl's survey, 51% of marketers named 30–60 seconds as the most effective length, and 71% chose something between 30 seconds and 2 minutes. Motion's analysis of 1,750 B2B demos points the same way: only 11% of demos under 30 seconds reached the top quarter for engagement, against 27% of 60–90 second demos. Their advice: 30–60 seconds for a single feature, 90 seconds or more for a complex product.</p>
+<p>Longer has a place too. Wistia's data shows viewers usually watch more than half of educational videos that run 1–5 minutes, while detailed walkthroughs of 5–30 minutes suit people already deep in research. The catch is the same at every length: many viewers leave around the middle, so the key message belongs in the first half.</p>
+<h2>A simple script structure</h2>
+<figure><img src="/media/a/explainer-video-product-app-en.svg" width="1200" height="520" alt="Diagram of a 60–90 second explainer: hook in the first 5 seconds, problem until 20 seconds, solution with the product in action until 60, proof until 75, and one clear call to action at the end" loading="lazy" decoding="async"><figcaption>Five beats. The product appears early and the ending asks for one thing.</figcaption></figure>
+<ol>
+<li><b>Hook.</b> Open with a question or the viewer's pain, not your logo. In Motion's sample, demos that opened with a question reached the top quarter 40% of the time, against 26% overall.</li>
+<li><b>Problem.</b> Show the viewer's real day: the spreadsheet that never adds up, the missed delivery, the queue.</li>
+<li><b>Solution.</b> The product in action, one key task from start to finish.</li>
+<li><b>Proof.</b> One result, number or short customer line you can back up.</li>
+<li><b>Action.</b> One next step: download, start a trial or book a demo. In the same study, 54% of voiced demos ended without a clear call to action.</li>
+</ol>
+<p>Write the voice-over for the viewer. Motion found 81% of demos said “you” more than “we”, at a median pace of about 135 words a minute, so a 60-second script is roughly 130 words. If you prepare the task carefully, the work goes faster; our guide to <a href="/articles/video-production-brief/">writing a video production brief</a> helps.</p>
+<h2>Animation, live action or screen recording?</h2>
+<p>Wyzowl reports that among businesses making videos, 51% mostly use live action, 23% animation and 19% screen recordings. Each fits a different job:</p>
+<ul>
+<li><b>Animation and motion design</b> explain abstract ideas, data flows and services you cannot film. Viewers notice good animation: Motion counted praise for animation in YouTube comments 2.4 times as often as praise for a clear explanation.</li>
+<li><b>Screen recording</b>, polished with zooms and highlights, is the most honest way to show a real app interface. Update it when the product changes.</li>
+<li><b>Live action</b> builds trust for physical products and services where people and places matter.</li>
+<li><b>A mix</b> works best for many brands: a filmed scene for the problem, a clean interface or 3D shot for the solution.</li>
+</ul>
+<h2>Where to use one video</h2>
+<p>One master video can be cut into a homepage version, a 15–30 second ad, an app store preview and vertical clips for Reels and Shorts; we covered formats in <a href="/articles/vertical-video-for-business/">vertical video for business</a>. Add captions: many people watch on mute. Measure what the video is for, such as sign-ups or demo requests, not only views.</p>
+<h2>Takeaway</h2>
+<p>Aim for 60–90 seconds, lead with the viewer's problem, show the product working early and close with one clear action. Pick the format that shows your product most honestly, and plan the cut-downs before you start.</p>
+<p>VERGHÉTHORN creates <a href="/product-design/">product design and 3D visuals</a>, motion graphics and <a href="/commercials/">commercials</a> for apps and products; behind-the-scenes and new work are on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Photo: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Объясняющее видео для продукта или приложения: длина, сценарий, формат', desc: 'Как сделать объясняющее видео (эксплейнер) для продукта или приложения: оптимальная длина, сценарий из 5 шагов, анимация или съёмка и ошибки, которые губят результат.',
+    body: `<p>Список функций читают редко — видео включают сразу. <b>Объясняющее видео для продукта или приложения</b> (его ещё называют эксплейнером) за минуту показывает, что умеет продукт, кому он нужен и почему стоит попробовать. Хорошее видео работает везде: на главной сайта, в магазине приложений, в рекламе и в письмах отдела продаж. Разбираем по свежим данным 2026 года, какой длины делать ролик, как построить сценарий и какой формат выбрать.</p>
+<h2>Зачем бизнесу объясняющее видео</h2>
+<p>В опросе Wyzowl за 2026 год 96% потребителей сказали, что смотрели объясняющее видео, чтобы разобраться в продукте или услуге, а 80% — что видео убедило их купить или скачать программу или приложение. На вопрос, как удобнее всего узнавать о продукте, 63% выбрали короткое видео, и лишь 12% — статью. Wyzowl сама производит видео, поэтому цифры стоит воспринимать как сильный сигнал, а не как закон природы.</p>
+<p>При этом место для конкуренции ещё есть: в ноябрьском исследовании Motion The Agency из 1019 главных страниц SaaS-сервисов у 78,3% не было ни одного видео.</p>
+<h2>Какой длины должен быть эксплейнер</h2>
+<p>Для первого знакомства лучше всего 60–90 секунд. В опросе Wyzowl 51% маркетологов назвали самой эффективной длину 30–60 секунд, а 71% — от 30 секунд до 2 минут. Анализ 1750 B2B-демо от Motion говорит о том же: в лучшую четверть по вовлечённости попали лишь 11% роликов короче 30 секунд и 27% роликов на 60–90 секунд. Их совет: 30–60 секунд для одной функции и от 90 секунд для сложного продукта.</p>
+<p>Длинным роликам тоже есть место. По данным Wistia, обучающие видео на 1–5 минут обычно досматривают больше чем до половины, а подробные разборы на 5–30 минут подходят тем, кто уже выбирает решение. Правило одно для любой длины: многие уходят примерно на середине, поэтому главное нужно сказать в первой половине.</p>
+<h2>Сценарий из пяти шагов</h2>
+<figure><img src="/media/a/explainer-video-product-app-ru.svg" width="1200" height="520" alt="Схема объясняющего видео на 60–90 секунд: крючок в первые 5 секунд, проблема до 20-й секунды, решение с продуктом в деле до 60-й, доказательство до 75-й и один понятный призыв к действию в конце" loading="lazy" decoding="async"><figcaption>Пять шагов. Продукт появляется рано, а финал просит об одном действии.</figcaption></figure>
+<ol>
+<li><b>Крючок.</b> Начните с вопроса или боли зрителя, а не с логотипа. В выборке Motion ролики, открывавшиеся вопросом, попадали в лучшую четверть в 40% случаев против 26% в среднем.</li>
+<li><b>Проблема.</b> Покажите реальный день зрителя: таблицу, которая не сходится, сорванную доставку, очередь.</li>
+<li><b>Решение.</b> Продукт в деле: одна ключевая задача от начала до конца.</li>
+<li><b>Доказательство.</b> Один результат, цифра или короткий отзыв клиента, за который вы ручаетесь.</li>
+<li><b>Действие.</b> Один следующий шаг: скачать, начать пробный период или записаться на демо. В том же исследовании 54% роликов с закадровым голосом заканчивались без понятного призыва.</li>
+</ol>
+<p>Текст пишите для зрителя: «вы» чаще, чем «мы». Медианный темп диктора в выборке Motion — около 135 слов в минуту, то есть на 60 секунд нужно примерно 130 слов английского текста; по-русски слова длиннее, так что текста выйдет чуть меньше. Чем точнее задание, тем быстрее работа — поможет наша статья о том, <a href="/articles/video-production-brief/">как составить бриф на видео</a>.</p>
+<h2>Анимация, съёмка или запись экрана</h2>
+<p>По данным Wyzowl, среди компаний, которые делают видео, 51% в основном снимают живое видео, 23% делают анимацию и 19% — записи экрана. У каждого формата своя задача:</p>
+<ul>
+<li><b>Анимация и моушн-дизайн</b> объясняют абстрактные идеи, потоки данных и услуги, которые нельзя снять. Хорошую анимацию замечают: в комментариях на YouTube Motion насчитали похвалу анимации в 2,4 раза чаще, чем похвалу понятному объяснению.</li>
+<li><b>Запись экрана</b> с приближениями и подсветкой — самый честный способ показать интерфейс приложения. Обновляйте её, когда меняется продукт.</li>
+<li><b>Живая съёмка</b> вызывает доверие у физических товаров и услуг, где важны люди и место.</li>
+<li><b>Сочетание</b> часто работает лучше всего: снятая сцена для проблемы, чистый интерфейс или 3D для решения.</li>
+</ul>
+<h2>Где использовать одно видео</h2>
+<p>Из одного основного ролика можно сделать версию для сайта, рекламу на 15–30 секунд, превью для App Store и Google Play и вертикальные клипы для Reels и Shorts — о форматах мы писали в статье <a href="/articles/vertical-video-for-business/">вертикальное видео для бизнеса</a>. Добавьте субтитры: многие смотрят без звука. Измеряйте то, ради чего делали видео — регистрации или заявки на демо, а не только просмотры.</p>
+<h2>Итог</h2>
+<p>Ориентируйтесь на 60–90 секунд, начинайте с проблемы зрителя, показывайте продукт в деле как можно раньше и заканчивайте одним понятным действием. Выбирайте формат, который честнее всего показывает ваш продукт, и продумайте короткие версии заранее.</p>
+<p>VERGHÉTHORN делает <a href="/product-design/">продуктовый дизайн и 3D-визуализацию</a>, моушн-графику и <a href="/commercials/">рекламные ролики</a> для приложений и продуктов; съёмки и новые работы мы показываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото: Compagnons, <a href="https://unsplash.com/photos/4UGmm3WRUoQ" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'ai-voice-agent-phone-calls', date: '2026-12-17', img: '/media/a/ai-voice-agent-phone-calls.webp', page: 'agents',
   sources: [
     ['Invoca (PR Newswire via Yahoo Finance) — AI agent calls to businesses jump 158% (16 Dec 2026, paid press release)', 'https://finance.yahoo.com/technology/ai/articles/ai-agent-calls-businesses-jump-140000717.html'],
