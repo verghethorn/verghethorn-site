@@ -8,6 +8,77 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'app-or-website-small-business', date: '2026-12-19', img: '/media/a/app-or-website-phone.webp', page: 'development',
+  sources: [
+    ['Google Play Console Help — Developer Program announcement: December 9, 2026 (new memory and code-optimisation requirements, deadline 15 Feb 2027)', 'https://support.google.com/googleplay/android-developer/answer/19029379?hl=en'],
+    ['Appbot — Google Play and App Store changes in 2026: new service fees and rollout dates (5 Mar 2026)', 'https://appbot.co/blog/google-play-app-store-changes/'],
+    ['WebKit — Web Push for Web Apps on iOS and iPadOS (iOS 16.4, Home Screen web apps)', 'https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/'],
+    ['Toimi — PWA vs native app in 2026: what a PWA can do on iOS (3 Oct 2026; development studio)', 'https://toimi.pro/blog/pwa-vs-native-app/'],
+    ['DEV Community, Veilvex — PWA or native app for a small business in 2026: the checklist we use (Nov 2026; web studio)', 'https://dev.to/veilvex/pwa-or-native-app-for-a-small-business-in-2026-the-checklist-we-use-1d4j'],
+    ['Apple Developer — Apple Developer Program membership ($99 a year)', 'https://developer.apple.com/programs/'],
+    ['Apple Developer — App Store Small Business Program (15% commission)', 'https://developer.apple.com/app-store/small-business-program/'],
+    ['Google Play Console Help — Get started with Play Console (US$25 one-time registration fee)', 'https://support.google.com/googleplay/android-developer/answer/6112435?hl=en'],
+  ],
+  en: { title: 'Mobile app, website or PWA for a small business: how to choose in 2026', desc: 'Mobile app, website or PWA for a small business? What each one can do in 2026, real store fees and rules, and a simple test to pick the right one first.',
+    body: `<p>“We need an app” is one of the most common requests a small business makes, and often the most expensive mistake. Before you choose between a <b>mobile app, a website or a PWA for your small business</b>, it helps to know what each one really does in 2026, what the app stores charge and require, and which option your customers will actually use.</p>
+<h2>Three options in plain words</h2>
+<ul>
+<li><b>Website.</b> Opens in any browser, gets found in Google, maps and AI assistants, and you can share it as a link. It is the base for almost every business.</li>
+<li><b>PWA (progressive web app).</b> A website that behaves like an app: an icon on the home screen, its own window, offline pages and push notifications. No store, no review, one code base for iPhone, Android and desktop.</li>
+<li><b>Native app.</b> Built for iOS and Android and installed from the App Store or Google Play. Full access to the phone: Bluetooth, NFC, background location, heavy camera work.</li>
+</ul>
+<figure><img src="/media/a/app-or-website-en.svg" width="1200" height="520" alt="Diagram comparing three options: a website is found in Google and maps and is the first step for everyone; a PWA adds a home-screen icon, push and offline mode for customers who return often; a native app gives store presence and Bluetooth, NFC and GPS for products that need the phone's hardware" loading="lazy" decoding="async"><figcaption>Most businesses move left to right, and many never need the last step.</figcaption></figure>
+<h2>What a PWA can and cannot do on an iPhone in 2026</h2>
+<p>The old argument against PWAs was “no push on iPhone”. That changed with iOS 16.4: WebKit added Web Push for web apps that the user has added to the Home Screen, plus badges on the icon. The catch: a normal Safari tab still cannot receive push, and on iOS there is no install prompt, so people add the icon through Share → Add to Home Screen. You need to show them how.</p>
+<p>Some limits remain. A comparison published by the studio Toimi in October 2026 lists no Bluetooth, no NFC and no background sync for web apps on iOS, and location only while the app is open. If your product is a loyalty card that taps at the till, a fitness tracker or a delivery driver's live route, that is where native still wins.</p>
+<h2>Mobile app vs website: what the stores ask in return</h2>
+<p>A store app is not a one-off purchase. Apple charges a $99 annual developer membership, and Google Play a US$25 one-time registration fee. On digital goods, Apple takes 15% under its Small Business Program instead of the standard rate; in March 2026 Google announced new service fees (for example 20% on in-app purchases from new installs, plus a separate billing fee), rolling out region by region until September 2027, according to Appbot. Physical goods and services, like food delivery or a haircut booking, are not subject to store billing.</p>
+<p>Then there is upkeep. On 9 December 2026 Google announced new technical requirements for Play apps (memory limits and code optimisation for larger apps) with a deadline of 15 February 2027; apps that miss it can lose visibility or new installs. Requirements like these arrive every year on both platforms, so budget for updates, not just the launch.</p>
+<h2>A simple test before you spend money</h2>
+<ol>
+<li><b>How do new customers find you?</b> If it is search, maps or links in messengers, a fast mobile website comes first. An app does not get found in Google.</li>
+<li><b>How often does one customer come back?</b> Once or twice a year: a website is enough. Weekly or monthly (booking, reordering, loyalty): a PWA or an app starts to pay off.</li>
+<li><b>What would the app do that the site cannot?</b> If the honest answer is “nothing yet”, wait. If it is Bluetooth, NFC or tracking in the background, go native.</li>
+<li><b>Do customers already message you?</b> Then a <a href="/articles/whatsapp-ai-chatbot/">WhatsApp or Telegram bot</a> may bring more orders than any app.</li>
+</ol>
+<p>This order mirrors the checklist web studio Veilvex published in November 2026: website first, a bot if clients already chat, a PWA when home-screen presence and reminders matter, native when repeat use is proven.</p>
+<h2>A middle path: one code, two stores</h2>
+<p>If you need a store listing but not heavy hardware, a web app can be wrapped for the App Store and Google Play with tools such as Capacitor. You keep one code base and add native pieces, like push or a QR scanner, only where needed. It is often the cheapest way to test whether customers want an app at all.</p>
+<h2>Takeaway</h2>
+<p>Start with a fast website that people can find. Add PWA features when customers come back every week. Build a native app when the phone's hardware is part of the product, and plan a yearly budget for store rules and updates. If you are unsure, read our guide on <a href="/articles/landing-page-vs-website/">landing page or full website</a> first.</p>
+<p>VERGHÉTHORN builds <a href="/websites/">websites</a>, PWAs and mobile apps for businesses, from the first screen to store publication; tell us about your idea on the <a href="/start/">project page</a>, and see our work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Photo: George Lyamin, <a href="https://unsplash.com/photos/R6qJC79iUr4" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Приложение или сайт для малого бизнеса: что выбрать в 2026 году, и при чём тут PWA', desc: 'Приложение, сайт или PWA для малого бизнеса: что умеет каждый вариант в 2026 году, сколько берут App Store и Google Play и простой тест, с чего начать.',
+    body: `<p>«Нам нужно приложение» — одна из самых частых просьб малого бизнеса и нередко самая дорогая ошибка. Прежде чем выбирать между <b>приложением и сайтом для малого бизнеса</b> (или чем-то посередине — PWA), стоит понять, что умеет каждый вариант в 2026 году, что требуют магазины приложений и чем клиенты будут пользоваться на самом деле.</p>
+<h2>Три варианта простыми словами</h2>
+<ul>
+<li><b>Сайт.</b> Открывается в любом браузере, его находят в Google, Яндексе, на картах и в AI-поиске, им легко поделиться ссылкой. Это основа почти для любого бизнеса.</li>
+<li><b>PWA (прогрессивное веб-приложение).</b> Сайт, который ведёт себя как приложение: иконка на экране, своё окно, страницы без интернета и пуш-уведомления. Без магазина и модерации, один код для iPhone, Android и компьютера.</li>
+<li><b>Нативное приложение.</b> Делается под iOS и Android и ставится из App Store или Google Play. Полный доступ к телефону: Bluetooth, NFC, геолокация в фоне, сложная работа с камерой.</li>
+</ul>
+<figure><img src="/media/a/app-or-website-ru.svg" width="1200" height="520" alt="Схема сравнения трёх вариантов: сайт находят в Google и на картах, это первый шаг для всех; PWA добавляет иконку на экране, пуши и офлайн для тех, кто часто возвращается; нативное приложение даёт магазины приложений и Bluetooth, NFC и GPS, когда нужно «железо» телефона" loading="lazy" decoding="async"><figcaption>Обычно бизнес идёт слева направо, и многим последний шаг так и не нужен.</figcaption></figure>
+<h2>Что PWA умеет на iPhone в 2026 году</h2>
+<p>Главный старый аргумент против PWA — «на iPhone нет пушей». Он устарел с iOS 16.4: WebKit добавил Web Push для веб-приложений, которые пользователь добавил на экран «Домой», и бейджи на иконке. Нюанс: обычная вкладка Safari пуши по-прежнему не получает, а кнопки «Установить» на iOS нет — иконку добавляют через «Поделиться → На экран „Домой“». Покажите клиенту, как это сделать.</p>
+<p>Ограничения остаются. В сравнении студии Toimi (октябрь 2026) для веб-приложений на iOS указано: нет Bluetooth, NFC и фоновой синхронизации, геолокация — только пока приложение открыто. Если ваш продукт — карта лояльности, которую прикладывают к кассе, фитнес-трекер или маршрут курьера в реальном времени, здесь всё ещё нужен натив.</p>
+<h2>Приложение или сайт: что просят магазины взамен</h2>
+<p>Приложение в магазине — это не разовая покупка. Apple берёт 99 долларов в год за аккаунт разработчика, Google Play — 25 долларов один раз. С цифровых товаров Apple по программе для малого бизнеса берёт 15% вместо стандартной ставки; Google в марте 2026 года объявил новые комиссии (например, 20% с покупок внутри приложения от новых установок плюс отдельная плата за платёжную систему), которые по данным Appbot вводятся по регионам до сентября 2027 года. Физические товары и услуги — доставка еды, запись на стрижку — под оплату через магазин не попадают.</p>
+<p>Дальше — поддержка. 9 декабря 2026 года Google объявил новые технические требования к приложениям в Play (лимиты памяти и оптимизация кода для крупных приложений) со сроком до 15 февраля 2027 года; кто не успеет, может потерять видимость или новые установки. Такие требования приходят каждый год на обеих платформах, поэтому закладывайте бюджет на обновления, а не только на запуск.</p>
+<h2>Простой тест, пока вы не потратили деньги</h2>
+<ol>
+<li><b>Как вас находят новые клиенты?</b> Если через поиск, карты или ссылки в мессенджерах — сначала быстрый мобильный сайт. Приложение в Google не находят.</li>
+<li><b>Как часто один клиент возвращается?</b> Раз-два в год — хватит сайта. Каждую неделю или месяц (запись, повторный заказ, бонусы) — PWA или приложение начинают окупаться.</li>
+<li><b>Что приложение сделает такого, чего не может сайт?</b> Если честный ответ «пока ничего» — подождите. Если Bluetooth, NFC или фоновая геолокация — делайте натив.</li>
+<li><b>Клиенты уже пишут вам в мессенджеры?</b> Тогда <a href="/articles/whatsapp-ai-chatbot/">чат-бот в WhatsApp или Telegram</a> может принести больше заказов, чем любое приложение.</li>
+</ol>
+<p>Этот порядок совпадает с чек-листом веб-студии Veilvex (ноябрь 2026): сначала сайт, бот — если клиенты уже пишут, PWA — когда важны иконка на экране и напоминания, натив — когда повторные покупки уже доказаны.</p>
+<h2>Средний путь: один код, два магазина</h2>
+<p>Если нужно место в App Store и Google Play, но не нужна сложная работа с «железом», веб-приложение можно упаковать для магазинов, например с помощью Capacitor. Код остаётся один, а нативные части — пуши, сканер QR — добавляются только там, где нужны. Часто это самый дешёвый способ проверить, нужно ли клиентам приложение вообще.</p>
+<h2>Итог</h2>
+<p>Начните с быстрого сайта, который находят. Добавьте возможности PWA, когда клиенты возвращаются каждую неделю. Делайте нативное приложение, когда возможности телефона — часть продукта, и заложите ежегодный бюджет на требования магазинов и обновления. И учтите сроки: сайт и PWA публикуются сразу, а каждая версия приложения перед выходом в магазин проходит проверку Apple и Google. Если сомневаетесь, начните с нашего разбора <a href="/articles/landing-page-vs-website/">лендинг или сайт</a>.</p>
+<p>VERGHÉTHORN делает <a href="/websites/">сайты</a>, PWA и мобильные приложения для бизнеса — от первого экрана до публикации в магазинах; расскажите об идее на <a href="/start/">странице проекта</a>, а наши работы — на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото: George Lyamin, <a href="https://unsplash.com/photos/R6qJC79iUr4" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'explainer-video-product-app', date: '2026-12-18', img: '/media/a/explainer-video-product-app.webp', page: 'design',
   sources: [
     ['Motion The Agency — Product demo video best practices: lessons from 1,750 B2B demos (4 Nov 2026, updated 30 Nov 2026; agency study of YouTube engagement)', 'https://www.motiontheagency.com/blog/product-demo-video-best-practices'],
