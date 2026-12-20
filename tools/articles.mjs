@@ -8,6 +8,74 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'automate-business-reports-ai', date: '2026-12-20', img: '/media/a/automate-business-reports-ai.webp', page: 'development',
+  sources: [
+    ['GoodData.AI — GoodData.AI Launches AI Reports, Using AI Agents to Grow Retention and Expansion (press release via ACCESS Newswire, 3 Dec 2026)', 'https://via.tt.se/pressmeddelande/4672047/gooddataai-launches-ai-reports-using-ai-agents-to-grow-retention-and-expansion-across-thousands-of-customers?lang=en'],
+    ['Gartner — Survey Finds Only 41% of Organizations Have a Formal AI Governance Framework (14 Dec 2026)', 'https://www.gartner.com/en/newsroom/press-releases/2026-12-14-gartner-survey-finds-only-41-percent-of-organizations-have-a-formal-ai-governance-framework'],
+    ['Gartner — Organizations with Successful AI Initiatives Invest Up to Four Times More in Data and Analytics Foundations (16 Apr 2026)', 'https://www.gartner.com/en/newsroom/press-releases/2026-04-16-gartner-says-organizations-with-successful-ai-initiatives-invest-up-to-four-times-more-in-data-and-analytics-foundations'],
+    ['Gartner — 45% of CFOs Say Their AI Investments Lean Toward Productivity, 20% Toward Decision Quality (20 Jul 2026)', 'https://www.gartner.com/en/newsroom/press-releases/2026-07-20-gartner-survey-shows-45-percent-of-cfos-say-their-ai-investments-lean-towwards-productivity-while-20-percent-say-these-investments-lean-towards-decision-quality'],
+    ['Amplitude Changelog — Dashboard Agent update: week-over-week comparison report (Feb 2026)', 'https://amplitude.com/releases/dashboard-agent-update'],
+  ],
+  en: { title: 'Automating business reports with AI: from spreadsheets to dashboards', desc: 'How to automate business reports with AI: move from manual spreadsheets to a live dashboard and an AI summary your team can trust. Steps, pitfalls, examples.',
+    body: `<p>Every Monday someone exports sales from one system, ads from another, payments from the bank, pastes it all into a spreadsheet and spends half a day making a report nobody fully trusts. <b>Automating business reports with AI</b> fixes this: the numbers collect themselves, a dashboard updates on its own, and AI writes a short summary of what changed. Here is how it works in practice, what to do first and where companies go wrong.</p>
+<h2>What “automated reporting” actually means</h2>
+<p>It is three layers, and only the last one is AI:</p>
+<ul>
+<li><b>Data pipeline.</b> Connections to your CRM, shop, ad accounts, accounting and bank pull fresh numbers every hour or every night.</li>
+<li><b>Dashboard.</b> One screen with the few figures that matter: revenue, orders, leads, cost per client, cash. It is always current, so nobody builds it by hand.</li>
+<li><b>AI layer.</b> A language model reads the numbers and writes plain sentences: what went up, what went down, and the likely reason. It can also answer questions like “why did orders drop on Thursday?”.</li>
+</ul>
+<figure><img src="/media/a/automate-business-reports-ai-en.svg" width="1200" height="460" alt="Five-step diagram: collect data from sales, CRM, ads and bank; clean it into one table; build a dashboard that updates itself; add an AI summary of what changed and why; a person checks and sends it to the team" loading="lazy" decoding="async"><figcaption>The path from scattered spreadsheets to a report that builds itself.</figcaption></figure>
+<h2>What changed in 2026: reports that explain themselves</h2>
+<p>Analytics vendors are now selling the AI layer as a finished product. On 3 December 2026 GoodData.AI launched AI Reports: a company sets up one template, and AI agents investigate each client's numbers, explain what is driving performance and suggest next steps, delivered as PDF, editable PowerPoint or through an API. Notably, the company says nothing is sent until the account team approves it.</p>
+<p>Product analytics tools move the same way. Amplitude's Dashboard Agent added a weekly comparison report in 2026 that shows how this week's takeaways differ from last week's, after users found the plain weekly summary repetitive. The lesson for any business: a good automated report tells you what is <i>new</i>, not the same chart again.</p>
+<h2>Start with clean data, not with AI</h2>
+<p>The most common mistake is buying an AI tool before the data is in order. If the CRM calls a client “Ahmed LLC” and the accounting system calls him “Ahmed Trading”, no model will add them up correctly. Gartner reported in April 2026 that organizations with successful AI initiatives invest up to four times more, as a share of revenue, in data foundations such as data quality and governance.</p>
+<p>In practice that means: one list of products and clients, one definition of “a sale” and “a lead”, and every source connected automatically instead of copied by hand. This part is unglamorous, but it is where most of the value comes from. A <a href="/articles/crm-for-small-business/">CRM</a> set up properly from the start makes it much easier.</p>
+<h2>Keep a person in the loop</h2>
+<p>AI summaries are drafts. A model can misread a refund as a sale or invent a reason that sounds convincing. Gartner's December 2026 survey of 697 AI leaders found that 92% of organizations use AI in at least one business process, but only 41% have a formal AI governance framework. For a small company “governance” can be simple: one owner per report, a short list of metrics with fixed definitions, and a rule that a person checks the AI text before it goes to the team or a client.</p>
+<h2>Measure decisions, not hours saved</h2>
+<p>Saving the analyst's Monday morning is nice, but it is not the main prize. A Gartner survey published in July 2026 found that 45% of finance leaders' AI investments lean toward productivity and only 20% toward decision quality, and Gartner advises judging AI by business impact rather than hours saved. A good reporting system should make you notice a falling channel or a stuck deal days earlier.</p>
+<h2>How to start in four weeks</h2>
+<ol>
+<li><b>Week 1.</b> List the 5–7 numbers you look at every week and where each one lives.</li>
+<li><b>Week 2.</b> Connect those sources and agree on definitions; fix duplicate clients and product names.</li>
+<li><b>Week 3.</b> Build one dashboard, on a phone and desktop, and drop every chart nobody opens.</li>
+<li><b>Week 4.</b> Add the AI summary: a weekly email or a message in WhatsApp or Telegram with what changed and why, checked by a person.</li>
+</ol>
+<p>VERGHÉTHORN builds <a href="/development/">dashboards, automatic reports and AI assistants</a> on top of your existing systems, and <a href="/ai-agents/">AI agents</a> that answer questions about your numbers; tell us what you report today on the <a href="/start/">project page</a>, and follow our work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Photo: Carlos Muza, <a href="https://unsplash.com/photos/hpjSkU2UYSU" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Автоматизация отчётов с помощью ИИ: от таблиц Excel к дашбордам', desc: 'Автоматизация отчётов с ИИ: как уйти от ручных таблиц к живому дашборду и ИИ-сводке, которой можно доверять. Пошаговый план, ошибки и свежие примеры.',
+    body: `<p>Каждый понедельник кто-то выгружает продажи из одной системы, рекламу из другой, платежи из банка, сводит всё в Excel и тратит полдня на отчёт, которому никто до конца не верит. <b>Автоматизация отчётов с помощью ИИ</b> решает эту проблему: цифры собираются сами, дашборд обновляется без участия людей, а искусственный интеллект пишет короткую сводку — что изменилось и почему. Разбираем, как это устроено, с чего начать и где бизнес чаще всего ошибается.</p>
+<h2>Что такое автоматические отчёты на самом деле</h2>
+<p>Это три слоя, и только последний — ИИ:</p>
+<ul>
+<li><b>Сбор данных.</b> Подключения к CRM, интернет-магазину, рекламным кабинетам, бухгалтерии и банку каждый час или каждую ночь забирают свежие цифры.</li>
+<li><b>Дашборд.</b> Один экран с главными показателями: выручка, заказы, заявки, стоимость клиента, деньги на счетах. Он всегда актуален, его не нужно собирать руками.</li>
+<li><b>ИИ-слой.</b> Языковая модель читает цифры и пишет обычным текстом: что выросло, что упало и в чём вероятная причина. Ей можно задать вопрос — например, «почему в четверг просели заказы?».</li>
+</ul>
+<figure><img src="/media/a/automate-business-reports-ai-ru.svg" width="1200" height="460" alt="Схема из пяти шагов: собрать данные из продаж, CRM, рекламы и банка; навести порядок в одной таблице; построить дашборд, который обновляется сам; добавить ИИ-сводку о том, что изменилось и почему; человек проверяет и отправляет команде" loading="lazy" decoding="async"><figcaption>Путь от разрозненных таблиц к отчёту, который собирается сам.</figcaption></figure>
+<h2>Что изменилось в 2026 году: отчёты, которые объясняют себя</h2>
+<p>Аналитические платформы начали продавать ИИ-слой как готовый продукт. 3 декабря 2026 года GoodData.AI запустила AI Reports: компания настраивает один шаблон, а ИИ-агенты разбирают цифры каждого клиента, объясняют, что влияет на результат, и предлагают следующие шаги. Отчёт выходит в PDF, редактируемом PowerPoint или через API. Важная деталь: по словам компании, ничего не отправляется, пока отчёт не одобрит ответственный менеджер.</p>
+<p>Продуктовая аналитика движется туда же. В Dashboard Agent от Amplitude в 2026 году появилось еженедельное сравнение: чем выводы этой недели отличаются от прошлой. Причина — пользователи сочли обычную недельную сводку однообразной. Вывод для любого бизнеса: хороший автоматический отчёт показывает, что <i>нового</i>, а не тот же график ещё раз.</p>
+<h2>Сначала порядок в данных, потом ИИ</h2>
+<p>Самая частая ошибка — купить ИИ-сервис до того, как данные приведены в порядок. Если в CRM клиент записан как «ООО Альфа», а в бухгалтерии как «Альфа Трейд», никакая модель не сложит их правильно. В апреле 2026 года Gartner сообщил: компании с успешными ИИ-проектами вкладывают в основу — качество данных и правила работы с ними — до четырёх раз больше в доле от выручки, чем остальные.</p>
+<p>На практике это значит: единый список товаров и клиентов, одно определение «продажи» и «заявки», и все источники подключены автоматически, а не копируются вручную. Работа скучная, но именно она даёт основную пользу. Проще всего, если с самого начала правильно настроена <a href="/articles/crm-for-small-business/">CRM</a>. Для старта не обязательна дорогая BI-система: часто хватает Google Таблиц или Excel, куда данные загружаются автоматически, а дашборд можно перенести на отдельную платформу позже, когда цифр станет больше.</p>
+<h2>Человек остаётся в цепочке</h2>
+<p>Сводка от ИИ — это черновик. Модель может принять возврат за продажу или придумать убедительную, но неверную причину. По опросу Gartner (697 руководителей ИИ-направлений, декабрь 2026), 92% организаций используют ИИ хотя бы в одном бизнес-процессе, но формальные правила работы с ИИ есть только у 41%. Малому бизнесу хватит простого: у каждого отчёта есть ответственный, у показателей — закреплённые определения, а текст ИИ проверяет человек, прежде чем он уйдёт команде или клиенту.</p>
+<h2>Считайте решения, а не сэкономленные часы</h2>
+<p>Сэкономленное утро аналитика — приятный бонус, но не главная цель. По опросу Gartner, опубликованному в июле 2026 года, 45% вложений финансовых директоров в ИИ направлены на производительность и только 20% — на качество решений; Gartner советует оценивать ИИ по влиянию на бизнес, а не по сэкономленным часам. Хорошая система отчётов помогает на несколько дней раньше заметить, что канал продаж проседает или сделка зависла.</p>
+<h2>Как начать за четыре недели</h2>
+<ol>
+<li><b>Неделя 1.</b> Выпишите 5–7 цифр, которые вы смотрите каждую неделю, и где каждая из них хранится.</li>
+<li><b>Неделя 2.</b> Подключите источники и договоритесь об определениях; уберите дубли клиентов и товаров.</li>
+<li><b>Неделя 3.</b> Соберите один дашборд для телефона и компьютера и уберите графики, которые никто не открывает.</li>
+<li><b>Неделя 4.</b> Добавьте ИИ-сводку: еженедельное письмо или сообщение в WhatsApp или Telegram — что изменилось и почему, с проверкой человеком.</li>
+</ol>
+<p>VERGHÉTHORN делает <a href="/development/">дашборды, автоматические отчёты и ИИ-помощников</a> поверх ваших систем, а также <a href="/ai-agents/">ИИ-агентов</a>, которые отвечают на вопросы о ваших цифрах; расскажите, какие отчёты вы собираете сейчас, на <a href="/start/">странице проекта</a>, а наши работы смотрите на <a href="https://www.youtube.com/@verghethorn">YouTube</a>.</p>
+<p><small>Фото: Carlos Muza, <a href="https://unsplash.com/photos/hpjSkU2UYSU" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'app-or-website-small-business', date: '2026-12-19', img: '/media/a/app-or-website-phone.webp', page: 'development',
   sources: [
     ['Google Play Console Help — Developer Program announcement: December 9, 2026 (new memory and code-optimisation requirements, deadline 15 Feb 2027)', 'https://support.google.com/googleplay/android-developer/answer/19029379?hl=en'],
