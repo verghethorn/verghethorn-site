@@ -361,7 +361,7 @@ function portfolioPage() {
     </div>
     <div class="pf-gal" data-pf-gal="${p.id}" hidden>${[1, 2, 3].map(n => `<button type="button" data-pf-img="${img(p, n)}"><img src="${img(p, n)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
   </article>`;
-  return `${head({ title: U.title, desc: U.desc, path: '/portfolio/', og: '/media/pf/expo-1-en.jpg', ld })}
+  return `${head({ title: U.title, desc: U.desc, path: '/portfolio/', og: '/media/pf/site-1-en.jpg', ld })}
 <body class="sub pf">
 <a class="skip" href="#main">${L.skip}</a>
 ${gnav(true)}
@@ -616,7 +616,7 @@ function redirect(from, to) {
 
 for (const d of ['work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru', 'ar']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
 const localize = html => {
-  const L2 = LANG, skip = `media\\/|static\\/|ru\\/|ar\\/|favicon|hermes${L2 === 'ar' ? '|articles\\/' : ''}`;
+  const L2 = LANG, skip = `media\\/|static\\/|ru\\/|ar\\/|favicon${L2 === 'ar' ? '|articles\\/' : ''}`;
   return html
     .replace(new RegExp(`href="\\/(?!${skip})`, 'g'), `href="/${L2}/`)
     .replace(new RegExp(`(content|href)="https:\\/\\/verghethorn\\.com\\/(?!${skip})`, 'g'), `$1="https://verghethorn.com/${L2}/`)
