@@ -48,7 +48,7 @@ export const BIZ = [
     },
   },
   {
-    slug: 'crm-china', img: 'crm-2', kind: 'crm',
+    slug: 'crm-china', img: '/media/s/crm-2560.webp', kind: 'crm',
     en: {
       title: 'CRM for China–Russia trade and import — Russian & Chinese | VERGHÉTHORN',
       desc: 'A bilingual CRM for importers and suppliers working between China and Russia: requests, costings, exchange rates, deals, money with partners, loans and reconciliation.',
