@@ -8,6 +8,80 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'telegram-bot-for-business', date: '2026-12-21', img: '/media/a/telegram-bot-for-business.webp', page: 'chatbots',
+  sources: [
+    ['Telegram — Bot API changelog: Bot API 10.5 (22 Nov 2026) and 10.4 (9 Nov 2026)', 'https://core.telegram.org/bots/api-changelog'],
+    ['Telegram Blog — Guest AI Bots, Bot-to-Bot Chats, Chat Automation and more (7 May 2026)', 'https://telegram.org/blog/ai-bot-revolution-11-new-features'],
+    ['Telegram — Bot Payments API for physical goods and services', 'https://core.telegram.org/bots/payments'],
+    ['Telegram — Bot Payments API for digital goods and services (Telegram Stars)', 'https://core.telegram.org/bots/payments-stars'],
+    ['TechCrunch — Telegram founder Pavel Durov says app now has 1B users (19 Mar 2025)', 'https://techcrunch.com/2025/03/19/telegram-founder-pavel-durov-says-app-now-has-1b-users-calls-whatsapp-a-cheap-watered-down-imitation'],
+  ],
+  en: { title: 'Telegram bot for business: what it can do in 2026 and how to start', desc: 'What a Telegram bot for business can do in 2026: answer clients, take orders and payments, run a Mini App, reply for you. New Telegram features and a plan.',
+    body: `<p>A lot of customers already live in Telegram, and many businesses still answer them by hand, one message at a time. A <b>Telegram bot for business</b> takes the routine part: it answers the same questions at 3 a.m., takes a booking, sends an invoice and passes the hard cases to a person. In 2026 Telegram added several features that make bots far more useful. Here is what a bot can actually do today, what changed recently and how to start without overbuilding.</p>
+<h2>Why Telegram, and when it is the right channel</h2>
+<p>Telegram's founder Pavel Durov said in March 2025 that the app had passed one billion monthly active users. Telegram is especially strong in Eastern Europe, Central Asia, parts of the Middle East and among tech audiences. The honest rule: build the bot where your clients already write to you. If your customers message you on WhatsApp, start there; we covered that in <a href="/articles/whatsapp-ai-chatbot/">our WhatsApp chatbot guide</a>. If they come from a Telegram channel or group, or you sell to markets where Telegram is the default messenger, a Telegram bot is usually the fastest and cheapest automation you can launch. Unlike WhatsApp, the Telegram Bot API itself is free to use.</p>
+<h2>What a Telegram bot for business can do</h2>
+<figure><img src="/media/a/telegram-bot-for-business-en.svg" width="1200" height="460" alt="Diagram of four jobs a Telegram bot does for a business: answer questions 24/7, take orders and bookings into the CRM, accept payments in chat, and open a Mini App with a catalogue or booking screen" loading="lazy" decoding="async"><figcaption>Four jobs, from simple to advanced. Most businesses start with the first two.</figcaption></figure>
+<ul>
+<li><b>Answer.</b> Prices, opening hours, delivery areas, order status. With an AI model behind it, the bot understands free-form questions in several languages instead of forcing button menus.</li>
+<li><b>Take orders and bookings.</b> A short guided form collects the name, phone, date and details, then writes the lead straight into your <a href="/articles/crm-for-small-business/">CRM</a> or a table and notifies the manager.</li>
+<li><b>Get paid.</b> Telegram's payments platform for physical goods and services works with more than 20 payment providers in over 200 countries, and Telegram says it takes no commission. Digital goods and services inside Telegram are sold for Telegram Stars.</li>
+<li><b>Run a Mini App.</b> When a chat is not enough, a bot can open a full screen inside Telegram: a catalogue with a cart, a booking calendar, a client account.</li>
+</ul>
+<h2>What changed in 2026</h2>
+<p>Telegram's May 2026 update was called an "AI bot revolution", and several of its features matter for business:</p>
+<ul>
+<li><b>Chat Automation.</b> Any user can connect a bot to their own profile in Settings → Chat Automation and let it reply on their behalf, choosing which chats it may touch, for example only new chats. For a small business owner who sells from a personal account, that is the simplest way to get an assistant without changing the number clients already know.</li>
+<li><b>Guest mode.</b> A bot can be mentioned by its @username in any private or group chat, even where it is not a member. Telegram says the bot sees only the message it was tagged in and replies to it.</li>
+<li><b>Streaming replies.</b> Bots can show text as it is generated, so AI answers feel instant instead of arriving after a long pause.</li>
+</ul>
+<p>The Bot API kept moving in November. Version 10.4 (9 November 2026) added HTML widgets inside messages, interactive cards a bot sends in private chats, and ephemeral replies visible only to the person who pressed a button. Version 10.5 (22 November 2026) let bots change their own settings through the API and added an invite link with which a bot owner can bring up to 10 people at once into a private chat with the bot.</p>
+<h2>How to start without overbuilding</h2>
+<ol>
+<li><b>Pick one job.</b> Look at the last 100 messages from clients and find the question or request that repeats most. That is the bot's first task.</li>
+<li><b>Write the answers down.</b> Prices, rules, delivery, returns. An AI bot is only as good as the facts you give it.</li>
+<li><b>Plan the handoff.</b> Decide when the bot calls a person: complaints, unusual orders, anything about money. Clients forgive a bot that says "I'll pass this to a manager"; they don't forgive one that invents an answer.</li>
+<li><b>Connect it to your systems.</b> Leads to the CRM, orders to the table, payments to the account, so nothing lives only inside the chat.</li>
+<li><b>Measure.</b> Count answered questions, leads and orders per week, and read the conversations the bot handled badly.</li>
+</ol>
+<h2>Common mistakes</h2>
+<p>The usual failures are the same everywhere: a bot that only offers rigid buttons, no way to reach a human, answers that are out of date because nobody owns the knowledge base, and leads that stay in Telegram instead of reaching the sales team. Keep one person responsible for the bot's facts and review its chats every week for the first month.</p>
+<p>VERGHÉTHORN builds <a href="/chatbots/">Telegram and WhatsApp bots</a>, Mini Apps and <a href="/ai-agents/">AI agents</a> that answer in your clients' languages, hand off to a manager on time and write every lead into your CRM. We share behind-the-scenes work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us what your clients ask most on the <a href="/start/">project page</a>, and we will suggest the simplest bot that pays off.</p>
+<p><small>Photo: Rubaitul Azad, <a href="https://unsplash.com/photos/u4F54GIZWGI" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Telegram-бот для бизнеса: что умеет в 2026 году и с чего начать', desc: 'Telegram-бот для бизнеса в 2026: отвечает клиентам, принимает заявки и оплату, открывает Mini App, отвечает за вас. Новые функции Telegram и план запуска.',
+    body: `<p>Многие клиенты и так сидят в Telegram, а бизнес всё ещё отвечает им вручную, по одному сообщению. <b>Telegram-бот для бизнеса</b> забирает рутину: в три часа ночи отвечает на одни и те же вопросы, записывает клиента, выставляет счёт и передаёт сложные случаи человеку. В 2026 году Telegram добавил несколько функций, которые сделали ботов заметно полезнее. Разбираем, что бот реально умеет сегодня, что изменилось за последние месяцы и как запуститься без лишних трат.</p>
+<h2>Почему Telegram и когда он подходит</h2>
+<p>Основатель Telegram Павел Дуров в марте 2025 года сообщил, что у приложения больше миллиарда активных пользователей в месяц. Для русскоязычной аудитории, Средней Азии и части Ближнего Востока Telegram часто основной мессенджер. Честное правило: бот нужен там, где клиенты уже вам пишут. Если пишут в WhatsApp — начинайте с него, об этом наша статья <a href="/articles/whatsapp-ai-chatbot/">про чат-бота в WhatsApp</a>. Если клиенты приходят из Telegram-канала или чата, Telegram-бот обычно самая быстрая и недорогая автоматизация. В отличие от WhatsApp, сам Bot API у Telegram бесплатный.</p>
+<h2>Что умеет Telegram-бот для бизнеса</h2>
+<figure><img src="/media/a/telegram-bot-for-business-ru.svg" width="1200" height="460" alt="Схема четырёх задач Telegram-бота для бизнеса: отвечать на вопросы круглосуточно, принимать заявки и запись в CRM, брать оплату в чате и открывать Mini App с каталогом или записью" loading="lazy" decoding="async"><figcaption>Четыре задачи, от простой к сложной. Большинство начинает с первых двух.</figcaption></figure>
+<ul>
+<li><b>Отвечать.</b> Цены, график работы, зоны доставки, статус заказа. Если за ботом стоит ИИ-модель, он понимает вопросы своими словами и на разных языках, а не заставляет нажимать кнопки.</li>
+<li><b>Принимать заявки и запись.</b> Короткая анкета собирает имя, телефон, дату и детали, а потом передаёт заявку в <a href="/articles/crm-for-small-business/">CRM</a> или таблицу и уведомляет менеджера.</li>
+<li><b>Брать оплату.</b> Платёжная платформа Telegram для физических товаров и услуг работает больше чем с 20 платёжными провайдерами в 200+ странах, и, по словам Telegram, комиссии он не берёт. Цифровые товары и услуги внутри Telegram продаются за Telegram Stars.</li>
+<li><b>Открывать Mini App.</b> Когда чата мало, бот открывает полноценный экран прямо в Telegram: каталог с корзиной, календарь записи, личный кабинет.</li>
+</ul>
+<h2>Что изменилось в 2026 году</h2>
+<p>Майское обновление Telegram 2026 года называлось «революцией ИИ-ботов», и несколько функций из него важны для бизнеса:</p>
+<ul>
+<li><b>Автоматизация чатов.</b> Любой пользователь может подключить бота к своему профилю (Настройки → Chat Automation) и разрешить ему отвечать от своего имени, выбрав, в каких чатах — например, только в новых. Для предпринимателя, который продаёт с личного аккаунта, это самый простой способ получить помощника, не меняя номер, который клиенты уже знают.</li>
+<li><b>Гостевой режим.</b> Бота можно упомянуть по @username в любом личном или групповом чате, даже если он не участник. По словам Telegram, бот видит только сообщение, в котором его отметили, и ответы на него.</li>
+<li><b>Ответы потоком.</b> Бот показывает текст по мере генерации, поэтому ответ ИИ появляется сразу, а не после долгой паузы.</li>
+</ul>
+<p>В ноябре Bot API продолжил обновляться. Версия 10.4 (9 ноября 2026) добавила HTML-виджеты прямо в сообщениях — интерактивные карточки, которые бот отправляет в личном чате, — и эфемерные ответы, которые видит только тот, кто нажал кнопку. Версия 10.5 (22 ноября 2026) позволила боту менять свои настройки через API и добавила ссылку-приглашение, по которой владелец бота может позвать в личный чат с ботом до 10 человек сразу.</p>
+<h2>Как запустить бота без лишних трат</h2>
+<ol>
+<li><b>Выберите одну задачу.</b> Пролистайте последние 100 сообщений от клиентов и найдите вопрос или запрос, который повторяется чаще всего. С него и начинайте.</li>
+<li><b>Запишите ответы.</b> Цены, правила, доставка, возвраты. ИИ-бот знает ровно столько, сколько вы ему дали.</li>
+<li><b>Продумайте передачу человеку.</b> Решите, когда бот зовёт менеджера: жалобы, нестандартные заказы, всё, что касается денег. Клиент простит бота, который пишет «передам менеджеру», но не простит выдуманный ответ.</li>
+<li><b>Подключите к своим системам.</b> Заявки — в CRM, заказы — в таблицу, оплаты — на счёт, чтобы ничего не оставалось только в чате.</li>
+<li><b>Считайте результат.</b> Сколько вопросов закрыто, сколько заявок и заказов за неделю; читайте диалоги, где бот справился плохо.</li>
+</ol>
+<h2>Частые ошибки</h2>
+<p>Ошибки везде одинаковые: бот умеет только жёсткие кнопки, до живого человека не достучаться, ответы устарели, потому что за базу знаний никто не отвечает, а заявки остаются в Telegram и не доходят до отдела продаж. Назначьте одного ответственного за факты бота и первый месяц раз в неделю читайте его диалоги. И не пытайтесь сразу сделать бота, который умеет всё: один хорошо работающий сценарий приносит больше, чем десять недоделанных.</p>
+<p>VERGHÉTHORN делает <a href="/chatbots/">ботов для Telegram и WhatsApp</a>, Mini Apps и <a href="/ai-agents/">ИИ-агентов</a>, которые отвечают на языках ваших клиентов, вовремя зовут менеджера и записывают каждую заявку в CRM. Как мы работаем, показываем на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите на <a href="/start/">странице проекта</a>, о чём клиенты спрашивают чаще всего, и мы предложим самого простого бота, который окупится.</p>
+<p><small>Фото: Rubaitul Azad, <a href="https://unsplash.com/photos/u4F54GIZWGI" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'automate-business-reports-ai', date: '2026-12-20', img: '/media/a/automate-business-reports-ai.webp', page: 'development',
   sources: [
     ['GoodData.AI — GoodData.AI Launches AI Reports, Using AI Agents to Grow Retention and Expansion (press release via ACCESS Newswire, 3 Dec 2026)', 'https://via.tt.se/pressmeddelande/4672047/gooddataai-launches-ai-reports-using-ai-agents-to-grow-retention-and-expansion-across-thousands-of-customers?lang=en'],
