@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="460" rx="36" fill="#f5f5f7"/>
+<text x="600" y="70" text-anchor="middle" font-size="28" font-weight="600" fill="#6e6e73">Что умеет Telegram-бот для бизнеса</text>
+<g text-anchor="middle">
+<rect x="60" y="130" width="240" height="230" rx="24" fill="#fff"/>
+<circle cx="180" cy="185" r="26" fill="#1d1d1f"/><text x="180" y="194" font-size="24" font-weight="700" fill="#fff">1</text>
+<text x="180" y="255" font-size="23" font-weight="700" fill="#1d1d1f">Отвечать</text>
+<text x="180" y="295" font-size="18" fill="#6e6e73">вопросы, цены, график,</text><text x="180" y="322" font-size="18" fill="#6e6e73">статус заказа 24/7</text>
+<rect x="340" y="130" width="240" height="230" rx="24" fill="#fff"/>
+<circle cx="460" cy="185" r="26" fill="#1d1d1f"/><text x="460" y="194" font-size="24" font-weight="700" fill="#fff">2</text>
+<text x="460" y="255" font-size="23" font-weight="700" fill="#1d1d1f">Принимать заявки</text>
+<text x="460" y="295" font-size="18" fill="#6e6e73">запись, анкеты,</text><text x="460" y="322" font-size="18" fill="#6e6e73">лиды сразу в CRM</text>
+<rect x="620" y="130" width="240" height="230" rx="24" fill="#fff"/>
+<circle cx="740" cy="185" r="26" fill="#1d1d1f"/><text x="740" y="194" font-size="24" font-weight="700" fill="#fff">3</text>
+<text x="740" y="255" font-size="23" font-weight="700" fill="#1d1d1f">Брать оплату</text>
+<text x="740" y="295" font-size="18" fill="#6e6e73">счёт и оплата</text><text x="740" y="322" font-size="18" fill="#6e6e73">прямо в чате</text>
+<rect x="900" y="130" width="240" height="230" rx="24" fill="#fff"/>
+<circle cx="1020" cy="185" r="26" fill="#0071e3"/><text x="1020" y="194" font-size="24" font-weight="700" fill="#fff">4</text>
+<text x="1020" y="255" font-size="23" font-weight="700" fill="#1d1d1f">Mini App</text>
+<text x="1020" y="295" font-size="18" fill="#6e6e73">каталог или запись</text><text x="1020" y="322" font-size="18" fill="#6e6e73">внутри Telegram</text>
+<text x="600" y="415" font-size="19" font-weight="600" fill="#0071e3">Начните с одной задачи, которую бот делает хорошо, потом добавляйте следующую.</text></g></svg>
