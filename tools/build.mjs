@@ -1,35 +1,38 @@
 // Static site generator for verghethorn.com — run: node tools/build.mjs
-// English at /, Russian at /ru/. Copy: content.mjs (EN) and content.ru.mjs (RU).
+// English at /, Arabic at /ar/. Copy: content.mjs (EN), i18n.ar.mjs (EN → AR table), media.mjs (EN and AR together).
+// Old Russian addresses /ru/… redirect to the English pages.
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import * as EN from './content.mjs';
-import * as RU from './content.ru.mjs';
 import * as AR from './content.ar.mjs';
 import { tr } from './i18n.ar.mjs';
 import { ARTICLES, ARTICLES_UI } from './articles.mjs';
 import { PORTFOLIO, PORTFOLIO_UI } from './portfolio.mjs';
 import { BIZ, BIZ_UI, CONTACT } from './biz.mjs';
-import { NAV, HOME, SLIDES } from './imm.mjs';
+import { MEDIA, APPS } from './media.mjs';
+import { NAV, SLIDES } from './imm.mjs';
 // Arabic: made from the English copy through the table in i18n.ar.mjs
-NAV.ar = tr(NAV.en); HOME.ar = tr(HOME.en); SLIDES.ar = tr(SLIDES.en);
+NAV.ar = tr(NAV.en); SLIDES.ar = tr(SLIDES.en);
 // two-line slide titles read better rebuilt in Arabic word order
-{ const T2 = { studio: ['استوديو', 'رقمي'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
-BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
+{ const T2 = { studio: ['استوديو', 'إبداعي'], animation: ['رسوم', 'متحركة'], comics: ['كوميكس', 'وشخصيات'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
+BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
-const LANGS = [['en', 'English', EN], ['ru', 'Русский', RU], ['ar', 'العربية', AR]];
-const IMGL = () => LANG === 'ar' ? 'en' : LANG; // pictures with text exist in English and Russian
-const NOAR = p => p.startsWith('/articles/'); // articles are written in English and Russian only
+const LANGS = [['en', 'English', EN], ['ar', 'العربية', AR]];
+const IMGL = () => 'en'; // pictures with text exist in English only
+const NOAR = p => p.startsWith('/articles/'); // articles are written in English only
 let LANG = 'en', L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN, SERVICES;
 const HIDDEN = ['crm-china'];
-const SHOWN = () => BIZ.filter(b => !HIDDEN.includes(b.slug));
+const ORDER = ['websites', 'apps', 'crm', 'chatbots'];
+const SHOWN = () => ORDER.map(s => BIZ.find(b => b.slug === s));
+const PRICED = () => SHOWN().filter(b => b[LANG].prices.length);
 const SHOWN_SVC = () => SERVICES.filter(F => !HIDDEN.includes(F.slug));
 const useLang = (code, C) => { LANG = code; ({ L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN } = C); SERVICES = [FILMS, COMMERCIALS, AGENTS, COLLAB, DESIGN]; };
 useLang('en', EN);
 const LUK = { 's-films': 'films', 's-ads': 'commercials', 'p-pottery': 'design', agent: 'agents' };
-const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/', websites: '/websites/', crm: '/crm/', chatbots: '/chatbots/', development: '/development/' };
+const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/', animation: '/animation/', comics: '/comics/', youtube: '/youtube/', apps: '/apps/', websites: '/websites/', crm: '/crm/', chatbots: '/chatbots/', development: '/development/' };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -69,7 +72,7 @@ function gnav(sub = false) {
     <button class="snd" type="button" data-sound aria-pressed="true" aria-label="${L.soundOff}" data-on="${L.soundOff}" data-off="${L.soundOn}">${SOUND}</button>
     <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="${L.menu}"><i></i><i></i></button>
   </nav>
-  <script>(function(){var p=location.pathname.replace(/^\\/ru\\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\\/ru\\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
+  <script>(function(){var p=location.pathname.replace(/^\\/ar\\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\\/ar\\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
 </header>`;
 }
 
@@ -90,7 +93,6 @@ function footer(sub = false) {
     <div class="ft-cols">${L.footCols.map(([h, ls]) => `<div><h3>${h}</h3><ul>${ls.map(([k, x]) => `<li><a href="${href(k)}">${x}</a></li>`).join('')}</ul></div>`).join('')}
       <div><h3>${L.ui.contact}</h3><ul><li><a href="/start/">${L.ui.start}</a></li>${socials.map(s => `<li><a href="${s.href}"${s.id === 'email' ? '' : ' rel="me noopener"'}>${s.name}</a></li>`).join('')}</ul></div></div>
     <p class="ft-lang">${LANGS.map(([c, n]) => `<a data-lang="${c}" lang="${c}"${c === LANG ? ' aria-current="true"' : ''}>${n}</a>`).join('<span aria-hidden="true">·</span>')}<span class="ft-sep" aria-hidden="true"></span><a href="/articles/">${L.ui.articles}</a><span aria-hidden="true">·</span><a href="/development/">${BIZ_UI[LANG].hub}</a></p>
-    <p class="ft-lang ft-biz">${SHOWN().map(b => `<a href="/${b.slug}/">${b[LANG].name}</a>`).join('<span aria-hidden="true">·</span>')}</p>
     <p class="ft-b"><span>Copyright © ${new Date().getFullYear()} VERGHÉTHORN. ${L.ui.rights}</span><a href="mailto:${SITE.email}">${SITE.email}</a></p>
   </div>
 </footer>
@@ -108,7 +110,7 @@ function head({ title, desc, path, noindex = false, refresh = '', og = '/media/o
 ${refresh}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">\n<!--ALT-->`}
 
 <meta name="theme-color" content="#ffffff">
-${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.verify.google}">\n` : ''}${SITE.verify.yandex ? `<meta name="yandex-verification" content="${SITE.verify.yandex}">\n` : ''}${SITE.verify.bing ? `<meta name="msvalidate.01" content="${SITE.verify.bing}">\n` : ''}<meta property="og:locale" content="${{ ru: 'ru_RU', ar: 'ar_SA' }[LANG] || 'en_US'}">
+${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.verify.google}">\n` : ''}${SITE.verify.yandex ? `<meta name="yandex-verification" content="${SITE.verify.yandex}">\n` : ''}${SITE.verify.bing ? `<meta name="msvalidate.01" content="${SITE.verify.bing}">\n` : ''}<meta property="og:locale" content="${{ ar: 'ar_SA' }[LANG] || 'en_US'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VERGHÉTHORN">
 <meta property="og:title" content="${esc(title)}">
@@ -121,12 +123,12 @@ ${SITE.verify.google ? `<meta name="google-site-verification" content="${SITE.ve
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <script>
-// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
-// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
-(function(){try{var p=location.pathname,m=p.match(/^\\/(ru|ar)(\\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
-if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+// First visit: Saudi Arabia → Arabic, everywhere else → English (by the device's time zone).
+// A link to an Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,r=p.match(/^\\/ru(\\/.*)$/);if(r){location.replace(r[1]+location.search+location.hash);return}
+var m=p.match(/^\\/ar(\\/.*)$/),cur=m?'ar':'en',base=m?m[1]:p,pick=localStorage.getItem('vt-lang');
+if(pick!=='en'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),want=pick||(tz==='Asia/Riyadh'?'ar':'en');
 if(want==='ar'&&/^\\/articles\\//.test(base))want='en';
 if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
 }catch(e){}})();
@@ -153,13 +155,13 @@ const slHeader = cur => `<header class="sl-h">
 
 function homeImm() {
   const S = SLIDES[LANG], chat = L.agents.chat;
-  const jsonld = { '@context': 'https://schema.org', ...ORG(), description: L.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru', 'ar'], makesOffer: SHOWN_SVC().map(F => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: F.name, description: F.desc, url: `${SITE.url}/${F.slug}/` } })) };
+  const jsonld = { '@context': 'https://schema.org', ...ORG(), description: L.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ar'], makesOffer: [...MEDIA, ...SHOWN()].map(x => ({ ...x[LANG], slug: x.slug })).concat(SHOWN_SVC()).map(F => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: F.name, description: F.desc, url: `${SITE.url}/${F.slug}/` } })) };
   const IMG = (id, s) => `/media/s/${id}-${s}.webp?v=${MV}`;
-  const studio = [...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name]), ...SHOWN().map(B => [`/${B.slug}/`, B[LANG].name])];
+  const studio = [...[...MEDIA, ...SHOWN()].map(B => [`/${B.slug}/`, B[LANG].name]), ...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name])];
   const s0 = S.s[0];
   const TG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.1.4-1.1 1.6 0 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.6c.2-1-.6-1.7-1.5-1.3Zm-3.3 3.6-8.4 7.6-.3 3.3-1.3-4.2 10-6.7Z" fill="currentColor"/></svg>`;
   const ARR = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const cfg = { v: MV, tg: CONTACT.tg, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'hit', 'shutter', 'typing', 'chime', 'shimmer', 'ding'] };
+  const cfg = { v: MV, tg: CONTACT.tg, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
   return `${head({ title: L.title, desc: L.desc, path: '/' })}
 <body class="sl-home">
 <a class="skip" href="#main">${L.skip}</a>
@@ -295,7 +297,7 @@ ${footer(true)}
 const NEWEST = () => [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 const AIMG = a => (a.img.startsWith('/') ? a.img : `${V_(a.img)}.webp`) + `?v=${MV}`;
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString({ ru: 'ru-RU', ar: 'ar-u-ca-gregory-nu-latn' }[LANG] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString({ ar: 'ar-u-ca-gregory-nu-latn' }[LANG] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const acard = a => { const T = a[LANG]; return `<a class="ac rv" href="/articles/${a.slug}/"><span class="ac-img"><img src="${AIMG(a)}" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>${T.title}</b><small>${T.desc}</small><em>${ARTICLES_UI[LANG].read} ${ARROW}</em></span></a>`; };
 function articlesIndex() {
   const U = ARTICLES_UI[LANG];
@@ -389,17 +391,17 @@ document.addEventListener('click', e => {
 
 
 // Development services: /development/ hub, /crm/, /crm-china/, /websites/, /chatbots/ (tools/biz.mjs)
-const fmtRub = n => n.toLocaleString(LANG === 'ru' ? 'ru-RU' : 'en-US').replace(/,/g, LANG === 'ru' ? ' ' : ',');
+const fmtRub = n => n.toLocaleString('en-US');
 const bzImg = id => (id.startsWith('/') ? id : `/media/pf/${id}-${IMGL()}.jpg`) + `?v=${MV}`;
 const bzSections = secs => secs.map(x => `<h2>${x.h}</h2>${(x.p || []).map(t => `<p>${t}</p>`).join('')}${x.list ? `<ul>${x.list.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`).join('');
 const bzFacts = (U, f) => `<dl class="bz-facts" aria-label="${U.facts}">${f.filter(([, v]) => !/\$\d/.test(v)).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${SHOWN().filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}<li><a href="/portfolio/">${PORTFOLIO_UI[LANG].nav}</a></li></ul></nav>`;
+const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${[...MEDIA, ...SHOWN()].filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}</ul></nav>`;
 const bzContact = (U, svc) => { const C = U.c, wa = `${CONTACT.wa}?text=${encodeURIComponent(C.waText + (svc ? ': ' + svc : ''))}`;
   return `<section class="bz-c" id="contact" aria-labelledby="bzc-h"><h2 id="bzc-h">${C.h}</h2><p>${C.p}</p>
   <p class="bz-msg"><a class="pill bz-tg" href="${CONTACT.tg}" target="_blank" rel="noopener">${C.tg}</a><a class="pill ol bz-wa" href="${wa}" target="_blank" rel="noopener">${C.wa}</a></p>
   <p class="bz-or">${C.or}</p>
   <form class="bz-form" data-bz-lead novalidate>
-    <label><span>${C.svc}</span><select name="service">${BIZ.map(b => `<option${b[LANG].name === svc ? ' selected' : ''}>${b[LANG].name}</option>`).join('')}<option>${C.other}</option></select></label>
+    <label><span>${C.svc}</span><select name="service">${[...MEDIA, ...SHOWN()].map(b => `<option${b[LANG].name === svc ? ' selected' : ''}>${b[LANG].name}</option>`).join('')}<option>${C.other}</option></select></label>
     <label><span>${C.msg}</span><textarea name="message" rows="3" maxlength="2000" placeholder="${esc(C.msgPh)}"></textarea></label>
     <div class="bz-row"><label><span>${C.name}</span><input name="name" maxlength="120" autocomplete="name"></label><label><span>${C.contact}</span><input name="contact" maxlength="200" required autocomplete="email"></label></div>
     <label class="bz-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -416,7 +418,7 @@ const BZ_JS = `<script>
     if (!String(d.contact || '').trim()) { err.textContent = cfg.need; err.hidden = false; f.contact.focus(); return; }
     err.hidden = true; btn.disabled = true; const label = btn.textContent; btn.textContent = cfg.sending;
     const tg = fetch(cfg.lead, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(r => r.json()).then(j => j.ok === true).catch(() => false);
-    const mail = d.website ? Promise.resolve(false) : fetch('https://formsubmit.co/ajax/' + cfg.mail, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '⭐ Заявка с сайта — ' + d.service, _template: 'table', _captcha: 'false', Service: d.service, Task: d.message || '—', Name: d.name || '—', Contact: d.contact, Page: d.page }) }).then(r => r.ok).catch(() => false);
+    const mail = d.website ? Promise.resolve(false) : fetch('https://formsubmit.co/ajax/' + cfg.mail, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '⭐ Website request — ' + d.service, _template: 'table', _captcha: 'false', Service: d.service, Task: d.message || '—', Name: d.name || '—', Contact: d.contact, Page: d.page }) }).then(r => r.ok).catch(() => false);
     const [a, b] = await Promise.all([tg, mail]);
     if (a || b) { f.hidden = true; ok.hidden = false; ok.focus(); }
     else { err.innerHTML = ''; err.append(cfg.err + ' '); const m = document.createElement('a'); m.href = 'mailto:' + cfg.mail; m.textContent = cfg.mail; err.append(m); err.hidden = false; }
@@ -424,12 +426,12 @@ const BZ_JS = `<script>
 })();
 </script>`;
 function bizPage(B) {
-  const U = BIZ_UI[LANG], T = B[LANG], path = `/${B.slug}/`;
+  const U = BIZ_UI[LANG], T = B[LANG], path = `/${B.slug}/`, art = MEDIA.includes(B);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Service', name: T.name, serviceType: T.name, description: T.desc, url: `${SITE.url}${path}`, areaServed: [{ '@type': 'Country', name: 'Russia' }, 'Worldwide'], availableLanguage: ['ru', 'en', 'zh'], provider: ORG(),
-      offers: T.prices.map(([n, p]) => ({ '@type': 'Offer', name: n, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'USD' } })) },
+    { '@context': 'https://schema.org', '@type': 'Service', name: T.name, serviceType: T.name, description: T.desc, url: `${SITE.url}${path}`, areaServed: 'Worldwide', availableLanguage: ['en', 'ar'], provider: ORG(),
+      ...(T.prices?.length && { offers: T.prices.map(([n, p]) => ({ '@type': 'Offer', name: n, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'USD' } })) }) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: T.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    crumbs([L.ui.home, '/'], [U.hub, '/development/'], [T.name, path]),
+    crumbs([L.ui.home, '/'], ...(art ? [] : [[U.hub, '/development/']]), [T.name, path]),
   ];
   return `${head({ title: T.title, desc: T.desc, path, og: `/media/og/${B.slug}.jpg`, ld })}
 <body class="sub arts bz">
@@ -437,13 +439,15 @@ function bizPage(B) {
 ${gnav(true)}
 <main id="main">
   <article class="art wrap">
-    <p class="art-k"><a href="/development/">${U.hub}</a> · ${U.updated} <time datetime="${BUILD_DATE}">${fmtDate(BUILD_DATE)}</time></p>
+    <p class="art-k">${art ? 'VERGHÉTHORN' : `<a href="/development/">${U.hub}</a>`} · ${U.updated} <time datetime="${BUILD_DATE}">${fmtDate(BUILD_DATE)}</time></p>
     <h1>${T.h1}</h1>
     <p class="art-lead">${T.lead}</p>
     ${bzFacts(U, T.facts)}
     <p class="ctas"><a class="pill" href="#contact">${U.start}</a></p>
     <figure class="art-img"><img src="${bzImg(B.img)}" alt="${esc(T.name)}" width="1600" height="900" decoding="async" fetchpriority="high"></figure>
-    <div class="art-body">${bzSections(T.sections)}
+    <div class="art-body">${bzSections(T.sections)}</div>
+    ${(B.gal || []).map(([src, en, ar]) => `<figure class="art-img"><img src="${src}?v=${MV}" alt="${esc(LANG === 'ar' ? ar : en)}" width="1600" height="900" loading="lazy" decoding="async"></figure>`).join('\n    ')}
+    <div class="art-body">
       <h2>${U.steps}</h2><ol>${T.steps.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ol>
     </div>
     <section class="bz-faq" aria-labelledby="faq-h"><h2 id="faq-h">${U.faq}</h2><div class="faq">${T.faq.map(([q, a]) => `<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></section>
@@ -463,20 +467,19 @@ const priceBlock = B => { const U = BIZ_UI[LANG], T = B[LANG]; return `<section 
   <table class="bz-price"><tbody>${T.prices.map(([n, p]) => `<tr><th scope="row">${n}</th><td>${U.from} $${fmtRub(p)}</td></tr>`).join('')}</tbody></table>
   <p class="pr-more"><a class="lnk" href="/${B.slug}/">${PR[LANG].more} ›</a></p></div></section>`; };
 const PR = {
-  en: { title: 'Prices: websites, CRM, chatbots, AI assistants, films and reels | VERGHÉTHORN', desc: 'VERGHÉTHORN prices in US dollars: websites from $250, CRM from $600, chatbots from $120, AI assistants from $400. Films and reels are quoted per project.', h1: 'Our prices', sub: 'Starting prices in US dollars. The exact price depends on the task — we send it in writing before work starts.', more: 'Details', see: 'See prices', film: 'Films, ads and reels', filmP: 'Every film and reel is different: length, locations, characters, music. Tell us the idea — we send the price within one working day.', filmA: 'Get a quote' },
-  ru: { title: 'Цены: сайты, CRM, чат-боты, AI-ассистенты, фильмы и рилсы | VERGHÉTHORN', desc: 'Цены VERGHÉTHORN в долларах США: сайты от $250, CRM от $600, чат-боты от $120, AI-ассистенты от $400. Фильмы и рилсы — по проекту.', h1: 'Наши цены', sub: 'Стартовые цены в долларах США. Точная цена зависит от задачи — присылаем её письменно до начала работы.', more: 'Подробнее', see: 'Смотреть цены', film: 'Фильмы, реклама и рилсы', filmP: 'Каждый фильм и рилс разный: длительность, локации, персонажи, музыка. Расскажите идею — пришлём цену в течение рабочего дня.', filmA: 'Узнать цену' },
+  en: { title: 'Prices: websites, CRM, chatbots, cartoons, comics and apps | VERGHÉTHORN', desc: 'VERGHÉTHORN prices in US dollars: websites from $250, CRM from $600, chatbots from $120, AI assistants from $400. Cartoons, comics, apps and films are quoted per project.', h1: 'Our prices', sub: 'Starting prices in US dollars. The exact price depends on the task — we send it in writing before work starts.', more: 'Details', see: 'See prices', film: 'Cartoons, comics, YouTube, apps and films', filmP: 'Every project here is different: number of characters, pages, screens or minutes. Tell us the idea — we send the price within one working day.', filmA: 'Get a quote' },
 };
 PR.ar = tr(PR.en);
 function pricesPage() {
   const P = PR[LANG], U = BIZ_UI[LANG];
-  const ld = [{ '@context': 'https://schema.org', ...ORG(), url: `${SITE.url}/prices/`, makesOffer: SHOWN().flatMap(b => b[LANG].prices.map(([n, p]) => ({ '@type': 'Offer', name: n, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'USD' } }))) }, crumbs([L.ui.home, '/'], [P.h1, '/prices/'])];
+  const ld = [{ '@context': 'https://schema.org', ...ORG(), url: `${SITE.url}/prices/`, makesOffer: PRICED().flatMap(b => b[LANG].prices.map(([n, p]) => ({ '@type': 'Offer', name: n, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: p, priceCurrency: 'USD' } }))) }, crumbs([L.ui.home, '/'], [P.h1, '/prices/'])];
   return `${head({ title: P.title, desc: P.desc, path: '/prices/', og: '/media/og/prices.jpg', ld })}
 <body class="sub arts bz pr">
 <a class="skip" href="#main">${L.skip}</a>
 ${gnav(true)}
 <main id="main">
   <header class="st-h wrap"><h1>${P.h1}</h1><p class="sub">${P.sub}</p></header>
-  ${SHOWN().map(priceBlock).join('\n')}
+  ${PRICED().map(priceBlock).join('\n')}
   <section class="sec pr-blk" aria-labelledby="pr-film"><div class="wrap pr-in"><h2 id="pr-film">${P.film}</h2><p class="pr-p">${P.filmP}</p><p class="ctas"><a class="pill" href="/start/">${P.filmA}</a></p></div></section>
   <div class="art wrap"><p class="bz-note">${U.note}</p></div>
 </main>
@@ -491,7 +494,6 @@ ${footer(true)}
 // Contacts and the studio page
 const CT = {
   en: { title: 'Contacts — VERGHÉTHORN', desc: 'Write to VERGHÉTHORN in Telegram, WhatsApp or by email.', h1: 'Contacts', k: 'VERGHÉTHORN · Contacts', t: ['Let’s', 'talk'], open: 'Open', write: 'Write an email', copy: 'Copy', copied: 'Copied', note: 'Opens in a new tab — this page stays open, so you can come back any time.', sub: 'Write the way you like — the director replies personally, usually within an hour during the day.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Email', start: 'Start a project', startP: 'Prefer a short brief? Answer a few questions — it takes two minutes.' },
-  ru: { title: 'Контакты — VERGHÉTHORN', desc: 'Напишите VERGHÉTHORN в Telegram, WhatsApp или на почту.', h1: 'Контакты', k: 'VERGHÉTHORN · Контакты', t: ['Давайте', 'поговорим'], open: 'Открыть', write: 'Написать письмо', copy: 'Скопировать', copied: 'Скопировано', note: 'Откроется в новой вкладке — эта страница останется открытой, сюда можно вернуться в любой момент.', sub: 'Пишите, как вам удобно — режиссёр отвечает лично, днём обычно в течение часа.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Почта', start: 'Начать проект', startP: 'Удобнее короткий бриф? Ответьте на несколько вопросов — это две минуты.' },
 };
 CT.ar = tr(CT.en);
 function contactPage() {
@@ -502,7 +504,7 @@ function contactPage() {
     { id: 'email', name: C.mail, v: SITE.email, h: `mailto:${SITE.email}`, c1: '#e7b75b', c2: '#4a3410', act: C.write },
   ];
   const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.title, url: `${SITE.url}/contact/`, inLanguage: LANG, mainEntity: { ...ORG(), email: SITE.email, telephone: '+905369318898', contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, telephone: '+905369318898', availableLanguage: ['English', 'Russian'], url: CONTACT.tg }], sameAs: [CONTACT.tg, ...Object.values(SITE.social).map(s => s.href)] } }, crumbs([L.ui.home, '/'], [C.h1, '/contact/'])];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.title, url: `${SITE.url}/contact/`, inLanguage: LANG, mainEntity: { ...ORG(), email: SITE.email, telephone: '+905369318898', contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, telephone: '+905369318898', availableLanguage: ['English', 'Arabic'], url: CONTACT.tg }], sameAs: [CONTACT.tg, ...Object.values(SITE.social).map(s => s.href)] } }, crumbs([L.ui.home, '/'], [C.h1, '/contact/'])];
   return `${head({ title: C.title, desc: C.desc, path: '/contact/', og: '/media/og/contact.jpg', ld })}
 <body class="sl-home ctx-page">
 <a class="skip" href="#main">${L.skip}</a>
@@ -535,18 +537,15 @@ ${footer(true)}
 `;
 }
 const ST = {
-  en: { title: 'Digital studio VERGHÉTHORN — films, reels, websites, CRM and AI assistants', desc: 'VERGHÉTHORN is a digital studio: films and ads for brands, reels, websites, CRM systems, AI assistants and brand design — made by one team, with one taste. Worldwide, remotely, under contract.', k: 'VERGHÉTHORN · Worldwide', h1: 'Digital studio', lead: 'Films, reels, websites, CRM systems and AI assistants — made by one studio, with one taste. You get one team for the picture, the words and the technology, so everything a client sees speaks in one voice.',
+  en: { title: 'Creative studio VERGHÉTHORN — cartoons, comics, YouTube, websites and apps', desc: 'VERGHÉTHORN is a creative studio: cartoons, comics, YouTube content, websites, apps, films, CRM systems and AI assistants — made by one team. Worldwide, remotely, under contract.', k: 'VERGHÉTHORN · Worldwide', h1: 'Creative studio', lead: 'We create cartoons, comics, YouTube content, websites and apps. You get one team for the picture, the words and the technology, so a hero can live in a cartoon, on a comic page and inside an app.',
     what: 'What we make', how: 'How we work', steps: [['Brief', 'You tell us the task in a call or in a short brief. We ask what matters: who the client is, what should change.'], ['Plan and price', 'We send the plan, the deadlines and a fixed price in writing before work starts.'], ['Work in steps', 'You see the result at every step — script, design, first version — and correct it on the way.'], ['Launch and care', 'We launch, hand over everything you need and stay in touch for changes.']],
-    who: 'Where we work', whoP: 'Remotely, worldwide, in English and Russian, under contract. Payments in US dollars.', cta: 'Start a project', see: 'See prices' },
-  ru: { title: 'Digital-студия VERGHÉTHORN — фильмы, рилсы, сайты, CRM и AI-ассистенты', desc: 'VERGHÉTHORN — digital-студия: фильмы и реклама для брендов, рилсы, сайты, CRM-системы, AI-ассистенты и дизайн бренда — одна команда, один вкус. По всему миру, удалённо, по договору.', k: 'VERGHÉTHORN · по всему миру', h1: 'Digital-студия', lead: 'Фильмы, рилсы, сайты, CRM-системы и AI-ассистенты — одна студия, один вкус. У вас одна команда на картинку, тексты и технологии, поэтому всё, что видит клиент, говорит одним голосом.',
-    what: 'Что мы делаем', how: 'Как мы работаем', steps: [['Задача', 'Вы рассказываете задачу на созвоне или в коротком брифе. Мы спрашиваем главное: кто клиент и что должно измениться.'], ['План и цена', 'Присылаем план, сроки и фиксированную цену письменно до начала работы.'], ['Работа по шагам', 'Вы видите результат на каждом шаге — сценарий, дизайн, первая версия — и правите по ходу.'], ['Запуск и поддержка', 'Запускаем, передаём всё нужное и остаёмся на связи для доработок.']],
-    who: 'Где работаем', whoP: 'Удалённо, по всему миру, на русском и английском, по договору. Оплата в долларах США.', cta: 'Начать проект', see: 'Смотреть цены' },
+    who: 'Where we work', whoP: 'Remotely, worldwide, under contract. Payments in US dollars.', cta: 'Start a project', see: 'See prices' },
 };
 ST.ar = tr(ST.en);
 function studioPage() {
   const T = ST[LANG], S = SLIDES[LANG];
   const items = S.s.filter(x => x.id !== 'studio');
-  const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: T.title, url: `${SITE.url}/about/`, inLanguage: LANG, mainEntity: { ...ORG(), description: T.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ru', 'ar'] } }, crumbs([L.ui.home, '/'], [T.h1, '/about/'])];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: T.title, url: `${SITE.url}/about/`, inLanguage: LANG, mainEntity: { ...ORG(), description: T.desc, areaServed: 'Worldwide', knowsLanguage: ['en', 'ar'] } }, crumbs([L.ui.home, '/'], [T.h1, '/about/'])];
   return `${head({ title: T.title, desc: T.desc, path: '/about/', og: '/media/og/about.jpg', ld })}
 <body class="sub arts bz">
 <a class="skip" href="#main">${L.skip}</a>
@@ -576,14 +575,13 @@ ${footer(true)}
 }
 
 const BH = {
-  en: { title: 'CRM, website and chatbot development for business | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: custom CRM, CRM for China–Russia trade, websites, chatbots and AI assistants. From $120, remote, under contract.', h1: 'Development for business', lead: 'CRM around your processes, websites that bring requests and assistants that answer your clients. We work remotely with companies in Russia, China, Türkiye and the UAE.' },
-  ru: { title: 'Разработка CRM, сайтов и чат-ботов для бизнеса | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: индивидуальные CRM, CRM для торговли с Китаем, сайты под ключ, чат-боты и ИИ-ассистенты. Цены от $120, работа удалённо по договору.', h1: 'Разработка для бизнеса', lead: 'CRM под ваши процессы, сайты, которые приводят заявки, и ассистенты, которые отвечают клиентам. Работаем удалённо — с компаниями из России, Китая, Турции и ОАЭ.' },
+  en: { title: 'Website, app, CRM and chatbot development for business | VERGHÉTHORN', desc: 'VERGHÉTHORN DIGITAL: websites, mobile and web apps, custom CRM, chatbots and AI assistants. From $120, remote, under contract.', h1: 'Development for business', lead: 'Websites that bring requests, apps your clients keep, CRM around your processes and assistants that answer for you. We work remotely with companies worldwide.' },
 };
 BH.ar = tr(BH.en);
 function bizHub() {
   const U = BIZ_UI[LANG];
   const H = BH[LANG];
-  const ld = [{ '@context': 'https://schema.org', ...ORG(), name: 'VERGHÉTHORN DIGITAL', description: H.desc, url: `${SITE.url}/development/`, makesOffer: BIZ.map(b => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: b[LANG].name, description: b[LANG].desc, url: `${SITE.url}/${b.slug}/` } })) }, crumbs([L.ui.home, '/'], [U.hub, '/development/'])];
+  const ld = [{ '@context': 'https://schema.org', ...ORG(), name: 'VERGHÉTHORN DIGITAL', description: H.desc, url: `${SITE.url}/development/`, makesOffer: SHOWN().map(b => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: b[LANG].name, description: b[LANG].desc, url: `${SITE.url}/${b.slug}/` } })) }, crumbs([L.ui.home, '/'], [U.hub, '/development/'])];
   return `${head({ title: H.title, desc: H.desc, path: '/development/', og: '/media/og/development.jpg', ld })}
 <body class="sub arts bz">
 <a class="skip" href="#main">${L.skip}</a>
@@ -642,12 +640,14 @@ for (const [code, , C] of LANGS) {
   out('/prices/', pricesPage());
   out('/contact/', contactPage());
   out('/about/', studioPage());
-  for (const B of SHOWN()) out(`/${B.slug}/`, bizPage(B));
+  for (const B of [...MEDIA, ...SHOWN()]) out(`/${B.slug}/`, bizPage(B));
   if (code !== 'ar') { out('/articles/', articlesIndex()); for (const a of ARTICLES) out(`/articles/${a.slug}/`, articlePage(a)); }
-  for (const p of ['/', ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)].filter(p => !(code === 'ar' && NOAR(p)))) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
+  for (const p of ['/', ...MEDIA.map(B => `/${B.slug}/`), ...SHOWN_SVC().map(F => `/${F.slug}/`), '/start/', '/about/', '/contact/', '/prices/', '/development/', ...SHOWN().map(B => `/${B.slug}/`), '/articles/', ...ARTICLES.map(a => `/articles/${a.slug}/`)].filter(p => !(code === 'ar' && NOAR(p)))) urls.push(`${SITE.url}${code === 'en' ? '' : '/' + code}${p}`);
 }
 useLang('en', EN);
-old.forEach(([a, b]) => { redirect(a, b); redirect('/ru' + a, '/ru' + b); });
+old.forEach(([a, b]) => { redirect(a, b); redirect('/ru' + a, b); });
+// the Russian version is closed: every old /ru/ address leads to the same page in English
+for (const u of urls.map(u => u.replace(SITE.url, '')).filter(p => !p.startsWith('/ar/'))) redirect('/ru' + u, u);
 useLang('ar', AR); old.forEach(([a, b]) => redirect('/ar' + a, '/ar' + b)); useLang('en', EN);
 writeFileSync(join(ROOT, '404.html'), notFound());
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

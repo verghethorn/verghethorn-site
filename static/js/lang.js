@@ -1,6 +1,6 @@
 // Language switcher: the same page in another language. A language picked here is remembered on this device;
 // until then the language follows the visitor's country (see the script in <head>).
-const m = location.pathname.match(/^\/(ru|ar)(\/.*)$/);
+const m = location.pathname.match(/^\/(ar)(\/.*)$/);
 const here = m ? m[2] : location.pathname;
 const target = code => (code === 'en' || (code === 'ar' && here.startsWith('/articles/')) ? '' : `/${code}`) + here + location.hash;
 document.querySelectorAll('[data-lang]').forEach(a => {

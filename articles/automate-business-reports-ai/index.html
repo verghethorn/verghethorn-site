@@ -7,7 +7,6 @@
 <meta name="description" content="How to automate business reports with AI: move from manual spreadsheets to a live dashboard and an AI summary your team can trust. Steps, pitfalls, examples.">
 <link rel="canonical" href="https://verghethorn.com/articles/automate-business-reports-ai/">
 <link rel="alternate" hreflang="en" href="https://verghethorn.com/articles/automate-business-reports-ai/">
-<link rel="alternate" hreflang="ru" href="https://verghethorn.com/ru/articles/automate-business-reports-ai/">
 <link rel="alternate" hreflang="x-default" href="https://verghethorn.com/articles/automate-business-reports-ai/">
 
 <meta name="theme-color" content="#ffffff">
@@ -19,19 +18,19 @@
 <meta property="og:title" content="Automating business reports with AI: from spreadsheets to dashboards | VERGHÉTHORN">
 <meta property="og:description" content="How to automate business reports with AI: move from manual spreadsheets to a live dashboard and an AI summary your team can trust. Steps, pitfalls, examples.">
 <meta property="og:url" content="https://verghethorn.com/articles/automate-business-reports-ai/">
-<meta property="og:image" content="https://verghethorn.com/media/og/development.jpg?v=8dac70ee">
+<meta property="og:image" content="https://verghethorn.com/media/og/development.jpg?v=4c4a0077">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <script>
-// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
-// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
-(function(){try{var p=location.pathname,m=p.match(/^\/(ru|ar)(\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
-if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+// First visit: Saudi Arabia → Arabic, everywhere else → English (by the device's time zone).
+// A link to an Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,r=p.match(/^\/ru(\/.*)$/);if(r){location.replace(r[1]+location.search+location.hash);return}
+var m=p.match(/^\/ar(\/.*)$/),cur=m?'ar':'en',base=m?m[1]:p,pick=localStorage.getItem('vt-lang');
+if(pick!=='en'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),want=pick||(tz==='Asia/Riyadh'?'ar':'en');
 if(want==='ar'&&/^\/articles\//.test(base))want='en';
 if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
 }catch(e){}})();
@@ -41,8 +40,8 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=27804aaa">
-<link rel="stylesheet" href="/static/css/imm.css?v=27804aaa">
+<link rel="stylesheet" href="/static/css/site.css?v=1af369db">
+<link rel="stylesheet" href="/static/css/imm.css?v=1af369db">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Automating business reports with AI: from spreadsheets to dashboards","description":"How to automate business reports with AI: move from manual spreadsheets to a live dashboard and an AI summary your team can trust. Steps, pitfalls, examples.","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://verghethorn.com/media/a/automate-business-reports-ai.webp","mainEntityOfPage":"https://verghethorn.com/articles/automate-business-reports-ai/","url":"https://verghethorn.com/articles/automate-business-reports-ai/","author":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/"},"publisher":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/","email":"verghethorn@gmail.com","logo":"https://verghethorn.com/static/apple-touch-icon.png","sameAs":["https://t.me/VERGHETHORN","https://wa.me/905369318898"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://verghethorn.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://verghethorn.com/articles/"},{"@type":"ListItem","position":3,"name":"Automating business reports with AI: from spreadsheets to dashboards","item":"https://verghethorn.com/articles/automate-business-reports-ai/"}]}</script>
 </head>
@@ -51,19 +50,19 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <header class="gn gn-sub" data-gn>
   <nav class="gn-in" aria-label="Main">
     <a class="wm" href="/" aria-label="VERGHÉTHORN home">VERGH<i>É</i>THORN</a>
-    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/">Home</a></li><li><a href="/films/">Films</a></li><li><a href="/commercials/">Reels</a></li><li><a href="/websites/">Websites</a></li><li><a href="/crm/">CRM</a></li><li><a href="/ai-agents/">AI</a></li><li><a href="/prices/">Prices</a></li><li><a href="/articles/">Journal</a></li><li><a href="/contact/">Contact</a></li><li class="gn-cta"><a href="/start/">Start a project</a></li></ul>
-    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en" aria-current="true">English</a><a data-lang="ru" lang="ru">Русский</a><a data-lang="ar" lang="ar">العربية</a></div></div>
+    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/">Home</a></li><li><a href="/animation/">Cartoons</a></li><li><a href="/comics/">Comics</a></li><li><a href="/youtube/">YouTube</a></li><li><a href="/websites/">Websites</a></li><li><a href="/apps/">Apps</a></li><li><a href="/films/">Films</a></li><li><a href="/crm/">CRM</a></li><li><a href="/prices/">Prices</a></li><li><a href="/contact/">Contact</a></li><li class="gn-cta"><a href="/start/">Start a project</a></li></ul>
+    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en" aria-current="true">English</a><a data-lang="ar" lang="ar">العربية</a></div></div>
     <button class="snd" type="button" data-sound aria-pressed="true" aria-label="Sound off" data-on="Sound off" data-off="Sound on"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
     <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="Menu"><i></i><i></i></button>
   </nav>
-  <script>(function(){var p=location.pathname.replace(/^\/ru\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ru\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
+  <script>(function(){var p=location.pathname.replace(/^\/ar\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ar\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
 </header>
 <main id="main">
   <article class="art wrap">
     <p class="art-k"><a href="/articles/">Articles</a> · <time datetime="2026-12-20">20 December 2026</time> · 4 min read</p>
     <h1>Automating business reports with AI: from spreadsheets to dashboards</h1>
     <p class="art-lead">How to automate business reports with AI: move from manual spreadsheets to a live dashboard and an AI summary your team can trust. Steps, pitfalls, examples.</p>
-    <figure class="art-img"><img src="/media/a/automate-business-reports-ai.webp?v=8dac70ee" alt="" decoding="async" fetchpriority="high"></figure>
+    <figure class="art-img"><img src="/media/a/automate-business-reports-ai.webp?v=4c4a0077" alt="" decoding="async" fetchpriority="high"></figure>
     <div class="art-body"><p>Every Monday someone exports sales from one system, ads from another, payments from the bank, pastes it all into a spreadsheet and spends half a day making a report nobody fully trusts. <b>Automating business reports with AI</b> fixes this: the numbers collect themselves, a dashboard updates on its own, and AI writes a short summary of what changed. Here is how it works in practice, what to do first and where companies go wrong.</p>
 <h2>What “automated reporting” actually means</h2>
 <p>It is three layers, and only the last one is AI:</p>
@@ -97,15 +96,14 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
     <p class="art-follow">Write to VERGHÉTHORN: <a href="https://t.me/VERGHETHORN" rel="noopener me" target="_blank">Telegram</a> · <a href="https://wa.me/905369318898" rel="noopener me" target="_blank">WhatsApp</a></p>
     <aside class="art-cta"><h2>Have a project in mind?</h2><p>Tell us about it — the director replies personally.</p><p class="ctas"><a class="pill" href="/start/">Start a project</a><a class="lnk" href="/development/">See the service ›</a></p></aside>
   </article>
-  <section class="art-more wrap"><h2>More articles</h2><div class="ac-grid"><a class="ac rv" href="/articles/brand-film-about-company/"><span class="ac-img"><img src="/media/a/brand-film-about-company.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Brand film or "about us" video: what your company needs in 2026</b><small>What a brand film is, how it differs from an "about us" video and a commercial, how long it should be, how to plan one and which mistakes cost trust in 2026.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/articles/telegram-bot-for-business/"><span class="ac-img"><img src="/media/a/telegram-bot-for-business.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Telegram bot for business: what it can do in 2026 and how to start</b><small>What a Telegram bot for business can do in 2026: answer clients, take orders and payments, run a Mini App, reply for you. New Telegram features and a plan.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/articles/app-or-website-small-business/"><span class="ac-img"><img src="/media/a/app-or-website-phone.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Mobile app, website or PWA for a small business: how to choose in 2026</b><small>Mobile app, website or PWA for a small business? What each one can do in 2026, real store fees and rules, and a simple test to pick the right one first.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></div></section>
+  <section class="art-more wrap"><h2>More articles</h2><div class="ac-grid"><a class="ac rv" href="/articles/brand-film-about-company/"><span class="ac-img"><img src="/media/a/brand-film-about-company.webp?v=4c4a0077" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Brand film or "about us" video: what your company needs in 2026</b><small>What a brand film is, how it differs from an "about us" video and a commercial, how long it should be, how to plan one and which mistakes cost trust in 2026.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/articles/telegram-bot-for-business/"><span class="ac-img"><img src="/media/a/telegram-bot-for-business.webp?v=4c4a0077" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Telegram bot for business: what it can do in 2026 and how to start</b><small>What a Telegram bot for business can do in 2026: answer clients, take orders and payments, run a Mini App, reply for you. New Telegram features and a plan.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/articles/app-or-website-small-business/"><span class="ac-img"><img src="/media/a/app-or-website-phone.webp?v=4c4a0077" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Mobile app, website or PWA for a small business: how to choose in 2026</b><small>Mobile app, website or PWA for a small business? What each one can do in 2026, real store fees and rules, and a simple test to pick the right one first.</small><em>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></div></section>
 </main>
 <footer class="ft">
   <div class="wrap">
     <p class="ft-note">Demo footage, music and sound effects on this site: Mixkit. Brand names in examples are fictional.</p>
-    <div class="ft-cols"><div><h3>Create</h3><ul><li><a href="/films/">Films</a></li><li><a href="/commercials/">Commercials</a></li><li><a href="/product-design/">Product design</a></li></ul></div><div><h3>AI</h3><ul><li><a href="/ai-agents/">AI Agents</a></li><li><a href="/ai-agents/">Concierge assistants</a></li><li><a href="/ai-agents/">Customer support</a></li></ul></div><div><h3>Together</h3><ul><li><a href="/collaborations/">Collaborations</a></li><li><a href="/collaborations/">Partnerships</a></li></ul></div>
+    <div class="ft-cols"><div><h3>Create</h3><ul><li><a href="/animation/">Cartoons & series</a></li><li><a href="/comics/">Comics & characters</a></li><li><a href="/youtube/">YouTube content</a></li><li><a href="/films/">Films</a></li></ul></div><div><h3>Build</h3><ul><li><a href="/websites/">Websites</a></li><li><a href="/apps/">Apps</a></li><li><a href="/crm/">CRM systems</a></li><li><a href="/chatbots/">Chatbots</a></li></ul></div><div><h3>Brands</h3><ul><li><a href="/commercials/">Ads & reels</a></li><li><a href="/ai-agents/">AI Agents</a></li><li><a href="/product-design/">Product design</a></li><li><a href="/collaborations/">Collaborations</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="/start/">Start a project</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">Email</a></li></ul></div></div>
-    <p class="ft-lang"><a data-lang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru">Русский</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">Articles</a><span aria-hidden="true">·</span><a href="/development/">Development</a></p>
-    <p class="ft-lang ft-biz"><a href="/crm/">Custom CRM development</a><span aria-hidden="true">·</span><a href="/websites/">Websites</a><span aria-hidden="true">·</span><a href="/chatbots/">Chatbots and AI assistants</a></p>
+    <p class="ft-lang"><a data-lang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">Articles</a><span aria-hidden="true">·</span><a href="/development/">Development</a></p>
     <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. All rights reserved.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
   </div>
 </footer>
@@ -116,6 +114,6 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href]');
   try { navigator.sendBeacon('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', new Blob([b], { type: 'text/plain' })) || fetch('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (_) {}
 }, { capture: true });
 </script>
-<script type="module" src="/static/js/sub.js?v=27804aaa"></script>
+<script type="module" src="/static/js/sub.js?v=1af369db"></script>
 </body>
 </html>

@@ -1,37 +1,35 @@
 <!doctype html>
-<html lang="ru" class="imm">
+<html lang="en" class="imm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес | VERGHÉTHORN</title>
-<meta name="description" content="Голосовой ИИ-агент для входящих звонков: какие задачи берёт на себя, когда нужен человек, что с законом и согласием, как запустить пилот без потери клиентов.">
-<link rel="canonical" href="https://verghethorn.com/ru/articles/ai-voice-agent-phone-calls/">
-<link rel="alternate" hreflang="en" href="https://verghethorn.com/articles/ai-voice-agent-phone-calls/">
-<link rel="alternate" hreflang="ru" href="https://verghethorn.com/ru/articles/ai-voice-agent-phone-calls/">
-<link rel="alternate" hreflang="x-default" href="https://verghethorn.com/articles/ai-voice-agent-phone-calls/">
+<title>VERGHÉTHORN</title>
+<meta name="description" content="This page has moved.">
+<meta http-equiv="refresh" content="0; url=/articles/ai-voice-agent-phone-calls/">
+<meta name="robots" content="noindex">
 
 <meta name="theme-color" content="#ffffff">
 <meta name="yandex-verification" content="0e9df34121548a99">
 <meta name="msvalidate.01" content="43C67FDD5834467CDB0D295C3CC069F1">
-<meta property="og:locale" content="ru_RU">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VERGHÉTHORN">
-<meta property="og:title" content="Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес | VERGHÉTHORN">
-<meta property="og:description" content="Голосовой ИИ-агент для входящих звонков: какие задачи берёт на себя, когда нужен человек, что с законом и согласием, как запустить пилот без потери клиентов.">
+<meta property="og:title" content="VERGHÉTHORN">
+<meta property="og:description" content="This page has moved.">
 <meta property="og:url" content="https://verghethorn.com/ru/articles/ai-voice-agent-phone-calls/">
-<meta property="og:image" content="https://verghethorn.com/media/og/ai-agents.jpg?v=8dac70ee">
+<meta property="og:image" content="https://verghethorn.com/media/og.jpg?v=4c4a0077">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <script>
-// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
-// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
-(function(){try{var p=location.pathname,m=p.match(/^\/(ru|ar)(\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
-if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+// First visit: Saudi Arabia → Arabic, everywhere else → English (by the device's time zone).
+// A link to an Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,r=p.match(/^\/ru(\/.*)$/);if(r){location.replace(r[1]+location.search+location.hash);return}
+var m=p.match(/^\/ar(\/.*)$/),cur=m?'ar':'en',base=m?m[1]:p,pick=localStorage.getItem('vt-lang');
+if(pick!=='en'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),want=pick||(tz==='Asia/Riyadh'?'ar':'en');
 if(want==='ar'&&/^\/articles\//.test(base))want='en';
 if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
 }catch(e){}})();
@@ -41,87 +39,8 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=27804aaa">
-<link rel="stylesheet" href="/static/css/imm.css?v=27804aaa">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес","description":"Голосовой ИИ-агент для входящих звонков: какие задачи берёт на себя, когда нужен человек, что с законом и согласием, как запустить пилот без потери клиентов.","inLanguage":"ru","datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://verghethorn.com/media/a/ai-voice-agent-phone-calls.webp","mainEntityOfPage":"https://verghethorn.com/articles/ai-voice-agent-phone-calls/","url":"https://verghethorn.com/ru/articles/ai-voice-agent-phone-calls/","author":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/ru/"},"publisher":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/ru/","email":"verghethorn@gmail.com","logo":"https://verghethorn.com/static/apple-touch-icon.png","sameAs":["https://t.me/VERGHETHORN","https://wa.me/905369318898"]}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://verghethorn.com/ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://verghethorn.com/ru/articles/"},{"@type":"ListItem","position":3,"name":"Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес","item":"https://verghethorn.com/ru/articles/ai-voice-agent-phone-calls/"}]}</script>
+<link rel="stylesheet" href="/static/css/site.css?v=1af369db">
+<link rel="stylesheet" href="/static/css/imm.css?v=1af369db">
+
 </head>
-<body class="sub arts">
-<a class="skip" href="#main">Перейти к содержанию</a>
-<header class="gn gn-sub" data-gn>
-  <nav class="gn-in" aria-label="Главное меню">
-    <a class="wm" href="/ru/" aria-label="VERGHÉTHORN — на главную">VERGH<i>É</i>THORN</a>
-    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/ru/">Главная</a></li><li><a href="/ru/films/">Фильмы</a></li><li><a href="/ru/commercials/">Рилсы</a></li><li><a href="/ru/websites/">Сайты</a></li><li><a href="/ru/crm/">CRM</a></li><li><a href="/ru/ai-agents/">AI</a></li><li><a href="/ru/prices/">Цены</a></li><li><a href="/ru/articles/">Журнал</a></li><li><a href="/ru/contact/">Контакты</a></li><li class="gn-cta"><a href="/ru/start/">Начать проект</a></li></ul>
-    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Язык"><span>RU</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en">English</a><a data-lang="ru" lang="ru" aria-current="true">Русский</a><a data-lang="ar" lang="ar">العربية</a></div></div>
-    <button class="snd" type="button" data-sound aria-pressed="true" aria-label="Выключить звук" data-on="Выключить звук" data-off="Включить звук"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
-    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="Меню"><i></i><i></i></button>
-  </nav>
-  <script>(function(){var p=location.pathname.replace(/^\/ru\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ru\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
-</header>
-<main id="main">
-  <article class="art wrap">
-    <p class="art-k"><a href="/ru/articles/">Статьи</a> · <time datetime="2026-12-17">17 декабря 2026 г.</time> · 4 мин чтения</p>
-    <h1>Голосовой ИИ-агент для звонков: что он умеет и как внедрить в бизнес</h1>
-    <p class="art-lead">Голосовой ИИ-агент для входящих звонков: какие задачи берёт на себя, когда нужен человек, что с законом и согласием, как запустить пилот без потери клиентов.</p>
-    <figure class="art-img"><img src="/media/a/ai-voice-agent-phone-calls.webp?v=8dac70ee" alt="" decoding="async" fetchpriority="high"></figure>
-    <div class="art-body"><p>Пропущенный звонок — это потерянный клиент. Администратор не ответит в 23:00, в обед или когда звонят трое сразу. <b>Голосовой ИИ-агент для звонков</b> берёт трубку всегда: понимает обычную речь, записывает, отвечает, квалифицирует заявку и переводит звонок на человека, когда это нужно. Разбираем, что он реально умеет сегодня, где без сотрудника не обойтись и как запустить его без риска для репутации.</p>
-<figure><img src="/media/a/ai-voice-agent-phone-calls-ru.svg" width="1200" height="520" alt="Схема: звонок в любое время, голосовой ИИ-агент понимает речь и запрос, работает с CRM, календарём или заказами и решает задачу — ответ, запись или заявка; жалобы и сложные случаи уходят человеку вместе с контекстом" loading="lazy" decoding="async"><figcaption>Один звонок — четыре шага. Перевод на человека — часть сценария, а не сбой.</figcaption></figure>
-<h2>Что изменилось в декабре 2026</h2>
-<p>Телефон становится каналом, где ИИ стоит на обоих концах линии. 11 декабря Forbes написал, что OpenAI тестирует функцию, с которой агент ChatGPT Dots сам звонит по поручению пользователя; в команде обещают, что агент всегда представляется ИИ-ассистентом. За два дня до этого TechCrunch рассказал о стартапе AgentPhone, который выдаёт ИИ-агентам собственные номера и, по его словам, обрабатывает больше миллиона звонков и сообщений в день.</p>
-<p>Бизнесу уже звонят боты. В декабрьском исследовании Invoca (компания продаёт софт для звонков) сообщила, что звонков от личных ИИ-агентов её клиентам с января по ноябрь 2026 года стало на 158% больше. Доля пока мала — около 1,3 звонка на 10 000, — но растёт быстро. Совет Invoca простой: отвечать таким агентам так же внимательно, как живым клиентам, ведь за ботом стоит реальный покупатель.</p>
-<h2>Какие задачи голосовой агент закрывает хорошо</h2>
-<p>Современный голосовой агент — это не «нажмите 1, чтобы связаться с отделом продаж». Он помнит контекст разговора, задаёт уточняющие вопросы и вытаскивает из речи имена, даты, номера заказов и суммы. Лучше всего работают повторяющиеся задачи с понятным результатом:</p>
-<ul>
-<li><b>Ответы на вопросы</b>: график, адреса, услуги, доставка, документы.</li>
-<li><b>Запись</b>: новые визиты, подтверждение и перенос — клиники, салоны, школы, отели, сервисы.</li>
-<li><b>Статус заказа</b> — данные берутся из вашей системы в реальном времени.</li>
-<li><b>Квалификация заявок</b>: бюджет, район, сроки и готовая карточка в CRM.</li>
-<li><b>Звонки в нерабочее время</b> — ночью и в выходные клиент не слышит тишину.</li>
-<li><b>Напоминания и короткие опросы</b> — там, где закон разрешает исходящие звонки.</li>
-</ul>
-<h2>Когда нужен живой сотрудник</h2>
-<p>Хороший агент знает свои границы. Жалобы и конфликты, возвраты и изменения договора, эмоционально тяжёлые разговоры, нестандартные B2B-переговоры и случаи, когда данные не сходятся, — это работа человека. Правила перевода продумывают с первого дня: какие слова сразу переводят звонок на сотрудника, в какой отдел, что агент передаёт вместе со звонком, чтобы клиент не повторял всё заново, и что делать, если все заняты.</p>
-<h2>Закон и честность: говорите, что это ИИ</h2>
-<p>Регулирование догоняет голосовой ИИ. В ЕС с 2 августа 2026 года действует статья 50 AI Act: человек должен знать, что разговаривает с ИИ. В США регулятор FCC ещё в 2024 году отнёс голоса, созданные ИИ, к «искусственным» голосам по закону TCPA, поэтому для автоматических исходящих звонков нужно согласие. В России, как напоминает обзор МТС, важны 152-ФЗ о персональных данных (хранение на серверах в России) и статья 18 закона о рекламе: для рекламных звонков нужно согласие абонента. Это не юридическая консультация, но практический вывод один: агент представляется ИИ-помощником, спрашивает согласие, где это нужно, и выполняет просьбу «больше не звонить».</p>
-<h2>Как запустить и не потерять клиентов</h2>
-<ol>
-<li><b>Выберите один сценарий</b> с достаточным потоком звонков и низкой ценой ошибки: запись или вопросы в нерабочее время.</li>
-<li><b>Соберите факты</b>: цены, график, частые вопросы, правила. Агент отвечает только по тому, что вы дали.</li>
-<li><b>Подключите системы</b>: телефонию (АТС), CRM, календарь или систему записи.</li>
-<li><b>Проверьте в реальных условиях</b>: шум, акценты, перебивания, паузы, люди, которые передумали.</li>
-<li><b>Запустите пилот</b> на части звонков или только в нерабочее время, читайте расшифровки и улучшайте.</li>
-</ol>
-<h2>Голос и характер — тоже часть бренда</h2>
-<p>Клиент слышит агента раньше, чем видит ваш сайт или офис. Поэтому важно не только, что он говорит, но и как: спокойно или бодро, официально или по-дружески, на «вы» или на «ты». Голос, темп речи и короткое приветствие стоит подобрать под аудиторию, а агенту дать понятные запреты: не обещать сроки, не называть цены, которых нет в базе, не спорить с клиентом.</p>
-<p>Смотрите на долю решённых обращений, долю переводов на людей и их причины, повторные звонки и оценки клиентов. Если у вас уже есть бот в WhatsApp, та же база знаний подойдёт и голосовому агенту — об этом мы писали в статье <a href="/ru/articles/whatsapp-ai-chatbot/">чат-бот с ИИ для WhatsApp</a>.</p>
-<h2>Итог</h2>
-<p>Начните с малого, честно говорите, что это ИИ, и оставьте быстрый путь к человеку. Тогда голосовой агент отвечает на каждый звонок, а команда занимается разговорами, где действительно нужен человек.</p>
-<p>VERGHÉTHORN создаёт <a href="/ru/ai-agents/">ИИ-агентов</a> с голосом и характером под ваш бренд — с нашим можно поговорить на главной странице, а новые работы мы показываем на <a href="https://www.youtube.com/@verghethorn" target="_blank" rel="noopener">YouTube</a>.</p>
-<p><small>Фото: Julian Hochgesang, <a href="https://unsplash.com/photos/Dkn8-zPIbwo" rel="nofollow noopener" target="_blank">Unsplash</a></small></p></div>
-    
-    <aside class="art-src"><h2>Источники</h2><ul><li><a href="https://finance.yahoo.com/technology/ai/articles/ai-agent-calls-businesses-jump-140000717.html" rel="noopener nofollow" target="_blank">Invoca (PR Newswire via Yahoo Finance) — AI agent calls to businesses jump 158% (16 Dec 2026, paid press release)</a></li><li><a href="https://www.forbes.com/sites/anishasircar/2026/12/11/openai-tests-new-feature-that-can-make-phone-calls-for-you/" rel="noopener nofollow" target="_blank">Forbes — OpenAI tests ChatGPT Dots feature that can make phone calls for you (11 Dec 2026)</a></li><li><a href="https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/" rel="noopener nofollow" target="_blank">TechCrunch — AgentPhone raises $4.5M to give AI agents their own phone numbers (9 Dec 2026)</a></li><li><a href="https://www.bland.ai/resources/ai-phone-agent-laws-2026" rel="noopener nofollow" target="_blank">Bland — AI phone agent laws, December 2026: FCC ruling on AI voices, EU AI Act Article 50 (4 Dec 2026, vendor overview)</a></li><li><a href="https://media.mts.ru/business/214863-ai-voice-agenty-dlya-biznesa" rel="noopener nofollow" target="_blank">МТС Редспот — AI Voice-агенты для бизнеса: какие задачи им можно передать (17 Sep 2026)</a></li></ul></aside>
-    <p class="art-follow">Написать VERGHÉTHORN: <a href="https://t.me/VERGHETHORN" rel="noopener me" target="_blank">Telegram</a> · <a href="https://wa.me/905369318898" rel="noopener me" target="_blank">WhatsApp</a></p>
-    <aside class="art-cta"><h2>Есть идея проекта?</h2><p>Расскажите о ней — режиссёр ответит лично.</p><p class="ctas"><a class="pill" href="/ru/start/">Начать проект</a><a class="lnk" href="/ru/ai-agents/">Смотреть услугу ›</a></p></aside>
-  </article>
-  <section class="art-more wrap"><h2>Другие статьи</h2><div class="ac-grid"><a class="ac rv" href="/ru/articles/brand-film-about-company/"><span class="ac-img"><img src="/media/a/brand-film-about-company.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Имиджевый ролик о компании: зачем нужен и как сделать в 2026 году</b><small>Имиджевый ролик о компании: чем отличается от рекламы и видео «о нас», какой длины делать, примеры 2026 года, план из шести шагов и частые ошибки.</small><em>Читать <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/ru/articles/telegram-bot-for-business/"><span class="ac-img"><img src="/media/a/telegram-bot-for-business.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Telegram-бот для бизнеса: что умеет в 2026 году и с чего начать</b><small>Telegram-бот для бизнеса в 2026: отвечает клиентам, принимает заявки и оплату, открывает Mini App, отвечает за вас. Новые функции Telegram и план запуска.</small><em>Читать <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a><a class="ac rv" href="/ru/articles/automate-business-reports-ai/"><span class="ac-img"><img src="/media/a/automate-business-reports-ai.webp?v=8dac70ee" alt="" loading="lazy" decoding="async"></span><span class="ac-t"><b>Автоматизация отчётов с помощью ИИ: от таблиц Excel к дашбордам</b><small>Автоматизация отчётов с ИИ: как уйти от ручных таблиц к живому дашборду и ИИ-сводке, которой можно доверять. Пошаговый план, ошибки и свежие примеры.</small><em>Читать <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></div></section>
-</main>
-<footer class="ft">
-  <div class="wrap">
-    <p class="ft-note">Демо-видео, музыка и звуковые эффекты на сайте: Mixkit. Названия брендов в примерах вымышлены.</p>
-    <div class="ft-cols"><div><h3>Создаём</h3><ul><li><a href="/ru/films/">Фильмы</a></li><li><a href="/ru/commercials/">Реклама</a></li><li><a href="/ru/product-design/">Дизайн продукта</a></li></ul></div><div><h3>AI</h3><ul><li><a href="/ru/ai-agents/">AI-агенты</a></li><li><a href="/ru/ai-agents/">Ассистенты-консьержи</a></li><li><a href="/ru/ai-agents/">Поддержка клиентов</a></li></ul></div><div><h3>Вместе</h3><ul><li><a href="/ru/collaborations/">Коллаборации</a></li><li><a href="/ru/collaborations/">Партнёрства</a></li></ul></div>
-      <div><h3>Контакты</h3><ul><li><a href="/ru/start/">Начать проект</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">Почта</a></li></ul></div></div>
-    <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru" aria-current="true">Русский</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/ru/articles/">Статьи</a><span aria-hidden="true">·</span><a href="/ru/development/">Разработка</a></p>
-    <p class="ft-lang ft-biz"><a href="/ru/crm/">Разработка CRM под бизнес</a><span aria-hidden="true">·</span><a href="/ru/websites/">Сайты под ключ</a><span aria-hidden="true">·</span><a href="/ru/chatbots/">Чат-боты и ИИ-ассистенты</a></p>
-    <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. Все права защищены.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
-  </div>
-</footer>
-<script>
-document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.href;
-  const k = /instagram\.com/.test(h) ? 'instagram' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /tiktok\.com/.test(h) ? 'tiktok' : /^mailto:/.test(h) ? 'email' : /t\.me\//.test(h) ? 'telegram' : /wa\.me\//.test(h) ? 'whatsapp' : '';
-  if (!k) return; const b = JSON.stringify({ kind: k, page: location.href });
-  try { navigator.sendBeacon('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', new Blob([b], { type: 'text/plain' })) || fetch('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (_) {}
-}, { capture: true });
-</script>
-<script type="module" src="/static/js/sub.js?v=27804aaa"></script>
-</body>
-</html>
+<body><p style="padding:40px"><a href="/articles/ai-voice-agent-phone-calls/">This page has moved.</a></p><script>location.replace("/articles/ai-voice-agent-phone-calls/")</script></body></html>
