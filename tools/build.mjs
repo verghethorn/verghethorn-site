@@ -16,7 +16,7 @@ import { NAV, SLIDES } from './imm.mjs';
 // Arabic: made from the English copy through the table in i18n.ar.mjs
 NAV.ar = tr(NAV.en); SLIDES.ar = tr(SLIDES.en);
 // two-line slide titles read better rebuilt in Arabic word order
-{ const T2 = { studio: ['رسوم ومواقع', 'وتطبيقات'], animation: ['رسوم', 'متحركة'], comics: ['كوميكس', 'وشخصيات'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
+{ const T2 = { studio: ['استوديو', 'رقمي'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
 BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
@@ -32,7 +32,7 @@ const SHOWN_SVC = () => SERVICES.filter(F => !HIDDEN.includes(F.slug));
 const useLang = (code, C) => { LANG = code; ({ L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN } = C); SERVICES = [FILMS, COMMERCIALS, AGENTS, COLLAB, DESIGN]; };
 useLang('en', EN);
 const LUK = { 's-films': 'films', 's-ads': 'commercials', 'p-pottery': 'design', agent: 'agents' };
-const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/', animation: '/animation/', comics: '/comics/', youtube: '/youtube/', apps: '/apps/', websites: '/websites/', crm: '/crm/', chatbots: '/chatbots/', development: '/development/' };
+const PAGE = { films: '/films/', commercials: '/commercials/', agents: '/ai-agents/', collab: '/collaborations/', design: '/product-design/', nature: '/films/', youtube: '/youtube/', apps: '/apps/', websites: '/websites/', crm: '/crm/', chatbots: '/chatbots/', development: '/development/' };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -40,7 +40,8 @@ const hashDir = d => { const h = createHash('sha1'); const walk = p => { for (co
 const V = hashDir('static');
 const MV = hashDir('media');
 /* services shown as picture tiles on the home page; the rest go below as plain links */
-const TILE = { '/animation/': 'animation', '/comics/': 'comics', '/youtube/': 'youtube', '/websites/': 'web', '/apps/': 'apps', '/crm/': 'crm', '/films/': 'films', '/ai-agents/': 'ai' };
+/* card pictures; the order of this list is the order on the page */
+const TILE = { '/websites/': 'web', '/apps/': 'apps', '/crm/': 'crm', '/films/': 'films', '/youtube/': 'youtube', '/ai-agents/': 'ai' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
 
@@ -188,7 +189,7 @@ ${slHeader('/')}
   </div>
   <div class="sr">${S.s.map((x, i) => `<section id="s${i + 1}"><h2>${x.k} — ${x.t.join(' ')}</h2><p>${x.p}</p><a href="${x.href}">${S.discover}: ${x.card}</a></section>`).join('')}</div>
 </section>
-<nav class="x-all" aria-label="${S.all}" id="s7"><p class="x-kick">${S.all}</p><div class="x-tiles">${studio.filter(([h]) => TILE[h]).map(([h, t]) => `<a href="${h}" data-snd><img src="/media/s/${TILE[h]}-card.webp?v=${MV}" alt="" width="600" height="840" loading="lazy"><b>${t}</b></a>`).join('')}</div><ul>${studio.filter(([h]) => !TILE[h]).map(([h, t]) => `<li><a href="${h}" data-snd>${t}</a></li>`).join('')}</ul></nav>
+<nav class="x-all" aria-label="${S.all}" id="s7"><p class="x-kick">${S.all}</p><div class="x-tiles">${Object.keys(TILE).map(h => studio.find(x => x[0] === h)).map(([h, t]) => `<a href="${h}" data-snd><img src="/media/s/${TILE[h]}-card.webp?v=${MV}" alt="" width="600" height="840" loading="lazy"><b>${t}</b></a>`).join('')}</div><ul>${studio.filter(([h]) => !TILE[h]).map(([h, t]) => `<li><a href="${h}" data-snd>${t}</a></li>`).join('')}</ul></nav>
 ${seoBlock(L.seo)}
 </main>
 ${footer()}
@@ -469,7 +470,7 @@ const priceBlock = B => { const U = BIZ_UI[LANG], T = B[LANG]; return `<section 
   <table class="bz-price"><tbody>${T.prices.map(([n, p]) => `<tr><th scope="row">${n}</th><td>${U.from} $${fmtRub(p)}</td></tr>`).join('')}</tbody></table>
   <p class="pr-more"><a class="lnk" href="/${B.slug}/">${PR[LANG].more} ›</a></p></div></section>`; };
 const PR = {
-  en: { title: 'Prices: websites, CRM, chatbots, cartoons, comics and apps | VERGHÉTHORN', desc: 'VERGHÉTHORN prices in US dollars: websites from $250, CRM from $600, chatbots from $120, AI assistants from $400. Cartoons, comics, apps and films are quoted per project.', h1: 'Our prices', sub: 'Starting prices in US dollars. The exact price depends on the task — we send it in writing before work starts.', more: 'Details', see: 'See prices', film: 'Cartoons, comics, YouTube, apps and films', filmP: 'Every project here is different: number of characters, pages, screens or minutes. Tell us the idea — we send the price within one working day.', filmA: 'Get a quote' },
+  en: { title: 'Prices: websites, CRM, chatbots, apps and films | VERGHÉTHORN', desc: 'VERGHÉTHORN prices in US dollars: websites from $250, CRM from $600, chatbots from $120, AI assistants from $400. Apps, films and YouTube content are quoted per project.', h1: 'Our prices', sub: 'Starting prices in US dollars. The exact price depends on the task — we send it in writing before work starts.', more: 'Details', see: 'See prices', film: 'Apps, films and YouTube content', filmP: 'Every project here is different: number of screens, minutes or episodes. Tell us the idea — we send the price within one working day.', filmA: 'Get a quote' },
 };
 PR.ar = tr(PR.en);
 function pricesPage() {
@@ -539,7 +540,7 @@ ${footer(true)}
 `;
 }
 const ST = {
-  en: { title: 'Creative studio VERGHÉTHORN — cartoons, comics, YouTube, websites and apps', desc: 'VERGHÉTHORN is a creative studio: cartoons, comics, YouTube content, websites, apps, films, CRM systems and AI assistants — made by one team. Worldwide, remotely, under contract.', k: 'VERGHÉTHORN · Worldwide', h1: 'Creative studio', lead: 'We create cartoons, comics, YouTube content, websites and apps. You get one team for the picture, the words and the technology, so a hero can live in a cartoon, on a comic page and inside an app.',
+  en: { title: 'Digital studio VERGHÉTHORN — websites, apps, CRM, films and YouTube content', desc: 'VERGHÉTHORN is a digital studio: websites, apps, CRM systems, films, YouTube content and AI assistants — made by one team. Worldwide, remotely, under contract.', k: 'VERGHÉTHORN · Worldwide', h1: 'Digital studio', lead: 'We make websites, apps, CRM systems, films and YouTube content for business. One team is responsible for the picture, the words and the technology, so you have one contract and one person to talk to.',
     what: 'What we make', how: 'How we work', steps: [['Brief', 'You tell us the task in a call or in a short brief. We ask what matters: who the client is, what should change.'], ['Plan and price', 'We send the plan, the deadlines and a fixed price in writing before work starts.'], ['Work in steps', 'You see the result at every step — script, design, first version — and correct it on the way.'], ['Launch and care', 'We launch, hand over everything you need and stay in touch for changes.']],
     who: 'Where we work', whoP: 'Remotely, worldwide, under contract. Payments in US dollars.', cta: 'Start a project', see: 'See prices' },
 };
@@ -557,7 +558,7 @@ ${gnav(true)}
     <p class="art-k">${T.k}</p>
     <h1>${T.h1}</h1>
     <p class="art-lead">${T.lead}</p>
-    <figure class="art-img"><img src="/media/s/studio-2560.webp?v=${MV}" alt="VERGHÉTHORN" width="2560" height="1706" decoding="async" fetchpriority="high"></figure>
+    <figure class="art-img"><img src="/media/s/office-2560.webp?v=${MV}" alt="VERGHÉTHORN" width="2560" height="1706" decoding="async" fetchpriority="high"></figure>
     <div class="art-body">
       <h2>${T.what}</h2>
       <ul>${items.map(x => `<li><a href="${x.href}"><b>${x.card}</b></a> — ${x.p}</li>`).join('')}</ul>
@@ -632,7 +633,7 @@ const out = (path, html) => {
   const file = join(ROOT, dir, 'index.html'); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
 };
 const urls = [];
-const old = [['/crm-china/', '/crm/'], ['/portfolio/', '/'], ['/services/', '/'], ['/approach/', '/'], ['/links/', '/'], ['/work/', '/'], ['/work/living-shapes/', '/'], ['/work/usefive/', '/'], ['/work/living-frame/', '/'], ['/practice/', '/']];
+const old = [['/animation/', '/youtube/'], ['/comics/', '/youtube/'], ['/crm-china/', '/crm/'], ['/portfolio/', '/'], ['/services/', '/'], ['/approach/', '/'], ['/links/', '/'], ['/work/', '/'], ['/work/living-shapes/', '/'], ['/work/usefive/', '/'], ['/work/living-frame/', '/'], ['/practice/', '/']];
 for (const [code, , C] of LANGS) {
   useLang(code, C);
   out('/', homeImm());
