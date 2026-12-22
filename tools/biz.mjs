@@ -20,7 +20,7 @@ export const BIZ = [
       name: 'Custom CRM development',
       h1: 'A CRM built for your business — not your business bent to a CRM',
       lead: 'Requests, clients, deals, money and reports in one system that follows your real processes. Works on a computer and a phone, in the languages your team speaks.',
-      facts: [['Price', 'from $600'], ['First prototype', 'in 1–2 weeks'], ['Typical project', '3–8 weeks'], ['Languages', 'any, e.g. Russian + Chinese'], ['Works on', 'web, phone, installable app']],
+      facts: [['Price', 'from $600'], ['First prototype', 'in 1–2 weeks'], ['Typical project', '3–8 weeks'], ['Languages', 'any, e.g. English + Arabic'], ['Works on', 'web, phone, installable app']],
       sections: [
         { h: 'What we build', list: ['One base of clients and counterparties', 'Requests, orders and deals with stages and a sales funnel', 'Roles and access: director, managers, accountant and partners each see only their part', 'Money: payments, debts, currencies, loans, reconciliation statements', 'Dashboards and reports for the owner', 'Automation of routine steps and reminders', 'Integrations: website forms, email, messengers, currency rates, documents', 'AI assistant inside the CRM — on request'] },
         { h: 'Custom CRM or Bitrix24 / amoCRM?', p: ['A ready-made CRM is a good start when your process is standard. A custom one pays off when the standard one forces workarounds: several currencies and partners, unusual approval chains, two-language teams, money that moves between companies. We tell you honestly which option fits after the first call.'] },
@@ -28,7 +28,7 @@ export const BIZ = [
       ],
       steps: [['Call, 30 minutes', 'We go through how your work flows today and where it breaks.'], ['Scheme and prototype', 'You see the screens before development starts.'], ['Development in stages', 'Every week you see a working result.'], ['Launch', 'Training for the team and support after launch.']],
       prices: [['CRM development from scratch', 600], ['Analysis of processes and choice of CRM', 60], ['Data migration from Excel or another CRM', 60], ['Integration with email, messengers and services', 120], ['Automation scenarios', 120], ['Team training', 40]],
-      faq: [['How much does a custom CRM cost?', 'From $600 for a CRM with one or two key processes. Larger systems with money, partners and several roles are priced after a call — we give a fixed estimate per stage.'], ['How long does it take?', 'The first clickable prototype is ready in 1–2 weeks. A typical working version takes 3–8 weeks, delivered in stages.'], ['Can you move our data from Excel?', 'Yes. We import clients, deals and history from Excel, Google Sheets or another CRM.'], ['Do you work with companies outside Russia?', 'Yes. We work remotely and build interfaces in several languages — for example Russian and Chinese.'], ['Who owns the system?', 'You do. The system and data belong to your company; we can also support it monthly.']],
+      faq: [['How much does a custom CRM cost?', 'From $600 for a CRM with one or two key processes. Larger systems with money, partners and several roles are priced after a call — we give a fixed estimate per stage.'], ['How long does it take?', 'The first clickable prototype is ready in 1–2 weeks. A typical working version takes 3–8 weeks, delivered in stages.'], ['Can you move our data from Excel?', 'Yes. We import clients, deals and history from Excel, Google Sheets or another CRM.'], ['Do you work with companies in other countries?', 'Yes. We work remotely and build interfaces in several languages — for example English and Arabic.'], ['Who owns the system?', 'You do. The system and data belong to your company; we can also support it monthly.']],
     },
     ru: {
       title: 'Разработка CRM под ваш бизнес — от $600 | VERGHÉTHORN',
@@ -92,7 +92,7 @@ export const BIZ = [
       lead: 'Clear, fast, comfortable on a phone — with a request form and an assistant that answers visitors and passes the request to you.',
       facts: [['Landing page', 'from $250'], ['Company website', 'from $550'], ['Multilingual', 'from $750'], ['Requests', 'to email, messenger or CRM'], ['Example', 'VERGHÉTHORN']],
       sections: [
-        { h: 'What we make', list: ['Landing pages and business-card websites', 'Company websites with services and projects', 'Websites in several languages (Russian, English, Chinese and others)', 'Request forms that send leads to email, a messenger or a CRM', 'AI assistant on the website that answers and collects requests', 'Mobile version, domain, hosting, launch'] },
+        { h: 'What we make', list: ['Landing pages and business-card websites', 'Company websites with services and projects', 'Websites in several languages (English, Arabic, Chinese and others)', 'Request forms that send leads to email, a messenger or a CRM', 'AI assistant on the website that answers and collects requests', 'Mobile version, domain, hosting, launch'] },
         { h: 'Example', list: ['VERGHÉTHORN — the studio website with portfolio and articles in two languages'] },
       ],
       steps: [['Brief', 'Goals, audience and examples you like.'], ['Structure and design', 'You see the website before development.'], ['Development and content', 'Texts, images, forms.'], ['Launch', 'Domain, hosting, request delivery, edits.']],

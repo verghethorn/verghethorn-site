@@ -966,3 +966,25 @@ html[dir="rtl"] .sl-num { text-align: left; }
 @media (max-width: 899.98px) {
   html[dir="rtl"] .sl-cards { scroll-padding-right: 20px; }
 }
+
+/* bright cartoon slides: the menu needs a darker top; Arabic subtitle needs taller lines */
+.sl .sl-shade { background: linear-gradient(90deg, rgba(6, 6, 7, .72) 0%, rgba(6, 6, 7, .38) 38%, rgba(6, 6, 7, 0) 62%), linear-gradient(rgba(6, 6, 7, .82), rgba(6, 6, 7, .5) 9%, rgba(6, 6, 7, 0) 20%, rgba(6, 6, 7, 0) 62%, rgba(6, 6, 7, .55)); }
+@media (max-width: 899.98px) { .sl .sl-shade { background: linear-gradient(rgba(6, 6, 7, .7), rgba(6, 6, 7, .5) 38%, rgba(6, 6, 7, .08) 56%, rgba(6, 6, 7, .7)); } }
+html[lang="ar"] .sl-k { line-height: 1.7 !important; }
+@media (min-width: 900px) { html[lang="ar"] .sl-t { width: min(24vw, 400px); } }
+.imm main a.pill:not(.ol) { color: var(--ink); }
+
+/* home: what we make, as picture tiles */
+.x-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+.x-all .x-tiles a { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 16px; background: #1b1613; }
+.x-tiles img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .9s var(--ease); }
+.x-tiles a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6, 6, 7, 0) 48%, rgba(6, 6, 7, .85)); }
+.x-tiles b { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; font: 600 clamp(18px, 1.7vw, 25px)/1.15 'Oswald', var(--font); text-transform: uppercase; color: #fff; }
+.x-tiles a:hover img { transform: scale(1.05); }
+.x-tiles + ul a { font-size: clamp(18px, 1.6vw, 24px); }
+html[lang="ar"] .x-tiles b { line-height: 1.45; }
+@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .x-tiles img { transition: none; } }
+@media (max-width: 639.98px) and (orientation: portrait) { .sl-b { background-position: center 60%; } }
+/* Arabic text sits on the right, so the heroine stands on the left */
+@media (max-width: 639.98px) and (orientation: portrait) { html[lang="ar"] .sl-b[style*="studio-m"] { background-image: url('/media/s/studio-m-ar.webp?v=1') !important; } }

@@ -7,7 +7,6 @@
 <meta name="description" content="صفحات هبوط ومواقع شركات تجلب الطلبات: سريعة، مصممة للجوال أولًا، متعددة اللغات، مع نموذج طلب ومساعد ذكاء اصطناعي. من 250 دولارًا.">
 <link rel="canonical" href="https://verghethorn.com/ar/websites/">
 <link rel="alternate" hreflang="en" href="https://verghethorn.com/websites/">
-<link rel="alternate" hreflang="ru" href="https://verghethorn.com/ru/websites/">
 <link rel="alternate" hreflang="ar" href="https://verghethorn.com/ar/websites/">
 <link rel="alternate" hreflang="x-default" href="https://verghethorn.com/websites/">
 
@@ -20,19 +19,19 @@
 <meta property="og:title" content="تطوير المواقع — صفحات هبوط ومواقع شركات من 250 دولارًا | VERGHÉTHORN">
 <meta property="og:description" content="صفحات هبوط ومواقع شركات تجلب الطلبات: سريعة، مصممة للجوال أولًا، متعددة اللغات، مع نموذج طلب ومساعد ذكاء اصطناعي. من 250 دولارًا.">
 <meta property="og:url" content="https://verghethorn.com/ar/websites/">
-<meta property="og:image" content="https://verghethorn.com/media/og/websites.jpg?v=8dac70ee">
+<meta property="og:image" content="https://verghethorn.com/media/og/websites.jpg?v=fed1de8e">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <script>
-// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
-// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
-(function(){try{var p=location.pathname,m=p.match(/^\/(ru|ar)(\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
-if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+// First visit: Saudi Arabia → Arabic, everywhere else → English (by the device's time zone).
+// A link to an Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,r=p.match(/^\/ru(\/.*)$/);if(r){location.replace(r[1]+location.search+location.hash);return}
+var m=p.match(/^\/ar(\/.*)$/),cur=m?'ar':'en',base=m?m[1]:p,pick=localStorage.getItem('vt-lang');
+if(pick!=='en'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),want=pick||(tz==='Asia/Riyadh'?'ar':'en');
 if(want==='ar'&&/^\/articles\//.test(base))want='en';
 if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
 }catch(e){}})();
@@ -42,10 +41,10 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=27804aaa">
-<link rel="stylesheet" href="/static/css/imm.css?v=27804aaa">
+<link rel="stylesheet" href="/static/css/site.css?v=debf483c">
+<link rel="stylesheet" href="/static/css/imm.css?v=debf483c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..700&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"المواقع","serviceType":"المواقع","description":"صفحات هبوط ومواقع شركات تجلب الطلبات: سريعة، مصممة للجوال أولًا، متعددة اللغات، مع نموذج طلب ومساعد ذكاء اصطناعي. من 250 دولارًا.","url":"https://verghethorn.com/ar/websites/","areaServed":[{"@type":"Country","name":"Russia"},"Worldwide"],"availableLanguage":["ru","en","zh"],"provider":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/ar/","email":"verghethorn@gmail.com","logo":"https://verghethorn.com/static/apple-touch-icon.png","sameAs":["https://t.me/VERGHETHORN","https://wa.me/905369318898"]},"offers":[{"@type":"Offer","name":"صفحة هبوط","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":250,"priceCurrency":"USD"}},{"@type":"Offer","name":"موقع شركة","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":550,"priceCurrency":"USD"}},{"@type":"Offer","name":"موقع متعدد اللغات","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":750,"priceCurrency":"USD"}},{"@type":"Offer","name":"مساعد ذكاء اصطناعي للموقع","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":190,"priceCurrency":"USD"}},{"@type":"Offer","name":"تحسينات الموقع","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":60,"priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"المواقع","serviceType":"المواقع","description":"صفحات هبوط ومواقع شركات تجلب الطلبات: سريعة، مصممة للجوال أولًا، متعددة اللغات، مع نموذج طلب ومساعد ذكاء اصطناعي. من 250 دولارًا.","url":"https://verghethorn.com/ar/websites/","areaServed":"Worldwide","availableLanguage":["en","ar"],"provider":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/ar/","email":"verghethorn@gmail.com","logo":"https://verghethorn.com/static/apple-touch-icon.png","sameAs":["https://t.me/VERGHETHORN","https://wa.me/905369318898"]},"offers":[{"@type":"Offer","name":"صفحة هبوط","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":250,"priceCurrency":"USD"}},{"@type":"Offer","name":"موقع شركة","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":550,"priceCurrency":"USD"}},{"@type":"Offer","name":"موقع متعدد اللغات","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":750,"priceCurrency":"USD"}},{"@type":"Offer","name":"مساعد ذكاء اصطناعي للموقع","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":190,"priceCurrency":"USD"}},{"@type":"Offer","name":"تحسينات الموقع","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":60,"priceCurrency":"USD"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كم تكلفة صفحة الهبوط؟","acceptedAnswer":{"@type":"Answer","text":"من 250 دولارًا. موقع شركة بعدة أقسام — من 550 دولارًا؛ ومتعدد اللغات — من 750 دولارًا."}},{"@type":"Question","name":"كم يستغرق ذلك؟","acceptedAnswer":{"@type":"Answer","text":"صفحة الهبوط — نحو 1–2 أسبوع؛ وموقع الشركة — 2–5 أسابيع بحسب المحتوى."}},{"@type":"Question","name":"إلى أين تذهب الطلبات؟","acceptedAnswer":{"@type":"Answer","text":"إلى حيث يناسبك: البريد أو Telegram أو WhatsApp أو مباشرة إلى نظام CRM لديك."}},{"@type":"Question","name":"هل تكتبون النصوص؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يمكننا كتابة النصوص وتجهيز الصور، أو العمل بموادكم."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://verghethorn.com/ar/"},{"@type":"ListItem","position":2,"name":"التطوير","item":"https://verghethorn.com/ar/development/"},{"@type":"ListItem","position":3,"name":"المواقع","item":"https://verghethorn.com/ar/websites/"}]}</script>
 </head>
@@ -54,12 +53,12 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <header class="gn gn-sub" data-gn>
   <nav class="gn-in" aria-label="الرئيسية">
     <a class="wm" href="/ar/" aria-label="الصفحة الرئيسية لـ VERGHÉTHORN">VERGH<i>É</i>THORN</a>
-    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/ar/">الرئيسية</a></li><li><a href="/ar/films/">الأفلام</a></li><li><a href="/ar/commercials/">ريلز</a></li><li><a href="/ar/websites/">المواقع</a></li><li><a href="/ar/crm/">CRM</a></li><li><a href="/ar/ai-agents/">الذكاء الاصطناعي</a></li><li><a href="/ar/prices/">الأسعار</a></li><li><a href="/articles/">المدونة</a></li><li><a href="/ar/contact/">تواصل معنا</a></li><li class="gn-cta"><a href="/ar/start/">ابدأ مشروعًا</a></li></ul>
-    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="اللغة"><span>AR</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en">English</a><a data-lang="ru" lang="ru">Русский</a><a data-lang="ar" lang="ar" aria-current="true">العربية</a></div></div>
+    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/ar/">الرئيسية</a></li><li><a href="/ar/animation/">رسوم متحركة</a></li><li><a href="/ar/comics/">كوميكس</a></li><li><a href="/ar/youtube/">YouTube</a></li><li><a href="/ar/websites/">المواقع</a></li><li><a href="/ar/apps/">التطبيقات</a></li><li><a href="/ar/films/">الأفلام</a></li><li><a href="/ar/crm/">CRM</a></li><li><a href="/ar/prices/">الأسعار</a></li><li><a href="/ar/contact/">تواصل معنا</a></li><li class="gn-cta"><a href="/ar/start/">ابدأ مشروعًا</a></li></ul>
+    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="اللغة"><span>AR</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en">English</a><a data-lang="ar" lang="ar" aria-current="true">العربية</a></div></div>
     <button class="snd" type="button" data-sound aria-pressed="true" aria-label="إيقاف الصوت" data-on="إيقاف الصوت" data-off="تشغيل الصوت"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
     <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="القائمة"><i></i><i></i></button>
   </nav>
-  <script>(function(){var p=location.pathname.replace(/^\/ru\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ru\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
+  <script>(function(){var p=location.pathname.replace(/^\/ar\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ar\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
 </header>
 <main id="main">
   <article class="art wrap">
@@ -68,8 +67,10 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
     <p class="art-lead">واضح وسريع ومريح على الهاتف — مع نموذج طلب ومساعد يجيب الزوار ويوصل الطلب إليك.</p>
     <dl class="bz-facts" aria-label="لمحة سريعة"><div><dt>صفحة هبوط</dt><dd>من 250 دولارًا</dd></div><div><dt>موقع شركة</dt><dd>من 550 دولارًا</dd></div><div><dt>متعدد اللغات</dt><dd>من 750 دولارًا</dd></div><div><dt>الطلبات</dt><dd>إلى البريد أو تطبيق المراسلة أو CRM</dd></div><div><dt>مثال</dt><dd>VERGHÉTHORN</dd></div></dl>
     <p class="ctas"><a class="pill" href="#contact">ناقش مشروعك</a></p>
-    <figure class="art-img"><img src="/media/pf/web-new-en.jpg?v=8dac70ee" alt="المواقع" width="1600" height="900" decoding="async" fetchpriority="high"></figure>
-    <div class="art-body"><h2>ما نصنعه</h2><ul><li>صفحات هبوط ومواقع تعريفية</li><li>مواقع شركات بالخدمات والمشاريع</li><li>مواقع بعدة لغات (العربية والإنجليزية والروسية والصينية وغيرها)</li><li>نماذج طلب ترسل العملاء المحتملين إلى البريد أو تطبيق المراسلة أو CRM</li><li>مساعد ذكاء اصطناعي على الموقع يجيب ويجمع الطلبات</li><li>نسخة الجوال، النطاق، الاستضافة، الإطلاق</li></ul><h2>مثال</h2><ul><li>VERGHÉTHORN — موقع الاستوديو مع الأعمال والمقالات بعدة لغات</li></ul>
+    <figure class="art-img"><img src="/media/pf/web-new-en.jpg?v=fed1de8e" alt="المواقع" width="1600" height="900" decoding="async" fetchpriority="high"></figure>
+    <div class="art-body"><h2>ما نصنعه</h2><ul><li>صفحات هبوط ومواقع تعريفية</li><li>مواقع شركات بالخدمات والمشاريع</li><li>مواقع بعدة لغات (العربية والإنجليزية والصينية وغيرها)</li><li>نماذج طلب ترسل العملاء المحتملين إلى البريد أو تطبيق المراسلة أو CRM</li><li>مساعد ذكاء اصطناعي على الموقع يجيب ويجمع الطلبات</li><li>نسخة الجوال، النطاق، الاستضافة، الإطلاق</li></ul><h2>مثال</h2><ul><li>VERGHÉTHORN — موقع الاستوديو مع الأعمال والمقالات بعدة لغات</li></ul></div>
+    
+    <div class="art-body">
       <h2>كيف نعمل</h2><ol><li><b>المهمة.</b> الأهداف والجمهور والأمثلة التي تعجبك.</li><li><b>الهيكل والتصميم.</b> ترى الموقع قبل التطوير.</li><li><b>التطوير والمحتوى.</b> النصوص والصور والنماذج.</li><li><b>الإطلاق.</b> النطاق والاستضافة وتوصيل الطلبات والتعديلات.</li></ol>
     </div>
     <section class="bz-faq" aria-labelledby="faq-h"><h2 id="faq-h">الأسئلة</h2><div class="faq"><details><summary>كم تكلفة صفحة الهبوط؟<i aria-hidden="true"></i></summary><p>من 250 دولارًا. موقع شركة بعدة أقسام — من 550 دولارًا؛ ومتعدد اللغات — من 750 دولارًا.</p></details><details><summary>كم يستغرق ذلك؟<i aria-hidden="true"></i></summary><p>صفحة الهبوط — نحو 1–2 أسبوع؛ وموقع الشركة — 2–5 أسابيع بحسب المحتوى.</p></details><details><summary>إلى أين تذهب الطلبات؟<i aria-hidden="true"></i></summary><p>إلى حيث يناسبك: البريد أو Telegram أو WhatsApp أو مباشرة إلى نظام CRM لديك.</p></details><details><summary>هل تكتبون النصوص؟<i aria-hidden="true"></i></summary><p>نعم، يمكننا كتابة النصوص وتجهيز الصور، أو العمل بموادكم.</p></details></div></section>
@@ -77,7 +78,7 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
   <p class="bz-msg"><a class="pill bz-tg" href="https://t.me/VERGHETHORN" target="_blank" rel="noopener">اكتب على Telegram</a><a class="pill ol bz-wa" href="https://wa.me/905369318898?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7!%20%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9" target="_blank" rel="noopener">اكتب على WhatsApp</a></p>
   <p class="bz-or">أو اترك طلبًا</p>
   <form class="bz-form" data-bz-lead novalidate>
-    <label><span>ماذا تحتاج؟</span><select name="service"><option>تطوير CRM مخصص</option><option>CRM للتجارة بين الصين وروسيا</option><option selected>المواقع</option><option>روبوتات الدردشة والمساعدون بالذكاء الاصطناعي</option><option>شيء آخر</option></select></label>
+    <label><span>ماذا تحتاج؟</span><select name="service"><option>رسوم متحركة ومسلسلات</option><option>كوميكس وشخصيات</option><option>محتوى YouTube</option><option selected>المواقع</option><option>التطبيقات</option><option>تطوير CRM مخصص</option><option>روبوتات الدردشة والمساعدون بالذكاء الاصطناعي</option><option>شيء آخر</option></select></label>
     <label><span>مهمتك</span><textarea name="message" rows="3" maxlength="2000" placeholder="بضع كلمات عن أعمالك وما تريد بناءه"></textarea></label>
     <div class="bz-row"><label><span>الاسم</span><input name="name" maxlength="120" autocomplete="name"></label><label><span>Telegram أو WhatsApp أو الهاتف أو البريد</span><input name="contact" maxlength="200" required autocomplete="email"></label></div>
     <label class="bz-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -87,16 +88,15 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
   <p class="bz-ok" data-bz-ok hidden tabindex="-1" role="status">شكرًا! تم إرسال الطلب — سنرد قريبًا.</p>
   <script type="application/json" id="bz-cfg">{"lead":"https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-lead","mail":"verghethorn@gmail.com","sending":"جارٍ الإرسال…","need":"يرجى ترك وسيلة للتواصل معك.","err":"تعذّر الإرسال. يرجى الكتابة لنا على Telegram أو عبر البريد:"}</script>
 </section>
-    <nav class="bz-also" aria-label="أيضًا"><h2>أيضًا</h2><ul><li><a href="/ar/crm/">تطوير CRM مخصص</a></li><li><a href="/ar/chatbots/">روبوتات الدردشة والمساعدون بالذكاء الاصطناعي</a></li><li><a href="/ar/portfolio/">الأعمال</a></li></ul></nav>
+    <nav class="bz-also" aria-label="أيضًا"><h2>أيضًا</h2><ul><li><a href="/ar/animation/">رسوم متحركة ومسلسلات</a></li><li><a href="/ar/comics/">كوميكس وشخصيات</a></li><li><a href="/ar/youtube/">محتوى YouTube</a></li><li><a href="/ar/apps/">التطبيقات</a></li><li><a href="/ar/crm/">تطوير CRM مخصص</a></li><li><a href="/ar/chatbots/">روبوتات الدردشة والمساعدون بالذكاء الاصطناعي</a></li></ul></nav>
   </article>
 </main>
 <footer class="ft">
   <div class="wrap">
     <p class="ft-note">اللقطات التجريبية والموسيقى والمؤثرات الصوتية على هذا الموقع: Mixkit. أسماء العلامات في الأمثلة خيالية.</p>
-    <div class="ft-cols"><div><h3>إبداع</h3><ul><li><a href="/ar/films/">الأفلام</a></li><li><a href="/ar/commercials/">الإعلانات</a></li><li><a href="/ar/product-design/">تصميم المنتجات</a></li></ul></div><div><h3>الذكاء الاصطناعي</h3><ul><li><a href="/ar/ai-agents/">وكلاء الذكاء الاصطناعي</a></li><li><a href="/ar/ai-agents/">مساعدو الكونسيرج</a></li><li><a href="/ar/ai-agents/">دعم العملاء</a></li></ul></div><div><h3>معًا</h3><ul><li><a href="/ar/collaborations/">التعاونات</a></li><li><a href="/ar/collaborations/">الشراكات</a></li></ul></div>
+    <div class="ft-cols"><div><h3>إبداع</h3><ul><li><a href="/ar/animation/">رسوم متحركة ومسلسلات</a></li><li><a href="/ar/comics/">كوميكس وشخصيات</a></li><li><a href="/ar/youtube/">محتوى YouTube</a></li><li><a href="/ar/films/">الأفلام</a></li></ul></div><div><h3>نطوّر</h3><ul><li><a href="/ar/websites/">المواقع</a></li><li><a href="/ar/apps/">التطبيقات</a></li><li><a href="/ar/crm/">أنظمة CRM</a></li><li><a href="/ar/chatbots/">روبوتات الدردشة</a></li></ul></div><div><h3>للعلامات التجارية</h3><ul><li><a href="/ar/commercials/">إعلانات وريلز</a></li><li><a href="/ar/ai-agents/">وكلاء الذكاء الاصطناعي</a></li><li><a href="/ar/product-design/">تصميم المنتجات</a></li><li><a href="/ar/collaborations/">التعاونات</a></li></ul></div>
       <div><h3>تواصل معنا</h3><ul><li><a href="/ar/start/">ابدأ مشروعًا</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">البريد الإلكتروني</a></li></ul></div></div>
-    <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru">Русский</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar" aria-current="true">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">المقالات</a><span aria-hidden="true">·</span><a href="/ar/development/">التطوير</a></p>
-    <p class="ft-lang ft-biz"><a href="/ar/crm/">تطوير CRM مخصص</a><span aria-hidden="true">·</span><a href="/ar/websites/">المواقع</a><span aria-hidden="true">·</span><a href="/ar/chatbots/">روبوتات الدردشة والمساعدون بالذكاء الاصطناعي</a></p>
+    <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar" aria-current="true">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">المقالات</a><span aria-hidden="true">·</span><a href="/ar/development/">التطوير</a></p>
     <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. جميع الحقوق محفوظة.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
   </div>
 </footer>
@@ -114,13 +114,13 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href]');
     if (!String(d.contact || '').trim()) { err.textContent = cfg.need; err.hidden = false; f.contact.focus(); return; }
     err.hidden = true; btn.disabled = true; const label = btn.textContent; btn.textContent = cfg.sending;
     const tg = fetch(cfg.lead, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(r => r.json()).then(j => j.ok === true).catch(() => false);
-    const mail = d.website ? Promise.resolve(false) : fetch('https://formsubmit.co/ajax/' + cfg.mail, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '⭐ Заявка с сайта — ' + d.service, _template: 'table', _captcha: 'false', Service: d.service, Task: d.message || '—', Name: d.name || '—', Contact: d.contact, Page: d.page }) }).then(r => r.ok).catch(() => false);
+    const mail = d.website ? Promise.resolve(false) : fetch('https://formsubmit.co/ajax/' + cfg.mail, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '⭐ Website request — ' + d.service, _template: 'table', _captcha: 'false', Service: d.service, Task: d.message || '—', Name: d.name || '—', Contact: d.contact, Page: d.page }) }).then(r => r.ok).catch(() => false);
     const [a, b] = await Promise.all([tg, mail]);
     if (a || b) { f.hidden = true; ok.hidden = false; ok.focus(); }
     else { err.innerHTML = ''; err.append(cfg.err + ' '); const m = document.createElement('a'); m.href = 'mailto:' + cfg.mail; m.textContent = cfg.mail; err.append(m); err.hidden = false; }
     btn.disabled = false; btn.textContent = label; });
 })();
 </script>
-<script type="module" src="/static/js/sub.js?v=27804aaa"></script>
+<script type="module" src="/static/js/sub.js?v=debf483c"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Daily article plan for verghethorn.com: 11.12.2026 – 10.01.2027
 
-Owner's decision (11.12.2026): one new article (EN + RU) every day for a month, aimed at people who need work done — video, websites, apps, chatbots, AI agents, CRM, automated reports. Each article answers a real search question in plain words and leads to the matching service page and /start/. Rules: `tools/ARTICLES-RULES.md`. Nakhlio has its own plan in its own repo.
+Owner's decision (11.12.2026): one new article (English only since 22.12.2026) every day for a month, aimed at people who need work done — video, websites, apps, chatbots, AI agents, CRM, automated reports. Each article answers a real search question in plain words and leads to the matching service page and /start/. Rules: `tools/ARTICLES-RULES.md`. Nakhlio has its own plan in its own repo.
 
 Take the first line marked `○`, research fresh sources, write, publish, then mark it `✓ <date>`.
 

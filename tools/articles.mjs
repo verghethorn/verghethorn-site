@@ -384,7 +384,7 @@ export const ARTICLES = [
     ['Forbes — OpenAI tests ChatGPT Dots feature that can make phone calls for you (11 Dec 2026)', 'https://www.forbes.com/sites/anishasircar/2026/12/11/openai-tests-new-feature-that-can-make-phone-calls-for-you/'],
     ['TechCrunch — AgentPhone raises $4.5M to give AI agents their own phone numbers (9 Dec 2026)', 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/'],
     ['Bland — AI phone agent laws, December 2026: FCC ruling on AI voices, EU AI Act Article 50 (4 Dec 2026, vendor overview)', 'https://www.bland.ai/resources/ai-phone-agent-laws-2026'],
-    ['МТС Редспот — AI Voice-агенты для бизнеса: какие задачи им можно передать (17 Sep 2026)', 'https://media.mts.ru/business/214863-ai-voice-agenty-dlya-biznesa'],
+    ['MTS Redspot — AI voice agents for business: which tasks to hand over (17 Sep 2026)', 'https://media.mts.ru/business/214863-ai-voice-agenty-dlya-biznesa'],
   ],
   en: { title: 'AI voice agent for phone calls: what it can handle for your business', desc: 'An AI voice agent that answers phone calls: what it handles well, when a human must take over, disclosure rules and how to launch a pilot without losing clients.',
     body: `<p>Missed calls are lost clients. A receptionist cannot answer at 11 pm, during lunch or when three people ring at once. An <b>AI voice agent for phone calls</b> picks up every time, understands normal speech, books, answers and qualifies, and passes the call to a person when it should. Here is what it can really do today, where it still needs a human, and how to start without risking your reputation.</p>
@@ -458,8 +458,8 @@ export const ARTICLES = [
 {
   slug: 'landing-page-vs-website', date: '2026-12-16', img: '/media/a/landing-page-vs-website.webp', page: 'websites',
   sources: [
-    ['Sostav (KLEVER LAB blog) — Лендинг или корпоративный сайт: выбор определяет канал трафика, а не бюджет (14 Sep 2026)', 'https://www.sostav.ru/blogs/287235/108461'],
-    ['Bitrix24 Journal — Что выбрать бизнесу: лендинг или сайт (21 Sep 2026)', 'https://www.bitrix24.ru/journal/landing-page-vs-website/'],
+    ['Sostav (KLEVER LAB blog) — Landing page or corporate website: the traffic channel decides, not the budget (14 Sep 2026)', 'https://www.sostav.ru/blogs/287235/108461'],
+    ['Bitrix24 Journal — What should a business choose: a landing page or a website (21 Sep 2026)', 'https://www.bitrix24.ru/journal/landing-page-vs-website/'],
     ['Leadpages — Landing page conversion benchmarks 2026, citing Unbounce data (updated 14 Oct 2026)', 'https://www.leadpages.com/blog/landing-page-conversion-benchmarks-2026'],
     ['Whitehat SEO — What is a landing page? Landing page vs homepage (3 Feb 2026)', 'https://whitehat-seo.co.uk/blog/what-is-a-landing-page'],
     ['Hostinger — Landing page statistics for 2026 (updated 9 Nov 2026)', 'https://www.hostinger.com/my/tutorials/landing-page-statistics/'],

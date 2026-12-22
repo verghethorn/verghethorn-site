@@ -7,7 +7,6 @@
 <meta name="description" content="AI agents and AI assistants for business: a website chat and voice assistant that answers clients 24/7 in your brand’s tone, in many languages.">
 <link rel="canonical" href="https://verghethorn.com/ai-agents/">
 <link rel="alternate" hreflang="en" href="https://verghethorn.com/ai-agents/">
-<link rel="alternate" hreflang="ru" href="https://verghethorn.com/ru/ai-agents/">
 <link rel="alternate" hreflang="ar" href="https://verghethorn.com/ar/ai-agents/">
 <link rel="alternate" hreflang="x-default" href="https://verghethorn.com/ai-agents/">
 
@@ -20,19 +19,19 @@
 <meta property="og:title" content="AI Agents for Business — Chat &amp; Voice Assistants for Brands | VERGHÉTHORN">
 <meta property="og:description" content="AI agents and AI assistants for business: a website chat and voice assistant that answers clients 24/7 in your brand’s tone, in many languages.">
 <meta property="og:url" content="https://verghethorn.com/ai-agents/">
-<meta property="og:image" content="https://verghethorn.com/media/og/ai-agents.jpg?v=8dac70ee">
+<meta property="og:image" content="https://verghethorn.com/media/og/ai-agents.jpg?v=fed1de8e">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <script>
-// First visit: Saudi Arabia → Arabic, CIS countries → Russian, everywhere else → English (by the device's time zone).
-// A link to a Russian or Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
-(function(){try{var p=location.pathname,m=p.match(/^\/(ru|ar)(\/.*)$/),cur=m?m[1]:'en',base=m?m[2]:p,pick=localStorage.getItem('vt-lang');
-if(pick&&pick!=='en'&&pick!=='ru'&&pick!=='ar')pick=null;
-var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-var want=pick||(tz==='Asia/Riyadh'?'ar':/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Minsk|Chisinau)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr|Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Tashkent|Samarkand|Bishkek|Dushanbe|Ashgabat|Baku|Yerevan))$/.test(tz)?'ru':'en');
+// First visit: Saudi Arabia → Arabic, everywhere else → English (by the device's time zone).
+// A link to an Arabic page opens as it is. A language the visitor picks in the menu is remembered and wins.
+(function(){try{var p=location.pathname,r=p.match(/^\/ru(\/.*)$/);if(r){location.replace(r[1]+location.search+location.hash);return}
+var m=p.match(/^\/ar(\/.*)$/),cur=m?'ar':'en',base=m?m[1]:p,pick=localStorage.getItem('vt-lang');
+if(pick!=='en'&&pick!=='ar')pick=null;
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''),want=pick||(tz==='Asia/Riyadh'?'ar':'en');
 if(want==='ar'&&/^\/articles\//.test(base))want='en';
 if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace((want==='en'?'':'/'+want)+base+location.search+location.hash);
 }catch(e){}})();
@@ -42,8 +41,8 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=27804aaa">
-<link rel="stylesheet" href="/static/css/imm.css?v=27804aaa">
+<link rel="stylesheet" href="/static/css/site.css?v=debf483c">
+<link rel="stylesheet" href="/static/css/imm.css?v=debf483c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I try an agent first?","acceptedAnswer":{"@type":"Answer","text":"Yes — we set up a short demo for your brand before the full launch."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Every project is quoted individually. Start a project and you will receive a personal proposal."}},{"@type":"Question","name":"Where can the agent work?","acceptedAnswer":{"@type":"Answer","text":"On your website, and depending on the project, in messengers or on the phone."}},{"@type":"Question","name":"What if the agent does not know the answer?","acceptedAnswer":{"@type":"Answer","text":"It says so politely and invites the client to contact you directly."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI Agents","serviceType":"AI Agents for Business — Chat & Voice Assistants for Brands","description":"AI agents and AI assistants for business: a website chat and voice assistant that answers clients 24/7 in your brand’s tone, in many languages.","url":"https://verghethorn.com/ai-agents/","areaServed":"Worldwide","provider":{"@type":"Organization","name":"VERGHÉTHORN","url":"https://verghethorn.com/","email":"verghethorn@gmail.com","logo":"https://verghethorn.com/static/apple-touch-icon.png","sameAs":["https://t.me/VERGHETHORN","https://wa.me/905369318898"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://verghethorn.com/"},{"@type":"ListItem","position":2,"name":"AI Agents","item":"https://verghethorn.com/ai-agents/"}]}</script>
@@ -53,12 +52,12 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <header class="gn gn-sub" data-gn>
   <nav class="gn-in" aria-label="Main">
     <a class="wm" href="/" aria-label="VERGHÉTHORN home">VERGH<i>É</i>THORN</a>
-    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/">Home</a></li><li><a href="/films/">Films</a></li><li><a href="/commercials/">Reels</a></li><li><a href="/websites/">Websites</a></li><li><a href="/crm/">CRM</a></li><li><a href="/ai-agents/">AI</a></li><li><a href="/prices/">Prices</a></li><li><a href="/articles/">Journal</a></li><li><a href="/contact/">Contact</a></li><li class="gn-cta"><a href="/start/">Start a project</a></li></ul>
-    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en" aria-current="true">English</a><a data-lang="ru" lang="ru">Русский</a><a data-lang="ar" lang="ar">العربية</a></div></div>
+    <ul class="gn-l" id="gn-menu"><li class="gn-home"><a href="/">Home</a></li><li><a href="/animation/">Cartoons</a></li><li><a href="/comics/">Comics</a></li><li><a href="/youtube/">YouTube</a></li><li><a href="/websites/">Websites</a></li><li><a href="/apps/">Apps</a></li><li><a href="/films/">Films</a></li><li><a href="/crm/">CRM</a></li><li><a href="/prices/">Prices</a></li><li><a href="/contact/">Contact</a></li><li class="gn-cta"><a href="/start/">Start a project</a></li></ul>
+    <div class="lang" data-lang-wrap><button class="lang-b" type="button" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span></button><div class="lang-m" data-lang-menu hidden><a data-lang="en" lang="en" aria-current="true">English</a><a data-lang="ar" lang="ar">العربية</a></div></div>
     <button class="snd" type="button" data-sound aria-pressed="true" aria-label="Sound off" data-on="Sound off" data-off="Sound on"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
     <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="gn-menu" aria-label="Menu"><i></i><i></i></button>
   </nav>
-  <script>(function(){var p=location.pathname.replace(/^\/ru\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ru\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
+  <script>(function(){var p=location.pathname.replace(/^\/ar\//,'/');document.querySelectorAll('.gn-l a').forEach(function(a){var h=a.getAttribute('href').replace(/^\/ar\//,'/');if(h!=='/'&&p.indexOf(h)===0)a.setAttribute('aria-current','page')});var g=document.currentScript.parentNode,f=function(){g.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()})()</script>
 </header>
 <nav class="ln" aria-label="AI Agents" data-ln>
   <div class="ln-in">
@@ -76,7 +75,7 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
     <p class="fh-sub rv" style="--d:160ms">AI agents that talk to your clients — in chat, by voice and on video.</p>
     <p class="ctas rv" style="--d:240ms"><a class="pill" href="#how">How it works</a><a class="pill ol" href="/start/?s=agents">Request a demo</a></p>
   </div>
-  <div class="fh-media"><img src="/media/s/ai-2560.webp?v=8dac70ee" alt="" loading="lazy"></div>
+  <div class="fh-media"><img src="/media/s/ai-2560.webp?v=fed1de8e" alt="" loading="lazy"></div>
 </section>
 
 <section class="fstmt" aria-label="About">
@@ -102,17 +101,16 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 
 <section class="tile hero dark fend" aria-labelledby="end-h">
   <div class="t-txt"><h2 id="end-h">Let’s build<br>your agent.</h2><p class="ctas"><a class="pill" href="/start/?s=agents">Request a demo</a><a class="pill ol" href="https://t.me/VERGHETHORN" rel="noopener" target="_blank" rel="noopener">Talk on Telegram</a></p></div>
-  <div class="t-media"><img src="/media/agent-call.webp?v=8dac70ee" alt="" loading="lazy"></div>
+  <div class="t-media"><img src="/media/agent-call.webp?v=fed1de8e" alt="" loading="lazy"></div>
 </section>
 </main>
 
 <footer class="ft">
   <div class="wrap">
     <p class="ft-note">Demo footage, music and sound effects on this site: Mixkit. Brand names in examples are fictional.</p>
-    <div class="ft-cols"><div><h3>Create</h3><ul><li><a href="/films/">Films</a></li><li><a href="/commercials/">Commercials</a></li><li><a href="/product-design/">Product design</a></li></ul></div><div><h3>AI</h3><ul><li><a href="/ai-agents/">AI Agents</a></li><li><a href="/ai-agents/">Concierge assistants</a></li><li><a href="/ai-agents/">Customer support</a></li></ul></div><div><h3>Together</h3><ul><li><a href="/collaborations/">Collaborations</a></li><li><a href="/collaborations/">Partnerships</a></li></ul></div>
+    <div class="ft-cols"><div><h3>Create</h3><ul><li><a href="/animation/">Cartoons & series</a></li><li><a href="/comics/">Comics & characters</a></li><li><a href="/youtube/">YouTube content</a></li><li><a href="/films/">Films</a></li></ul></div><div><h3>Build</h3><ul><li><a href="/websites/">Websites</a></li><li><a href="/apps/">Apps</a></li><li><a href="/crm/">CRM systems</a></li><li><a href="/chatbots/">Chatbots</a></li></ul></div><div><h3>Brands</h3><ul><li><a href="/commercials/">Ads & reels</a></li><li><a href="/ai-agents/">AI Agents</a></li><li><a href="/product-design/">Product design</a></li><li><a href="/collaborations/">Collaborations</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="/start/">Start a project</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">Email</a></li></ul></div></div>
-    <p class="ft-lang"><a data-lang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a data-lang="ru" lang="ru">Русский</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">Articles</a><span aria-hidden="true">·</span><a href="/development/">Development</a></p>
-    <p class="ft-lang ft-biz"><a href="/crm/">Custom CRM development</a><span aria-hidden="true">·</span><a href="/websites/">Websites</a><span aria-hidden="true">·</span><a href="/chatbots/">Chatbots and AI assistants</a></p>
+    <p class="ft-lang"><a data-lang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">Articles</a><span aria-hidden="true">·</span><a href="/development/">Development</a></p>
     <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. All rights reserved.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
   </div>
 </footer>
@@ -125,6 +123,6 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href]');
 </script>
 
 
-<script type="module" src="/static/js/sub.js?v=27804aaa"></script>
+<script type="module" src="/static/js/sub.js?v=debf483c"></script>
 </body>
 </html>
