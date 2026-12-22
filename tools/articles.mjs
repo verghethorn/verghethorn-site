@@ -8,6 +8,90 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'brand-film-about-company', date: '2026-12-22', img: '/media/a/brand-film-about-company.webp', page: 'films',
+  sources: [
+    ['Wyzowl — Video Marketing Statistics 2027 (survey of 233 marketers and consumers, late 2026)', 'https://wyzowl.com/video-marketing-statistics/'],
+    ['Netlight — Netlight launches its first brand film after 27 years (4 Nov 2026)', 'https://www.netlight.com/newsroom/netlight-launches-first-brand-film'],
+    ['Godrej Industries Group — brand film "At Godrej Industries, We Craft" (PR Newswire via Yahoo Finance, Aug 2026)', 'https://finance.yahoo.com/media-advertising/articles/godrej-industries-group-unveils-brand-054700785.html'],
+    ['Digital Information World — PhotoShelter research on AI video and brand trust (24 Nov 2026)', 'https://digitalinformationworld.com/2026/11/ai-generated-brand-videos-consumer-trust.html'],
+    ['AdIndex — Rambler&Co presents its first AI-made corporate image video (25 Nov 2026, in Russian)', 'https://adindex.ru/news/releases/2026/11/25/351551.phtml'],
+  ],
+  en: { title: 'Brand film or "about us" video: what your company needs in 2026', desc: 'What a brand film is, how it differs from an "about us" video and a commercial, how long it should be, how to plan one and which mistakes cost trust in 2026.',
+    body: `<p>People check a company before they write to it. They open the site, look for a face, a place, some proof that there is someone real behind the logo. A <b>brand film</b> answers that in a couple of minutes better than a page of text. But many companies order "a video about us" without deciding what it is for, and get a slow tour of the office with a drone shot at the end. Here is how to choose the right format, what recent brand films show, and how to plan yours.</p>
+<h2>What is a brand film, and how is it different from an "about us" video?</h2>
+<p>A brand film tells why a company exists and what it believes in. It sells a feeling and an idea, not a product. An "about us" video is more practical: who you are, what you do, how you work. A commercial has one offer and asks for one action.</p>
+<figure><img src="/media/a/brand-film-about-company-en.svg" width="1200" height="460" alt="Comparison of three formats: a brand film explains why the company exists in 1 to 3 minutes, an about us video explains who you are in 60 to 90 seconds, a commercial makes one offer in 6 to 30 seconds" loading="lazy" decoding="async"><figcaption>Three formats, three jobs. Mixing them in one video usually weakens all three.</figcaption></figure>
+<p>A simple test: if a new client must understand your service, start with the "about us" video. If people already understand what you do but see no difference between you and competitors, you need a brand film. If you need sales this month, order a <a href="/commercials/">commercial</a> first.</p>
+<h2>What companies released in 2026</h2>
+<ul>
+<li><b>Netlight</b>, a consultancy, published its first brand film in November 2026, after 27 years in business. There is no office tour in it: a white horse and a futuristic rider cross natural landscapes. The company says the idea is co-creation, with human connection ahead of technology.</li>
+<li><b>Godrej Industries Group</b> in India went the opposite way in August 2026. Its film "We Craft" was shot across its real offices, farms, factories and construction sites and builds everything on one verb.</li>
+<li><b>Rambler&amp;Co</b>, a Russian media holding, showed its first corporate image video made with AI in November 2026. The visuals were generated, but the script, direction and art direction were done by people.</li>
+</ul>
+<p>Metaphor, documentary, AI: three different routes. What they share is one idea that fits in a sentence. That is the part to copy, not the horse.</p>
+<h2>What viewers expect: quality and honesty</h2>
+<p>In Wyzowl's latest survey, carried out in late 2026 among 233 marketers and consumers, 91% of businesses said they use video in marketing, and 94% of consumers said the quality of a video affects how much they trust the brand behind it. The sample is small, but the direction is clear: a careless video about your company is worse than none.</p>
+<p>AI needs the same care. Research by PhotoShelter, a software vendor that surveyed 500 US marketers and 500 consumers, found that 56% of consumers would trust a brand less if they knew AI was used in its video. At the same time, 84% said they trust brands more when they see customers, employees or community. So AI is useful for scenes you cannot film: history, a future product, a metaphor. Your people, your workshop and your clients should be real. Never generate "employees" who don't exist.</p>
+<h2>How long should a company video be?</h2>
+<p>There is no single right number. In the same Wyzowl survey, 40% said 30–60 second videos work best, down from 51% a year earlier, while the share choosing 2–3 minutes grew from 5% to 15%. In practice we suggest one main film of 60 seconds to 2 minutes for the site and meetings, plus short cuts of 15–30 seconds for social media. PhotoShelter's data says more than half of viewers decide within five seconds, so begin with your strongest image, not with an animated logo.</p>
+<h2>How to plan a brand film: six steps</h2>
+<ol>
+<li><b>One sentence.</b> Finish the phrase: "After this film, people should think that we…" If you need the word "and", cut it.</li>
+<li><b>One viewer.</b> A client, a partner, an investor or a future employee. A film for everybody moves nobody.</li>
+<li><b>Proof.</b> List what can be shown: a process, hands at work, a place, a client's result. Everything that cannot be shown stays in the text on the site.</li>
+<li><b>Hero.</b> The founder, a craftsman, a client or a metaphor. If the founder is stiff on camera, record an interview and use the voice over images.</li>
+<li><b>Script and storyboard.</b> Approve them before the shoot; changes on paper cost almost nothing. Our <a href="/articles/video-production-brief/">one-page video brief</a> will help.</li>
+<li><b>Versions.</b> Decide in advance: horizontal for the site, vertical for social media, subtitles, languages. Shooting for both formats is far cheaper than shooting twice.</li>
+</ol>
+<h2>Mistakes that make a company video forgettable</h2>
+<ul>
+<li>Words that fit any company: "a dynamic team", "individual approach", "quality and reliability".</li>
+<li>A list of every service, award and branch instead of one story.</li>
+<li>Stock clips of strangers shaking hands.</li>
+<li>Details that age fast: staff numbers, "new" products, dates in the voice-over.</li>
+<li>No plan for where the film will live. Put it at the top of the About page, in proposals, at the start of meetings and on your channel.</li>
+</ul>
+<p>VERGHÉTHORN makes <a href="/films/">brand films and company videos</a>: from the idea and script to the shoot, AI scenes where they are honest, sound and versions for every screen. You can see how we work on <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Tell us about your company on the <a href="/start/">project page</a>, even in three lines: we will suggest the format that fits the job.</p>
+<p><small>Photo: Brands&amp;People, <a href="https://unsplash.com/photos/br2HgQuvq6I" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+  ru: { title: 'Имиджевый ролик о компании: зачем нужен и как сделать в 2026 году', desc: 'Имиджевый ролик о компании: чем отличается от рекламы и видео «о нас», какой длины делать, примеры 2026 года, план из шести шагов и частые ошибки.',
+    body: `<p>Прежде чем написать в компанию, люди её проверяют: открывают сайт, ищут лица, место, хоть какое-то подтверждение, что за логотипом есть живые люди. <b>Имиджевый ролик о компании</b> отвечает на это за пару минут лучше, чем страница текста. Но часто заказывают просто «видео про нас» — и получают прогулку по офису с дроном в финале. Разбираем, какой формат нужен именно вам, что показывают свежие примеры и как спланировать съёмку.</p>
+<h2>Чем имиджевый ролик отличается от видео «о компании» и рекламы</h2>
+<p>Имиджевый ролик рассказывает, зачем компания существует и во что верит. Он продаёт не товар, а впечатление и идею. Видео «о компании» практичнее: кто вы, что делаете, как работаете. У рекламного ролика одно предложение и один призыв к действию.</p>
+<figure><img src="/media/a/brand-film-about-company-ru.svg" width="1200" height="460" alt="Сравнение трёх форматов: имиджевый ролик на 1–3 минуты объясняет, зачем существует компания, видео о компании на 60–90 секунд рассказывает, кто вы, рекламный ролик на 6–30 секунд делает одно предложение" loading="lazy" decoding="async"><figcaption>Три формата — три задачи. Если смешать их в одном видео, слабеют все три.</figcaption></figure>
+<p>Простая проверка. Клиенты не понимают, чем вы занимаетесь? Начните с видео «о компании». Понимают, но не видят разницы между вами и конкурентами? Нужен имиджевый ролик. Продажи нужны уже в этом месяце? Сначала закажите <a href="/commercials/">рекламный ролик</a>.</p>
+<h2>Примеры имиджевых роликов 2026 года</h2>
+<ul>
+<li><b>Rambler&amp;Co</b> в ноябре 2026 года показал свой первый корпоративный имиджевый ролик, созданный с помощью ИИ. Главная мысль — медиа как ежедневный спутник человека. Картинку сделали нейросети, но сценарий, режиссура и арт-дирекшн остались за людьми.</li>
+<li><b>Netlight</b>, консалтинговая компания, выпустила первый бренд-фильм в ноябре 2026 года, спустя 27 лет работы. Офиса в нём нет: белая лошадь и всадник из будущего едут через природные пейзажи. Идея — совместное создание, где связь между людьми важнее технологий.</li>
+<li><b>Godrej Industries Group</b> из Индии в августе 2026 года пошла обратным путём: фильм сняли в настоящих офисах, на фермах, заводах и стройках и построили вокруг одного слова — «создаём».</li>
+</ul>
+<p>Метафора, документальность, ИИ — три разных пути. Общее у них одно: идея помещается в одно предложение. Это и стоит перенять, а не лошадь.</p>
+<h2>Чего ждёт зритель: качество и честность</h2>
+<p>В свежем опросе Wyzowl (конец 2026 года, 233 маркетолога и потребителя) 91% компаний сказали, что используют видео в маркетинге, а 94% потребителей — что качество ролика влияет на доверие к бренду. Выборка небольшая, но вывод понятный: небрежное видео о компании хуже, чем никакого.</p>
+<p>С ИИ та же история. По исследованию PhotoShelter (это разработчик софта, опрошены 500 маркетологов из США и 500 потребителей), 56% людей меньше доверяли бы бренду, узнав, что видео сделано с ИИ. Зато 84% больше доверяют компаниям, которые показывают клиентов, сотрудников и своё сообщество. Поэтому ИИ хорош для того, что нельзя снять: прошлое, будущий продукт, метафора. А люди, цех и клиенты должны быть настоящими. Генерировать несуществующих «сотрудников» нельзя.</p>
+<h2>Какой длины делать ролик о компании</h2>
+<p>Единого правильного числа нет. В том же опросе Wyzowl 40% назвали лучшей длиной 30–60 секунд (год назад — 51%), а доля тех, кто выбрал 2–3 минуты, выросла с 5% до 15%. На практике советуем один основной фильм от минуты до двух для сайта и встреч и короткие версии по 15–30 секунд для соцсетей. По данным PhotoShelter, больше половины зрителей решают, смотреть ли дальше, за первые пять секунд. Начинайте с самого сильного кадра, а не с заставки с логотипом.</p>
+<h2>Как сделать имиджевый ролик: шесть шагов</h2>
+<ol>
+<li><b>Одна фраза.</b> Продолжите: «После ролика люди должны подумать, что мы…» Если понадобилось слово «и», сокращайте.</li>
+<li><b>Один зритель.</b> Клиент, партнёр, инвестор или будущий сотрудник. Фильм для всех не трогает никого.</li>
+<li><b>Доказательства.</b> Выпишите, что можно показать: процесс, руки за работой, место, результат клиента. Что показать нельзя — оставьте в тексте на сайте.</li>
+<li><b>Герой.</b> Основатель, мастер, клиент или метафора. Если основатель зажимается в кадре, запишите интервью и положите голос на картинку.</li>
+<li><b>Сценарий и раскадровка.</b> Утвердите их до съёмки: правки на бумаге почти ничего не стоят. Поможет наш <a href="/articles/video-production-brief/">бриф на одну страницу</a>.</li>
+<li><b>Версии.</b> Решите заранее: горизонтальная для сайта, вертикальная для соцсетей, субтитры, языки. Снять сразу под оба формата намного дешевле, чем снимать дважды.</li>
+</ol>
+<h2>Ошибки, из-за которых ролик не запоминают</h2>
+<ul>
+<li>Слова, которые подходят любой фирме: «динамичная команда», «индивидуальный подход», «качество и надёжность».</li>
+<li>Перечень всех услуг, наград и филиалов вместо одной истории.</li>
+<li>Стоковые кадры, где незнакомцы жмут руки.</li>
+<li>Детали, которые быстро устаревают: число сотрудников, «новинки», даты в дикторском тексте.</li>
+<li>Нет плана, где ролик будет жить. Поставьте его вверху страницы «О компании», в коммерческие предложения, в начало встреч и на свой канал.</li>
+</ul>
+<p>VERGHÉTHORN делает <a href="/films/">имиджевые фильмы и ролики о компаниях</a>: от идеи и сценария до съёмки, честных ИИ-сцен, звука и версий для каждого экрана. Как мы работаем, видно на <a href="https://www.youtube.com/@verghethorn">YouTube</a>. Расскажите о компании на <a href="/start/">странице проекта</a>, хотя бы в трёх строках, и мы предложим подходящий формат.</p>
+<p><small>Фото: Brands&amp;People, <a href="https://unsplash.com/photos/br2HgQuvq6I" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'telegram-bot-for-business', date: '2026-12-21', img: '/media/a/telegram-bot-for-business.webp', page: 'chatbots',
   sources: [
     ['Telegram — Bot API changelog: Bot API 10.5 (22 Nov 2026) and 10.4 (9 Nov 2026)', 'https://core.telegram.org/bots/api-changelog'],

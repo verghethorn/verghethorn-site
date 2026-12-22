@@ -17,7 +17,7 @@ Take the first line marked `○`, research fresh sources, write, publish, then m
 | 9 | 19.12 | Mobile app, website or PWA for a small business / приложение или сайт | development | ✓ 19.12 `app-or-website-small-business` |
 | 10 | 20.12 | Automating business reports with AI: from spreadsheets to dashboards / автоматизация отчётов ИИ | development | ✓ 20.12 `automate-business-reports-ai` |
 | 11 | 21.12 | Telegram bot for business: what it can do / Telegram-бот для бизнеса | chatbots | ✓ 21.12 `telegram-bot-for-business` |
-| 12 | 22.12 | Brand film and "about us" video / имиджевый ролик о компании | films | ○ |
+| 12 | 22.12 | Brand film and "about us" video / имиджевый ролик о компании | films | ✓ 22.12 `brand-film-about-company` |
 | 13 | 23.12 | SEO basics for a new business website / продвижение нового сайта | websites | ○ |
 | 14 | 24.12 | AI presenters and avatar videos for business: when they work / ИИ-аватар для видео | films | ○ |
 | 15 | 25.12 | Real-estate video: selling property with video / видео для недвижимости | commercials | ○ |
