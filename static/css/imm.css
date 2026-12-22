@@ -983,8 +983,6 @@ html[lang="ar"] .sl-k { line-height: 1.7 !important; }
 .x-tiles a:hover img { transform: scale(1.05); }
 .x-tiles + ul a { font-size: clamp(18px, 1.6vw, 24px); }
 html[lang="ar"] .x-tiles b { line-height: 1.45; }
-@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(3, 1fr); gap: 18px; } .x-all .x-tiles a { aspect-ratio: 1; } }
 @media (prefers-reduced-motion: reduce) { .x-tiles img { transition: none; } }
 @media (max-width: 639.98px) and (orientation: portrait) { .sl-b { background-position: center 60%; } }
-/* Arabic text sits on the right, so the heroine stands on the left */
-@media (max-width: 639.98px) and (orientation: portrait) { html[lang="ar"] .sl-b[style*="studio-m"] { background-image: url('/media/s/studio-m-ar.webp?v=1') !important; } }

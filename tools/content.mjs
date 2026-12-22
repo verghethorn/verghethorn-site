@@ -58,7 +58,7 @@ export const L = {
   contact: { h2: 'Let’s create together.', sub: 'Films, commercials, AI agents and collaborations.', emailName: 'Email' },
 
   footNote: 'Demo footage, music and sound effects on this site: Mixkit. Brand names in examples are fictional.',
-  footCols: [['Create', [['animation', 'Cartoons & series'], ['comics', 'Comics & characters'], ['youtube', 'YouTube content'], ['films', 'Films']]], ['Build', [['websites', 'Websites'], ['apps', 'Apps'], ['crm', 'CRM systems'], ['chatbots', 'Chatbots']]], ['Brands', [['commercials', 'Ads & reels'], ['agents', 'AI Agents'], ['design', 'Product design'], ['collab', 'Collaborations']]]],
+  footCols: [['Create', [['films', 'Films'], ['commercials', 'Ads & reels'], ['youtube', 'YouTube content']]], ['Build', [['websites', 'Websites'], ['apps', 'Apps'], ['crm', 'CRM systems'], ['chatbots', 'Chatbots']]], ['Brands', [['agents', 'AI Agents'], ['design', 'Product design'], ['collab', 'Collaborations']]]],
   ui: { home: 'Home', back: 'Back', details: 'Details', prev: 'Previous', next: 'Next', more: 'More about', contact: 'Contact', start: 'Start a project', rights: 'All rights reserved.', main: 'Main', about: 'About', homeLabel: 'VERGHÉTHORN home', lang: 'Language', sections: 'Sections' },
   notFound: { title: 'Page not found — VERGHÉTHORN', h1: 'Wrong scene.', text: 'This page doesn’t exist.', home: 'Back to the start' },
   moved: 'This page has moved.',
@@ -109,7 +109,7 @@ export const START = {
   h1: 'Start a project.',
   sub: 'A few quick questions. The director replies personally.',
   steps: [
-    { id: 'kind', h: 'What would you like to create?', opts: [['animation', 'Cartoon', 'Series, Shorts or a mascot'], ['comics', 'Comic', 'Pages, webtoon, characters'], ['youtube', 'YouTube content', 'Videos, Shorts, thumbnails'], ['websites', 'Website', 'Landing page or company site'], ['apps', 'App', 'iPhone, Android or browser'], ['crm', 'CRM system', 'Built around your business'], ['films', 'Film', 'Short film or series'], ['commercials', 'Commercial', 'Campaign for a brand'], ['design', 'Product design', 'From idea to production'], ['agents', 'AI agent', 'Assistant for your brand'], ['collab', 'Collaboration', 'Your brand in our story'], ['nature', 'Nature & travel', 'Places, landscapes, journeys']] },
+    { id: 'kind', h: 'What would you like to create?', opts: [['websites', 'Website', 'Landing page or company site'], ['apps', 'App', 'iPhone, Android or browser'], ['crm', 'CRM system', 'Built around your business'], ['films', 'Film', 'Short film or series'], ['youtube', 'YouTube content', 'Videos, Shorts, thumbnails'], ['commercials', 'Commercial', 'Campaign for a brand'], ['design', 'Product design', 'From idea to production'], ['agents', 'AI agent', 'Assistant for your brand'], ['collab', 'Collaboration', 'Your brand in our story'], ['nature', 'Nature & travel', 'Places, landscapes, journeys']] },
     { id: 'length', h: 'How long should it be?', opts: [['15–30 seconds'], ['30–60 seconds'], ['1–5 minutes'], ['Longer'], ['Not sure yet'], ['Not a video']] },
     { id: 'when', h: 'When do you need it?', opts: [['As soon as possible'], ['Within a month'], ['Within 3 months'], ['No rush']] },
   ],
@@ -261,12 +261,12 @@ export const DESIGN = {
 
 
 // ---------- SEO: search titles, descriptions and a calm text block per page ----------
-L.title = 'VERGHÉTHORN — Creative Studio: Cartoons, Comics, YouTube, Websites & Apps';
-L.desc = 'Creative studio VERGHÉTHORN: cartoons and animated series, comics, YouTube content, websites, mobile apps, films, CRM systems and AI assistants. Worldwide.';
+L.title = 'VERGHÉTHORN — Digital Studio: Websites, Apps, CRM, Films & YouTube';
+L.desc = 'Digital studio VERGHÉTHORN: websites, mobile apps, custom CRM systems, films, YouTube content and AI assistants for business. Worldwide.';
 L.ui.articles = 'Articles';
-L.seo = { h: 'One studio for stories and technology.', p: [
-  'VERGHÉTHORN creates cartoons and animated series, comics and characters, videos and Shorts for YouTube, films and ads — and builds websites, mobile apps, CRM systems and AI assistants. Pictures, words and code are made by one team.',
-  'Come with a finished brief or just an idea: a hero for your brand, a channel for children, a website for your company or an app for your clients. We work remotely with people and companies worldwide, under contract, with prices in US dollars.',
+L.seo = { h: 'One studio for technology and film.', p: [
+  'VERGHÉTHORN builds websites, mobile apps, CRM systems and AI assistants — and produces films, ads and YouTube content. Code, words and pictures are made by one team.',
+  'Come with a finished brief or just an idea: a website for your company, an app for your clients, a system for your sales team or a film about your brand. We work remotely with people and companies worldwide, under contract, with prices in US dollars.',
 ] };
 FILMS.title = 'Short Films & Brand Films — Film Production with AI | VERGHÉTHORN';
 FILMS.desc = 'Short films, brand films and series — cinematic film production created with AI and directed like cinema. Script, characters, worlds, sound and colour.';
