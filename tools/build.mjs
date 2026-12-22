@@ -16,7 +16,7 @@ import { NAV, SLIDES } from './imm.mjs';
 // Arabic: made from the English copy through the table in i18n.ar.mjs
 NAV.ar = tr(NAV.en); SLIDES.ar = tr(SLIDES.en);
 // two-line slide titles read better rebuilt in Arabic word order
-{ const T2 = { studio: ['استوديو', 'إبداعي'], animation: ['رسوم', 'متحركة'], comics: ['كوميكس', 'وشخصيات'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
+{ const T2 = { studio: ['رسوم ومواقع', 'وتطبيقات'], animation: ['رسوم', 'متحركة'], comics: ['كوميكس', 'وشخصيات'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
 BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
@@ -39,6 +39,8 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const hashDir = d => { const h = createHash('sha1'); const walk = p => { for (const f of readdirSync(p).sort()) { const q = join(p, f); statSync(q).isDirectory() ? walk(q) : h.update(readFileSync(q)); } }; walk(join(ROOT, d)); return h.digest('hex').slice(0, 8); };
 const V = hashDir('static');
 const MV = hashDir('media');
+/* services shown as picture tiles on the home page; the rest go below as plain links */
+const TILE = { '/animation/': 'animation', '/comics/': 'comics', '/youtube/': 'youtube', '/websites/': 'web', '/apps/': 'apps', '/crm/': 'crm', '/films/': 'films', '/ai-agents/': 'ai' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
 
@@ -186,7 +188,7 @@ ${slHeader('/')}
   </div>
   <div class="sr">${S.s.map((x, i) => `<section id="s${i + 1}"><h2>${x.k} — ${x.t.join(' ')}</h2><p>${x.p}</p><a href="${x.href}">${S.discover}: ${x.card}</a></section>`).join('')}</div>
 </section>
-<nav class="x-all" aria-label="${S.all}" id="s7"><p class="x-kick">${S.all}</p><ul>${studio.map(([h, t]) => `<li><a href="${h}" data-snd>${t}</a></li>`).join('')}</ul></nav>
+<nav class="x-all" aria-label="${S.all}" id="s7"><p class="x-kick">${S.all}</p><div class="x-tiles">${studio.filter(([h]) => TILE[h]).map(([h, t]) => `<a href="${h}" data-snd><img src="/media/s/${TILE[h]}-card.webp?v=${MV}" alt="" width="600" height="840" loading="lazy"><b>${t}</b></a>`).join('')}</div><ul>${studio.filter(([h]) => !TILE[h]).map(([h, t]) => `<li><a href="${h}" data-snd>${t}</a></li>`).join('')}</ul></nav>
 ${seoBlock(L.seo)}
 </main>
 ${footer()}
@@ -630,7 +632,7 @@ const out = (path, html) => {
   const file = join(ROOT, dir, 'index.html'); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
 };
 const urls = [];
-const old = [['/crm-china/', '/crm/'], ['/portfolio/', '/'], ['/services/', '/'], ['/approach/', '/'], ['/links/', '/#contact'], ['/work/', '/'], ['/work/living-shapes/', '/'], ['/work/usefive/', '/'], ['/work/living-frame/', '/'], ['/practice/', '/']];
+const old = [['/crm-china/', '/crm/'], ['/portfolio/', '/'], ['/services/', '/'], ['/approach/', '/'], ['/links/', '/'], ['/work/', '/'], ['/work/living-shapes/', '/'], ['/work/usefive/', '/'], ['/work/living-frame/', '/'], ['/practice/', '/']];
 for (const [code, , C] of LANGS) {
   useLang(code, C);
   out('/', homeImm());

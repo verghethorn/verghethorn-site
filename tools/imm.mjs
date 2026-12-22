@@ -8,7 +8,7 @@ export const SLIDES = {
   en: {
     discover: 'Discover', all: 'Everything we make', prev: 'Previous', next: 'Next', write: 'Write to us in Telegram',
     s: [
-      { id: 'studio', k: 'VERGHÉTHORN · Worldwide', t: ['Creative', 'studio'], p: 'We create cartoons, comics, YouTube content, websites and apps — from the first sketch to the launch.', href: '/about/', card: 'Our studio' },
+      { id: 'studio', k: 'Creative studio · Worldwide', t: ['Cartoons, sites', '& apps'], p: 'We create cartoons, comics, YouTube content, websites and apps — from the first sketch to the launch.', href: '/about/', card: 'Our studio' },
       { id: 'animation', k: 'Heroes with their own world', t: ['Cartoons', '& series'], p: 'Characters, script, animation, voices and music: episodes for YouTube, Shorts and cartoon ads for brands.', href: '/animation/', card: 'Cartoons' },
       { id: 'comics', k: 'Your story, page by page', t: ['Comics', '& characters'], p: 'Comic books, webtoons and short comics for social media — in English, Arabic and other languages.', href: '/comics/', card: 'Comics' },
       { id: 'youtube', k: 'From idea to upload', t: ['YouTube', 'content'], p: 'Shows, story videos, Shorts, thumbnails and channel design. You get files ready to publish.', href: '/youtube/', card: 'YouTube' },
