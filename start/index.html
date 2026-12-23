@@ -19,7 +19,7 @@
 <meta property="og:title" content="Start a Project — Commercial &amp; Film Production | VERGHÉTHORN">
 <meta property="og:description" content="Tell VERGHÉTHORN about your film, commercial, product or AI agent. A few quick steps — the director replies personally.">
 <meta property="og:url" content="https://verghethorn.com/start/">
-<meta property="og:image" content="https://verghethorn.com/media/og/start.jpg?v=b51beb1d">
+<meta property="og:image" content="https://verghethorn.com/media/og/start.jpg?v=89e19a37">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
@@ -41,8 +41,8 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter+Tight:wght@200;300;400;500&family=Oswald:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=df88f980">
-<link rel="stylesheet" href="/static/css/imm.css?v=df88f980">
+<link rel="stylesheet" href="/static/css/site.css?v=eb74693d">
+<link rel="stylesheet" href="/static/css/imm.css?v=eb74693d">
 
 </head>
 <body class="sub start">
@@ -64,7 +64,7 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
     <fieldset class="st-s rv"><legend><span>4</span>Tell us about your idea.</legend><textarea name="idea" rows="5" placeholder="A few sentences about the story, the brand, the feeling you want…" maxlength="2000"></textarea></fieldset>
     <fieldset class="st-s rv"><legend><span>5</span>How can we reach you?</legend>
       <label class="fld"><span>Your name</span><input name="name" autocomplete="name"></label>
-      <label class="fld"><span>Email, phone, Telegram or WhatsApp</span><input name="contact" autocomplete="email" required></label>
+      <label class="fld"><span>Your email or phone</span><input name="contact" autocomplete="email" required></label>
     </fieldset>
     <div class="st-send"><p class="st-err" data-err hidden>Please choose what you would like to create and leave a way to reach you.</p><button type="submit" class="pill big" data-send>Send request</button><p class="st-note">Your request goes straight to the director. No account needed.</p></div>
   </form>
@@ -75,19 +75,19 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
   <div class="wrap">
     <p class="ft-note">Demo footage, music and sound effects on this site: Mixkit. Brand names in examples are fictional.</p>
     <div class="ft-cols"><div><h3>Create</h3><ul><li><a href="/films/">Films</a></li><li><a href="/commercials/">Ads & reels</a></li><li><a href="/youtube/">YouTube content</a></li></ul></div><div><h3>Build</h3><ul><li><a href="/websites/">Websites</a></li><li><a href="/apps/">Apps</a></li><li><a href="/crm/">CRM systems</a></li><li><a href="/chatbots/">Chatbots</a></li></ul></div><div><h3>Brands</h3><ul><li><a href="/ai-agents/">AI Agents</a></li><li><a href="/product-design/">Product design</a></li><li><a href="/collaborations/">Collaborations</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="/start/">Start a project</a></li><li><a href="https://t.me/VERGHETHORN" rel="me noopener" target="_blank">Telegram</a></li><li><a href="https://wa.me/905369318898" rel="me noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:verghethorn@gmail.com">Email</a></li></ul></div></div>
+      <div><h3>Contact</h3><ul><li><a href="/start/">Start a project</a></li><li><a href="mailto:verghethorn@gmail.com">Email</a></li></ul></div></div>
     <p class="ft-lang"><a data-lang="en" lang="en" aria-current="true">English</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">Articles</a><span aria-hidden="true">·</span><a href="/development/">Development</a></p>
     <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. All rights reserved.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
   </div>
 </footer>
 <script>
 document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.href;
-  const k = /instagram\.com/.test(h) ? 'instagram' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /tiktok\.com/.test(h) ? 'tiktok' : /^mailto:/.test(h) ? 'email' : /t\.me\//.test(h) ? 'telegram' : /wa\.me\//.test(h) ? 'whatsapp' : '';
+  const k = /instagram\.com/.test(h) ? 'instagram' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /tiktok\.com/.test(h) ? 'tiktok' : /^mailto:/.test(h) ? 'email' : '';
   if (!k) return; const b = JSON.stringify({ kind: k, page: location.href });
   try { navigator.sendBeacon('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', new Blob([b], { type: 'text/plain' })) || fetch('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (_) {}
 }, { capture: true });
 </script>
 <script type="application/json" id="start-cfg">{"mail":"verghethorn@gmail.com","subject":"⭐ New request","sending":"Sending…","copied":"Copied"}</script>
-<script type="module" src="/static/js/sub.js?v=df88f980"></script>
+<script type="module" src="/static/js/sub.js?v=eb74693d"></script>
 </body>
 </html>

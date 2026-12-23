@@ -858,80 +858,43 @@ html:not(.sl-on) .sl-cards li { opacity: 0; transform: translateX(80px); }
 .ag-top, .ag-dock { z-index: 5; }
 .sl { overflow: clip; }
 
-/* contacts page — home-slider style */
-.ctx { position: relative; min-height: 100svh; overflow: clip; color: #fff; isolation: isolate; background: #0d0d0e; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(20px, 5.4vw, 96px) clamp(40px, 8svh, 80px); gap: 34px; }
+/* contacts page: the title over the hills and one wide email card */
+.ctx { position: relative; display: block; height: 100svh; min-height: 600px; overflow: clip; color: #fff; isolation: isolate; background: #0d0d0e; }
 .ctx-bg { position: absolute; inset: 0; z-index: -2; background: url('/media/s/studio-2560.webp') center / cover; animation: kb 16s ease-out both; }
 .ctx .sl-shade { z-index: -1; }
-.ctx-t { max-width: 560px; }
-.ctx-t .sl-title { margin: 14px 0 18px; }
-.ctx-cards { list-style: none; display: grid; grid-template-columns: repeat(6, clamp(130px, 12.6vw, 220px)); gap: clamp(12px, 1.4vw, 22px); margin: 0; padding: 0; }
-.ctx-cards button { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; border-radius: 14px; overflow: hidden; color: #fff; text-align: left; background: radial-gradient(120% 90% at 30% 15%, var(--c1), var(--c2) 62%, #08080a); box-shadow: 0 24px 44px -18px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .14); transition: transform .5s var(--ease); }
-.ctx-cards button::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .55)); }
-.ctx-cards button:hover { transform: translateY(-8px); }
-.ctx-g { position: absolute; left: 50%; top: 36%; width: 42%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); transition: transform .6s var(--ease); }
-.ctx-cards button:hover .ctx-g { transform: translate(-50%, -50%) scale(1.08); }
-.ctx-g svg { width: 100%; height: auto; display: block; }
-.ctx-cards .c-k { bottom: 44px; font-size: 12px; word-break: break-all; }
-.ctx-cards .c-k::before { display: none; }
-.ctx-start { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0; font: 300 14px/1.5 var(--font); color: rgba(255, 255, 255, .8); }
-.ctx-dlg { padding: 0; border: 0; background: transparent; width: 100vw; height: 100dvh; max-width: none; max-height: none; display: none; place-items: center; }
-.ctx-dlg[open] { display: grid; }
-.ctx-dlg::backdrop { background: rgba(8, 8, 10, .7); backdrop-filter: blur(10px); }
-.ctx-card { position: relative; width: min(420px, calc(100vw - 32px)); aspect-ratio: 5 / 7; max-height: 86dvh; border-radius: 28px; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 34px 30px 30px; background: radial-gradient(120% 90% at 30% 15%, var(--c1), var(--c2) 62%, #08080a); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .16); transform-origin: top left; }
-.ctx-card .reel-x { position: absolute; top: 14px; right: 14px; }
-.ctx-g.big { position: absolute; top: 30%; width: 34%; }
-.ctx-name { margin: 0; font: 600 clamp(30px, 4vw, 42px)/1 'Oswald', var(--font); text-transform: uppercase; letter-spacing: .02em; }
-.ctx-val { margin: 0 0 14px; font: 300 17px/1.35 var(--font); color: rgba(255, 255, 255, .9); word-break: break-word; }
-.ctx-acts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
-.ctx-go, .ctx-copy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font: 600 13px/1 'Oswald', var(--font); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
-.ctx-go { flex: 1; background: #fff; color: #151412; }
-.ctx-copy { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
-.ctx-copy svg { width: 16px; height: 16px; }
-.ctx-note { margin: 12px 0 0; font: 300 12.5px/1.45 var(--font); color: rgba(255, 255, 255, .75); }
-.ctx-page .ft { background: #efebe4; }
-@media (max-width: 899.98px) {
-  .ctx { padding-top: 110px; gap: 24px; }
-  .ctx-cards { grid-template-columns: repeat(3, 1fr); }
-  .ctx-cards .c-k { display: block; bottom: 34px; font-size: 10px; left: 10px; right: 8px; }
-  .ctx-cards .c-t { font-size: 13px !important; }
-}
-@media (max-width: 899.98px) { .ctx-cards .c-k { display: none !important; } }
-
-/* contacts v2: glass cards placed like the home slider */
-.ctx { display: block; height: 100svh; min-height: 600px; padding: 0; }
 .ctx-t { position: absolute; z-index: 3; }
-.ctx-cards { position: absolute; z-index: 3; left: 40%; bottom: clamp(120px, 13svh, 150px); display: flex; gap: clamp(12px, 1.4vw, 24px); width: max-content; grid-template-columns: none; transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
-.ctx-cards li { width: clamp(130px, 12.4vw, 250px); aspect-ratio: 5 / 7; }
-.ctx-cards button, .ctx-card { background: rgba(255, 255, 255, .07); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .35), 0 24px 44px -20px rgba(0, 0, 0, .55); }
-.ctx-cards button { height: 100%; }
-.ctx-cards button::before { background: linear-gradient(160deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 38%), linear-gradient(transparent 55%, rgba(0, 0, 0, .28)); }
-.ctx-cards button:hover { background: rgba(255, 255, 255, .13); }
-.ctx-cards .c-t { left: 16px; bottom: 16px; font-size: clamp(14px, 1.15vw, 18px) !important; letter-spacing: .05em; }
-.ctx-ctrl { position: absolute; z-index: 3; }
-.ctx-card { justify-content: flex-end; }
-.ctx-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 40%); }
-.ctx-dlg::backdrop { background: rgba(8, 8, 10, .35); backdrop-filter: none; }
-.ctx-page .ctx-dlg .ctx-go { background: #fff; color: #151412; }
+.ctx-mail { position: absolute; z-index: 3; left: 40%; right: clamp(20px, 4vw, 64px); bottom: clamp(44px, 9svh, 90px); height: clamp(190px, 17.4vw, 340px); }
+.ctx-mail a { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 clamp(24px, 2.6vw, 52px); border-radius: 18px; overflow: hidden; color: #fff; text-decoration: none; background: #1c1009; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .16); transition: transform .5s var(--ease), box-shadow .5s; }
+.ctx-mail a:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -22px rgba(0, 0, 0, .8), 0 0 0 1px rgba(231, 183, 91, .7); }
+.ctx-mail a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ctx-mail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; transition: transform .9s var(--ease); }
+.ctx-mail a:hover img { transform: scale(1.03); }
+.ctx-m-k, .ctx-m-v, .ctx-m-go { position: relative; }
+.ctx-m-k { font: 500 clamp(30px, 3vw, 52px)/1.05 'Oswald', var(--font); text-transform: uppercase; }
+.ctx-m-v { margin: 8px 0 clamp(16px, 1.6vw, 28px); font: 300 clamp(16px, 1.25vw, 22px)/1.3 var(--font); color: rgba(255, 255, 255, .9); }
+.ctx-m-go { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 'Oswald', var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--sl-gold); }
+.ctx-m-go svg { width: 18px; height: 18px; transition: transform .4s var(--ease); }
+.ctx-mail a:hover .ctx-m-go svg { transform: translateX(5px); }
+.ctx-mail button { position: absolute; right: 47%; bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 13px; border-radius: 999px; color: #fff; background: rgba(12, 8, 6, .62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: background .3s; }
+.ctx-mail button:hover { background: rgba(12, 8, 6, .85); }
+.ctx-mail button svg { width: 18px; height: 18px; }
+.ctx-mail button span:empty { display: none; }
+.ctx-mail button span { font: 400 13px/1 var(--font); }
+html[dir="rtl"] .ctx-mail button { right: auto; left: 47%; }
+html[dir="rtl"] .ctx-m-v { align-self: flex-start; }
+html[dir="rtl"] .ctx-m-go svg { transform: scaleX(-1); }
+html[lang="ar"] .ctx-m-k { line-height: 1.5; }
+@media (min-width: 900px) { html[dir="rtl"] .ctx-mail picture { position: absolute; inset: 0; transform: scaleX(-1); } }
 @media (max-width: 899.98px) {
-  .ctx { padding: 0; }
-  .ctx-cards { display: flex; left: 20px; bottom: 108px; gap: 10px; }
-  .ctx-cards li { width: calc((100vw - 70px) / 4); }
-  .ctx-cards .c-t { left: 8px; bottom: 10px; font-size: 11px !important; letter-spacing: .02em; }
+  .ctx-mail { left: 20px; right: 20px; bottom: 40px; height: clamp(210px, 31svh, 300px); }
+  .ctx-mail a { justify-content: flex-end; padding: 0 20px 18px; }
+  .ctx-mail img { object-position: center; }
+  .ctx-mail button { right: 12px; bottom: 12px; } html[dir="rtl"] .ctx-mail button { left: 12px; }
+  .ctx-m-k { font-size: 28px; } .ctx-m-v { margin: 4px 0 12px; font-size: 16px; }
 }
-/* the row moves inside its own window: cards hide behind its left edge, never over the text */
-.ctx-win { position: absolute; z-index: 3; left: 40%; right: 0; bottom: calc(clamp(120px, 13svh, 150px) - 20px); padding: 20px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px); mask-image: linear-gradient(90deg, transparent 0, #000 14px); }
-.ctx-win .ctx-cards { position: relative; left: 0; bottom: 0; }
-@media (max-width: 899.98px) { .ctx-win { left: 20px; bottom: 88px; } }
-@media (max-width: 899.98px) { .ctx-win { -webkit-mask-image: none; mask-image: none; } }
-/* contacts v3: crisp edges, the card is the link and grows on press */
-.ctx-win { -webkit-mask-image: none !important; mask-image: none !important; }
-.ctx-cards a { position: relative; display: block; height: 100%; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .07); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .35), 0 24px 44px -20px rgba(0, 0, 0, .55); transition: transform .5s var(--ease), background .3s; }
-.ctx-cards a::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 38%), linear-gradient(transparent 55%, rgba(0, 0, 0, .28)); }
-.ctx-cards a:hover { transform: translateY(-8px); background: rgba(255, 255, 255, .13); }
-.ctx-cards a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.ctx-fly { position: fixed; z-index: 50; border-radius: 28px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 34px 30px; background: rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), 0 40px 90px rgba(0, 0, 0, .5); transform-origin: top left; pointer-events: none; }
-.ctx-fly::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 40%); }
-.ctx-fly b { position: relative; font: 600 clamp(30px, 4vw, 44px)/1 'Oswald', var(--font); text-transform: uppercase; letter-spacing: .03em; }
+@media (prefers-reduced-motion: reduce) { .ctx-bg { animation: none; } .ctx-mail a, .ctx-mail img { transition: none; } }
+/* buttons at the end of a page never touch the footer */
+.art-body > .ctas:last-child { margin-bottom: 64px; }
 /* phone menu for the dark header (home, contact): desktop is unchanged */
 .sl-burger { display: none; }
 @media (max-width: 899.98px) {

@@ -5,10 +5,8 @@ export const SITE = {
   email: 'verghethorn@gmail.com',
   // search-engine ownership codes (Google Search Console, Yandex Webmaster, Bing Webmaster)
   verify: { google: '', yandex: '0e9df34121548a99', bing: '43C67FDD5834467CDB0D295C3CC069F1' },
-  social: {
-    telegram: { name: 'Telegram', handle: '@VERGHETHORN', href: 'https://t.me/VERGHETHORN', color: '#2aa6df' },
-    whatsapp: { name: 'WhatsApp', handle: '+90 536 931 88 98', href: 'https://wa.me/905369318898', color: '#25d366' },
-  },
+  // the only public contact is email; other channels can be added here: { id: { name, handle, href, color } }
+  social: {},
 };
 
 export const L = {
@@ -22,7 +20,7 @@ export const L = {
   hero: { h1: 'AI Cinema', sub: 'Films and commercials for brands.<br>Created with AI.', a: 'Watch the reel', b: 'Start a project' },
   agents: { h2: 'AI Agents', sub: 'Chat, voice and video. Always on.', a: 'Talk to the agent', b: 'Request a demo',
     chat: { type: 'Message the agent…', send: 'Send', call: 'Talk to the agent', end: 'End the call',
-      t: { connecting: 'Connecting…', listening: 'Listening…', speaking: 'Speaking…', online: 'AI agent · online', ended: 'Call ended · AI agent', mic: 'Microphone access is off — you can type to me instead.', busy: 'The live agent is resting right now. Write to us in Telegram — the director replies personally, usually within an hour.', tgBtn: 'Write in Telegram', mailBtn: 'Email', hello: 'Hi! I’m the VERGHÉTHORN agent. Connecting you now — when you hear me, just speak. Or type below.' },
+      t: { connecting: 'Connecting…', listening: 'Listening…', speaking: 'Speaking…', online: 'AI agent · online', ended: 'Call ended · AI agent', mic: 'Microphone access is off — you can type to me instead.', busy: 'The live agent is resting right now. Write to us by email — the director replies personally, usually within an hour.', mailBtn: 'Write an email', hello: 'Hi! I’m the VERGHÉTHORN agent. Connecting you now — when you hear me, just speak. Or type below.' },
       name: 'VERGHÉTHORN Agent', status: 'AI agent · online', live: 'Live', alt: 'The VERGHÉTHORN AI agent: a figure in a dark suit with a black helmet and a glowing blue visor',
       msgs: [['u', 'Can you make a 30-second film for my coffee brand?'], ['a', 'Of course. Tell me about your brand and your audience — I’ll prepare a concept.'], ['u', 'Perfect. Let’s talk.']] } },
   ads: { h2: 'Commercials', sub: 'Make your brand unforgettable.', a: 'Learn more', b: 'Start a project' },
@@ -99,7 +97,7 @@ export const FILMS = {
     ['What do you need from me?', 'An idea, a feeling or a brief. Even one sentence is enough to begin — the rest we shape together.'],
     ['Is everything made by AI?', 'AI generates the footage. The story, direction, edit, sound and colour are made by a filmmaker.'],
   ] },
-  end: { h2: 'Let’s make<br>your film.', a: 'Start a project', b: 'Talk on Telegram' },
+  end: { h2: 'Let’s make<br>your film.', a: 'Start a project', b: 'Write an email' },
 };
 
 // ---------- Start a project (the “Buy” flow) ----------
@@ -114,7 +112,7 @@ export const START = {
     { id: 'when', h: 'When do you need it?', opts: [['As soon as possible'], ['Within a month'], ['Within 3 months'], ['No rush']] },
   ],
   idea: { h: 'Tell us about your idea.', ph: 'A few sentences about the story, the brand, the feeling you want…' },
-  you: { h: 'How can we reach you?', name: 'Your name', contact: 'Email, phone, Telegram or WhatsApp' },
+  you: { h: 'How can we reach you?', name: 'Your name', contact: 'Your email or phone' },
   send: 'Send request', sending: 'Sending…', note: 'Your request goes straight to the director. No account needed.',
   done: { h: 'Thank you. Your request is sent.', p: 'The director will read it and reply to you personally.', home: 'Back to VERGHÉTHORN' },
   fail: { h: 'Almost there.', p: 'We couldn’t send your request automatically. Open your email app with the request ready, or copy it and send it to verghethorn@gmail.com.', mail: 'Open email', copy: 'Copy request', copied: 'Copied' },
@@ -157,7 +155,7 @@ export const COMMERCIALS = {
     ['Can you use our real product?', 'Yes. Send photos or a 3D model of your product, and it becomes the hero of the commercial.'],
     ['Do you make versions for social media?', 'Yes. Every commercial can be delivered in horizontal, vertical and square formats.'],
   ] },
-  end: { h2: 'Let’s make<br>your commercial.', a: 'Start a project', b: 'Talk on Telegram' },
+  end: { h2: 'Let’s make<br>your commercial.', a: 'Start a project', b: 'Write an email' },
 };
 
 export const AGENTS = {
@@ -190,7 +188,7 @@ export const AGENTS = {
     ['Where can the agent work?', 'On your website, and depending on the project, in messengers or on the phone.'],
     ['What if the agent does not know the answer?', 'It says so politely and invites the client to contact you directly.'],
   ] },
-  end: { h2: 'Let’s build<br>your agent.', a: 'Request a demo', b: 'Talk on Telegram' },
+  end: { h2: 'Let’s build<br>your agent.', a: 'Request a demo', b: 'Write an email' },
 };
 
 export const COLLAB = {
@@ -223,7 +221,7 @@ export const COLLAB = {
     ['Do we approve the story?', 'Yes. You see the story and the style frames before production starts.'],
     ['Where will the film be published?', 'On VERGHÉTHORN channels and on yours — we plan the premiere together.'],
   ] },
-  end: { h2: 'Let’s create<br>together.', a: 'Start a project', b: 'Talk on Telegram' },
+  end: { h2: 'Let’s create<br>together.', a: 'Start a project', b: 'Write an email' },
 };
 
 export const DESIGN = {
@@ -256,7 +254,7 @@ export const DESIGN = {
     ['Do you work with manufacturers?', 'Yes. Files are prepared together with your manufacturer for production.'],
     ['Can you also make the launch film?', 'Yes — product design and the launch film can be one project.'],
   ] },
-  end: { h2: 'Let’s design<br>your product.', a: 'Start a project', b: 'Talk on Telegram' },
+  end: { h2: 'Let’s design<br>your product.', a: 'Start a project', b: 'Write an email' },
 };
 
 
