@@ -50,13 +50,12 @@ const SHEET_DLG = () => `<dialog class="sheet" data-sheet-dlg aria-label="${L.ui
 const ARROW = svg('<path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
 const SOUND = '<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
 const GLYPH = {
-  telegram: svg('<path d="M21.5 4.3 2.9 11.5c-1.1.4-1.1 1.6 0 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.6c.2-1-.6-1.7-1.5-1.3Zm-3.3 3.6-8.4 7.6-.3 3.3-1.3-4.2 10-6.7Z" fill="#fff"/>'),
-  whatsapp: svg('<path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.2-.4.5-.5.8-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.4-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-.7.4-1.6.6-2.6.2-2.4-.9-4.4-2.9-5.3-5.3-.3-1-.1-1.9.3-2.6Z" fill="#fff"/>'),
   youtube: svg('<rect x="2" y="5" width="20" height="14" rx="4.5" fill="#fff"/><path d="M10 9v6l5.2-3z" fill="#ff0033"/>'),
   instagram: svg('<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/>'),
   tiktok: svg('<path d="M14.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6M14.5 3c.5 2.7 2.4 4.4 5 4.6" fill="none" stroke="#25f4ee" stroke-width="2.4" stroke-linecap="round" transform="translate(-.8 -.6)"/><path d="M14.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6M14.5 3c.5 2.7 2.4 4.4 5 4.6" fill="none" stroke="#fe2c55" stroke-width="2.4" stroke-linecap="round" transform="translate(.8 .6)"/><path d="M14.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6M14.5 3c.5 2.7 2.4 4.4 5 4.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'),
   email: svg('<rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m3.8 7 8.2 6 8.2-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'),
 };
+const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.8 7.2 8.2 6 8.2-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const V_ = id => `/media/v/${id}`;
 const vid = (id, cls = '', pos = '') => `<video class="${cls}"${pos ? ` style="object-position:${pos}"` : ''} src="${V_(id)}.mp4?v=${MV}" poster="${V_(id)}.webp?v=${MV}" muted loop playsinline preload="none" disablepictureinpicture data-auto></video>`;
 
@@ -64,7 +63,7 @@ const vid = (id, cls = '', pos = '') => `<video class="${cls}"${pos ? ` style="o
 const SOCIALS = () => [...Object.entries(SITE.social).map(([id, s]) => ({ id, ...s })), { id: 'email', name: L.contact.emailName, handle: SITE.email, href: `mailto:${SITE.email}`, color: '#3d5afe' }];
 const HOMEHREF = h => h.startsWith('#') ? `/${h}` : h;
 const seoBlock = S => S ? `<section class="seo" aria-label="${esc(S.h)}"><div class="wrap"><h2>${S.h}</h2>${S.p.map(x => `<p>${x}</p>`).join('')}</div></section>` : '';
-const ORG = () => ({ '@type': 'Organization', name: 'VERGHÉTHORN', url: SITE.url + '/', email: SITE.email, logo: `${SITE.url}/static/apple-touch-icon.png`, sameAs: Object.values(SITE.social).map(s => s.href) });
+const ORG = () => ({ '@type': 'Organization', name: 'VERGHÉTHORN', url: SITE.url + '/', email: SITE.email, logo: `${SITE.url}/static/apple-touch-icon.png`, ...(Object.keys(SITE.social).length ? { sameAs: Object.values(SITE.social).map(s => s.href) } : {}) });
 const crumbs = (...items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })) });
 function gnav(sub = false) {
   return `<header class="gn${sub ? ' gn-sub' : ''}" data-gn>
@@ -82,7 +81,7 @@ function gnav(sub = false) {
 // Contact-click notice → owner's Telegram (anonymous: which link, which page). See site-click function.
 const CLICK_JS = `<script>
 document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.href;
-  const k = /instagram\\.com/.test(h) ? 'instagram' : /youtube\\.com|youtu\\.be/.test(h) ? 'youtube' : /tiktok\\.com/.test(h) ? 'tiktok' : /^mailto:/.test(h) ? 'email' : /t\\.me\\//.test(h) ? 'telegram' : /wa\\.me\\//.test(h) ? 'whatsapp' : '';
+  const k = /instagram\\.com/.test(h) ? 'instagram' : /youtube\\.com|youtu\\.be/.test(h) ? 'youtube' : /tiktok\\.com/.test(h) ? 'tiktok' : /^mailto:/.test(h) ? 'email' : '';
   if (!k) return; const b = JSON.stringify({ kind: k, page: location.href });
   try { navigator.sendBeacon('${CONTACT.click}', new Blob([b], { type: 'text/plain' })) || fetch('${CONTACT.click}', { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (_) {}
 }, { capture: true });
@@ -162,9 +161,8 @@ function homeImm() {
   const IMG = (id, s) => `/media/s/${id}-${s}.webp?v=${MV}`;
   const studio = [...[...MEDIA, ...SHOWN()].map(B => [`/${B.slug}/`, B[LANG].name]), ...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name])];
   const s0 = S.s[0];
-  const TG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.1.4-1.1 1.6 0 1.9l4.6 1.4 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.6c.2-1-.6-1.7-1.5-1.3Zm-3.3 3.6-8.4 7.6-.3 3.3-1.3-4.2 10-6.7Z" fill="currentColor"/></svg>`;
   const ARR = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const cfg = { v: MV, tg: CONTACT.tg, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
+  const cfg = { v: MV, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
   return `${head({ title: L.title, desc: L.desc, path: '/' })}
 <body class="sl-home">
 <a class="skip" href="#main">${L.skip}</a>
@@ -178,7 +176,7 @@ ${slHeader('/')}
     <p class="sl-k"><span data-k>${s0.k}</span></p>
     <h1 class="sl-title" data-title>${s0.t.map(x => `<span class="tl"><b>${x}</b></span>`).join('')}</h1>
     <p class="sl-p"><span data-p>${s0.p}</span></p>
-    <p class="sl-act"><a class="sl-round" href="${CONTACT.tg}" target="_blank" rel="noopener" aria-label="${S.write}" data-snd>${TG}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
+    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
   </div>
   <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button></li>`).join('')}</ol>
   <div class="sl-ctrl">
@@ -251,7 +249,7 @@ ${gnav(true)}
 ${seoBlock(F.seo)}
 
 <section class="tile hero dark fend" aria-labelledby="end-h">
-  <div class="t-txt"><h2 id="end-h">${F.end.h2}</h2><p class="ctas"><a class="pill" href="${go}">${F.end.a}</a><a class="pill ol" href="${SITE.social.telegram.href}" rel="noopener">${F.end.b}</a></p></div>
+  <div class="t-txt"><h2 id="end-h">${F.end.h2}</h2><p class="ctas"><a class="pill" href="${go}">${F.end.a}</a><a class="pill ol" href="mailto:${SITE.email}">${F.end.b}</a></p></div>
   <div class="t-media">${media(F.endMedia)}</div>
 </section>
 </main>
@@ -337,7 +335,7 @@ ${gnav(true)}
     <div class="art-body">${T.body}</div>
     ${a.yt ? `<figure class="art-yt"><button type="button" class="yt" data-yt="${esc(a.yt)}" aria-label="${U.watch}"><img src="https://i.ytimg.com/vi/${esc(a.yt)}/hqdefault.jpg" alt="" loading="lazy"><span aria-hidden="true">▶</span></button><figcaption><a href="https://www.youtube.com/watch?v=${esc(a.yt)}" target="_blank" rel="noopener">${U.watch} — YouTube</a></figcaption></figure>` : ''}
     ${a.sources && a.sources.length ? `<aside class="art-src"><h2>${U.src}</h2><ul>${a.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener nofollow" target="_blank">${t}</a></li>`).join('')}</ul></aside>` : ''}
-    <p class="art-follow">${U.follow} ${Object.entries(SITE.social).map(([, s]) => `<a href="${s.href}" rel="noopener me" target="_blank">${s.name}</a>`).join(' · ')}</p>
+    <p class="art-follow">${U.follow} <a href="mailto:${SITE.email}">${SITE.email}</a></p>
     <aside class="art-cta"><h2>${U.cta.h}</h2><p>${U.cta.p}</p><p class="ctas"><a class="pill" href="/start/">${U.cta.a}</a><a class="lnk" href="${PAGE[svc]}">${U.cta.b} ›</a></p></aside>
   </article>
   <section class="art-more wrap"><h2>${U.more}</h2><div class="ac-grid">${others.map(acard).join('')}</div></section>
@@ -399,9 +397,9 @@ const bzImg = id => (id.startsWith('/') ? id : `/media/pf/${id}-${IMGL()}.jpg`) 
 const bzSections = secs => secs.map(x => `<h2>${x.h}</h2>${(x.p || []).map(t => `<p>${t}</p>`).join('')}${x.list ? `<ul>${x.list.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`).join('');
 const bzFacts = (U, f) => `<dl class="bz-facts" aria-label="${U.facts}">${f.filter(([, v]) => !/\$\d/.test(v)).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const bzOthers = (U, cur) => `<nav class="bz-also" aria-label="${U.also}"><h2>${U.also}</h2><ul>${[...MEDIA, ...SHOWN()].filter(b => b.slug !== cur).map(b => `<li><a href="/${b.slug}/">${b[LANG].name}</a></li>`).join('')}</ul></nav>`;
-const bzContact = (U, svc) => { const C = U.c, wa = `${CONTACT.wa}?text=${encodeURIComponent(C.waText + (svc ? ': ' + svc : ''))}`;
+const bzContact = (U, svc) => { const C = U.c, mail = `mailto:${SITE.email}?subject=${encodeURIComponent(C.waText.replace(/^.*?! /, '') + (svc ? ': ' + svc : ''))}`;
   return `<section class="bz-c" id="contact" aria-labelledby="bzc-h"><h2 id="bzc-h">${C.h}</h2><p>${C.p}</p>
-  <p class="bz-msg"><a class="pill bz-tg" href="${CONTACT.tg}" target="_blank" rel="noopener">${C.tg}</a><a class="pill ol bz-wa" href="${wa}" target="_blank" rel="noopener">${C.wa}</a></p>
+  <p class="bz-msg"><a class="pill" href="${mail}">${C.mail}</a></p>
   <p class="bz-or">${C.or}</p>
   <form class="bz-form" data-bz-lead novalidate>
     <label><span>${C.svc}</span><select name="service">${[...MEDIA, ...SHOWN()].map(b => `<option${b[LANG].name === svc ? ' selected' : ''}>${b[LANG].name}</option>`).join('')}<option>${C.other}</option></select></label>
@@ -496,18 +494,13 @@ ${footer(true)}
 
 // Contacts and the studio page
 const CT = {
-  en: { title: 'Contacts — VERGHÉTHORN', desc: 'Write to VERGHÉTHORN in Telegram, WhatsApp or by email.', h1: 'Contacts', k: 'VERGHÉTHORN · Contacts', t: ['Let’s', 'talk'], open: 'Open', write: 'Write an email', copy: 'Copy', copied: 'Copied', note: 'Opens in a new tab — this page stays open, so you can come back any time.', sub: 'Write the way you like — the director replies personally, usually within an hour during the day.', tg: 'Telegram', wa: 'WhatsApp', mail: 'Email', start: 'Start a project', startP: 'Prefer a short brief? Answer a few questions — it takes two minutes.' },
+  en: { title: 'Contacts — VERGHÉTHORN', desc: 'Write to VERGHÉTHORN by email — the director replies personally.', h1: 'Contacts', k: 'VERGHÉTHORN · Contacts', t: ['Let’s', 'talk'], write: 'Write an email', copy: 'Copy the address', copied: 'Copied', sub: 'Write to us by email — the director replies personally, usually within an hour during the day.', mail: 'Email', start: 'Start a project', startP: 'Prefer a short brief? Answer a few questions — it takes two minutes.' },
 };
 CT.ar = tr(CT.en);
 function contactPage() {
   const C = CT[LANG];
-  const ch = [
-    { id: 'telegram', name: 'Telegram', v: CONTACT.tgName, h: CONTACT.tg, c1: '#2aa6df', c2: '#0b3a57', act: C.open + ' Telegram' },
-    { id: 'whatsapp', name: 'WhatsApp', v: '+90 536 931 88 98', h: CONTACT.wa, c1: '#25d366', c2: '#0b4a2a', act: C.open + ' WhatsApp' },
-    { id: 'email', name: C.mail, v: SITE.email, h: `mailto:${SITE.email}`, c1: '#e7b75b', c2: '#4a3410', act: C.write },
-  ];
   const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.title, url: `${SITE.url}/contact/`, inLanguage: LANG, mainEntity: { ...ORG(), email: SITE.email, telephone: '+905369318898', contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, telephone: '+905369318898', availableLanguage: ['English', 'Arabic'], url: CONTACT.tg }], sameAs: [CONTACT.tg, ...Object.values(SITE.social).map(s => s.href)] } }, crumbs([L.ui.home, '/'], [C.h1, '/contact/'])];
+  const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.title, url: `${SITE.url}/contact/`, inLanguage: LANG, mainEntity: { ...ORG(), email: SITE.email, contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, availableLanguage: ['English', 'Arabic'] }] } }, crumbs([L.ui.home, '/'], [C.h1, '/contact/'])];
   return `${head({ title: C.title, desc: C.desc, path: '/contact/', og: '/media/og/contact.jpg', ld })}
 <body class="sl-home ctx-page">
 <a class="skip" href="#main">${L.skip}</a>
@@ -522,17 +515,17 @@ ${slHeader('/contact/')}
     <p class="sl-p">${C.sub}</p>
     <p class="sl-act"><a class="sl-pill" href="/start/">${C.start}</a></p>
   </div>
-  <div class="ctx-win"><ul class="ctx-cards" data-ct-rail>${ch.map((x, i) => `<li><a href="${x.h}"${x.h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'} data-ct="${i}" aria-label="${esc(x.act)}: ${esc(x.v)}"><b class="c-t">${x.name}</b></a></li>`).join('')}</ul></div>
-  <div class="sl-ctrl ctx-ctrl">
-    <button type="button" class="sl-arr" data-ct-prev aria-label="${L.ui.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button type="button" class="sl-arr" data-ct-next aria-label="${L.ui.next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="sl-prog" aria-hidden="true"><i data-ct-prog></i></span>
-    <span class="sl-num" aria-hidden="true"><b>0${ch.length}</b></span>
+  <div class="ctx-mail">
+    <a href="mailto:${SITE.email}" data-ct aria-label="${esc(C.write)}: ${SITE.email}">
+      <picture><source media="(max-width: 899.98px)" srcset="/media/s/mail-card-m.webp?v=${MV}"><img src="/media/s/mail-card.webp?v=${MV}" alt="" width="2000" height="700" decoding="async" fetchpriority="high"></picture>
+      <span class="ctx-m-k">${C.mail}</span>
+      <b class="ctx-m-v" dir="ltr">${SITE.email}</b>
+      <span class="ctx-m-go">${C.write} ${ARROW}</span>
+    </a>
+    <button type="button" data-ct-copy="${SITE.email}" data-done="${esc(C.copied)}" aria-label="${esc(C.copy)}">${COPY}<span aria-live="polite"></span></button>
   </div>
 </section>
 </main>
-<script type="application/json" id="ct-cfg">${JSON.stringify(ch.map(x => ({ id: x.id, name: x.name, v: x.v, h: x.h, act: x.act, c1: x.c1, c2: x.c2 })))}</script>
-<script type="application/json" id="ct-glyph">${JSON.stringify(Object.fromEntries(ch.map(x => [x.id, GLYPH[x.id]])))}</script>
 ${footer(true)}
 <script type="module" src="/static/js/contact.js?v=${V}"></script>
 </body>
