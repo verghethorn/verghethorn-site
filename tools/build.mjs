@@ -169,7 +169,7 @@ function homeImm() {
 ${slHeader('/')}
 <main id="main">
 <section class="sl" data-sl aria-roledescription="carousel" aria-label="VERGHÉTHORN">
-  <div class="sl-bg" data-bg><div class="sl-b on" style="background-image:image-set(url('${IMG(s0.id, 2560)}') 1x, url('${IMG(s0.id, 3840)}') 2x);--m:url('${IMG(s0.id, 'm')}')"></div></div>
+  <div class="sl-bg" data-bg><div class="sl-b on hill" style="background-image:image-set(url('${IMG(s0.id, 2560)}') 1x, url('${IMG(s0.id, 3840)}') 2x);--m:url('${IMG(s0.id, 'm')}')"><div class="sl-sign" aria-hidden="true"><div class="sl-box"><u class="sl-mist"></u></div></div></div></div>
   <div class="sl-shade" aria-hidden="true"></div>
   <div class="sl-t" data-text aria-live="polite">
     <i class="sl-bar" aria-hidden="true"></i>
