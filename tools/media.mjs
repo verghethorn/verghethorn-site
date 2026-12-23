@@ -47,6 +47,7 @@ export const APPS = {
     facts: [['Works on', 'iPhone, Android, browser'], ['First step', 'a clickable prototype'], ['Languages', 'English, Arabic and others'], ask.en],
     sections: [
       { h: 'What we build', list: ['Ordering, booking and delivery apps', 'Loyalty programmes and client accounts', 'Apps for teams: tasks, warehouse, reports', 'Learning, health and travel apps', 'AI features: chat, search, recommendations'] },
+      { h: 'Our own app: Nakhlio', p: ['Nakhlio helps newcomers settle in Medina, Saudi Arabia: housing, transport, services, classifieds, community and prayer times in one app. It works in 11 languages, including right-to-left Arabic, and translates chats between people. The screens above are from the live app: <a href="https://nakhlio.com/" target="_blank" rel="noopener">nakhlio.com</a>.'] },
       { h: 'Start small, then grow', p: ['The first version does one main thing well. You show it to real users, see what they need and pay for the next features when you know they matter.'] },
       { h: 'App or website?', p: ['If people come once, a website is usually enough and costs less. An app makes sense when they return every week, need notifications or work offline. We will tell you honestly which one fits.'] },
     ],
@@ -62,6 +63,7 @@ export const APPS = {
     facts: [['يعمل على', 'iPhone وAndroid والمتصفح'], ['الخطوة الأولى', 'نموذج تفاعلي'], ['اللغات', 'العربية والإنجليزية وغيرهما'], ask.ar],
     sections: [
       { h: 'ما الذي نبنيه', list: ['تطبيقات الطلب والحجز والتوصيل', 'برامج الولاء وحسابات العملاء', 'تطبيقات للفرق: المهام والمستودع والتقارير', 'تطبيقات التعليم والصحة والسفر', 'مزايا الذكاء الاصطناعي: دردشة وبحث وتوصيات'] },
+      { h: 'تطبيقنا الخاص: Nakhlio', p: ['يساعد Nakhlio القادمين الجدد على الاستقرار في المدينة المنورة: السكن والمواصلات والخدمات والإعلانات والمجتمع ومواقيت الصلاة في تطبيق واحد. يعمل بـ 11 لغة، منها العربية من اليمين إلى اليسار، ويترجم المحادثات بين الناس. الشاشات أعلاه من التطبيق الفعلي: <a href="https://nakhlio.com/" target="_blank" rel="noopener">nakhlio.com</a>.'] },
       { h: 'ابدأ صغيرًا ثم توسّع', p: ['النسخة الأولى تؤدي مهمة رئيسية واحدة بإتقان. تعرضها على مستخدمين حقيقيين وترى ما يحتاجونه، ثم تدفع للمزايا التالية عندما تتأكد من أهميتها.'] },
       { h: 'تطبيق أم موقع؟', p: ['إذا كان الناس يزورونك مرة واحدة، فالموقع يكفي غالبًا وتكلفته أقل. التطبيق مناسب عندما يعودون كل أسبوع أو يحتاجون إلى إشعارات أو العمل دون إنترنت. سنخبرك بصدق أيهما يناسبك.'] },
     ],
