@@ -8,6 +8,63 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'seo-for-new-business-website', date: '2026-12-23', img: '/media/a/seo-new-business-website.webp', page: 'websites',
+  sources: [
+    ['Google Search Central — SEO Starter Guide', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+    ['Google Search Central — Guide to optimizing for generative AI features on Google Search', 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'],
+    ['Google Search Status Dashboard — December 2026 core update (completed 18 Dec 2026)', 'https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X'],
+    ['Google Search Status Dashboard — January 2027 core update preannounced (16 Dec 2026)', 'https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp'],
+    ['Search Engine Journal — How long crawling, indexing and recovery can take (4 Oct 2026)', 'https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/591829/'],
+    ['Search Engine Journal — December 2026 core update finishes rolling out (18 Dec 2026)', 'https://searchenginejournal.com/google-december-2026-core-update-complete/602140'],
+    ['Galeria Stron — Website SEO in December 2026: AI clicks in Search Console', 'https://www.galeriastron.com/en/blog/website-seo-december-2026-ai-clicks-search-console-core-update/'],
+    ['Google Business Profile Help — Tips to improve your local ranking', 'https://support.google.com/business/answer/7091'],
+  ],
+  en: { title: 'SEO for a new business website: what to do first in 2027', desc: 'SEO for a new business website in plain words: what to set up on launch day, which pages to write, how long Google takes, and what you can safely ignore.',
+    body: `<p>The site is live, you type your service into Google, and it is nowhere to be found. That is normal for the first weeks. <b>SEO for a new business website</b> is mostly a short list of unglamorous jobs done in the right order: let Google in, answer what customers ask, and give people a reason to mention you. Here is that list, checked against Google’s own documentation and this month’s news.</p>
+<h2>How long does SEO take for a new website?</h2>
+<p>Google’s starter guide says some changes take effect in hours and others in several months, and suggests waiting a few weeks before judging your work. In October 2026 Google’s Gary Illyes showed more detailed ranges at an event in Barcelona. According to an attendee’s recap, a new URL is typically discovered in about 20 hours and a sitemap processed in about 24. The slowest cases run to weeks, months or never, sometimes because of quality.</p>
+<figure><img src="/media/a/seo-new-business-website-en.svg" width="1200" height="460" alt="Timeline of SEO for a new website: launch day for Search Console, sitemap and titles; first days when Google finds pages; first weeks with impressions; months two to six for improving pages, reviews and links" loading="lazy" decoding="async"><figcaption>Being found is quick. Being chosen takes longer.</figcaption></figure>
+<p>So expect your company name to appear first, then narrow questions about your services, and broad phrases last. Anyone who promises first place by a certain date is guessing.</p>
+<h2>Launch day: let Google see the site</h2>
+<ol>
+<li><b>Remove the “do not index” setting.</b> Developers often hide a site while building it and forget to open it. Ask about it directly.</li>
+<li><b>Verify the site in Google Search Console.</b> It is free and shows what Google has indexed, which queries bring people and what is broken. Do the same in Bing Webmaster Tools, and in Yandex Webmaster if you have Russian-speaking clients.</li>
+<li><b>Submit a sitemap.</b> Google says it isn’t required, but for a young site with few links it is an easy way to list your pages.</li>
+<li><b>Open every page on a phone.</b> Text readable, buttons easy to tap, form sends, nothing covers the content.</li>
+<li><b>Search for <i>site:yourdomain.com</i>.</b> If your pages appear, you are in the index.</li>
+</ol>
+<h2>One customer question, one page</h2>
+<p>A single “Services” page with ten bullet points rarely answers anything well. Give each main service its own page: what it is, who it is for, how it works, what affects the price, how long it takes, real examples and a way to contact you. Not sure how many pages you need? Compare <a href="/articles/landing-page-vs-website/">a landing page and a company website</a> first.</p>
+<p>Write the title as a person would say it: service, place if it matters, company name. Google recommends titles that are unique, clear and accurate, and a short description that is different for every page. Add your own photos with a plain description in the alt text.</p>
+<p>For topics, open your chat history instead of a keyword tool. The questions clients send you every week are your best headlines.</p>
+<h2>What changed in Google this December</h2>
+<ul>
+<li><b>Core update.</b> The December 2026 update ran from 2 to 18 December. Google said it improves how its systems understand content, including for longer and more complex questions. Another one is already announced for January 2027, with freshness among its themes.</li>
+<li><b>AI answers are now measurable.</b> Since 1 December, Search Console shows clicks from AI features in Search, not only impressions.</li>
+<li><b>No separate trick for AI.</b> Google’s guide says optimizing for AI answers is still SEO. It asks for first-hand knowledge rather than a summary of what others wrote, and warns against making a page for every possible wording of a query.</li>
+</ul>
+<p>If your numbers jump during an update, don’t rewrite the site in a panic. Google advises waiting at least a full week after an update ends before comparing.</p>
+<h2>Local business? Do this in the first week</h2>
+<p>If clients visit you or you travel to them, create a Google Business Profile and verify it. Fill in the category, hours, address or service area, and photos, then ask real clients for reviews and reply to them. Google says local results depend mainly on relevance, distance and popularity, and that nobody can pay for a better local ranking.</p>
+<h2>What you can safely ignore</h2>
+<ul>
+<li><b>The keywords meta tag.</b> Google Search doesn’t use it.</li>
+<li><b>A magic word count.</b> There is no minimum or maximum length.</li>
+<li><b>Keywords in the domain.</b> They have hardly any effect on ranking. Choose a name people remember.</li>
+<li><b>Repeating a phrase again and again.</b> It tires readers and breaks Google’s spam policies.</li>
+<li><b>Packages of hundreds of links.</b> Better: partners, suppliers, local directories and your own social profiles, where real people click.</li>
+</ul>
+<h2>A simple plan for the first three months</h2>
+<ul>
+<li><b>Month 1:</b> launch checks, Search Console, one page per main service, business profile.</li>
+<li><b>Month 2:</b> four to six articles that answer real client questions, each linking to the matching service.</li>
+<li><b>Month 3:</b> open the queries report, find pages that are shown but not clicked, and improve their titles and first paragraphs. Update facts that have aged.</li>
+</ul>
+<p>Count requests, not positions. Ten visitors who need your service are worth more than a thousand who don’t.</p>
+<p>VERGHÉTHORN builds <a href="/websites/">websites for businesses</a> with this groundwork included: clear structure, fast pages, titles, sitemap and a request form. If you are only planning a site, read <a href="/articles/order-business-website/">how to order a business website</a>, then tell us about your business on the <a href="/start/">project page</a>. Three lines are enough to begin.</p>
+<p><small>Photo: Lauren Mancke, <a href="https://unsplash.com/photos/aOC7TSLb1o8" rel="nofollow noopener" target="_blank">Unsplash</a></small></p>` },
+},
+{
   slug: 'brand-film-about-company', date: '2026-12-22', img: '/media/a/brand-film-about-company.webp', page: 'films',
   sources: [
     ['Wyzowl — Video Marketing Statistics 2027 (survey of 233 marketers and consumers, late 2026)', 'https://wyzowl.com/video-marketing-statistics/'],
