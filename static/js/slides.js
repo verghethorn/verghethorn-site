@@ -93,7 +93,7 @@ $('[data-prev]').addEventListener('click', () => go(cur - 1));
 const toggle = () => { if (busy || cur === 0) return; sfx('soft'); fold(!sl.classList.contains('mini')); };
 up.addEventListener('click', toggle);
 sl.addEventListener('click', e => { if (!e.target.closest('a,button,[data-cards],.sl-ctrl') && !String(getSelection())) toggle(); });
-cards.forEach((li, i) => $('button', li).addEventListener('click', () => go(i)));
+cards.forEach((li, i) => li.addEventListener('click', () => go(i)));
 $$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i); }));
 addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 // the card row scrolls by itself: finger on phones, trackpad / mouse drag on computers
