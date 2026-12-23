@@ -21,19 +21,19 @@ BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
 const LANGS = [['en', 'English', EN], ['ar', 'العربية', AR]];
-// The comic letters on the hill of the first slide: x, y, width in % of the picture on wide screens, then in % of the row above the cards on phones, aspect ratio
+// The gold and cream letters on the hill of the first slide: x, y, width in % of the picture on wide screens, then in % of the row above the cards on phones, aspect ratio
 const SIGN = [
-  [54.87, 43.6, 3.95, 4.87, 46.24, 8.88, "264/377"],
-  [58.12, 42.67, 4.0, 12.05, 42.7, 8.98, "267/377"],
-  [61.4, 41.8, 4.37, 19.34, 39.42, 9.82, "292/377"],
-  [65.07, 40.94, 4.48, 27.46, 35.98, 10.06, "299/380"],
-  [68.84, 40.3, 4.55, 35.82, 33.7, 10.23, "304/377"],
-  [72.68, 35.95, 4.0, 44.35, 8.64, 8.98, "267/530"],
-  [75.97, 39.11, 3.64, 51.63, 29.19, 8.17, "243/377"],
-  [78.9, 38.64, 4.55, 58.11, 27.43, 10.23, "304/377"],
-  [82.74, 38.2, 4.49, 66.64, 25.6, 10.09, "300/380"],
-  [86.53, 38.02, 4.37, 75.03, 25.07, 9.82, "292/377"],
-  [90.19, 37.81, 4.64, 83.15, 24.05, 10.43, "310/381"]
+  [55.03, 43.55, 3.8, 5.42, 46.29, 8.46, "247/360"],
+  [58.79, 42.61, 3.13, 13.72, 43.01, 6.99, "204/360"],
+  [61.88, 41.75, 3.92, 20.55, 39.98, 8.73, "255/360"],
+  [65.76, 40.86, 3.78, 29.12, 36.59, 8.42, "246/364"],
+  [69.5, 40.24, 3.8, 37.39, 34.68, 8.46, "247/360"],
+  [73.26, 37.17, 3.13, 45.69, 17.68, 6.99, "204/458"],
+  [76.36, 39.05, 3.46, 52.51, 30.5, 7.7, "225/360"],
+  [79.77, 38.59, 3.8, 60.06, 28.87, 8.46, "247/360"],
+  [83.53, 38.12, 3.83, 68.36, 26.98, 8.53, "249/364"],
+  [87.32, 37.97, 3.92, 76.72, 26.69, 8.73, "255/360"],
+  [91.2, 37.86, 3.55, 85.3, 26.29, 7.91, "231/360"]
 ];
 const signHtml = v => `<div class="sl-sign" aria-hidden="true"><div class="sl-box"><u class="sl-mist"></u></div><div class="sl-let">${SIGN.map(([x, y, w, a, b, c, r], i) => `<i style="--i:${i};--x:${x}%;--y:${y}%;--w:${w}%;--mx:${a}%;--my:${b}%;--mw:${c}%"><img src="/media/sign/${i + 1}.webp?v=${v}" alt="" style="aspect-ratio:${r}"></i>`).join('')}</div></div>`;
 const IMGL = () => 'en'; // pictures with text exist in English only

@@ -11,7 +11,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = cfg.s.length;
 const phone = () => innerWidth < 640 && innerHeight > innerWidth;
 const px = () => innerWidth * devicePixelRatio;
-// the first slide shows the hill; its comic letters are separate pictures on top of it
+// the first slide shows the hill; its letters are separate pictures on top of it
 const big = id => `/media/s/${id === 'studio' ? 'hill' : id}-${phone() ? 'm' : px() > 2600 ? 3840 : px() > 1300 ? 2560 : 1280}.webp?v=${cfg.v}`;
 const card = id => `/media/s/${id}-card.webp?v=${cfg.v}`;
 
@@ -106,7 +106,7 @@ track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPr
 track.addEventListener('dragstart', e => e.preventDefault());
 let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.target.closest('[data-cards]') ? null : e.touches[0].clientX; }, { passive: true });
 sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
-// on phones the comic letters stand between the buttons and the cards, and take the size that is free there
+// on phones the letters stand between the buttons and the cards, and take the size that is free there
 const fit = () => {
   if (!phone() || cur !== 0) return;
   const r = sl.getBoundingClientRect(), top = $('.sl-act', txt).getBoundingClientRect().bottom, bot = cards.find(li => !li.classList.contains('cur')).getBoundingClientRect().top;
