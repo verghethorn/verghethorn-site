@@ -951,7 +951,7 @@ html[lang="ar"] .x-tiles b { line-height: 1.45; }
 @media (max-width: 639.98px) and (orientation: portrait) { .sl-b { background-position: center 60%; } }
 
 /* opened slide: the cards fold into small thumbnails */
-.sl-cards { align-items: flex-end; pointer-events: none; transition: gap .8s cubic-bezier(.7, 0, .2, 1); }
+.sl-cards { align-items: flex-end; overflow-anchor: none; pointer-events: none; transition: gap .8s cubic-bezier(.7, 0, .2, 1); }
 .sl-cards li { pointer-events: auto; }
 .sl-on .sl-cards li { transition: width .8s cubic-bezier(.7, 0, .2, 1), opacity .9s var(--ease), transform .9s var(--ease); }
 .sl-cards button { transition: transform .5s var(--ease), border-radius .8s, box-shadow .5s; }

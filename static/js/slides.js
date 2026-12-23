@@ -46,7 +46,13 @@ const flip = fn => {
 // When a picture opens, the cards fold into small thumbnails so nothing covers the view.
 // A tap on the picture (or the arrow button) unfolds them; the next opening folds them again. The first screen keeps them large.
 const up = $('[data-up]');
-const fold = on => { on = on && cur !== 0; sl.classList.toggle('mini', on); up.setAttribute('aria-expanded', String(!on)); };
+let snapT = 0;
+const fold = on => {
+  on = on && cur !== 0;
+  // while the cards change size the row stays at its first card
+  track.style.scrollSnapType = 'none'; track.scrollLeft = 0; clearTimeout(snapT); snapT = setTimeout(() => { track.scrollLeft = 0; track.style.scrollSnapType = ''; }, 900);
+  sl.classList.toggle('mini', on); up.setAttribute('aria-expanded', String(!on));
+};
 const paintMeta = () => { num.textContent = String(cur + 1).padStart(2, '0'); prog.style.transform = `scaleX(${(cur + 1) / N})`; sl.dataset.cur = cfg.s[cur].id; };
 
 const setText = s => {
