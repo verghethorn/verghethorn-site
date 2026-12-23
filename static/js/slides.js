@@ -23,7 +23,7 @@ $$('[data-snd]').forEach(a => { a.addEventListener('pointerenter', () => sfx('so
 
 const sl = $('[data-sl]'), bg = $('[data-bg]'), txt = $('[data-text]');
 const track = $('[data-cards]'), cards = $$('[data-card]'), num = $('[data-num]'), prog = $('[data-prog]');
-let cur = 0, busy = false, timer = 0;
+let cur = 0, busy = false;
 // a focused card at the edge must never scroll the slider sideways
 sl.addEventListener('scroll', () => { if (sl.scrollLeft) sl.scrollLeft = 0; });
 
@@ -57,9 +57,9 @@ const textSwap = s => new Promise(res => {
   setTimeout(() => { setText(s); txt.classList.remove('out'); txt.classList.add('pre'); void txt.offsetWidth; txt.classList.remove('pre'); res(); }, 520);
 });
 
-const go = (n, user = false) => {
+const go = n => {
   n = (n + N) % N; if (n === cur || busy) return;
-  busy = true; if (user) restart();
+  busy = true;
   const s = cfg.s[n], li = cards[n], sr = sl.getBoundingClientRect();
   let r = li.getBoundingClientRect(); if (!r.width || r.left > innerWidth) r = { left: innerWidth - 40, top: sr.top + sr.height * .5, width: 40, height: 60 };
   const fly = document.createElement('div'); fly.className = 'sl-fly';
@@ -75,12 +75,12 @@ const go = (n, user = false) => {
   }, still ? 30 : 1150);
 };
 
-/* controls: arrows, cards, keys, swipe, menu anchors; autoplay */
-$('[data-next]').addEventListener('click', () => go(cur + 1, true));
-$('[data-prev]').addEventListener('click', () => go(cur - 1, true));
-cards.forEach((li, i) => $('button', li).addEventListener('click', () => go(i, true)));
-$$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i, true); }));
-addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+/* controls: arrows, cards, keys, swipe, menu anchors. A slide opens only when somebody asks for it. */
+$('[data-next]').addEventListener('click', () => go(cur + 1));
+$('[data-prev]').addEventListener('click', () => go(cur - 1));
+cards.forEach((li, i) => $('button', li).addEventListener('click', () => go(i)));
+$$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i); }));
+addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 // the card row scrolls by itself: finger on phones, trackpad / mouse drag on computers
 let drag = null, moved = false;
 track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = { x: e.clientX, l: track.scrollLeft }; moved = false; });
@@ -89,11 +89,7 @@ addEventListener('pointerup', () => { if (!drag) return; drag = null; requestAni
 track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 track.addEventListener('dragstart', e => e.preventDefault());
 let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.target.closest('[data-cards]') ? null : e.touches[0].clientX; }, { passive: true });
-sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; }, { passive: true });
-let inView = true, hover = false;
-new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .4 }).observe(sl);
-$('[data-cards]').addEventListener('pointerenter', () => { hover = true; }); $('[data-cards]').addEventListener('pointerleave', () => { hover = false; });
-function restart() { clearInterval(timer); if (!still) timer = setInterval(() => { if (inView && !hover && !document.hidden) go(cur + 1); }, 7000); }
-order(); paintMeta(); restart();
+sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
+order(); paintMeta();
 requestAnimationFrame(() => html.classList.add('sl-on'));
 
