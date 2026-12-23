@@ -986,3 +986,13 @@ html[lang="ar"] .x-tiles b { line-height: 1.45; }
 /* shorter phones: slightly smaller cards leave room for the sign */
 @media (max-width: 639.98px) and (orientation: portrait) and (max-height: 735px) { .sl:not(.mini) .sl-cards li { width: 84px; } .sl:not(.mini) .sl-cards button { font-size: 90%; } }
 @media (max-width: 639.98px) and (orientation: portrait) and (max-height: 735px) { html[dir="rtl"] .sl-title { font-size: 40px !important; margin: 8px 0 12px; } html[dir="rtl"] .sl-title .tl { display: inline-block; margin-left: .22em; } }
+/* contact page on phones: the tall picture, with the sign right above the email card */
+@media (max-width: 639.98px) and (orientation: portrait) {
+  .ctx-bg { --h: max(100svh, 212.73vw); --c: calc(100svh - 44px - clamp(210px, 31svh, 300px)); background: url('/media/s/studio-m.webp') center clamp(100svh - var(--h), var(--c) - .662 * var(--h), 0px) / auto var(--h) no-repeat; transform-origin: 50% 62%; }
+  html[dir="rtl"] .ctx-t .sl-title .tl { display: inline-block; margin-left: .22em; }
+}
+@media (max-width: 639.98px) and (orientation: portrait) and (max-height: 735px) {
+  .ctx-mail { bottom: 24px; height: 184px; }
+  .ctx-mail img { height: 118%; inset: -18% 0 auto; object-position: center 100%; }
+  .ctx-bg { --c: calc(100svh - 212px); }
+}

@@ -11,8 +11,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = cfg.s.length;
 const phone = () => innerWidth < 640 && innerHeight > innerWidth;
 const px = () => innerWidth * devicePixelRatio;
-// the first slide shows the hill; a thin mist drifts over it
-const big = id => `/media/s/${id === 'studio' ? 'hill' : id}-${phone() ? 'm' : px() > 2600 ? 3840 : px() > 1300 ? 2560 : 1280}.webp?v=${cfg.v}`;
+const big = id => `/media/s/${id}-${phone() ? 'm' : px() > 2600 ? 3840 : px() > 1300 ? 2560 : 1280}.webp?v=${cfg.v}`;
 const card = id => `/media/s/${id}-card.webp?v=${cfg.v}`;
 
 /* sound */
