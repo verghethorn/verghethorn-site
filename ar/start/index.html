@@ -70,15 +70,15 @@ if(want!==cur&&(pick||cur==='en')&&!/bot|crawl|spider/i.test(navigator.userAgent
     <div class="st-send"><p class="st-err" data-err hidden>يرجى اختيار ما تريد صنعه وترك وسيلة للتواصل معك.</p><button type="submit" class="pill big" data-send>إرسال الطلب</button><p class="st-note">يصل طلبك مباشرة إلى المخرج. لا حاجة لإنشاء حساب.</p></div>
   </form>
   <section class="st-done" data-done hidden tabindex="-1"><span class="st-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>شكرًا لك. تم إرسال طلبك.</h2><p>سيقرأ المخرج طلبك ويرد عليك بنفسه.</p><p class="ctas"><a class="pill" href="/ar/">العودة إلى VERGHÉTHORN</a></p></section>
-  <section class="st-done" data-fail hidden tabindex="-1"><h2>اقتربنا.</h2><p>تعذّر إرسال طلبك تلقائيًا. افتح تطبيق البريد والطلب جاهز، أو انسخه وأرسله إلى verghethorn@gmail.com.</p><p class="ctas"><a class="pill" data-mail href="mailto:verghethorn@gmail.com">افتح البريد</a><button type="button" class="pill ol" data-copy>انسخ الطلب</button></p><pre class="st-copy" data-text></pre></section>
+  <section class="st-done" data-fail hidden tabindex="-1"><h2>اقتربنا.</h2><p>تعذّر إرسال طلبك تلقائيًا. افتح تطبيق البريد والطلب جاهز، أو انسخه وأرسله إلى hello@verghethorn.com.</p><p class="ctas"><a class="pill" data-mail href="mailto:hello@verghethorn.com">افتح البريد</a><button type="button" class="pill ol" data-copy>انسخ الطلب</button></p><pre class="st-copy" data-text></pre></section>
 </main>
 <footer class="ft">
   <div class="wrap">
     <p class="ft-note">اللقطات التجريبية والموسيقى والمؤثرات الصوتية على هذا الموقع: Mixkit. أسماء العلامات في الأمثلة خيالية.</p>
     <div class="ft-cols"><div><h3>إبداع</h3><ul><li><a href="/ar/films/">الأفلام</a></li><li><a href="/ar/commercials/">إعلانات وريلز</a></li><li><a href="/ar/youtube/">محتوى YouTube</a></li></ul></div><div><h3>نطوّر</h3><ul><li><a href="/ar/websites/">المواقع</a></li><li><a href="/ar/apps/">التطبيقات</a></li><li><a href="/ar/crm/">أنظمة CRM</a></li><li><a href="/ar/chatbots/">روبوتات الدردشة</a></li></ul></div><div><h3>للعلامات التجارية</h3><ul><li><a href="/ar/ai-agents/">وكلاء الذكاء الاصطناعي</a></li><li><a href="/ar/product-design/">تصميم المنتجات</a></li><li><a href="/ar/collaborations/">التعاونات</a></li></ul></div>
-      <div><h3>تواصل معنا</h3><ul><li><a href="/ar/start/">ابدأ مشروعًا</a></li><li><a href="mailto:verghethorn@gmail.com">البريد الإلكتروني</a></li></ul></div></div>
+      <div><h3>تواصل معنا</h3><ul><li><a href="/ar/start/">ابدأ مشروعًا</a></li><li><a href="mailto:hello@verghethorn.com">البريد الإلكتروني</a></li></ul></div></div>
     <p class="ft-lang"><a data-lang="en" lang="en">English</a><span aria-hidden="true">·</span><a data-lang="ar" lang="ar" aria-current="true">العربية</a><span class="ft-sep" aria-hidden="true"></span><a href="/articles/">المقالات</a><span aria-hidden="true">·</span><a href="/ar/development/">التطوير</a></p>
-    <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. جميع الحقوق محفوظة.</span><a href="mailto:verghethorn@gmail.com">verghethorn@gmail.com</a></p>
+    <p class="ft-b"><span>Copyright © 2026 VERGHÉTHORN. جميع الحقوق محفوظة.</span><a href="mailto:hello@verghethorn.com">hello@verghethorn.com</a></p>
   </div>
 </footer>
 <script>
@@ -88,7 +88,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href]');
   try { navigator.sendBeacon('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', new Blob([b], { type: 'text/plain' })) || fetch('https://fcbqgqecuydxscocuwej.supabase.co/functions/v1/site-click', { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (_) {}
 }, { capture: true });
 </script>
-<script type="application/json" id="start-cfg">{"mail":"verghethorn@gmail.com","subject":"⭐ طلب جديد","sending":"جارٍ الإرسال…","copied":"تم النسخ"}</script>
+<script type="application/json" id="start-cfg">{"mail":"hello@verghethorn.com","subject":"⭐ طلب جديد","sending":"جارٍ الإرسال…","copied":"تم النسخ"}</script>
 <script type="module" src="/static/js/sub.js?v=eb74693d"></script>
 </body>
 </html>

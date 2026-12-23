@@ -407,7 +407,7 @@ export const AR = {
  "Your request goes straight to the director. No account needed.": "يصل طلبك مباشرة إلى المخرج. لا حاجة لإنشاء حساب.",
  "The director will read it and reply to you personally.": "سيقرأ المخرج طلبك ويرد عليك بنفسه.",
  "Back to VERGHÉTHORN": "العودة إلى VERGHÉTHORN",
- "We couldn’t send your request automatically. Open your email app with the request ready, or copy it and send it to verghethorn@gmail.com.": "تعذّر إرسال طلبك تلقائيًا. افتح تطبيق البريد والطلب جاهز، أو انسخه وأرسله إلى verghethorn@gmail.com.",
+ "We couldn’t send your request automatically. Open your email app with the request ready, or copy it and send it to hello@verghethorn.com.": "تعذّر إرسال طلبك تلقائيًا. افتح تطبيق البريد والطلب جاهز، أو انسخه وأرسله إلى hello@verghethorn.com.",
  "Open email": "افتح البريد",
  "Copy request": "انسخ الطلب",
  "Copied": "تم النسخ",
