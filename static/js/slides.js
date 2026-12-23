@@ -11,7 +11,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = cfg.s.length;
 const phone = () => innerWidth < 640 && innerHeight > innerWidth;
 const px = () => innerWidth * devicePixelRatio;
-const big = id => `/media/s/${id}-${phone() ? 'm' : px() > 2600 ? 3840 : px() > 1300 ? 2560 : 1280}.webp?v=${cfg.v}`;
+// the first slide shows the hill; its comic letters are separate pictures on top of it
+const big = id => `/media/s/${id === 'studio' ? 'hill' : id}-${phone() ? 'm' : px() > 2600 ? 3840 : px() > 1300 ? 2560 : 1280}.webp?v=${cfg.v}`;
 const card = id => `/media/s/${id}-card.webp?v=${cfg.v}`;
 
 /* sound */
@@ -24,6 +25,7 @@ $$('[data-snd]').forEach(a => { a.addEventListener('pointerenter', () => sfx('so
 const sl = $('[data-sl]'), bg = $('[data-bg]'), txt = $('[data-text]');
 const track = $('[data-cards]'), cards = $$('[data-card]'), num = $('[data-num]'), prog = $('[data-prog]');
 let cur = 0, busy = false;
+const sign = $('.sl-sign', bg)?.cloneNode(true);
 // a focused card at the edge must never scroll the slider sideways
 sl.addEventListener('scroll', () => { if (sl.scrollLeft) sl.scrollLeft = 0; });
 
@@ -81,6 +83,7 @@ const go = n => {
   if (track.scrollLeft) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
   setTimeout(() => {
     const b = document.createElement('div'); b.className = 'sl-b on'; b.style.backgroundImage = `url('${big(s.id)}'),url('${card(s.id)}')`;
+    if (sign && s.id === 'studio') { fit(); b.append(sign.cloneNode(true)); }
     bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); fly.remove(); busy = false;
   }, still ? 30 : 1150);
 };
@@ -103,6 +106,13 @@ track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPr
 track.addEventListener('dragstart', e => e.preventDefault());
 let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.target.closest('[data-cards]') ? null : e.touches[0].clientX; }, { passive: true });
 sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
-order(); paintMeta();
+// on phones the comic letters stand between the buttons and the cards, and take the size that is free there
+const fit = () => {
+  if (!phone() || cur !== 0) return;
+  const r = sl.getBoundingClientRect(), top = $('.sl-act', txt).getBoundingClientRect().bottom, bot = cards.find(li => !li.classList.contains('cur')).getBoundingClientRect().top;
+  const k = Math.min(1, (bot - top - 14) / (r.width * 250 / 1100));
+  sl.style.setProperty('--lb', `${Math.round(r.bottom - bot + 8)}px`); sl.style.setProperty('--ls', k < .4 ? 0 : k.toFixed(3));
+};
+order(); paintMeta(); fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
 requestAnimationFrame(() => html.classList.add('sl-on'));
 
