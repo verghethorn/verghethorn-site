@@ -182,6 +182,7 @@ ${slHeader('/')}
   <div class="sl-ctrl">
     <button type="button" class="sl-arr" data-prev aria-label="${S.prev}" data-snd>${ARR(0)}</button>
     <button type="button" class="sl-arr" data-next aria-label="${S.next}" data-snd>${ARR(1)}</button>
+    <button type="button" class="sl-arr sl-up" data-up aria-expanded="true" aria-label="${S.cards}">${ARR(1)}</button>
     <span class="sl-prog" aria-hidden="true"><i data-prog></i></span>
     <span class="sl-num" aria-hidden="true"><b data-num>01</b></span>
   </div>

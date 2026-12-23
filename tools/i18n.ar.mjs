@@ -362,6 +362,7 @@ export const AR = {
  "Back": "رجوع",
  "Details": "التفاصيل",
  "Previous": "السابق",
+ "Show or hide the cards": "إظهار البطاقات أو إخفاؤها",
  "Next": "التالي",
  "More about": "المزيد عن",
  "All rights reserved.": "جميع الحقوق محفوظة.",

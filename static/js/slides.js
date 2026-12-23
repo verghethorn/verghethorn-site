@@ -43,6 +43,16 @@ const flip = fn => {
     if (dx) li.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)' });
   });
 };
+// When a picture opens, the cards fold into small thumbnails so nothing covers the view.
+// A tap on the picture (or the arrow button) unfolds them; the next opening folds them again. The first screen keeps them large.
+const up = $('[data-up]');
+let snapT = 0;
+const fold = on => {
+  on = on && cur !== 0;
+  // while the cards change size the row stays at its first card
+  track.style.scrollSnapType = 'none'; track.scrollLeft = 0; clearTimeout(snapT); snapT = setTimeout(() => { track.scrollLeft = 0; track.style.scrollSnapType = ''; }, 900);
+  sl.classList.toggle('mini', on); up.setAttribute('aria-expanded', String(!on));
+};
 const paintMeta = () => { num.textContent = String(cur + 1).padStart(2, '0'); prog.style.transform = `scaleX(${(cur + 1) / N})`; sl.dataset.cur = cfg.s[cur].id; };
 
 const setText = s => {
@@ -67,7 +77,7 @@ const go = n => {
   sl.insertBefore(fly, $('.sl-shade'));
   sfx(cfg.snd[n] || 'whoosh');
   requestAnimationFrame(() => requestAnimationFrame(() => { fly.classList.add('go'); }));
-  cur = n; textSwap(s); flip(order); paintMeta();
+  cur = n; textSwap(s); flip(order); paintMeta(); fold(true);
   if (track.scrollLeft) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
   setTimeout(() => {
     const b = document.createElement('div'); b.className = 'sl-b on'; b.style.backgroundImage = `url('${big(s.id)}'),url('${card(s.id)}')`;
@@ -78,6 +88,9 @@ const go = n => {
 /* controls: arrows, cards, keys, swipe, menu anchors. A slide opens only when somebody asks for it. */
 $('[data-next]').addEventListener('click', () => go(cur + 1));
 $('[data-prev]').addEventListener('click', () => go(cur - 1));
+const toggle = () => { if (busy || cur === 0) return; sfx('soft'); fold(!sl.classList.contains('mini')); };
+up.addEventListener('click', toggle);
+sl.addEventListener('click', e => { if (!e.target.closest('a,button,[data-cards],.sl-ctrl') && !String(getSelection())) toggle(); });
 cards.forEach((li, i) => $('button', li).addEventListener('click', () => go(i)));
 $$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i); }));
 addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
