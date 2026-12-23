@@ -21,21 +21,6 @@ BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
 const LANGS = [['en', 'English', EN], ['ar', 'العربية', AR]];
-// The gold and cream letters on the hill of the first slide: x, y, width in % of the picture on wide screens, then in % of the row above the cards on phones, aspect ratio
-const SIGN = [
-  [55.03, 43.55, 3.8, 5.42, 46.29, 8.46, "247/360"],
-  [58.79, 42.61, 3.13, 13.72, 43.01, 6.99, "204/360"],
-  [61.88, 41.75, 3.92, 20.55, 39.98, 8.73, "255/360"],
-  [65.76, 40.86, 3.78, 29.12, 36.59, 8.42, "246/364"],
-  [69.5, 40.24, 3.8, 37.39, 34.68, 8.46, "247/360"],
-  [73.26, 37.17, 3.13, 45.69, 17.68, 6.99, "204/458"],
-  [76.36, 39.05, 3.46, 52.51, 30.5, 7.7, "225/360"],
-  [79.77, 38.59, 3.8, 60.06, 28.87, 8.46, "247/360"],
-  [83.53, 38.12, 3.83, 68.36, 26.98, 8.53, "249/364"],
-  [87.32, 37.97, 3.92, 76.72, 26.69, 8.73, "255/360"],
-  [91.2, 37.86, 3.55, 85.3, 26.29, 7.91, "231/360"]
-];
-const signHtml = v => `<div class="sl-sign" aria-hidden="true"><div class="sl-box"><u class="sl-mist"></u></div><div class="sl-let">${SIGN.map(([x, y, w, a, b, c, r], i) => `<i style="--i:${i};--x:${x}%;--y:${y}%;--w:${w}%;--mx:${a}%;--my:${b}%;--mw:${c}%"><img src="/media/sign/${i + 1}.webp?v=${v}" alt="" style="aspect-ratio:${r}"></i>`).join('')}</div></div>`;
 const IMGL = () => 'en'; // pictures with text exist in English only
 const NOAR = p => p.startsWith('/articles/'); // articles are written in English only
 let LANG = 'en', L, FILMS, START, COMMERCIALS, AGENTS, COLLAB, DESIGN, SERVICES;
@@ -184,7 +169,7 @@ function homeImm() {
 ${slHeader('/')}
 <main id="main">
 <section class="sl" data-sl aria-roledescription="carousel" aria-label="VERGHÉTHORN">
-  <div class="sl-bg" data-bg><div class="sl-b on" style="background-image:image-set(url('${IMG('hill', 2560)}') 1x, url('${IMG('hill', 3840)}') 2x);--m:url('${IMG('hill', 'm')}')">${signHtml(MV)}</div></div>
+  <div class="sl-bg" data-bg><div class="sl-b on hill" style="background-image:image-set(url('${IMG('hill', 2560)}') 1x, url('${IMG('hill', 3840)}') 2x);--m:url('${IMG('hill', 'm')}')"><div class="sl-sign" aria-hidden="true"><div class="sl-box"><u class="sl-mist"></u></div></div></div></div>
   <div class="sl-shade" aria-hidden="true"></div>
   <div class="sl-t" data-text aria-live="polite">
     <i class="sl-bar" aria-hidden="true"></i>
