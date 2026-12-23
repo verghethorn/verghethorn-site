@@ -2,7 +2,7 @@
 
 export const SITE = {
   url: 'https://verghethorn.com',
-  email: 'verghethorn@gmail.com',
+  email: 'hello@verghethorn.com',
   // search-engine ownership codes (Google Search Console, Yandex Webmaster, Bing Webmaster)
   verify: { google: '', yandex: '0e9df34121548a99', bing: '43C67FDD5834467CDB0D295C3CC069F1' },
   // the only public contact is email; other channels can be added here: { id: { name, handle, href, color } }
@@ -115,7 +115,7 @@ export const START = {
   you: { h: 'How can we reach you?', name: 'Your name', contact: 'Your email or phone' },
   send: 'Send request', sending: 'Sending…', note: 'Your request goes straight to the director. No account needed.',
   done: { h: 'Thank you. Your request is sent.', p: 'The director will read it and reply to you personally.', home: 'Back to VERGHÉTHORN' },
-  fail: { h: 'Almost there.', p: 'We couldn’t send your request automatically. Open your email app with the request ready, or copy it and send it to verghethorn@gmail.com.', mail: 'Open email', copy: 'Copy request', copied: 'Copied' },
+  fail: { h: 'Almost there.', p: 'We couldn’t send your request automatically. Open your email app with the request ready, or copy it and send it to hello@verghethorn.com.', mail: 'Open email', copy: 'Copy request', copied: 'Copied' },
   need: 'Please choose what you would like to create and leave a way to reach you.',
   subject: '⭐ New request',
 };
