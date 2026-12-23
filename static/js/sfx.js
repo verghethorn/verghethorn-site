@@ -50,10 +50,29 @@ const S = {
   key() { const t = now(); noise(t, .025, { type: 'highpass', f: 3000 + Math.random() * 1500, peak: .18 }); },
   ding() { const t = now(); tone(t, .6, { f: 1318, peak: .22 }); tone(t + .08, .7, { f: 1976, peak: .14 }); },
   pop() { const t = now(); tone(t, .08, { f: 900, f2: 300, peak: .3 }); },
+  lock() { const t = now(); noise(t, .03, { type: 'highpass', f: 2600, peak: .22 }); tone(t, .16, { f: 196 + Math.random() * 60, f2: 98, peak: .24 }); tone(t + .015, .3, { f: 1568, peak: .03 }); },
+  swell() { const t = now(); noise(t, 1.1, { type: 'bandpass', f: 180, f2: 2400, q: .9, peak: .3, a: .7 }); tone(t, 1.2, { f: 55, f2: 82, peak: .34, a: .6 }); },
+  burst() { const t = now(); tone(t, .9, { f: 150, f2: 34, peak: .7 }); noise(t, .9, { type: 'bandpass', f: 3200, f2: 220, q: .8, peak: .4, a: .01 }); [1175, 1568, 2093, 2637].forEach((f, i) => tone(t + .05 + i * .05, .8, { f, peak: .035 })); },
+  swoosh2() { const t = now(); noise(t, 1.2, { type: 'bandpass', f: 500, f2: 1800, q: 1, peak: .16, a: .5 }); },
   power() { const t = now(); tone(t, .5, { type: 'sine', f: 60, f2: 220, peak: .5, a: .02 }); noise(t + .3, .3, { type: 'bandpass', f: 1200, q: 2, peak: .3 }); },
 };
 
 export function sfx(name) { if (muted || !armed) return; if (!init()) return; try { S[name]?.(); } catch {} }
+// one soft pentatonic note: touching the icons plays a melody
+const SCALE = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+export function note(i) { if (muted || !armed || !init()) return; const t = now(), f = SCALE[i % SCALE.length]; tone(t, .9, { f, peak: .1 }); tone(t, .35, { type: 'triangle', f: f * 2, peak: .03 }); }
+// quiet music under a live scene; music(null) fades it out
+const BED = { air: [73.42, 110, 146.83, 220, 329.63], warm: [65.41, 98, 130.81, 196, 293.66] };
+let bed = null, bedName = null;
+export function music(name) {
+  bedName = name;
+  if (bed && (bed.name !== name || muted)) { const b = bed, t = now(); bed = null; b.g.gain.cancelScheduledValues(t); b.g.gain.setTargetAtTime(0, t, .5); b.o.forEach(o => o.stop(t + 3)); }
+  if (!name || bed || muted || !armed || !init()) return;
+  const t = now(), g = ctx.createGain(), fl = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(.16, t, 1.4); fl.type = 'lowpass'; fl.frequency.value = 620; lfo.frequency.value = .09; lg.gain.value = 320; lfo.connect(lg).connect(fl.frequency); lfo.start();
+  const o = BED[name].flatMap((f, i) => [-4, 5].map(c => { const x = ctx.createOscillator(), xg = ctx.createGain(); x.type = i < 2 ? 'triangle' : 'sawtooth'; x.frequency.value = f; x.detune.value = c; xg.gain.value = i < 2 ? .3 : .055; x.connect(xg).connect(fl); x.start(); return x; }));
+  fl.connect(g).connect(master); bed = { name, g, o: [...o, lfo] };
+}
 export const isMuted = () => muted;
-export function setMuted(m) { muted = m; try { localStorage.setItem('vt-mute', m ? '1' : '0'); } catch {} if (!m) init(); }
+export function setMuted(m) { muted = m; try { localStorage.setItem('vt-mute', m ? '1' : '0'); } catch {} if (!m) init(); music(bedName); }
 export function unlock() { if (!muted) init(); }

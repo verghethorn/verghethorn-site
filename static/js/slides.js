@@ -1,6 +1,6 @@
 // VERGHÉTHORN home: a full-screen slider. The next card grows from its place to the whole screen and becomes the new
 // background; the title slides out and the new one slides in; the cards move along. Every slide has its own sound.
-import { sfx, isMuted, setMuted, unlock } from './sfx.js';
+import { sfx, music, isMuted, setMuted, unlock } from './sfx.js';
 import './lang.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -26,6 +26,30 @@ const track = $('[data-cards]'), cards = $$('[data-card]'), num = $('[data-num]'
 let cur = 0, busy = false, timer = 0;
 // a focused card at the edge must never scroll the slider sideways
 sl.addEventListener('scroll', () => { if (sl.scrollLeft) sl.scrollLeft = 0; });
+
+/* live 3D scenes: they come alive over the still picture of the same slide */
+const LIVE = ['web', 'apps'], live = $('[data-live]'), inBtn = $('[data-in]'), outBtn = $('[data-out]');
+const can = !still && !navigator.connection?.saveData && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+let stage = null, stageP = null, liveId = null, introT = 0, ticks = 0;
+const getStage = () => (stageP ||= import('./scenes.js').then(m => m.createStage(live, cfg)).then(s => (stage = s)).catch(() => null));
+const paintLive = () => { inBtn.hidden = !can || !LIVE.includes(cfg.s[cur].id); };
+const inside = on => { clearTimeout(introT); sl.classList.remove('intro'); sl.classList.toggle('inside', on); outBtn.hidden = !on; stage?.open(on); if (on) outBtn.focus({ preventScroll: true }); else if (liveId) inBtn.focus({ preventScroll: true }); };
+const liveOff = () => { if (!liveId) return; liveId = null; clearTimeout(introT); live.classList.remove('on'); sl.classList.remove('intro', 'inside', 'alive'); outBtn.hidden = true; stage?.stop(); stage?.open(false); };
+const liveOn = async (id, user) => {
+  if (!can || !LIVE.includes(id)) return;
+  const st = await getStage(); if (!st || cfg.s[cur].id !== id) return;
+  liveId = id; await st.show(id); if (liveId !== id) return; live.classList.add('on'); sl.classList.add('alive'); if (inView) music(st.music); else st.pause(true);
+  // a pressed card opens like a film: the scene takes the whole screen first, then the text comes back
+  if (user) { sl.classList.add('intro'); st.open(true); introT = setTimeout(() => { sl.classList.remove('intro'); if (!sl.classList.contains('inside')) st.open(false); }, 4200); }
+};
+inBtn.addEventListener('click', () => { restart(); inside(true); }); outBtn.addEventListener('click', () => { restart(); inside(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sl.classList.contains('inside')) inside(false); });
+sl.addEventListener('pointermove', e => { if (liveId) stage?.move(e); }, { passive: true });
+sl.addEventListener('pointerleave', () => stage?.leave());
+sl.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => stage?.leave(), 400); });
+live.addEventListener('click', e => { if (liveId) { restart(); stage?.tap(e); } });
+document.addEventListener('visibilitychange', () => { if (!liveId) return; stage?.pause(document.hidden || !inView); music(document.hidden || !inView ? null : stage?.music); });
+if (can) addEventListener('load', () => setTimeout(() => getStage().then(async s => { if (s) { await s.warm('web'); await s.warm('apps'); } }), 1800));
 
 /* preload the big pictures in order, so every opening is sharp */
 cfg.s.forEach((s, i) => setTimeout(() => { const im = new Image(); im.src = big(s.id); }, 600 + i * 350));
@@ -65,13 +89,13 @@ const go = (n, user = false) => {
   const fly = document.createElement('div'); fly.className = 'sl-fly';
   fly.style.cssText = `left:${r.left - sr.left}px;top:${r.top - sr.top}px;width:${r.width}px;height:${r.height}px;background-image:url('${big(s.id)}'),url('${card(s.id)}')`;
   sl.insertBefore(fly, $('.sl-shade'));
-  sfx(cfg.snd[n] || 'whoosh');
+  sfx(LIVE.includes(s.id) && can ? 'swell' : cfg.snd[n] || 'whoosh'); music(null); clearTimeout(introT); sl.classList.remove('intro', 'inside'); outBtn.hidden = true;
   requestAnimationFrame(() => requestAnimationFrame(() => { fly.classList.add('go'); }));
-  cur = n; textSwap(s); flip(order); paintMeta();
+  cur = n; ticks = 0; paintLive(); if (user && can && LIVE.includes(s.id)) sl.classList.add('intro'); textSwap(s); flip(order); paintMeta();
   if (track.scrollLeft) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
   setTimeout(() => {
     const b = document.createElement('div'); b.className = 'sl-b on'; b.style.backgroundImage = `url('${big(s.id)}'),url('${card(s.id)}')`;
-    bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); fly.remove(); busy = false;
+    bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); liveOff(); if (user && can && LIVE.includes(s.id)) sl.classList.add('intro'); liveOn(s.id, user).finally(() => { if (!liveId) sl.classList.remove('intro'); }); fly.remove(); busy = false;
   }, still ? 30 : 1150);
 };
 
@@ -89,11 +113,11 @@ addEventListener('pointerup', () => { if (!drag) return; drag = null; requestAni
 track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 track.addEventListener('dragstart', e => e.preventDefault());
 let x0 = null; sl.addEventListener('touchstart', e => { x0 = e.target.closest('[data-cards]') ? null : e.touches[0].clientX; }, { passive: true });
-sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; }, { passive: true });
+sl.addEventListener('touchend', e => { if (x0 === null || sl.classList.contains('inside')) { x0 = null; return; } const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; }, { passive: true });
 let inView = true, hover = false;
-new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .4 }).observe(sl);
+new IntersectionObserver(es => { inView = es[0].isIntersecting; if (liveId) { stage?.pause(!inView); music(inView ? stage?.music : null); } }, { threshold: .4 }).observe(sl);
 $('[data-cards]').addEventListener('pointerenter', () => { hover = true; }); $('[data-cards]').addEventListener('pointerleave', () => { hover = false; });
-function restart() { clearInterval(timer); if (!still) timer = setInterval(() => { if (inView && !hover && !document.hidden) go(cur + 1); }, 7000); }
-order(); paintMeta(); restart();
+function restart() { ticks = 0; clearInterval(timer); if (!still) timer = setInterval(() => { if (!inView || hover || document.hidden || sl.classList.contains('inside')) return; if (liveId && ++ticks < 3) return; go(cur + 1); }, 7000); }
+order(); paintMeta(); paintLive(); restart();
 requestAnimationFrame(() => html.classList.add('sl-on'));
 

@@ -6,7 +6,7 @@ export const NAV = {
 
 export const SLIDES = {
   en: {
-    discover: 'Discover', all: 'Everything we make', prev: 'Previous', next: 'Next', write: 'Write an email',
+    discover: 'Discover', all: 'Everything we make', prev: 'Previous', next: 'Next', write: 'Write an email', inside: 'Step inside', out: 'Back to the page', hint: 'Move and tap',
     s: [
       { id: 'studio', k: 'VERGHÉTHORN · Worldwide', t: ['Digital', 'studio'], p: 'Websites, apps, CRM systems, films and YouTube content for business — made by one team, from the brief to the launch.', href: '/about/', card: 'Our studio' },
       { id: 'web', k: 'Your business, online', t: ['Websites', 'that sell'], p: 'Landing pages and company websites in several languages — with a request form and an AI helper that answers visitors.', href: '/websites/', card: 'Websites' },

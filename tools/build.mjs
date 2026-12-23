@@ -170,13 +170,16 @@ ${slHeader('/')}
 <main id="main">
 <section class="sl" data-sl aria-roledescription="carousel" aria-label="VERGHÉTHORN">
   <div class="sl-bg" data-bg><div class="sl-b on" style="background-image:image-set(url('${IMG(s0.id, 2560)}') 1x, url('${IMG(s0.id, 3840)}') 2x);--m:url('${IMG(s0.id, 'm')}')"></div></div>
+  <div class="sl-live" data-live aria-hidden="true"></div>
   <div class="sl-shade" aria-hidden="true"></div>
+  <button type="button" class="sl-out" data-out aria-label="${S.out}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <p class="sl-hint" aria-hidden="true">${S.hint}</p>
   <div class="sl-t" data-text aria-live="polite">
     <i class="sl-bar" aria-hidden="true"></i>
     <p class="sl-k"><span data-k>${s0.k}</span></p>
     <h1 class="sl-title" data-title>${s0.t.map(x => `<span class="tl"><b>${x}</b></span>`).join('')}</h1>
     <p class="sl-p"><span data-p>${s0.p}</span></p>
-    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
+    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a><button type="button" class="sl-pill sl-in" data-in hidden>${S.inside}</button></p>
   </div>
   <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button></li>`).join('')}</ol>
   <div class="sl-ctrl">
@@ -194,6 +197,7 @@ ${footer()}
 
 <script type="application/json" id="sl-cfg">${JSON.stringify(cfg)}</script>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script>
 <script type="module" src="/static/js/slides.js?v=${V}"></script>
 </body>
 </html>
