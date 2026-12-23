@@ -178,7 +178,7 @@ ${slHeader('/')}
     <p class="sl-p"><span data-p>${s0.p}</span></p>
     <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
   </div>
-  <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button></li>`).join('')}</ol>
+  <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button><span class="c-n" aria-hidden="true">${x.card === 'مساعدون بالذكاء الاصطناعي' ? 'مساعد ذكي' : x.card}</span></li>`).join('')}</ol>
   <div class="sl-ctrl">
     <button type="button" class="sl-arr" data-prev aria-label="${S.prev}" data-snd>${ARR(0)}</button>
     <button type="button" class="sl-arr" data-next aria-label="${S.next}" data-snd>${ARR(1)}</button>
