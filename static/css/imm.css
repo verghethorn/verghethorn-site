@@ -951,8 +951,7 @@ html[lang="ar"] .x-tiles b { line-height: 1.45; }
 @media (max-width: 639.98px) and (orientation: portrait) { .sl-b { background-position: center 60%; } }
 
 /* opened slide: the cards fold into small thumbnails */
-.sl-cards { align-items: flex-end; overflow-anchor: none; pointer-events: none; transition: gap .8s cubic-bezier(.7, 0, .2, 1); }
-.sl-cards li { pointer-events: auto; }
+.sl-cards { align-items: flex-end; overflow-anchor: none; transition: gap .8s cubic-bezier(.7, 0, .2, 1); }
 .sl-on .sl-cards li { transition: width .8s cubic-bezier(.7, 0, .2, 1), opacity .9s var(--ease), transform .9s var(--ease); }
 .sl-cards button { transition: transform .5s var(--ease), border-radius .8s, box-shadow .5s; }
 .c-k, .c-t { transition: opacity .4s .3s; }
@@ -1057,7 +1056,7 @@ html[lang="ar"] .c-n { font-family: var(--font); font-weight: 600; line-height: 
 @media (prefers-reduced-motion: reduce) { .sl-vid { transition: none; transform: none; } }
 /* phones: the small cards are a row to swipe with a finger; the cut-off card at the edge shows that there are more */
 @media (max-width: 639.98px) and (orientation: portrait) {
-  .sl.mini .sl-cards { gap: 9px; scroll-padding-inline: 20px; padding-inline: 20px; pointer-events: auto; }
+  .sl.mini .sl-cards { gap: 9px; scroll-padding-inline: 20px; padding-inline: 20px; }
   .sl.mini .sl-cards li { width: min(18.5vw, 80px); }
   .sl.mini .c-n { font-size: 11px; }
 }
