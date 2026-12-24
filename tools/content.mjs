@@ -56,7 +56,7 @@ export const L = {
   contact: { h2: 'Let’s create together.', sub: 'Films, commercials, AI agents and collaborations.', emailName: 'Email' },
 
   footNote: 'Demo footage, music and sound effects on this site: Mixkit. Brand names in examples are fictional.',
-  footCols: [['Create', [['films', 'Films'], ['commercials', 'Ads & reels'], ['youtube', 'YouTube content']]], ['Build', [['websites', 'Websites'], ['apps', 'Apps'], ['crm', 'CRM systems'], ['chatbots', 'Chatbots']]], ['Brands', [['agents', 'AI Agents'], ['design', 'Product design'], ['collab', 'Collaborations']]]],
+  footCols: [['Create', [['films', 'Films'], ['commercials', 'Advertising'], ['youtube', 'YouTube content']]], ['Build', [['websites', 'Websites'], ['apps', 'Apps'], ['crm', 'CRM systems'], ['chatbots', 'Chatbots']]], ['Brands', [['agents', 'AI Agents'], ['design', 'Product design'], ['collab', 'Collaborations']]]],
   ui: { home: 'Home', back: 'Back', details: 'Details', prev: 'Previous', next: 'Next', more: 'More about', contact: 'Contact', start: 'Start a project', rights: 'All rights reserved.', main: 'Main', about: 'About', homeLabel: 'VERGHÉTHORN home', lang: 'Language', sections: 'Sections' },
   notFound: { title: 'Page not found — VERGHÉTHORN', h1: 'Wrong scene.', text: 'This page doesn’t exist.', home: 'Back to the start' },
   moved: 'This page has moved.',
@@ -107,7 +107,7 @@ export const START = {
   h1: 'Start a project.',
   sub: 'A few quick questions. The director replies personally.',
   steps: [
-    { id: 'kind', h: 'What would you like to create?', opts: [['websites', 'Website', 'Landing page or company site'], ['apps', 'App', 'iPhone, Android or browser'], ['crm', 'CRM system', 'Built around your business'], ['films', 'Film', 'Short film or series'], ['youtube', 'YouTube content', 'Videos, Shorts, thumbnails'], ['commercials', 'Commercial', 'Campaign for a brand'], ['design', 'Product design', 'From idea to production'], ['agents', 'AI agent', 'Assistant for your brand'], ['collab', 'Collaboration', 'Your brand in our story'], ['nature', 'Nature & travel', 'Places, landscapes, journeys']] },
+    { id: 'kind', h: 'What would you like to create?', opts: [['websites', 'Website', 'Landing page or company site'], ['apps', 'App', 'iPhone, Android or browser'], ['crm', 'CRM system', 'Built around your business'], ['films', 'Film', 'Short film or series'], ['youtube', 'YouTube content', 'Videos, Shorts, thumbnails'], ['commercials', 'Advertising', 'Campaign for a brand'], ['design', 'Product design', 'From idea to production'], ['agents', 'AI agent', 'Assistant for your brand'], ['collab', 'Collaboration', 'Your brand in our story'], ['nature', 'Nature & travel', 'Places, landscapes, journeys']] },
     { id: 'length', h: 'How long should it be?', opts: [['15–30 seconds'], ['30–60 seconds'], ['1–5 minutes'], ['Longer'], ['Not sure yet'], ['Not a video']] },
     { id: 'when', h: 'When do you need it?', opts: [['As soon as possible'], ['Within a month'], ['Within 3 months'], ['No rush']] },
   ],
@@ -125,11 +125,10 @@ const local = [['#overview', 'Overview'], ['#how', 'How it works'], ['#faq', 'FA
 const priceQ = ['How much does it cost?', 'Every project is quoted individually. Start a project and you will receive a personal proposal.'];
 
 export const COMMERCIALS = {
-  slug: 'commercials', kind: 'commercials', heroMedia: 'img:/media/s/reels-2560.webp', endMedia: 'c-ink', reel: 'ads', name: 'Ads & reels', local, cta: 'Start a project',
-  title: 'VERGHÉTHORN Commercials — AI campaigns for brands',
-  desc: 'Commercials and campaigns for brands, created with AI and finished like cinema. Every format, every screen.',
-  hero: { eyebrow: 'VERGHÉTHORN Commercials', h1: 'Make your brand<br>unforgettable.', sub: 'Campaigns for brands — created with AI, finished like cinema.', a: 'Watch the commercials reel', b: 'Start a project' },
-  statement: 'People forget ads. They remember films. We make commercials that feel like cinema.',
+  slug: 'commercials', kind: 'commercials', heroMedia: 'img:/media/s/ads-2560.webp', endMedia: 'img:/media/s/ads-product.webp', reel: 'ads', name: 'Advertising', local, cta: 'Start a project',
+  title: '', desc: '',
+  hero: { eyebrow: 'VERGHÉTHORN Advertising', h1: 'Advertising people<br>remember.', sub: 'Campaigns for brands and companies: the idea, the video and the visuals from one team.', a: 'Watch the ad reel', b: 'Start a project' },
+  statement: 'A good ad says one thing clearly, looks like your brand and gives people a reason to choose you.',
   highlights: { h2: 'Get to know VERGHÉTHORN Commercials.', items: [
     ['s-ads', 'Product', 'The product<br>is the hero.', 'The product is the hero.', ['Macro shots, slow motion, perfect light — the product shown the way it deserves, without a studio day.', 'Every angle can be explored before the final cut is chosen.']],
     ['c-ink', 'Colour', 'Your brand colours,<br>in motion.', 'Your brand colours, in motion.', ['Your palette is built into every frame — from the first style frame to the final grade.']],
@@ -138,24 +137,28 @@ export const COMMERCIALS = {
     ['c-fire', 'Energy', 'Moments that<br>stop the scroll.', 'Moments that stop the scroll.', ['The first second decides everything on social. Every version is cut to catch the eye — and hold it.']],
   ] },
   how: { h2: 'How it works.', sub: 'From brief to campaign.', steps: [
-    ['Brief', 'Tell us about the brand, the product and the audience.'],
-    ['Concept & storyboard', 'A concept, a storyboard and style frames — approved before production.'],
-    ['AI production', 'Every shot generated, reviewed and refined in your brand’s look.'],
-    ['Every format', 'Final cut with sound and colour, delivered for TV, web and social.'],
+    ['Brief', 'You tell us about the product, the buyers and the goal: a launch, sales or a new image.'],
+    ['Idea', 'We propose the main idea, the line and style frames. You approve them before production.'],
+    ['Production', 'We make the video and the visuals: AI footage, your own photos and video, graphics, voice, music and colour.'],
+    ['Every format', 'You get files in the right sizes for TV, social media, websites and outdoor screens.'],
   ] },
-  get: { h2: 'What you get.', items: [
-    ['A finished commercial', 'Edited, scored and colour-graded — ready to launch.'],
-    ['Every format', 'Horizontal for TV and YouTube, vertical for Reels and TikTok, square for feeds.'],
-    ['Style frames first', 'You approve the look before the commercial is made.'],
-    ['A direct line to the director', 'You talk to the person who makes your commercial.'],
+  get: { h2: 'What we make.', items: [
+    ['Commercials', 'Video ads for TV, YouTube and websites, from a few seconds to a full story.'],
+    ['Social media ads', 'Vertical videos and visuals for Instagram, TikTok and YouTube Shorts, with a clear first second.'],
+    ['Product visuals', 'Your product as the hero: light, detail and mood for ads, online shops and presentations.'],
+    ['Billboards and outdoor screens', 'Key visuals and short videos that people understand at a glance from the street.'],
+    ['Launch campaigns', 'One idea carried through video, social media, the website and outdoor advertising.'],
+    ['Other languages and markets', 'Versions of one campaign in English, Arabic and other languages, with text and voice adapted.'],
   ] },
   faq: { h2: 'Questions? Answers.', items: [
-    ['How long does a commercial take?', 'It depends on the length and the number of versions. After a short conversation the director proposes a timeline.'],
-    priceQ,
-    ['Can you use our real product?', 'Yes. Send photos or a 3D model of your product, and it becomes the hero of the commercial.'],
-    ['Do you make versions for social media?', 'Yes. Every commercial can be delivered in horizontal, vertical and square formats.'],
+    ['Do you work with small companies?', 'Yes. You can start with one video or a set of visuals and grow it into a campaign later.'],
+    ['How much does it cost?', 'It depends on the length, the number of formats and versions. After a short brief you get a fixed quote.'],
+    ['How long does it take?', 'It depends on the scope. You get a schedule together with the quote, before the work starts.'],
+    ['Can you use our real product?', 'Yes. Send photos, video or a 3D model, and we build the ad around it. Your logo and packaging stay exactly as they are.'],
+    ['Do you place the ads as well?', 'We create the advertising and prepare the files for each platform. Placement and the media budget stay with you or your agency.'],
+    ['Do you guarantee sales?', 'No, and nobody honestly can. We can give you a clear idea, strong visuals and several versions to test, so you see which one works better.'],
   ] },
-  end: { h2: 'Let’s make<br>your commercial.', a: 'Start a project', b: 'Write an email' },
+  end: { h2: 'Let’s create<br>your campaign.', a: 'Start a project', b: 'Write an email' },
 };
 
 export const AGENTS = {
@@ -272,11 +275,11 @@ FILMS.seo = { h: 'Film production for brands and storytellers.', p: [
   'We produce short films, brand films and series: from the first idea and script to characters, locations, sound, music and colour grading. AI generates the footage; a director shapes every scene, so the result feels like cinema, not like a template.',
   'A brand film tells who you are without selling directly. A short film can launch a channel, a campaign or a festival run. Both are delivered in every format — 16:9 for cinema and YouTube, 9:16 for Reels and TikTok, 1:1 for feeds.',
 ] };
-COMMERCIALS.title = 'Brand Commercials & Cinematic Advertising — Commercial Production | VERGHÉTHORN';
-COMMERCIALS.desc = 'Commercial production for brands: TV and online commercials, cinematic advertising, product videos and social ads — created with AI, finished like cinema.';
-COMMERCIALS.seo = { h: 'Commercial production, from brief to launch.', p: [
-  'VERGHÉTHORN produces brand commercials and advertising videos: TV spots, online and social ads, product videos and launch campaigns. Concept, storyboard, production, edit, sound design and colour are handled in one place.',
-  'Cinematic advertising means the commercial feels like a film — with a story, light and mood people remember. Because the footage is created with AI, there is no studio day, no travel and no limits on location, and every version is cut for TV, web and social.',
+COMMERCIALS.title = 'Advertising for brands: commercials, social ads and visuals | VERGHÉTHORN';
+COMMERCIALS.desc = 'Advertising for brands and companies: commercials, social media ads, product visuals and billboards. One idea, every format, in English, Arabic and other languages.';
+COMMERCIALS.seo = { h: 'Advertising for brands and companies.', p: [
+  'VERGHÉTHORN creates advertising for brands and companies: commercials, social media ads, product visuals and designs for billboards and outdoor screens. The idea, script, picture, sound and final files are made by one team, so the campaign looks the same everywhere.',
+  'Part of the footage can be created with AI. It saves on studio days and travel and makes it easier to prepare several versions of one ad. A director checks every shot, so your product and your brand look right.',
 ] };
 AGENTS.title = 'AI Agents for Business — Chat & Voice Assistants for Brands | VERGHÉTHORN';
 AGENTS.desc = 'AI agents and AI assistants for business: a website chat and voice assistant that answers clients 24/7 in your brand’s tone, in many languages.';

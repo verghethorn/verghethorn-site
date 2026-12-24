@@ -16,7 +16,7 @@ import { NAV, SLIDES } from './imm.mjs';
 // Arabic: made from the English copy through the table in i18n.ar.mjs
 NAV.ar = tr(NAV.en); SLIDES.ar = tr(SLIDES.en);
 // two-line slide titles read better rebuilt in Arabic word order
-{ const T2 = { studio: ['استوديو', 'رقمي'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'وإعلانات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
+{ const T2 = { studio: ['استوديو', 'رقمي'], youtube: ['محتوى', 'YouTube'], apps: ['تطبيقات', 'للجوال والويب'], films: ['أفلام', 'للعلامات'], ads: ['إعلانات', 'للعلامات'], reels: ['ريلز', 'تُشاهَد للنهاية'], web: ['مواقع', 'تبيع'], crm: ['أنظمة', 'CRM'], ai: ['مساعدون', 'بالذكاء الاصطناعي'], design: ['هوية', 'وتصميم'] }; SLIDES.ar.s.forEach(x => { if (T2[x.id]) x.t = T2[x.id]; }); }
 BIZ.forEach(b => { b.ar = tr(b.en); }); BIZ.push(APPS); BIZ_UI.ar = tr(BIZ_UI.en); ARTICLES_UI.ar = tr(ARTICLES_UI.en); PORTFOLIO_UI.ar = tr(PORTFOLIO_UI.en);
 PORTFOLIO.forEach(p => Object.values(p).forEach(v => { if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v) v.ar = tr(v.en); }));
 const { SITE } = EN;
@@ -41,7 +41,7 @@ const V = hashDir('static');
 const MV = hashDir('media');
 /* services shown as picture tiles on the home page; the rest go below as plain links */
 /* card pictures; the order of this list is the order on the page */
-const TILE = { '/websites/': 'web', '/apps/': 'apps', '/crm/': 'crm', '/films/': 'films', '/youtube/': 'youtube', '/ai-agents/': 'ai' };
+const TILE = { '/websites/': 'web', '/apps/': 'apps', '/crm/': 'crm', '/commercials/': 'ads', '/films/': 'films', '/youtube/': 'youtube', '/ai-agents/': 'ai', '/product-design/': 'design' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const svg = (d, vb = '0 0 24 24') => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
 
@@ -162,7 +162,7 @@ function homeImm() {
   const studio = [...[...MEDIA, ...SHOWN()].map(B => [`/${B.slug}/`, B[LANG].name]), ...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name])];
   const s0 = S.s[0];
   const ARR = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const cfg = { v: MV, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
+  const cfg = { v: MV, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'shimmer', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
   return `${head({ title: L.title, desc: L.desc, path: '/' })}
 <body class="sl-home">
 <a class="skip" href="#main">${L.skip}</a>
