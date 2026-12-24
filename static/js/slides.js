@@ -52,7 +52,7 @@ const fold = on => {
   on = on && cur !== 0;
   // while the cards change size the row stays at its first card
   track.style.scrollSnapType = 'none'; track.scrollLeft = 0; clearTimeout(snapT); snapT = setTimeout(() => { track.scrollLeft = 0; track.style.scrollSnapType = ''; }, 900);
-  sl.classList.toggle('mini', on); up.setAttribute('aria-expanded', String(!on));
+  sl.classList.toggle('mini', on); if (win) { if (on) win.v.play().catch(() => {}); else win.v.pause(); } up.setAttribute('aria-expanded', String(!on));
 };
 const paintMeta = () => { num.textContent = String(cur + 1).padStart(2, '0'); prog.style.transform = `scaleX(${(cur + 1) / N})`; sl.dataset.cur = cfg.s[cur].id; };
 
@@ -61,6 +61,7 @@ const setText = s => {
   $('[data-title]', txt).replaceChildren(...s.t.map(x => { const ln = document.createElement('span'), b = document.createElement('b'); ln.className = 'tl'; b.textContent = x; ln.append(b); return ln; }));
   $('[data-p]', txt).textContent = s.p;
   $('[data-href]', txt).href = s.href;
+  paintVid(s);
 };
 const textSwap = s => new Promise(res => {
   if (still) { setText(s); return res(); }
@@ -68,9 +69,60 @@ const textSwap = s => new Promise(res => {
   setTimeout(() => { setText(s); txt.classList.remove('out'); txt.classList.add('pre'); void txt.offsetWidth; txt.classList.remove('pre'); res(); }, 520);
 });
 
+// A slide can carry our own video. It opens in a window over the picture, silent at first; the cards below stay in reach.
+// The cross closes the window (it stays closed until "Watch the video" is pressed), a tap on the video opens it full screen with sound.
+const watch = $('[data-watch]'), shut = new Set();
+let win = null;
+const clip = (n, big) => `/media/clips/${n}-${big ? 1080 : 720}.mp4?v=${cfg.v}`;
+const cut = s => (phone() && s.vid.tall) || s.vid.wide;
+const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = { x: ico('<path d="M6 6l12 12M18 6 6 18"/>'), full: ico('<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>'),
+  on: ico('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'), off: ico('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>') };
+const paintVid = s => { const on = !!s.vid && !shut.has(s.id); sl.classList.toggle('vid', on); sl.classList.toggle('vid-tall', on && cut(s) === s.vid.tall); watch.hidden = !s.vid || on; };
+const dropVid = () => { if (!win) return; const w = win; win = null; w.io.disconnect(); w.v.pause(); w.el.classList.remove('in'); setTimeout(() => { w.v.removeAttribute('src'); w.v.load(); w.el.remove(); }, still ? 0 : 300); };
+// the window takes the free space between the header (on phones: the title) and the small cards
+const place = () => {
+  if (!win) return;
+  const r = sl.getBoundingClientRect(), tall = win.tall, ph = innerWidth < 900, rtl = html.dir === 'rtl', c = cards.find(li => !li.classList.contains('cur')).getBoundingClientRect();
+  const head = $('header').getBoundingClientRect(), T = $('[data-title]', txt).getBoundingClientRect(), foot = win.foot.offsetHeight;
+  const top = (ph && !tall ? T.bottom : head.bottom) - r.top + (ph ? 8 : 16), h = c.top - r.top - top - (ph ? 12 : 26) - foot;
+  const side = ph ? 20 : Math.max(20, r.width * .04), room = ph ? (tall ? r.width * .6 : r.width - 40) : r.width * .6 - side, ar = tall ? 9 / 16 : 16 / 9;
+  const w = Math.max(120, Math.min(room, h * ar));
+  win.el.style.cssText = `width:${w}px;top:${top + Math.max(0, (h - w / ar) / 2)}px;${rtl ? 'left' : 'right'}:${ph && !tall ? (r.width - w) / 2 : side}px`;
+  sl.style.setProperty('--vw', `${w}px`);
+};
+const openVid = s => {
+  if (!s.vid || shut.has(s.id) || win || cfg.s[cur] !== s) return;
+  const n = cut(s), tall = n === s.vid.tall, el = document.createElement('div'); el.className = `sl-vid${tall ? ' tall' : ''}`;
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', s.vid.name);
+  el.innerHTML = `<div class="sv-box"><video muted loop playsinline preload="auto" poster="/media/clips/${n}.webp?v=${cfg.v}"></video><button type="button" class="sv-play" aria-label="${cfg.ui.full}"></button><button type="button" class="sv-b sv-x" aria-label="${cfg.ui.close}">${I.x}</button><button type="button" class="sv-b sv-s"></button><button type="button" class="sv-b sv-f" aria-label="${cfg.ui.full}">${I.full}</button></div><p class="sv-foot"><b>${s.vid.name}</b><span>${s.vid.note}</span></p>`;
+  const v = $('video', el), sb = $('.sv-s', el), paintS = () => { sb.innerHTML = v.muted ? I.off : I.on; sb.setAttribute('aria-label', v.muted ? cfg.ui.on : cfg.ui.off); };
+  v.muted = true; v.src = clip(n); paintS(); sl.append(el);
+  const io = new IntersectionObserver(([e]) => { if (!win || dlg) return; if (!e.isIntersecting) v.pause(); else if (!still && sl.classList.contains('mini')) v.play().catch(() => {}); }, { threshold: .15 });
+  win = { el, v, io, tall, foot: $('.sv-foot', el) }; place(); io.observe(el);
+  requestAnimationFrame(() => el.classList.add('in'));
+  setTimeout(place, 900);
+  sb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); paintS(); });
+  $('.sv-x', el).addEventListener('click', () => { sfx('soft'); shut.add(s.id); dropVid(); paintVid(s); watch.focus({ preventScroll: true }); });
+  for (const b of ['.sv-play', '.sv-f']) $(b, el).addEventListener('click', () => fullVid(s, n, v));
+};
+// full screen: a real dialog, so Esc, the cross and a tap outside the video all lead back to the site
+let dlg = null;
+const fullVid = (s, n, v) => {
+  if (dlg) return;
+  v.pause(); dlg = document.createElement('dialog'); dlg.className = 'sv-full'; dlg.setAttribute('aria-label', s.vid.name);
+  dlg.innerHTML = `<video controls playsinline autoplay src="${clip(n, px() > 1500 && !phone())}" poster="/media/clips/${n}.webp?v=${cfg.v}"></video><button type="button" class="sv-b sv-x" aria-label="${cfg.ui.close}">${I.x}</button>`;
+  document.body.append(dlg); const f = $('video', dlg); f.addEventListener('loadedmetadata', () => { f.currentTime = v.currentTime; }, { once: true });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.sv-x')) dlg.close(); });
+  dlg.addEventListener('close', () => { f.pause(); if (win?.v === v) { v.currentTime = f.currentTime; if (!still) v.play().catch(() => {}); } dlg.remove(); dlg = null; html.classList.remove('sv-lock'); }, { once: true });
+  html.classList.add('sv-lock'); dlg.showModal(); f.play().catch(() => {});
+};
+watch.addEventListener('click', () => { const s = cfg.s[cur]; shut.delete(s.id); paintVid(s); fold(true); openVid(s); });
+addEventListener('resize', () => { if (!win) return; const s = cfg.s[cur]; if ((cut(s) === s.vid.tall) !== win.tall) { dropVid(); paintVid(s); openVid(s); } else place(); });
+
 const go = n => {
   n = (n + N) % N; if (n === cur || busy) return;
-  busy = true;
+  busy = true; dropVid();
   const s = cfg.s[n], li = cards[n], sr = sl.getBoundingClientRect();
   let r = li.getBoundingClientRect(); if (!r.width || r.left > innerWidth) r = { left: innerWidth - 40, top: sr.top + sr.height * .5, width: 40, height: 60 };
   const fly = document.createElement('div'); fly.className = 'sl-fly';
@@ -83,7 +135,7 @@ const go = n => {
   setTimeout(() => {
     const b = document.createElement('div'); b.className = 'sl-b on'; b.style.backgroundImage = `url('${big(s.id)}'),url('${card(s.id)}')`;
     if (sign && s.id === 'studio') { fit(); b.classList.add('hill'); b.append(sign.cloneNode(true)); }
-    bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); fly.remove(); busy = false;
+    bg.append(b); [...bg.children].slice(0, -1).forEach(x => x.remove()); fly.remove(); busy = false; openVid(s);
   }, still ? 30 : 1150);
 };
 
@@ -92,10 +144,10 @@ $('[data-next]').addEventListener('click', () => go(cur + 1));
 $('[data-prev]').addEventListener('click', () => go(cur - 1));
 const toggle = () => { if (busy || cur === 0) return; sfx('soft'); fold(!sl.classList.contains('mini')); };
 up.addEventListener('click', toggle);
-sl.addEventListener('click', e => { if (!e.target.closest('a,button,[data-cards],.sl-ctrl') && !String(getSelection())) toggle(); });
+sl.addEventListener('click', e => { if (!e.target.closest('a,button,[data-cards],.sl-ctrl,.sl-vid') && !String(getSelection())) toggle(); });
 cards.forEach((li, i) => li.addEventListener('click', () => go(i)));
 $$('[data-go]').forEach(a => a.addEventListener('click', e => { const i = +a.dataset.go; if (i >= N) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(i); }));
-addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+addEventListener('keydown', e => { if (e.target.closest('input,textarea,dialog')) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 // the card row scrolls by itself: finger on phones, trackpad / mouse drag on computers
 let drag = null, moved = false;
 track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = { x: e.clientX, l: track.scrollLeft }; moved = false; });
