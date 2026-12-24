@@ -8,6 +8,63 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'ai-avatar-video-for-business', date: '2026-12-24', img: '/media/a/ai-avatar-video-business.webp', page: 'films',
+  sources: [
+    ['TechSmith — Do AI voices and avatars improve learning? (28 Oct 2026, updated 16 Dec 2026)', 'https://www.techsmith.com/blog/ai-voices-avatars-in-training-videos/'],
+    ['Zenodo — Human and AI avatar presenters in product videos, 630 consumers in five European countries: replication package (21 Dec 2026)', 'https://zenodo.org/records/25497203'],
+    ['Frontiers in Psychology — Human and AI anchors in live-streaming commerce (4 May 2026)', 'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1797803/pdf'],
+    ['Net Influencer — HeyGen adds likeness protection to AI avatars (18 Dec 2026)', 'https://netinfluencer.com/heygen-adds-likeness-protection-to-ai-avatars-after-ceo-was-targeted-by-deepfake-scam'],
+    ['HeyGen — Introducing Avatar V (updated 4 Dec 2026)', 'https://www.heygen.com/blog/announcing-avatar-v'],
+    ['Usercentrics — EU AI Act: Digital Omnibus and Article 50 transparency (updated 23 Nov 2026)', 'https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/'],
+    ['ActuIA — AI Act obligations in force and delays (6 Oct 2026)', 'https://www.actuia.com/en/news/ai-act-obligations-in-force-and-delays-under-omnibus-2026-1744/'],
+    ['YouTube Help — Disclosing use of GenAI content', 'https://support.google.com/youtube/answer/14328491?hl=en'],
+    ['TikTok Support — About AI-generated content', 'https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content'],
+  ],
+  en: { title: 'AI avatar video for business: when it works and when it fails', desc: 'AI avatar video for business in plain words: where a digital presenter saves time, where people want a real face, and how to label AI video on each platform.',
+    body: `<p>Type a script, choose a face, and a few minutes later a presenter is reading it in ten languages. <b>AI avatar video for business</b> is now that simple to make, which is why so many companies make it for the wrong job. An avatar can explain a process very well. It can also make a welcome message from the director feel cold. Here is what recent research shows, which tasks suit a digital presenter, and what you have to disclose.</p>
+<h2>What is an AI avatar video?</h2>
+<p>It is a video in which a computer-generated person speaks your text. There are two kinds. A <b>stock avatar</b> is a ready-made presenter that other companies can use too. A <b>personal avatar</b> is a digital copy of a real person, such as the founder or a trainer. HeyGen, one of the large platforms, says its current model needs a 15-second phone clip to build one.</p>
+<p>The quality of the face is no longer the main question. The main question is whether your viewer needs information or needs a person.</p>
+<h2>When AI avatar video for business works</h2>
+<figure><img src="/media/a/ai-avatar-video-business-en.svg" width="1200" height="460" alt="Two columns. An AI avatar fits step-by-step guides, staff training, multilingual messages and common questions. A real person fits a founder speaking, client stories, sensitive topics, and food, places and products" loading="lazy" decoding="async"><figcaption>Decide by the message, not by the tool.</figcaption></figure>
+<p>In a study published in October 2026, TechSmith compared several ways of presenting the same short instruction. Viewers who saw an AI avatar in a small window beside the screen answered 76% of quiz questions correctly. With a human in the same small window it was 63%, and with a full-screen avatar 67%. TechSmith sells avatar tools and does not state the sample size, so treat this as a hint, not proof. The practical lesson is still useful: keep the avatar small and let the screen do the teaching.</p>
+<p>Good jobs for an avatar:</p>
+<ul>
+<li><b>Tutorials and onboarding.</b> How to use the app, fill in the form, place an order.</li>
+<li><b>Training that changes often.</b> You edit a sentence and render again instead of booking a new shoot.</li>
+<li><b>Several languages.</b> One script, one presenter, versions for each market. Have a native speaker check every one.</li>
+<li><b>Frequent questions.</b> Delivery, returns, documents, opening hours.</li>
+</ul>
+<h2>When you need a real person</h2>
+<p>The same study found that viewers were least comfortable with avatars where they expected someone in person, such as a CEO welcome or a team update. An experiment with 439 viewers of live shopping in China, published in May 2026, found that human hosts produced higher trust and purchase intention overall. AI hosts had an advantage in one respect only: they seemed more responsive to people who came with a purely practical goal.</p>
+<p>The question is not closed. A European project had 630 consumers in five countries rate a human and an avatar reading the same product script. The data was updated this week, and the authors themselves note that the two presenters were different people, so even careful tests have limits.</p>
+<p>So film a human being for the founder’s story, client testimonials, apologies and anything sensitive. Do the same for food, interiors and products that people want to see handled. Our guide to <a href="/articles/brand-film-about-company/">brand films</a> covers that kind of video.</p>
+<h2>Do you have to say it is AI?</h2>
+<p>In most cases, yes, and it is wise even where nobody asks.</p>
+<ul>
+<li><b>YouTube</b> requires disclosure for realistic content made or meaningfully altered with AI, for example a real person appearing to say something they didn’t.</li>
+<li><b>TikTok</b> requires a label on AI-generated content with realistic images, audio or video.</li>
+<li><b>European Union.</b> Transparency rules in Article 50 of the AI Act have applied since 2 August 2026. A company that publishes a deepfake, including a digital copy of its own director, must disclose it clearly. Whether a fully invented face counts is less obvious, so labelling is the safe choice. The rules can also reach companies outside the EU if the video is used there.</li>
+</ul>
+<p>This is a summary, not legal advice. A short line on screen, such as “Presenter created with AI”, costs you nothing and removes the feeling of being tricked.</p>
+<h2>Whose face is it?</h2>
+<p>If the avatar copies an employee, get written consent that says where the video may appear, for how long, and what happens when the person leaves. Never build an avatar from someone’s photos without permission.</p>
+<p>Fraud is the other side. On 18 December 2026 HeyGen announced Identity Vault, which checks uploaded faces against protected people and blocks copies made without consent. The company’s CEO said a fake video of him promoting a crypto scam had been seen by more than 200,000 people. The tool covers only that platform and does not protect the voice. If your director’s face is known, tell clients which channels are really yours.</p>
+<h2>How to test an avatar without wasting money</h2>
+<ol>
+<li><b>Pick one dull, useful video.</b> A question your team answers every day is ideal.</li>
+<li><b>Write for the ear.</b> Short sentences, one idea each, 45 to 60 seconds in total.</li>
+<li><b>Show things.</b> Screens, hands, product shots. The avatar only links them.</li>
+<li><b>Check names, numbers and stress.</b> Avatars mispronounce brands and places with great confidence.</li>
+<li><b>Label it and compare.</b> Watch how far people get, and whether the question stops coming to your inbox.</li>
+</ol>
+<p>If it works, make ten more. If people drop out in the first seconds, the problem is usually the script, not the face.</p>
+<h2>The short answer</h2>
+<p>Use an avatar as a patient instructor, not as the face of the company. Many businesses need both: a real film that earns trust and a set of quick avatar videos that explain the details.</p>
+<p>VERGHÉTHORN makes <a href="/films/">films with real people</a> and AI-assisted video, and will tell you honestly which one your task needs. If the job is a product or an app, see also <a href="/articles/explainer-video-product-app/">how an explainer video works</a>. Then describe your idea on the <a href="/start/">project page</a> in a few lines.</p>
+<p><small>Photo: Enchantmentvideo, cropped, <a href="https://commons.wikimedia.org/wiki/File:Studio_Teleprompter.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></small></p>` },
+},
+{
   slug: 'seo-for-new-business-website', date: '2026-12-23', img: '/media/a/seo-new-business-website.webp', page: 'websites',
   sources: [
     ['Google Search Central — SEO Starter Guide', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
