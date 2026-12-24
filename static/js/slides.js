@@ -170,4 +170,7 @@ const fit = () => {
 };
 order(); paintMeta(); fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
 requestAnimationFrame(() => html.classList.add('sl-on'));
+// a link can open a slide with its video at once: /#youtube, /#films, /#ads
+const byHash = () => { const i = cfg.s.findIndex(s => s.id === location.hash.slice(1)); if (i > 0) { scrollTo(0, 0); go(i); } };
+byHash(); addEventListener('hashchange', byHash);
 
