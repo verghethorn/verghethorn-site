@@ -406,7 +406,6 @@ export const AR = {
  "Back": "رجوع",
  "Details": "التفاصيل",
  "Previous": "السابق",
- "Watch the video": "شاهد الفيديو",
  "Close the video": "إغلاق الفيديو",
  "Full screen": "ملء الشاشة",
  "Concept film by VERGHÉTHORN · Created with AI": "فيلم فكرة من VERGHÉTHORN · أُنتج بالذكاء الاصطناعي",

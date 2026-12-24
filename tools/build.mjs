@@ -176,7 +176,7 @@ ${slHeader('/')}
     <p class="sl-k"><span data-k>${s0.k}</span></p>
     <h1 class="sl-title" data-title>${s0.t.map(x => `<span class="tl"><b>${x}</b></span>`).join('')}</h1>
     <p class="sl-p"><span data-p>${s0.p}</span></p>
-    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a><button type="button" class="sl-pill sl-watch" data-watch data-snd hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>${S.vid.watch}</button></p>
+    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
   </div>
   <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button><span class="c-n" aria-hidden="true">${x.card === 'مساعدون بالذكاء الاصطناعي' ? 'مساعد ذكي' : x.card}</span></li>`).join('')}</ol>
   <div class="sl-ctrl">
