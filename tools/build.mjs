@@ -609,7 +609,20 @@ function redirect(from, to) {
   mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
 }
 
-for (const d of ['work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru', 'ar']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
+// Links to send: each opens the home page right on the slide with its video and has its own picture in messengers
+const SHOW = [
+  ['/show/youtube/', 'youtube', 'YouTube content by VERGHÉTHORN', 'Shows, animated series, explainers and Shorts for YouTube. Watch our own animated series.', '/media/og/youtube.jpg'],
+  ['/show/film/', 'films', 'ONE INVITATION — short film by VERGHÉTHORN', 'A short social film about an invitation where everyone is included. Concept film, created with AI.', '/media/og/one-invitation.jpg'],
+  ['/show/glasses/', 'ads', 'VYRΛ — glasses ad by VERGHÉTHORN', 'A cinematic concept ad for glasses: story, picture, music and sound from one team. Created with AI.', '/media/og/commercials.jpg'],
+];
+const showLink = ([path, id, title, desc, og], base = '') => {
+  const to = `${base}/#${id}`, file = join(ROOT, base, path, 'index.html');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${head({ title, desc, path: base + path, noindex: true, og })}
+<body><p style="padding:40px"><a href="${to}">${esc(title)}</a></p><script>location.replace(${JSON.stringify(to)})</script></body></html>`);
+};
+
+for (const d of ['show', 'work', 'practice', 'about', 'services', 'approach', 'contact', 'links', 'ru', 'ar']) { const p = join(ROOT, d); if (existsSync(p)) rmSync(p, { recursive: true }); }
 const localize = html => {
   const L2 = LANG, skip = `media\\/|static\\/|ru\\/|ar\\/|favicon${L2 === 'ar' ? '|articles\\/' : ''}`;
   return html
@@ -645,7 +658,8 @@ useLang('en', EN);
 old.forEach(([a, b]) => { redirect(a, b); redirect('/ru' + a, b); });
 // the Russian version is closed: every old /ru/ address leads to the same page in English
 for (const u of urls.map(u => u.replace(SITE.url, '')).filter(p => !p.startsWith('/ar/'))) redirect('/ru' + u, u);
-useLang('ar', AR); old.forEach(([a, b]) => redirect('/ar' + a, '/ar' + b)); useLang('en', EN);
+SHOW.forEach(x => showLink(x));
+useLang('ar', AR); old.forEach(([a, b]) => redirect('/ar' + a, '/ar' + b)); SHOW.forEach(x => showLink(x, '/ar')); useLang('en', EN);
 writeFileSync(join(ROOT, '404.html'), notFound());
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
