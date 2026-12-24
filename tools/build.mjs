@@ -162,7 +162,7 @@ function homeImm() {
   const studio = [...[...MEDIA, ...SHOWN()].map(B => [`/${B.slug}/`, B[LANG].name]), ...SHOWN_SVC().map(F => [`/${F.slug}/`, F.name])];
   const s0 = S.s[0];
   const ARR = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const cfg = { v: MV, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk })), discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'shimmer', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
+  const cfg = { v: MV, s: S.s.map(x => ({ id: x.id, k: x.k, t: x.t, p: x.p, href: x.href, talk: !!x.talk, vid: x.vid })), ui: S.vid, discover: S.discover, talk: S.talk, snd: ['whoosh', 'confetti', 'pop', 'shutter', 'shimmer', 'typing', 'ding', 'hit', 'chime', 'shimmer'] };
   return `${head({ title: L.title, desc: L.desc, path: '/' })}
 <body class="sl-home">
 <a class="skip" href="#main">${L.skip}</a>
@@ -176,7 +176,7 @@ ${slHeader('/')}
     <p class="sl-k"><span data-k>${s0.k}</span></p>
     <h1 class="sl-title" data-title>${s0.t.map(x => `<span class="tl"><b>${x}</b></span>`).join('')}</h1>
     <p class="sl-p"><span data-p>${s0.p}</span></p>
-    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a></p>
+    <p class="sl-act"><a class="sl-round" href="mailto:${SITE.email}" aria-label="${S.write}" data-snd>${MAIL}</a><a class="sl-pill" href="${s0.href}" data-href data-snd><span data-disc>${S.discover}</span></a><button type="button" class="sl-pill sl-watch" data-watch data-snd hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>${S.vid.watch}</button></p>
   </div>
   <ol class="sl-cards" data-cards>${S.s.map((x, i) => `<li data-card="${i}"${i === 0 ? ' class="cur"' : ''}><button type="button" aria-label="${esc(x.card)}" data-snd><img src="${IMG(x.id, 'card')}" alt="" width="600" height="840" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span class="c-k">${x.k}</span><b class="c-t">${x.card}</b></button><span class="c-n" aria-hidden="true">${x.card === 'مساعدون بالذكاء الاصطناعي' ? 'مساعد ذكي' : x.card}</span></li>`).join('')}</ol>
   <div class="sl-ctrl">
