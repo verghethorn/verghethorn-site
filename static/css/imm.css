@@ -1003,3 +1003,13 @@ html[lang="ar"] .x-tiles b { line-height: 1.45; }
 html[lang="ar"] .c-n { font-family: var(--font); font-weight: 600; line-height: 1.3; }
 .sl.mini .sl-cards { padding-bottom: 50px; }
 @media (prefers-reduced-motion: reduce) { .c-n, .sl.mini .c-n { transition: none; } }
+.imm .how-n { background: none; color: var(--gold); }
+/* seven small cards in one row on phones */
+@media (max-width: 639.98px) and (orientation: portrait) {
+  .sl.mini .sl-cards { gap: 6px; padding-left: 16px; padding-right: 16px; }
+  .sl.mini .sl-cards li { width: min(calc((100vw - 68px) / 7), 62px); }
+  .sl.mini .c-n { font-size: 10.5px; left: -3px; right: -3px; letter-spacing: -.01em; }
+}
+@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(4, 1fr) !important; } }
+@media (max-width: 899.98px) { .x-tiles { grid-template-columns: repeat(2, 1fr) !important; } }
+.fh-media img[src*="/ads-"] { object-position: 74% 40%; }
