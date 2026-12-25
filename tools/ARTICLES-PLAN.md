@@ -20,7 +20,7 @@ Take the first line marked `○`, research fresh sources, write, publish, then m
 | 12 | 22.12 | Brand film and "about us" video / имиджевый ролик о компании | films | ✓ 22.12 `brand-film-about-company` |
 | 13 | 23.12 | SEO basics for a new business website / продвижение нового сайта | websites | ✓ 23.12 `seo-for-new-business-website` |
 | 14 | 24.12 | AI presenters and avatar videos for business: when they work / ИИ-аватар для видео | films | ✓ 24.12 `ai-avatar-video-for-business` |
-| 15 | 25.12 | Real-estate video: selling property with video / видео для недвижимости | commercials | ○ |
+| 15 | 25.12 | Real-estate video: selling property with video / видео для недвижимости | commercials | ✓ 25.12 `real-estate-video-marketing` |
 | 16 | 26.12 | Restaurant and cafe video content / видео для ресторана | commercials | ○ |
 | 17 | 27.12 | Online store or catalogue website for a small business / интернет-магазин для малого бизнеса | websites | ○ |
 | 18 | 28.12 | AI for documents: invoices, contracts, emails / ИИ для обработки документов | agents | ○ |

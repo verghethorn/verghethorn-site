@@ -8,6 +8,67 @@ export const ARTICLES_UI = {
 
 export const ARTICLES = [
 {
+  slug: 'real-estate-video-marketing', date: '2026-12-25', img: '/media/a/real-estate-video.webp', page: 'commercials',
+  sources: [
+    ['Rightmove — House Price Index (14 Dec 2026)', 'https://www.rightmove.co.uk/news/house-price-index/'],
+    ['StagedReel — How to add a video to your Zillow listing (updated 14 Dec 2026)', 'https://stagedreel.com/zillow-listing-video'],
+    ['Elite Agent — Property walkthrough reels on the realestate.com.au app home screen (2026)', 'https://eliteagent.com/agents-to-get-prime-video-real-estate-on-realestate-com-aus-app-home-screen/'],
+    ['Arch2Video — Real estate video statistics, every number sourced (Nov 2026)', 'https://arch2video.com/blog/real-estate-video-statistics'],
+    ['Donarus — AI listing video rules 2026 (checked 3 Oct 2026)', 'https://donarus.com/guides/ai-listing-video-rules/'],
+    ['PropertyVideos.ai — Landscape or portrait: where your listing video gets watched in 2026', 'https://propertyvideos.ai/blogs/landscape-or-portrait-listing-video-2026'],
+    ['Beeps Digital — Dubai property advertising permits: Trakheesi and Madmoun (2026)', 'https://beepsdigital.com/blog/dubai-property-advertising-permit-trakheesi/'],
+  ],
+  en: { title: 'Real estate video: how to sell property with video', desc: 'Real estate video in plain words: what to film in a home, how long it should be, wide or vertical, what the numbers really show and when AI must be disclosed.',
+    body: `<p>Buyers have plenty to choose from, and most of them meet a home on a screen first. In Britain, Rightmove reported on 14 December that new asking prices fell 2.9% in a month, the largest monthly drop since 2012, with a high number of homes on the market. When there is that much choice, a listing has to explain itself quickly. <b>Real estate video</b> does this well if it shows the home honestly and in the right order. Here is what to film, where to publish it and which promises to ignore.</p>
+<h2>Does real estate video really sell property?</h2>
+<p>It helps, but be careful with the numbers. You have probably seen the claim that listings with video get 403% more enquiries. Two recent reviews of the statistics looked for the original study and could not find one.</p>
+<p>These figures have a clearer origin:</p>
+<ul>
+<li>On realestate.com.au, listings with a video received on average <b>43% more inspection requests</b> than those without. This is the portal’s own data for July to December 2025. It shows a link, not proof: better homes and better agents may also use video more often.</li>
+<li>In a 2024 survey of American buyers by the National Association of Realtors, <b>37%</b> used an online video site in their search.</li>
+<li>In the association’s 2025 report, <b>83%</b> of buyers called photos very useful, 41% said so about virtual tours and 29% about videos.</li>
+</ul>
+<p>So video does not replace good photographs. Photos win the click. Video explains what photos cannot: how the rooms connect, how the light moves and what it feels like to arrive.</p>
+<h2>What to film: a simple plan for 60 seconds</h2>
+<figure><img src="/media/a/real-estate-video-en.svg" width="1200" height="460" alt="Plan of a 60-second property video: best feature, arrival, route through the rooms, life around the home, facts and contact" loading="lazy" decoding="async"><figcaption>Our suggested order. The best feature comes first, not last.</figcaption></figure>
+<ol>
+<li><b>Open with the reason to stay.</b> The view, the terrace, the high ceiling. Do not open with a logo.</li>
+<li><b>Show the arrival.</b> The street, the entrance, the door. People want to know where they are.</li>
+<li><b>Walk the real route.</b> Hall, living room, kitchen, bedrooms. If you jump around, nobody understands the plan.</li>
+<li><b>Show life nearby.</b> A park, a school, a metro station, a quiet courtyard.</li>
+<li><b>End with facts.</b> Size, price if it is public, and one way to get in touch.</li>
+</ol>
+<p>Prepare the home as carefully as for photos. Clear the surfaces, switch on the lamps, open the curtains and film when the main room gets its best light. Move slowly. Most amateur tours fail because the camera turns too fast. Before you film, take away family photos, documents and anything that shows who lives there.</p>
+<h2>Wide or vertical?</h2>
+<p>You need both, because people watch in different places. A listing page, a website and YouTube are built for a wide picture. Reels, TikTok and Stories are vertical. Portals are changing too: since July 2026, realestate.com.au has been bringing vertical walkthroughs to the home screen of its app.</p>
+<p>Plan both versions before the shoot, not in the edit. A wide living room cropped to a narrow strip often loses the very thing you wanted to show. Our guide to <a href="/articles/vertical-video-for-business/">vertical video for business</a> covers framing and captions.</p>
+<p>Check the portal’s rules as well. Zillow’s built-in player, for example, belongs to its Showcase listings. The clip can last up to 120 seconds, has to come through the listing’s photographer and may not carry a permanent agency logo. It also starts without sound, so key facts should appear as text.</p>
+<h2>Drone, walkthrough or film: which one do you need?</h2>
+<ul>
+<li><b>Phone walkthrough.</b> Enough for an ordinary flat or a rental that has to go live tomorrow.</li>
+<li><b>Professional listing video.</b> Right for family homes, new developments and any property where light and space are the main argument.</li>
+<li><b>Drone shots.</b> Useful when land, sea, a view or the distance to something matters. For a flat on the third floor they add little. Permission to fly depends on the country and the district.</li>
+<li><b>A short film.</b> For a villa, a hotel residence or a whole project, where you sell a way of life and the buyer may be in another country.</li>
+</ul>
+<h2>AI in property video: what you must disclose</h2>
+<p>AI can now turn a set of photos into a moving tour. That is fine while the picture stays true. It becomes a problem when the software adds a window, hides a power line or replaces a grey sky with a sunset.</p>
+<p>The rules are getting stricter. Since January 2026, California has required a clear notice and access to the original pictures when listing images are digitally altered. The Arizona listing service ARMLS applies its “Digitally Altered” mark to changed stills inside videos too, with fines from December 2026. In Dubai, a property advertisement needs a Trakheesi permit number, including on social media, and print and audiovisual ads carry a verification QR code.</p>
+<p>Other markets have their own laws, so ask your agent or lawyer before you publish. One habit is safe everywhere: never change what a buyer will find at the viewing, and say so when furniture or movement was created by a computer.</p>
+<h2>Before you order a video</h2>
+<ol>
+<li>Write one sentence: who will buy this home, and why.</li>
+<li>List three things that photos do not show.</li>
+<li>Decide where the video will live: portal, website, Instagram or a message to buyers abroad.</li>
+<li>Ask for wide and vertical versions, and one version without a logo.</li>
+<li>Count viewing requests before and after, not only views.</li>
+</ol>
+<p>If you have never written a task for a studio, use our <a href="/articles/video-production-brief/">video brief guide</a>.</p>
+<h2>The short answer</h2>
+<p>Good photos first, then a calm, honest video of about a minute, in two formats. For a special property, make a film that sells the place and not only the square metres.</p>
+<p>VERGHÉTHORN makes <a href="/commercials/">commercials and films</a> for companies and brands, and a home or a new development can be the hero of one. Send a few photos and a short description through the <a href="/start/">project page</a>, and we will tell you which format makes sense.</p>
+<p><small>Photo: VonPhotography, cropped, <a href="https://commons.wikimedia.org/wiki/File:Professional_Wellington_property_photography.jpg" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></small></p>` },
+},
+{
   slug: 'ai-avatar-video-for-business', date: '2026-12-24', img: '/media/a/ai-avatar-video-business.webp', page: 'films',
   sources: [
     ['TechSmith — Do AI voices and avatars improve learning? (28 Oct 2026, updated 16 Dec 2026)', 'https://www.techsmith.com/blog/ai-voices-avatars-in-training-videos/'],

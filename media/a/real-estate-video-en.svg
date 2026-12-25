@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif">
+<rect width="1200" height="460" rx="36" fill="#f5f5f7"/>
+<text x="600" y="72" text-anchor="middle" font-size="30" font-weight="600" fill="#1d1d1f">One 60-second property video, shot by shot</text>
+<g fill="#fff"><rect x="60" y="120" width="200" height="220" rx="26"/><rect x="280" y="120" width="200" height="220" rx="26"/><rect x="500" y="120" width="200" height="220" rx="26"/><rect x="720" y="120" width="200" height="220" rx="26"/><rect x="940" y="120" width="200" height="220" rx="26"/></g>
+<g text-anchor="middle" font-size="24" font-weight="700" fill="#0071e3"><text x="160" y="172">0–5 s</text><text x="380" y="172">5–15 s</text><text x="600" y="172">15–40 s</text><text x="820" y="172">40–52 s</text><text x="1040" y="172">52–60 s</text></g>
+<g text-anchor="middle" font-size="23" font-weight="700" fill="#1d1d1f"><text x="160" y="222">Best feature</text><text x="380" y="222">Arrival</text><text x="600" y="222">The route</text><text x="820" y="222">Life around</text><text x="1040" y="222">The facts</text></g>
+<g text-anchor="middle" font-size="19" fill="#6e6e73"><text x="160" y="264">the view, the light</text><text x="160" y="292">or the garden</text><text x="380" y="264">street, entrance,</text><text x="380" y="292">front door</text><text x="600" y="264">room to room, in the</text><text x="600" y="292">order you would walk</text><text x="820" y="264">park, school,</text><text x="820" y="292">shops, transport</text><text x="1040" y="264">size, price,</text><text x="1040" y="292">who to contact</text></g>
+<text x="600" y="405" text-anchor="middle" font-size="19" fill="#6e6e73">Film it once, then deliver a wide version for the listing and a vertical one for social media.</text>
+</svg>
